@@ -1,0 +1,105 @@
+Publisher deals, 26 December 2026. Hidden matches, 2000 start, 20% cut. All money in dollars.
+
+== pub3_none
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 221715.1890, sales 0.0000
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 6785784.9234, sales 37725726.0876
+
+== pub3_plain
+publishers got 48952 of licences and contracts, 0 given back for free use
+RUNNER published licences 244760.8530, sales 158697.2207, royalty 0.2000, publisher got 80691.6158, conditions Marketing ShareOfLicences
+publishers got 1205729 of licences and contracts, 0 given back for free use
+RUNNER published licences 6106265.3818, sales 37649325.8896, royalty 0.2000, publisher got 1738911.2574, conditions Marketing ShareOfLicences
+
+== pub3_free
+publishers got 50700 of licences and contracts, 47681 given back for free use
+RUNNER published licences 253502.3110, sales 159412.4310, royalty 0.2000, publisher got 82582.9494, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 732283 of licences and contracts, 40836 given back for free use
+RUNNER published licences 3739039.3359, sales 38068821.5423, royalty 0.2000, publisher got 1349365.1716, conditions Marketing FreeUseForPublisher ShareOfLicences
+
+== pub4_db_none
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 20943127.4367, sales 29559024.7278
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 428196.7422, sales 8756129.1568
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 1136098.4688, sales 15686008.0371
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 9109226.2250, sales 17430223.8578
+
+== pub4_db_plain
+publishers got 6014131 of licences and contracts, 0 given back for free use
+RUNNER published licences 30156211.3626, sales 29575480.9380, royalty 0.2000, publisher got 6136609.0247, conditions Marketing ShareOfLicences
+publishers got 69899 of licences and contracts, 0 given back for free use
+RUNNER published licences 428167.6016, sales 9313829.3691, royalty 0.2000, publisher got 365583.8682, conditions Marketing ShareOfLicences
+publishers got 220893 of licences and contracts, 0 given back for free use
+RUNNER published licences 1180480.6563, sales 15710482.2123, royalty 0.2000, publisher got 328124.3529, conditions Marketing ShareOfLicences
+publishers got 2189718 of licences and contracts, 0 given back for free use
+RUNNER published licences 10959655.5441, sales 17439078.1263, royalty 0.2000, publisher got 2208039.0998, conditions Marketing ShareOfLicences
+
+== pub4_db_free
+publishers got 4879362 of licences and contracts, 0 given back for free use
+RUNNER published licences 24482369.0488, sales 29566466.7079, royalty 0.2000, publisher got 5000037.6988, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 69886 of licences and contracts, 0 given back for free use
+RUNNER published licences 428100.3516, sales 9316250.7270, royalty 0.2000, publisher got 366054.6906, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 211710 of licences and contracts, 0 given back for free use
+RUNNER published licences 1134563.2109, sales 15712872.7109, royalty 0.2000, publisher got 319418.9638, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 1434581 of licences and contracts, 5108 given back for free use
+RUNNER published licences 7183972.0863, sales 17437886.2062, royalty 0.2000, publisher got 1452664.0129, conditions Marketing FreeUseForPublisher ShareOfLicences
+
+== pub4_ed_plain
+publishers got 744266 of licences and contracts, 0 given back for free use
+RUNNER published licences 3798902.4434, sales 37843556.0972, royalty 0.2000, publisher got 1316294.6867, conditions Marketing ShareOfLicences
+publishers got 46507 of licences and contracts, 0 given back for free use
+RUNNER published licences 232534.7177, sales 1163909.6643, royalty 0.2000, publisher got 279288.8778, conditions Marketing ShareOfLicences
+publishers got 53492 of licences and contracts, 0 given back for free use
+RUNNER published licences 267461.0654, sales 84775.6083, royalty 0.2000, publisher got 70447.3356, conditions Marketing ShareOfLicences
+publishers got 1152180 of licences and contracts, 0 given back for free use
+RUNNER published licences 5838623.8623, sales 37855509.8695, royalty 0.2000, publisher got 1726599.7661, conditions Marketing ShareOfLicences
+publishers got 44344 of licences and contracts, 0 given back for free use
+RUNNER published licences 221719.1494, sales 1163523.3876, royalty 0.2000, publisher got 277048.5100, conditions Marketing ShareOfLicences
+publishers got 53174 of licences and contracts, 0 given back for free use
+RUNNER published licences 265869.0353, sales 96795.4366, royalty 0.2000, publisher got 72532.8951, conditions Marketing ShareOfLicences
+
+== pub4_ed_free
+publishers got 576620 of licences and contracts, 40836 given back for free use
+RUNNER published licences 2960670.6681, sales 37844966.7928, royalty 0.2000, publisher got 1148930.4678, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 48361 of licences and contracts, 0 given back for free use
+RUNNER published licences 241805.2047, sales 1164913.9673, royalty 0.2000, publisher got 281343.8358, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 53651 of licences and contracts, 318406 given back for free use
+RUNNER published licences 268257.0787, sales 86367.6384, royalty 0.2000, publisher got 70924.9443, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 714426 of licences and contracts, 40836 given back for free use
+RUNNER published licences 3649853.1503, sales 37810664.6560, royalty 0.2000, publisher got 1279876.5774, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 45889 of licences and contracts, 0 given back for free use
+RUNNER published licences 229444.5553, sales 1163368.8789, royalty 0.2000, publisher got 278562.6896, conditions Marketing FreeUseForPublisher ShareOfLicences
+publishers got 51263 of licences and contracts, 270645 given back for free use
+RUNNER published licences 256316.8511, sales 89392.4962, royalty 0.2000, publisher got 69141.8702, conditions Marketing FreeUseForPublisher ShareOfLicences
+
+== pub5_biz_VersionControl
+publishers got 0 of licences and contracts, 0 given back for free use
+RUNNER published licences 0.0000, sales 954673.3574, royalty 0.2000, publisher got 190934.6738, conditions Marketing ShareOfLicences
+publishers got 22526479 of licences and contracts, 0 given back for free use
+RUNNER published licences 246444.1162, sales 198416631.9688, royalty 0.2000, publisher got 23344099.7127, conditions Marketing ShareOfLicences
+
+== pub5_biz_IdentityandAccessManagement
+publishers got -112396 of licences and contracts, 0 given back for free use
+RUNNER published licences 0.0000, sales 0.0000, royalty 0.2000, publisher got 0.0001, conditions Marketing ShareOfLicences
+publishers got 1533818 of licences and contracts, 0 given back for free use
+RUNNER published licences 0.0000, sales 7999415.8701, royalty 0.2000, publisher got 1599883.2016, conditions Marketing ShareOfLicences
+
+== pub7_free
+publishers got 54197 of licences and contracts, 0 given back for free use
+RUNNER published licences 270985.2302, sales 159491.9008, royalty 0.2000, publisher got 86095.4269, conditions Marketing FreeUseForPublisher ShareOfLicences
+
+== pub7_load
+publishers got 54197 of licences and contracts, 0 given back for free use
+
+== pub7_plain
+publishers got -46518 of licences and contracts, 0 given back for free use
+RUNNER published licences 0.0000, sales 0.0000, royalty 0.2000, publisher got 0.0002, conditions Marketing ShareOfLicences
+publishers got 3672846 of licences and contracts, 0 given back for free use
+RUNNER published licences 0.0000, sales 18755905.4638, royalty 0.2000, publisher got 3751181.1334, conditions Marketing ShareOfLicences
+
+== pub7_auto44
+publishers got 0 of licences and contracts, 0 given back for free use

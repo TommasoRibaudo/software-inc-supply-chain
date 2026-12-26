@@ -263,6 +263,7 @@ public class BusinessCustomers
         List<SoftwareProduct> all = new List<SoftwareProduct>(sim.GetAllProducts(false));
         Dictionary<uint, SoftwareProduct> selling = new Dictionary<uint, SoftwareProduct>();
         Dictionary<uint, double> taken = new Dictionary<uint, double>();
+        Dictionary<uint, double> gross = new Dictionary<uint, double>();
         double usualCut = MarketSimulation.DistributionStandardCut;
         for (int i = 0; i < all.Count; i++)
         {
@@ -294,6 +295,7 @@ public class BusinessCustomers
                 _seen[product.ID] = Sales(product);
             }
             taken[product.ID] = net;
+            gross[product.ID] = sold;
         }
         Dictionary<uint, double> paid = new Dictionary<uint, double>();
         for (int i = 0; i < Markets.Count; i++)
@@ -325,6 +327,13 @@ public class BusinessCustomers
                 _skipped++;
                 shop = 0.0;
                 change = contracts;
+            }
+            // The publisher already got its part of the shop sales that are taken away
+            if (s.Value.DevCompany.LocalPlayer && s.Value.Publishing != null)
+            {
+                double old;
+                gross.TryGetValue(s.Key, out old);
+                SupplyLedger.Instance.Publishing.FromBusinesses[s.Key] = contracts - (shop > 0.0 ? old : 0.0);
             }
             _taken += shop;
             _paid += contracts;

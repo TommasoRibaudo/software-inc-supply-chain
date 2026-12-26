@@ -396,7 +396,7 @@ public class PartChoice
                 if (IsBest(part, offers)) { _best++; }
             }
             if (count > 0) { gap += part.RealQuality - sum / count; }
-            if (Prices.Mode(part) == CompanyPrices.Raised && part.HasToPay(ai) && Habits.Of(ai, part.DevCompany, types[i]) > 0.0) { _raisedDeals++; }
+            if (Prices.Mode(part) == CompanyPrices.Raised && Publishers.Pays(part, ai) && Habits.Of(ai, part.DevCompany, types[i]) > 0.0) { _raisedDeals++; }
             if (part.DevCompany == GameSettings.Instance.MyCompany && !InGroup(ai))
             {
                 _chosen++;
@@ -833,7 +833,7 @@ public class PartChoice
             Company owner = offer.DevCompany;
             if (Prices.Blocked(offer, ai)) { continue; }
             if (market.Count > 1 && owner != null && owner.Player && !ai.IsPlayerOwned(true) && sim.Random.NextDouble() >= Prices.Trust(owner, Prices.Mode(offer))) { continue; }
-            bool pays = owner != null && offer.HasToPay(ai);
+            bool pays = owner != null && Publishers.Pays(offer, ai);
             PartTerms terms = Terms(offer, market, ai, 0.0, parts, Prices.Mode(offer));
             double liking = 0.0;
             if (owner != null) { liking = Fit * (2.0 * Trait(ai.ID, owner.ID + 2u) - 1.0) + (known.Contains(owner.ID) ? Loyal : 0.0) + Habits.Feel * Habits.Of(ai, owner, type); }
@@ -927,7 +927,7 @@ public class PartChoice
 
     private static double Fee(SimulatedCompany ai, SimulatedCompany.ProductPrototype project, SoftwareProduct offer)
     {
-        if (offer.DevCompany == null || !offer.HasToPay(ai)) { return 0.0; }
+        if (offer.DevCompany == null || !Publishers.Pays(offer, ai)) { return 0.0; }
         return (double)offer.GetLicenseCost(ai.Player) * project.GetLicenseAmount() * Math.Max(1f, project.DevTimeLeft);
     }
 
@@ -939,16 +939,16 @@ public class PartChoice
         // The standard component's share of the retail price
         double weight = component > 0.0 && project.Price > 0f ? component / project.Price : 0.0;
         double cost = PartTerms.MakingCost * weight;
-        if (owner != null && offer.HasToPay(ai)) { cost = component > 0.0 ? terms.Price * weight : terms.Share; }
+        if (owner != null && Publishers.Pays(offer, ai)) { cost = component > 0.0 ? terms.Price * weight : terms.Share; }
         double quality = QualityOf(offer) + error * Misjudge * (1.0 - sense);
         // One part of many only does its share of the good
         double liking = 0.0;
         if (owner != null) { liking = Fit * (2.0 * Trait(ai.ID, owner.ID + 2u) - 1.0) + (known.Contains(owner.ID) ? Loyal : 0.0) + Habits.Feel * Habits.Of(ai, owner, offer.Type.Name); }
         // Budget companies hardly mind older technology when it is cheap
         liking -= YearBehind * YearsBehind(offer, project) * (terms.Mode == CompanyPrices.Cheap && OnBudget(ai) ? 1.0 - Focus : 1.0);
-        if (component > 0.0 && offer.HasToPay(ai)) { liking -= PriceFeel * terms.Extra; }
+        if (component > 0.0 && Publishers.Pays(offer, ai)) { liking -= PriceFeel * terms.Extra; }
         // Nobody pays a high price to a company they have never heard of
-        if (owner != null && offer.HasToPay(ai)) { liking -= NameFeel * Names.Short(offer, terms.Mode); }
+        if (owner != null && Publishers.Pays(offer, ai)) { liking -= NameFeel * Names.Short(offer, terms.Mode); }
         return sales * ((Worth * Taste(ai) * quality + liking + Fame * (1.0 - sense) * offer.Userbase / mostUsers) / project.Needs.Count - cost) - Fee(ai, project, offer);
     }
 

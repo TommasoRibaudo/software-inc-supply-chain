@@ -70,7 +70,7 @@ public class PartOrders
     // Is this part supplied by order, instead of paid for every computer sold?
     public bool Applies(SoftwareProduct part, Company buyer, SDateTime started, double standard)
     {
-        return _hasSince && standard > 0.0 && !SupplyLedger.NoMaker(part) && part.DevCompany == GameSettings.Instance.MyCompany && buyer != null && started >= _since && part.HasToPay(buyer);
+        return _hasSince && standard > 0.0 && !SupplyLedger.NoMaker(part) && part.DevCompany == GameSettings.Instance.MyCompany && buyer != null && started >= _since && Publishers.Pays(part, buyer);
     }
 
     public bool Applies(SupplyLink link, SoftwareProduct buyer, SoftwareProduct part)
@@ -173,7 +173,7 @@ public class PartOrders
         SimulatedCompany.ProductPrototype project = product == null ? Project(order.BuyerID) : null;
         Company buyer = product != null ? product.DevCompany : (project == null ? null : project.DevCompany);
         // The part was sold to someone else, the computer was cancelled or left the market, or its maker is gone: nobody is to blame
-        if (SupplyLedger.NoMaker(part) || part.DevCompany != GameSettings.Instance.MyCompany || buyer == null || buyer.Bankrupt || (product != null && product.Archived) || !part.HasToPay(buyer))
+        if (SupplyLedger.NoMaker(part) || part.DevCompany != GameSettings.Instance.MyCompany || buyer == null || buyer.Bankrupt || (product != null && product.Archived) || !Publishers.Pays(part, buyer))
         {
             Orders.Remove(order);
             if (order.State == PartOrder.Accepted) { Tell("An order for " + Missing(order).ToString("N0") + " of your " + (part == null ? "parts" : part.Name) + " was cancelled, because the customer no longer needs it", NotificationManager.NotificationType.Neutral); }

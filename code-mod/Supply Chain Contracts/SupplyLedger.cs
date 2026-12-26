@@ -23,6 +23,8 @@ public class SupplyLedger : ModBehaviour
     public BusinessCustomers Businesses = new BusinessCustomers();
     // What distribution platforms are built on
     public Platforms Stores = new Platforms();
+    // What the player agreed with publishers
+    public Publishers Publishing = new Publishers();
 
     private HashSet<string> _known = new HashSet<string>();
     private MarketSimulation _sim;
@@ -136,6 +138,8 @@ public class SupplyLedger : ModBehaviour
         Businesses.NameHeard = Number("BusHeard", Businesses.NameHeard);
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
+        Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Publishers.AddCondition();
         MonopolyCourt.AddTexts();
         GameSettings.GameReady += OnGameReady;
         GameSettings.OnQuit += OnGameQuit;
@@ -161,6 +165,7 @@ public class SupplyLedger : ModBehaviour
         TimeOfDay.OnMonthPassed -= OnMonth;
         Copies.Stop(_sim);
         StopRunning();
+        Publishers.RemoveCondition();
     }
 
     // Months since the match began or was loaded
@@ -188,6 +193,7 @@ public class SupplyLedger : ModBehaviour
         Orders.Clear();
         Businesses.Clear();
         Stores.Clear();
+        Publishing.Clear();
         Copies.Clear();
         Agreements.Clear();
         Community.Clear();
@@ -252,7 +258,11 @@ public class SupplyLedger : ModBehaviour
     {
         GameSettings game = GameSettings.Instance;
         if (!_hooked || game == null || game.simulation == null) { return; }
-        if (Running) { Stores.OnFrame(); }
+        if (Running)
+        {
+            Stores.OnFrame();
+            Publishing.OnFrame();
+        }
         if (!_waiting)
         {
             if (_sim == null && !Running && game.PreSimActive) { Wait(); }
@@ -333,6 +343,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Begin(_sim, SDateTime.Now(), simulated > 0);
         DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
+        Publishing.Begin();
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
         Running = true;
@@ -545,6 +556,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Settle(_sim, now, 1.0 / Math.Max(1, GameSettings.DaysPerMonth));
         Pay(now);
         Orders.OnDay(now, Links);
+        Publishing.OnDay(now);
     }
 
     // What was sold since the last time
@@ -577,8 +589,8 @@ public class SupplyLedger : ModBehaviour
                 link.Spent += sold * UnitCost(link, true, false);
                 continue;
             }
-            // Who uses a product for free is the game's own licence rule: the owner, its group, and holders of 25% or more
-            if (!part.HasToPay(buyer.DevCompany))
+            // Who uses a product for free is the game's own licence rule: the owner, its group, and holders of 25% or more. And a publisher with free use.
+            if (!Publishers.Pays(part, buyer.DevCompany))
             {
                 // Contracts with businesses bring in money without a copy being sold
                 link.FreeUnits += Math.Max(1u, sold);
@@ -644,6 +656,7 @@ public class SupplyLedger : ModBehaviour
             _played++;
             Choice.Prices.ChangeLater(_played, Choice.AllProducts(), Choice.Names);
             Stores.OnMonth();
+            Publishing.OnMonth(SDateTime.Now());
             Costs.OnMonth(Links);
             Choice.OnMonth();
             Orders.OnMonth(SDateTime.Now(), Links);
@@ -681,6 +694,7 @@ public class SupplyLedger : ModBehaviour
         data["Copies"] = Copies.Save();
         data["Business"] = Businesses.Save();
         data["Platforms"] = Stores.Save();
+        data["Publishers"] = Publishing.Save();
         data["UsualGap"] = Choice.UsualGap.ToString("R", c);
         if (SubsidiarySupply.Instance != null) { data["Supply"] = SubsidiarySupply.Instance.Save(); }
         if (Leaders.Instance != null) { data["Leaders"] = Leaders.Instance.Save(); }
@@ -690,7 +704,7 @@ public class SupplyLedger : ModBehaviour
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary()); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary()); }
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)
@@ -710,6 +724,7 @@ public class SupplyLedger : ModBehaviour
         Copies.Load(data.Get<string>("Copies", ""));
         Businesses.Load(data.Get<string>("Business", ""));
         Stores.Load(data.Get<string>("Platforms", ""));
+        Publishing.Load(data.Get<string>("Publishers", ""));
         Agreements.Load(data.Get<string>("Agreements", ""));
         Community.Load(data.Get<string>("Community", ""), Choice.Names);
         string own = data.Get<string>("OwnDone", "");

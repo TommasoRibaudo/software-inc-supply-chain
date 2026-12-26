@@ -312,7 +312,7 @@ public class Platforms
                 if (part == null) { continue; }
                 if (!software.HasTool(part)) { software.AddTool(part, 0f); }
                 Add(software, part, choice.LateTerms(part, ai, now, 0.0, Tools.Length).Share);
-                if (news && part.DevCompany == GameSettings.Instance.MyCompany && part.HasToPay(ai))
+                if (news && part.DevCompany == GameSettings.Instance.MyCompany && Publishers.Pays(part, ai))
                 {
                     NotificationManager.AddNotification(new ProductDetailNotification(part, ai.Name + " runs its store " + software.Name + " on your " + part.Name, Icons.Name, NotificationManager.NotificationType.Good, null));
                 }
@@ -433,7 +433,7 @@ public class Platforms
             DistributionPlatform platform = Of(sim, link.BuyerID);
             SoftwareProduct part = SupplyLedger.Find(link.PartID);
             if (platform == null || platform.Owner == null) { continue; }
-            if (SupplyLedger.NoMaker(part) || !part.HasToPay(platform.Owner))
+            if (SupplyLedger.NoMaker(part) || !Publishers.Pays(part, platform.Owner))
             {
                 link.FreeUnits += 1.0;
                 continue;

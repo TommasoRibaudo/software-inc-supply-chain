@@ -177,7 +177,7 @@ public class CompanyPrices
     // Nobody outside the group may start building on it
     public bool Blocked(SoftwareProduct offer, Company buyer)
     {
-        return Mode(offer) == NotForSale && InGroup(offer.DevCompany) && !InGroup(buyer);
+        return Mode(offer) == NotForSale && InGroup(offer.DevCompany) && !InGroup(buyer) && !Publishers.Free(offer, buyer);
     }
 
     // Who has no other option may still use a product that is not for sale, at the high price

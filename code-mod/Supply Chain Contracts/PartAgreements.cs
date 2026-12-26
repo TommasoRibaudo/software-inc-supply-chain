@@ -49,7 +49,7 @@ public class PartAgreements
         deal.UnitPrice = SupplyLedger.Instance.Orders.AgreedPrice(buyer, part.ID, (float)(standard * terms.Price));
         deal.Share = terms.Share;
         _all[Key(buyer, part.ID)] = deal;
-        if (part.HasToPay(company)) 
+        if (Publishers.Pays(part, company)) 
         {
             choice.Habits.Remember(buyer, part.ID, terms);
             SupplyLedger.Instance.Court.Remember(buyer, part.ID, terms);

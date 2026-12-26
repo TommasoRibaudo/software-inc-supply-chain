@@ -704,3 +704,14 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 - **Newcomers sell a smaller share,** 57% against 65%, but the median newcomer has more cash ($211M against $173M).
 - **Weak products** (quality under 0.5) earn less: $14.0M against $17.6M for the median one.
 - Six of the 23 measures moved more than chance. With 23 measures, about one would do that by itself.
+
+## Publishers
+
+26 December 2026. The player gets a product and a deal at 20% (`--make publish:plain`, `publish:free`, `publish:none`). Table: `research/headless/results/2026-12-26-publishers.txt`.
+
+- **The share is exact.** $48,952 of $244,761 in licences, and $3,751,181 of $18,755,905 from businesses. Without customers it ends at 0. The part of the last month is paid a month later.
+- **Free use works.** In 5 years one publisher built two games on the player's 2D editor and paid nothing.
+- **What free use costs you** (2D editor, 5 years, same 20% cut in both): in one world licences were 22% to 39% lower, because the publisher was a big user. In three others there was no clear difference. A smaller cut of about 2 points saves less than that.
+- **Saving and loading:** a match saved with a deal goes on paying the share, and does not take the deal for a new one. A copy of Autosave 44 plays 7 months without errors from the mod.
+- **Deal window:** with Marketing, 2D editor: 19.2% became 17.1%. 23 publishers kept their offer. The box is gone for a game.
+- **The rest of the market:** nothing changes for a match without a player's deal. By reading the code there is nothing it could change. In 6 matches each way (2000 to 2010) the cash of all AI companies moved more than chance ($15.7B against $13.4B), but not in 12 more with fresh seeds ($13.9B against $13.5B). There two other measures moved: old companies gone (16.7 against 14.3) and the median good product ($51M against $56M, the other way in the first set). Even two matches with the same rules and seed do not come out the same.

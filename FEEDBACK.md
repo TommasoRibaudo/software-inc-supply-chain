@@ -128,6 +128,8 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 **For later:** the tool picker says "free" when a share of sales is under 0.05%, although the licence is Paid (seen with FinalStop Studio). It should say "under 0.1%".
 
+**Later the same day:** the payment fix, digital growth and publishers were installed too. Autosave 44 (February 1989) loads without errors from the mod. Backup from before: `backups/2026-12-26 real game before publishers`.
+
 ## New: the distribution platform needs software (26 December 2026)
 
 **Built, tested in hidden matches and on screen, and installed in the real game on 26 December 2026.** Code: `Platforms.cs`. Numbers: RESULTS.md, "Distribution platforms need software".
@@ -136,7 +138,7 @@ The five points that were kept, the distribution platform and the tool picker fi
 - **Now:** its Platform group needs a Database and its Interface group a 2D Editor. Networking needs nothing. A tool is only asked for while somebody sells one.
 - **Design window:** the game hides the tool list for a platform, so the mod moves it under the name. Tools are filled in, with quality and price, and can be changed.
 - **Payment:** each tool gets a share of the platform's commission (about 0.4% to 3% each in the windows seen). Your own products are free. The mod works the commission out itself, and it is within 1% to 4% of the game's books.
-- **Payment fix, built and tested, not installed yet:** the installed version counts about 27% too little commission, because it started from what the maker kept after the store's cut. It also ignores servers: a platform of your own that could not deliver everything still paid its tools for all of it. A platform without tools, like Sbeam, pays nothing in both versions.
+- **Payment fix, installed on 26 December 2026:** the first version counted about 27% too little commission, because it started from what the maker kept after the store's cut. It also ignored servers: a platform of your own that could not deliver everything still paid its tools for all of it. A platform without tools, like Sbeam, pays nothing in both versions.
 - **AI platforms** choose a database and an editor too, and choose again with each new version. They can become customers of yours, and *Used in* shows them.
 - **Not included:** AI platforms do not get better or worse from their tools, and pay no licence fee up front. *What my products cost* does not list your own platform.
 - `Platforms=0` in the mod's settings switches it off.
@@ -145,12 +147,25 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 ## New: digital sales keep growing after 2015 (26 December 2026)
 
-**Built and tested in hidden matches, not installed yet.** The player chose this. Code: `DigitalShift.cs`. Numbers: RESULTS.md, "Digital sales keep growing".
+**Built, tested in hidden matches, and installed in the real game on 26 December 2026.** The player chose this. Not tested: what it does to your own company after 2015. Code: `DigitalShift.cs`. Numbers: RESULTS.md, "Digital sales keep growing".
 
 - **Seen:** the game has a fixed table of digital against shop sales for each year. It follows real life well until about 2014, then almost stops: 56% digital in 2015, 60% in 2020 and 61% from 2021 on, for good. In real life it was 74% in the US in 2016 and about 90% in the UK in 2022.
 - **Now:** unchanged up to 2015, then 62% in 2016, 79% in 2020, 84% in 2022 and 90% from 2026 on.
 - **What it does to a match:** platforms earn more. AI companies are richer after 2015.
 - `Digital=0` in the mod's settings switches it off. If another mod or a new version of the game changes the table, the mod leaves it alone.
+
+## New: publishers and the companies that use your product (26 December 2026)
+
+**Built, tested in hidden matches and on screen, and installed in the real game on 26 December 2026.** Code: `Publishers.cs`. Numbers: RESULTS.md, "Publishers".
+
+- **Asked:** does a publisher get its cut when other companies pay to use the product? No: the game gave it nothing of licences, and the mod did not change that. A publisher that used the product paid like anyone else.
+- **Share of licences:** with a new deal the publisher also gets its percentage of what companies pay to build on the product, and of contracts with businesses. It counts for paying back what it invested. Deals from before stay as they were agreed.
+- **Free use for publisher:** one more tick box in the game's own deal window, next to Funding, Marketing and Printing. The publisher and its companies build on the product for free, and the cut is 2% to 12% smaller (19.2% became 17.1% for a 2D editor), more for a type that many products are built on. Not alone: something else must be ticked too.
+- **Who offers it:** only publishers that built on such software in the last 5 years. The offer says how many products. The box is not there for types nobody builds on (games), hardware, distribution platforms, and deals made after the release.
+- **The price of it:** you lose what that publisher would have paid. With a publisher that uses it a lot, that is far more than the smaller cut saves.
+- **Good relationship:** nothing new. The game already asks a smaller cut when a publisher likes you.
+- **Not wanted by the player:** giving free use later as a favour. Do not build it without asking.
+- `Publishers=0` in the mod's settings switches it off.
 
 ## Status (24 December 2026)
 

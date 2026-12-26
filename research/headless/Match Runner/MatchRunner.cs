@@ -90,6 +90,7 @@ public class MatchRunner : ModBehaviour
                 else if (_state == 30) { StoreWindow(); }
                 else if (_state == 31) { StoreBuild(); }
                 else if (_state == 32) { StorePlay(); }
+                else if (_state >= 33 && _state <= 38) { DealWindow(); }
             }
             catch (Exception e)
             {
@@ -459,6 +460,116 @@ public class MatchRunner : ModBehaviour
         }
     }
 
+    private PublisherDeal _deal = null;
+    private SoftwareProduct _published = null;
+
+    // The player gets a product (the setting --own), and a deal with the company that built most on such products: plain, free (it may use the product for free) or none.
+    private void Publish(string[] own, string kind)
+    {
+        Company player = GameSettings.Instance.MyCompany;
+        SDateTime now = SDateTime.Now();
+        HashSet<uint> before = new HashSet<uint>();
+        foreach (SoftwareProduct p in player.Products) { before.Add(p.ID); }
+        GiveToPlayer(own, "gave");
+        _deal = null;
+        _published = null;
+        foreach (SoftwareProduct p in player.Products) { if (!before.Contains(p.ID)) { _published = p; } }
+        Dictionary<Company, int> users = new Dictionary<Company, int>();
+        Company most = null;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false))
+        {
+            SimulatedCompany maker = p.DevCompany as SimulatedCompany;
+            if (maker == null || maker.Bankrupt || maker.IsSubsidiary() || (now - p.Release).Year >= 5) { continue; }
+            foreach (ValueTuple<SoftwareProduct, float> tool in p.GetTools())
+            {
+                if (tool.Item1.Type == null || tool.Item1.Type.Name != own[0]) { continue; }
+                int n;
+                users.TryGetValue(maker, out n);
+                users[maker] = n + 1;
+                if (most == null || n + 1 > users[most]) { most = maker; }
+            }
+        }
+        if (most == null)
+        {
+            Debug.Log("RUNNER publish: nobody builds on " + own[0]);
+            return;
+        }
+        Debug.Log("RUNNER publish " + kind + " product " + _published.ID + " by " + most.ID + " " + most.Name + ", which built " + users[most] + " products on such software");
+        if (kind == "none") { return; }
+        SHashSet<string> conditions = new SHashSet<string>();
+        conditions.Add("Marketing");
+        if (kind == "free") { conditions.Add("FreeUseForPublisher"); }
+        _deal = new PublisherDeal(most, 0.2f, 0f, 0f, 0f, 0f, conditions);
+        _deal.Affect(_published);
+    }
+
+    private void Published()
+    {
+        if (_published == null) { return; }
+        double license = _published.LicenseSum;
+        Debug.Log("RUNNER published licences " + N(license) + ", sales " + N(_published.Sum - license) + (_deal == null ? "" : ", royalty " + N(_deal.Royalty) + ", publisher got " + N(_deal.Cut) + ", conditions " + string.Join(" ", new List<string>(_deal.Deals).ToArray())));
+    }
+
+    // The offers of publishers, as the player sees them, for the type in --own and then for a game. publish:window:show waits at each step for a picture.
+    private void DealWindow()
+    {
+        string[] job = _jobs[_next].Split('|');
+        DesignDocumentWindow design = HUD.Instance.docWindow;
+        PublisherDealWindow window = design.PubDealWindow;
+        int step = _state;
+        _wait = Time.realtimeSinceStartup + (job[5].EndsWith(":show") ? 12f : 1.5f);
+        _state++;
+        if (step == 33 || step == 37)
+        {
+            string name = step == 33 ? job[4].Split(':')[0] : "Game";
+            SoftwareType type = GameSettings.Instance.simulation.SoftwareTypes[name];
+            string kind = "";
+            foreach (string c in type.Categories.Keys) { kind = c; break; }
+            if (step == 37) { window.Window.Close(); }
+            design.ShowWith(name, kind);
+            design.PickPublishingDeal();
+            return;
+        }
+        if (step == 34 && !window.Window.Shown) { Debug.Log("RUNNER deal window did not open"); }
+        Offers(window, step == 34 ? "opened" : (step == 35 ? "marketing" : (step == 36 ? "marketing and free use" : "for a game")));
+        if (step == 34) { Tick(window, "Marketing", true); }
+        if (step == 35) { Tick(window, "FreeUseForPublisher", true); }
+        if (step == 36)
+        {
+            Tick(window, "Marketing", false);
+            Offers(window, "free use alone, before a frame");
+            Tick(window, "Marketing", true);
+        }
+        if (step != 38) { return; }
+        _next++;
+        _state = 3;
+    }
+
+    private static void Tick(PublisherDealWindow window, string name, bool on)
+    {
+        Transform t = window.TogglePanel.Find(name);
+        if (t != null) { t.GetComponent<UnityEngine.UI.Toggle>().isOn = on; }
+    }
+
+    private static void Offers(PublisherDealWindow window, string when)
+    {
+        string text = "RUNNER deals " + when + ", conditions";
+        for (int i = 0; i < window.TogglePanel.childCount; i++)
+        {
+            UnityEngine.UI.Toggle t = window.TogglePanel.GetChild(i).GetComponent<UnityEngine.UI.Toggle>();
+            if (t != null && t.gameObject.activeSelf) { text += " [" + (t.isOn ? "x " : "  ") + t.GetComponentInChildren<UnityEngine.UI.Text>(true).text + "]"; }
+        }
+        int hidden = 0;
+        for (int i = 0; i < window.DealPanel.childCount; i++)
+        {
+            PublisherDealUI offer = window.DealPanel.GetChild(i).GetComponent<PublisherDealUI>();
+            if (offer == null) { continue; }
+            if (!offer.gameObject.activeSelf) { hidden++; continue; }
+            text += "\n   " + offer.CompanyName.text + " " + offer.RoyaltyLabel.text + " | " + offer.InfoLabel.text.Replace("\n", " | ");
+        }
+        Debug.Log(text + "\n   hidden " + hidden);
+    }
+
     // The player gets the biggest platform of an AI company. A player without products has no other income or cost under "Distribution",
     // so what the game books there is the commission, to compare with what the contracts mod counts.
     // Part: how much of the demand its servers can deliver.
@@ -697,6 +808,20 @@ public class MatchRunner : ModBehaviour
         if (job[5].StartsWith("auto:"))
         {
             AutoPrepare(job[5].Split(':'), job[4]);
+            return;
+        }
+        if (job[5].StartsWith("publish:window"))
+        {
+            Example.SkipDay(1);
+            _state = 33;
+            _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        if (job[5].StartsWith("publish"))
+        {
+            Publish(job[4].Split(':'), job[5].Split(':')[1]);
+            Play();
+            Published();
             return;
         }
         if (job[5].StartsWith("takeover"))
