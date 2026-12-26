@@ -135,7 +135,8 @@ The five points that were kept, the distribution platform and the tool picker fi
 - **Seen:** a distribution platform of your own asked for no software, so you could not use your own or somebody else's products for it.
 - **Now:** its Platform group needs a Database and its Interface group a 2D Editor. Networking needs nothing. A tool is only asked for while somebody sells one.
 - **Design window:** the game hides the tool list for a platform, so the mod moves it under the name. Tools are filled in, with quality and price, and can be changed.
-- **Payment:** each tool gets a share of the platform's commission (about 0.4% to 3% each in the windows seen). Your own products are free. The commission is worked out with the game's own formula; it was not compared with the game's books, because the test platform earned nothing.
+- **Payment:** each tool gets a share of the platform's commission (about 0.4% to 3% each in the windows seen). Your own products are free. The mod works the commission out itself, and it is within 1% to 4% of the game's books.
+- **Payment fix, built and tested, not installed yet:** the installed version counts about 27% too little commission, because it started from what the maker kept after the store's cut. It also ignores servers: a platform of your own that could not deliver everything still paid its tools for all of it. A platform without tools, like Sbeam, pays nothing in both versions.
 - **AI platforms** choose a database and an editor too, and choose again with each new version. They can become customers of yours, and *Used in* shows them.
 - **Not included:** AI platforms do not get better or worse from their tools, and pay no licence fee up front. *What my products cost* does not list your own platform.
 - `Platforms=0` in the mod's settings switches it off.

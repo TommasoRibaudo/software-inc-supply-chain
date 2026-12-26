@@ -678,3 +678,18 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 - The first 12 matches from 1990 had fewer platforms with the rules (3.5 against 3.9). It did not come back in 18 more with fresh seeds.
 - The code was improved between batches (design window, picker). The rules for AI companies stayed the same.
 - A player's platform was built in 1990 and in 2000, saved, loaded and played on for 5 years without errors. A copy of the player's match of 1987 ran for 5 years without errors.
+
+### Payment fix
+
+26 December 2026. In the test the player takes over the biggest AI platform for 12 months (`--make takeover:0.4` gives it servers for 40% of the demand), and the commission the mod counts is compared with what the game books. Tables: `research/headless/results/2026-12-26-platform-payments.txt`.
+
+| Start, servers for | Before the fix | After the fix |
+|---|---|---|
+| 1990, all of the demand | 26% too low | 3% too high |
+| 2000, all of the demand | 27% too low | 4% too high |
+| 2000, 40% of the demand | 30% too low | 1% too high |
+
+- **Two mistakes.** The first version ignored servers: without any, the game booked almost nothing and the mod counted $19M. And it started from what the maker kept after the store's cut, without add-ons and the payments of subscribers. The column "Before the fix" already has the server part.
+- **The count now** is everything sold without a box, at full price, times the platform's cut and what its servers delivered. The reason for the last 1% to 4% was not looked for.
+- **The market stays healthy.** 36 matches with the platform rules and 36 without, 2000 to 2010: none of the 23 measures moved more than chance, 3 or 4 platforms with the rules, and 3.7% of the commission goes to tools.
+- A copy of Autosave 44 loads and plays 7 months without errors from the mod.

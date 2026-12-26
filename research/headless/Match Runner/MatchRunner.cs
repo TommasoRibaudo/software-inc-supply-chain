@@ -459,6 +459,50 @@ public class MatchRunner : ModBehaviour
         }
     }
 
+    // The player gets the biggest platform of an AI company. A player without products has no other income or cost under "Distribution",
+    // so what the game books there is the commission, to compare with what the contracts mod counts.
+    // Part: how much of the demand its servers can deliver.
+    private void Takeover(int months, double part)
+    {
+        Company player = GameSettings.Instance.MyCompany;
+        DistributionPlatform best = null;
+        foreach (DistributionPlatform p in GameSettings.Instance.simulation.DistributionPlatforms)
+        {
+            if (p.Owner != null && !p.Owner.Player && p.Software != null && (best == null || p.MarketShare > best.MarketShare)) { best = p; }
+        }
+        Debug.Log("RUNNER takeover of " + best.Software.ID + " from " + best.Owner.ID + ", cut " + N(best.GetCut()));
+        uint users = best.ActualUsers;
+        best.Owner.Distribution = null;
+        best.Owner = player;
+        player.Distribution = best;
+        best.SetAutoAcceptClients(true, false);
+        double before = player.GetTotalCashflow("Distribution");
+        TestServer host = new TestServer();
+        host.ServerName = "Test servers";
+        GameSettings.Instance.AddServer(host);
+        ServerGroup servers = GameSettings.Instance.GetServerGroup(host.ServerName);
+        best.ServerName = host.ServerName;
+        const float plenty = 1e12f;
+        float need = 0f;
+        for (int i = 0; i < months; i++)
+        {
+            // Without servers and support the customers would leave
+            best.ActualUsers = users;
+            best.UserPenalty = 0u;
+            float power = i == 0 ? plenty : (float)(need * part);
+            host.Power = power;
+            servers.PowerSum = power;
+            Example.SkipDay(1);
+            if (i == 0) { need = best.ActualItemSales * Utilities.BandwidthFactor(0.05f, SDateTime.Now()); }
+            Debug.Log("RUNNER takeover month " + SDateTime.Now().ToString() + " users " + best.ActualUsers + ", power " + N(power) + ", left " + N(best.AvailableBandwidth) + ", wanted " + N(best.ActualItemSales) + ", delivered " + N(best.ItemSales) + ", booked " + N(player.GetTotalCashflow("Distribution") - before));
+        }
+        Play();
+        // Not a real piece of furniture, so it cannot be saved
+        best.ServerName = null;
+        GameSettings.Instance.RemoveServer(host, true);
+        Debug.Log("RUNNER takeover end, booked " + N(player.GetTotalCashflow("Distribution") - before));
+    }
+
     private void StorePlay()
     {
         try
@@ -653,6 +697,11 @@ public class MatchRunner : ModBehaviour
         if (job[5].StartsWith("auto:"))
         {
             AutoPrepare(job[5].Split(':'), job[4]);
+            return;
+        }
+        if (job[5].StartsWith("takeover"))
+        {
+            Takeover(int.Parse(job[1]), job[5].Contains(":") ? double.Parse(job[5].Split(':')[1], System.Globalization.CultureInfo.InvariantCulture) : 1.0);
             return;
         }
         if (job[5].StartsWith("store"))
@@ -1114,4 +1163,11 @@ public class MatchRunner : ModBehaviour
         _state = 3;
         _wait = Time.realtimeSinceStartup + 3f;
     }
+}
+
+// Stands in for a server room in the takeover test
+public class TestServer : IServerHost
+{
+    public string ServerName { get; set; }
+    public float Power { get; set; }
 }

@@ -1,0 +1,38 @@
+Payment fix: platform rules off against on, 26 December 2026
+
+== six starts from 2000, 10 years, 36 and 36 matches, the game's own digital table
+fix0 36 matches: platforms [2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], cut 0.204, top share 0.37, commission 0M, to tools 0.0M (0.0%)
+fix1 36 matches: platforms [3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], cut 0.201, top share 0.35, commission 2199M, to tools 80.6M (3.7%)
+starts 6, matches: off 36, on 36
+                                            off         on   on against off                  
+HEALTH products a year                    55.19      55.63   -0.64 to +1.52                  
+different types released                  46.00      45.97   -0.10 to +0.04                  
+free products a year                       2.34       2.33   -0.38 to +0.37                  
+quality                                    0.71       0.71   -0.01 to +0.01                  
+quality, last 5 years                      0.71       0.71   -0.00 to +0.01                  
+copies sold, millions a year              70.61      69.87   -5.49 to +4.01                  
+spent by customers, $B a year              8.24       8.55   -0.13 to +0.75                  
+companies alive                           60.86      60.97   -1.17 to +1.40                  
+old companies gone                        16.36      15.72   -1.86 to +0.58                  
+new companies alive                       17.56      17.03   -2.35 to +1.29                  
+top 5 companies, % of sales               59.18      59.08   -3.64 to +3.43                  
+leader per type, % of sales               58.47      58.86   -1.07 to +1.85                  
+types with one maker, %                    9.13       8.38   -2.49 to +0.99                  
+paid to other makers, % of sales           1.60       1.72   -0.14 to +0.39                  
+richest company, % of cash                10.29      11.47   -1.52 to +3.89                  
+companies in debt                          0.00       0.00   +0.00 to +0.00                  
+EARNING cash of all AI, $B                14.10      14.37   -0.69 to +1.22                  
+cash of the median AI, $M                116.75     113.50   -13.57 to +7.07                 
+cash of the median newcomer, $M          160.03     153.18   -76.78 to +63.08                
+newcomers over $100M, %                   54.95      55.94   -8.80 to +10.78                 
+newcomers share of sales, %               23.79      24.73   -4.22 to +6.10                  
+median product after costs, $M            38.37      36.91   -3.90 to +0.98                  
+products under $1M, %                      2.89       3.00   -0.22 to +0.44                  
+weak products (<0.5), median $M           11.30      10.42   -2.66 to +0.90                  
+good products (>0.8), median $M           58.19      56.42   -4.94 to +1.41                  
+
+== the player takes over the biggest AI platform, 12 months, commission in $M
+start, servers for      booked by the game   counted by the mod   difference
+1990, all of demand                  25.31                26.04        +2.9%
+2000, all of demand                  30.79                32.01        +4.0%
+2000, 40% of demand                  14.48                14.65        +1.1%

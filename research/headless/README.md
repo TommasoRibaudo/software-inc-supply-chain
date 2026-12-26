@@ -83,6 +83,7 @@ New games and moving:
 - `--make move` plays the days, moves the company to an empty plot, and plays the same number of days again.
 - `--make "auto:2D Editor"` makes three project management tasks with different rules, and logs what the leaders pick, how fast they work and what the software costs. With `--window` and `:show` at the end it stops 6 seconds at each window, for pictures.
 - `--make store` lets the player open the design of a distribution platform (also twice), and builds, releases and runs one. With `--window` and `store:show` it waits 45 seconds at the window.
+- `--make takeover:0.4` gives the player the biggest AI platform, with servers for 40% of what its customers want, and logs the commission the game books. Compare it with the `E` lines of `stores` in the result.
 - `--make court` lets the player take every monopoly lawsuit to court, `--make court:settle` settles, both with the real buttons. In all other matches where the player sells at Expensive or Raised, add `--set CourtPay=1` (pays at once) or `Court=0`: the lawsuit window stops the clock and nobody is there to click. `court.py FOLDER NAME ...` compares what the player keeps after the claims.
 - `--set Survey=1` logs every January how many makers each kind of tool has and what they ask.
 - `python linkuse.py 20 BEFORE AFTER` compares two sets of new games per product: how many are made, what they earn, what other companies pay for them, and which products are built with which. Use it after changing `rules/links.json`.

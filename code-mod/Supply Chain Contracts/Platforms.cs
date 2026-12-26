@@ -21,7 +21,8 @@ public class Platforms
     public List<SupplyLink> Links = new List<SupplyLink>();
     // What each platform earned from others while the mod was watching
     private Dictionary<uint, double> _earned = new Dictionary<uint, double>();
-    private Dictionary<uint, double> _sold = new Dictionary<uint, double>();
+    // Units sold without a box, for each product and add-on
+    private Dictionary<ulong, double> _sold = new Dictionary<ulong, double>();
     // The month in which the version came out that the tools were picked for
     private Dictionary<uint, int> _version = new Dictionary<uint, int>();
     private SpecFeature[] _with = null;
@@ -356,36 +357,63 @@ public class Platforms
         Links.Add(link);
     }
 
+    // A player's platform only earns on what its servers could deliver. The game keeps both numbers from its last round of sales.
+    private static double Delivered(DistributionPlatform platform)
+    {
+        if (!platform.Owner.Player) { return 1.0; }
+        if (platform.ActualItemSales <= 0f) { return 0.0; }
+        return Math.Max(0.0, Math.Min(1.0, (double)platform.ItemSales / platform.ActualItemSales));
+    }
+
     // What every platform earned from other companies since the last time. The game does not keep this anywhere, so it is worked out the same way:
-    // the digital part of each product's sales, divided over the platforms it is sold on by their number of users.
+    // everything sold without a box, at the full price, divided over the platforms it is sold on by their number of users.
+    // For a subscription the game counts every subscriber again each time they pay.
     private Dictionary<uint, double> Count(MarketSimulation sim, SDateTime now, bool counting)
     {
         Dictionary<uint, double> commission = new Dictionary<uint, double>();
-        double digital = 1.0 - MarketSimulation.GetPhysicalVsDigital(now);
         foreach (SoftwareProduct product in sim.GetAllProducts(false))
         {
             if (product.DevCompany == null || product.IsMock || product.InHouse || product.Category == null || product.Category.Hardware) { continue; }
-            double sales = product.Sum - product.LicenseSum;
-            double before;
-            bool known = _sold.TryGetValue(product.ID, out before);
-            _sold[product.ID] = sales;
-            // Seen for the first time while watching: it came out since the last time
-            double earned = known ? sales - before : (counting ? sales : 0.0);
-            if (earned <= 0.0) { continue; }
-            List<DistributionPlatform> on = product.DevCompany.GetPlatforms();
-            if (on == null) { continue; }
-            double users = 0.0;
-            for (int i = 0; i < on.Count; i++) { users += on[i].ActualUsers; }
-            if (users <= 0.0) { continue; }
-            for (int i = 0; i < on.Count; i++)
+            double units = New((ulong)product.ID << 32, (double)product.UnitSum - product.TotalPhysical, counting);
+            double paid = units * product.Price / (product.SubscriptionBased ? Math.Max(1, GameSettings.DaysPerMonth) : 1);
+            Divide(commission, product.DevCompany, product.ExclusiveStore, paid);
+            foreach (AddOnProduct addon in product.GetAllAddons())
             {
-                if (on[i].Software == null || !on[i].HasToPay(product.DevCompany)) { continue; }
-                double sum;
-                commission.TryGetValue(on[i].Software.ID, out sum);
-                commission[on[i].Software.ID] = sum + earned * digital * on[i].ActualUsers / users * on[i].GetCut();
+                if (addon.Owner == null) { continue; }
+                double more = New(((ulong)product.ID << 32) + addon.ID + 1, (double)addon.Sales - addon.TotalPhysical, counting);
+                Divide(commission, addon.Owner, null, more * addon.Price);
             }
         }
         return commission;
+    }
+
+    // How much a total has grown since the last time
+    private double New(ulong what, double total, bool counting)
+    {
+        double before;
+        bool known = _sold.TryGetValue(what, out before);
+        _sold[what] = total;
+        // Seen for the first time while watching: it came out since the last time
+        return known ? total - before : (counting ? total : 0.0);
+    }
+
+    private static void Divide(Dictionary<uint, double> commission, Company seller, DistributionPlatform only, double paid)
+    {
+        if (paid <= 0.0) { return; }
+        List<DistributionPlatform> on = seller.GetPlatforms();
+        if (only == null && on == null) { return; }
+        int count = only != null ? 1 : on.Count;
+        double users = 0.0;
+        for (int i = 0; i < count; i++) { users += (only ?? on[i]).ActualUsers; }
+        if (users <= 0.0) { return; }
+        for (int i = 0; i < count; i++)
+        {
+            DistributionPlatform platform = only ?? on[i];
+            if (platform.Software == null || platform.Owner == null || !platform.HasToPay(seller)) { continue; }
+            double sum;
+            commission.TryGetValue(platform.Software.ID, out sum);
+            commission[platform.Software.ID] = sum + paid * platform.ActualUsers / users * platform.GetCut() * Delivered(platform);
+        }
     }
 
     private void Pay(MarketSimulation sim, SDateTime now)
