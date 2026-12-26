@@ -135,6 +135,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Bare = Number("BusBare", 0.0) > 0.0;
         Businesses.NameHeard = Number("BusHeard", Businesses.NameHeard);
         Stores.On = Number("Platforms", 1.0) > 0.0;
+        DigitalShift.On = Number("Digital", 1.0) > 0.0;
         MonopolyCourt.AddTexts();
         GameSettings.GameReady += OnGameReady;
         GameSettings.OnQuit += OnGameQuit;
@@ -169,6 +170,7 @@ public class SupplyLedger : ModBehaviour
     {
         StopWaiting();
         Stores.Stop();
+        DigitalShift.Stop();
         if (_sim != null) { _sim.OnProductReleased -= OnReleased; }
         _sim = null;
         Running = false;
@@ -329,6 +331,7 @@ public class SupplyLedger : ModBehaviour
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Usual = (int)Number("Supply", 0.0); }
         Choice.Start(_sim);
         Businesses.Begin(_sim, SDateTime.Now(), simulated > 0);
+        DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();

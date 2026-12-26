@@ -693,3 +693,14 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 - **The count now** is everything sold without a box, at full price, times the platform's cut and what its servers delivered. The reason for the last 1% to 4% was not looked for.
 - **The market stays healthy.** 36 matches with the platform rules and 36 without, 2000 to 2010: none of the 23 measures moved more than chance, 3 or 4 platforms with the rules, and 3.7% of the commission goes to tools.
 - A copy of Autosave 44 loads and plays 7 months without errors from the mod.
+
+## Digital sales keep growing
+
+26 December 2026, 24 matches with the growth (`Digital=1`) and 24 with the game's own table (`Digital=0`), six worlds, 2000 to 2030. Table: `research/headless/results/2026-12-26-digital.txt`.
+
+- **Platforms:** 3 or 4 at the end of every match, with or without. They earn 29% more commission.
+- **The market stays healthy.** Companies alive, releases, quality and what customers spend did not move more than chance.
+- **AI companies get richer.** All their cash together is $26.5B against $20.0B, the median company has $176M against $149M.
+- **Newcomers sell a smaller share,** 57% against 65%, but the median newcomer has more cash ($211M against $173M).
+- **Weak products** (quality under 0.5) earn less: $14.0M against $17.6M for the median one.
+- Six of the 23 measures moved more than chance. With 23 measures, about one would do that by itself.

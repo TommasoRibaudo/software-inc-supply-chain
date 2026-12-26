@@ -143,9 +143,14 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 **Found on the way:** the new Licence column emptied the list where you pick a tool, for every product. Fixed in `Licences.cs`. The installed version does not have that column, so it never had the problem.
 
-## Idea: digital sales stop growing after 2015 (26 December 2026)
+## New: digital sales keep growing after 2015 (26 December 2026)
 
-**Not built. Waiting for the player's decision.** The game has a fixed table of digital against shop sales for each year. It follows real life well until about 2014, then almost stops: 56% digital in 2015, 60% in 2020 and 61% from 2021 on, for good. In real life it was 74% in the US in 2016 and about 90% in the UK in 2022.
+**Built and tested in hidden matches, not installed yet.** The player chose this. Code: `DigitalShift.cs`. Numbers: RESULTS.md, "Digital sales keep growing".
+
+- **Seen:** the game has a fixed table of digital against shop sales for each year. It follows real life well until about 2014, then almost stops: 56% digital in 2015, 60% in 2020 and 61% from 2021 on, for good. In real life it was 74% in the US in 2016 and about 90% in the UK in 2022.
+- **Now:** unchanged up to 2015, then 62% in 2016, 79% in 2020, 84% in 2022 and 90% from 2026 on.
+- **What it does to a match:** platforms earn more. AI companies are richer after 2015.
+- `Digital=0` in the mod's settings switches it off. If another mod or a new version of the game changes the table, the mod leaves it alone.
 
 ## Status (24 December 2026)
 

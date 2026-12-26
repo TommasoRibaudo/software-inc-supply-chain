@@ -1,0 +1,32 @@
+Digital sales grow to 90% (on) against the game's own table (off), 26 December 2026
+
+== six starts from 2000, 30 years, 24 and 24 matches, with the payment fix
+D0 24 matches: platforms [3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], cut 0.198, top share 0.34, commission 19610M, to tools 467.6M (2.4%)
+D1 24 matches: platforms [3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], cut 0.201, top share 0.33, commission 25307M, to tools 593.3M (2.3%)
+starts 6, matches: off 24, on 24
+                                            off         on   on against off                  
+HEALTH products a year                    39.44      39.70   -0.43 to +0.95                  
+different types released                  46.00      46.00   +0.00 to +0.00                  
+free products a year                       6.32       5.81   -1.26 to +0.23                  
+quality                                    0.71       0.71   -0.01 to +0.00                  
+quality, last 5 years                      0.71       0.71   -0.01 to +0.00                  
+copies sold, millions a year              57.76      60.62   -1.87 to +7.59                  
+spent by customers, $B a year              6.45       6.67   -0.24 to +0.68                  
+companies alive                           62.08      62.83   -0.42 to +1.92                  
+old companies gone                        35.92      34.38   -3.58 to +0.50                  
+new companies alive                       38.33      37.54   -2.36 to +0.78                  
+top 5 companies, % of sales               72.17      69.90   -6.53 to +1.98                  
+leader per type, % of sales               51.51      52.94   -2.25 to +5.11                  
+types with one maker, %                   10.61      10.28   -3.49 to +2.82                  
+paid to other makers, % of sales           3.44       3.27   -0.55 to +0.22                  
+richest company, % of cash                12.10      14.38   -1.59 to +6.16                  
+companies in debt                          0.00       0.00   +0.00 to +0.00                  
+EARNING cash of all AI, $B                19.96      26.45   +3.47 to +9.50  <-- real        
+cash of the median AI, $M                149.05     176.08   +0.27 to +53.80  <-- real       
+cash of the median newcomer, $M          172.71     210.64   +6.22 to +69.64  <-- real       
+newcomers over $100M, %                   60.23      67.13   +2.03 to +11.76  <-- real       
+newcomers share of sales, %               64.85      56.76   -14.88 to -1.30  <-- real       
+median product after costs, $M            48.04      47.57   -3.41 to +2.49                  
+products under $1M, %                      2.10       2.28   -0.69 to +1.04                  
+weak products (<0.5), median $M           17.62      13.97   -6.86 to -0.44  <-- real        
+good products (>0.8), median $M           77.61      79.98   -6.63 to +11.36                 
