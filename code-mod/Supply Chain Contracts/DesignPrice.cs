@@ -15,6 +15,8 @@ public class DesignPrice : ModBehaviour
     private string _for = "";
     private string _name = "";
     private bool _hid = false;
+    // The box Subscription-based, hidden for the same products as the shop price
+    private Toggle _rent = null;
     private List<GameObject> _shop = new List<GameObject>();
     // Projects that already have their price
     private HashSet<WorkItem> _known = null;
@@ -28,6 +30,8 @@ public class DesignPrice : ModBehaviour
     public override void OnDeactivate()
     {
         ShowShopPrice(true);
+        if (_rent != null) { _rent.gameObject.SetActive(true); }
+        _rent = null;
         if (_button != null) { UnityEngine.Object.Destroy(_button.gameObject); }
         _button = null;
     }
@@ -130,6 +134,7 @@ public class DesignPrice : ModBehaviour
         }
         if (_button == null) { return; }
         ShowShopPrice(!only);
+        ShowRent(window, category, !only);
         if (_button.gameObject.activeSelf != show) { _button.gameObject.SetActive(show); }
         if (!show) { return; }
         // The game still needs a fair shop price behind the scenes
@@ -168,6 +173,31 @@ public class DesignPrice : ModBehaviour
         if (_hid != on) { return; }
         for (int i = 0; i < _shop.Count; i++) { if (_shop[i] != null) { _shop[i].SetActive(on); } }
         _hid = !on;
+    }
+
+    // Businesses pay every month anyway, so renting instead of selling says nothing for them
+    private void ShowRent(DesignDocumentWindow window, SoftwareCategory category, bool on)
+    {
+        Toggle box = window.SubscriptionToggle;
+        if (box == null) { return; }
+        if (!on)
+        {
+            _rent = box;
+            // Off without the game's own question to a publisher. A new version of a rented product comes with it on.
+            if (box.isOn)
+            {
+                Toggle.ToggleEvent told = box.onValueChanged;
+                box.onValueChanged = new Toggle.ToggleEvent();
+                box.isOn = false;
+                box.onValueChanged = told;
+            }
+            if (box.gameObject.activeSelf) { box.gameObject.SetActive(false); }
+            return;
+        }
+        if (_rent == null) { return; }
+        _rent = null;
+        // The same rule as the game's own
+        box.gameObject.SetActive(!window.IsDistribution() && category != null && !category.Hardware);
     }
 
     private void Open()

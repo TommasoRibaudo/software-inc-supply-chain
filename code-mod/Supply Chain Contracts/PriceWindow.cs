@@ -180,11 +180,11 @@ public class PriceWindow : ModBehaviour
         _list = WindowManager.SpawnList();
         WindowManager.AddElementToWindow(_list.gameObject, _window, new Rect(8f, 34f, -16f, 188f), new Rect(0f, 0f, 1f, 0f));
         _list.MultiSelect = false;
-        UsedInWindow.Column(_list, "Price", RowName, 130f);
-        UsedInWindow.Column(_list, "You ask", RowAsk, 250f);
-        UsedInWindow.Column(_list, "They pay", RowPay, 250f);
-        UsedInWindow.Column(_list, "Would choose it", RowPicks, 235f);
-        UsedInWindow.Column(_list, "You could earn", RowIncome, 170f);
+        UsedInWindow.Plain(_list, "Price", RowName, 130f);
+        UsedInWindow.Plain(_list, "You ask", RowAsk, 250f);
+        UsedInWindow.Plain(_list, "They pay", RowPay, 250f);
+        UsedInWindow.Plain(_list, "Would choose it", RowPicks, 235f);
+        UsedInWindow.Plain(_list, "You could earn", RowIncome, 170f);
         _list.OnSelectChange = OnSelect;
         _list.OnDoubleClick = Accept;
         _meaning = Line(228f, 40f);

@@ -167,6 +167,15 @@ The five points that were kept, the distribution platform and the tool picker fi
 - **Not wanted by the player:** giving free use later as a favour. Do not build it without asking.
 - `Publishers=0` in the mod's settings switches it off.
 
+## New: filters, archived products and actions in the Supply chain window (26 December 2026)
+
+Asked by the player. Installed on 26 December 2026. Tested on a copy of the save: on screen, and played to December 1989 with a reload in between. Not tested: the hidden box with a sequel.
+
+- **Filters:** every column can be filtered with the game's own filter button. Numbers by range, types and companies by ticking, names and terms by typing. A filter stays on while the list refreshes.
+- **Archived:** archived products are hidden in both lists of *Who uses my products* and in *What my products cost*. The switch **Archived** shows them, and the line above the lower list says how many are hidden. "Used in" still counts them. The sum at the top of the cost view still counts all products.
+- **Actions:** *Price for companies* and *Archived* are below the first list now, in the look of the buttons below My Releases.
+- **Subscription-based:** hidden in the design window for software that only companies buy, and switched off there. Contracts of businesses are paid every month in any case, so the box changed nothing for them.
+
 ## Status (24 December 2026)
 
 About the notes of 24 December, further down.

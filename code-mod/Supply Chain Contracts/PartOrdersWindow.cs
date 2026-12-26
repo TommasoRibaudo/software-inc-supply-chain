@@ -42,8 +42,8 @@ public class PartOrdersWindow : ModBehaviour
         WindowManager.AddElementToWindow(_list.gameObject, _window, new Rect(8f, 32f, -16f, -132f), new Rect(0f, 0f, 1f, 1f));
         _list.MultiSelect = false;
         UsedInWindow.Column(_list, "Company", RowCompany, 140f);
-        UsedInWindow.Column(_list, "For", RowBuyer, 150f);
-        UsedInWindow.Column(_list, "Part", RowPart, 150f);
+        UsedInWindow.Words(_list, "For", RowBuyer, 150f);
+        UsedInWindow.Words(_list, "Part", RowPart, 150f);
         UsedInWindow.Number(_list, "Amount", RowAmount, false, 90f);
         UsedInWindow.Number(_list, "Price each", RowPrice, true, 90f);
         UsedInWindow.Number(_list, "Total", RowTotal, true, 105f);
