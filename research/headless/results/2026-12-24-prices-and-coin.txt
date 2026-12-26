@@ -1,0 +1,83 @@
+PRICES
+UNKNOWN, before same matches 35
+   cheap      mean 32 median 9 sold 74% when sold 43 best 169
+   normal     mean 32 median 0 sold 48% when sold 68 best 135
+   expensive  mean 64 median 9 sold 54% when sold 121 best 419
+   expensive minus normal 32 (95% 9 to 57) above zero 99%
+   expensive minus cheap 33 (95% 3 to 66) above zero 98%
+   normal minus cheap 1 (95% -14 to 14) above zero 56%
+UNKNOWN, new rule same matches 36
+   cheap      mean 54 median 32 sold 77% when sold 70 best 243
+   normal     mean 17 median 0 sold 44% when sold 57 best 126
+   expensive  mean 68 median 6 sold 55% when sold 125 best 323
+   expensive minus normal 50 (95% 28 to 76) above zero 100%
+   expensive minus cheap 14 (95% -18 to 47) above zero 80%
+   normal minus cheap -36 (95% -58 to -17) above zero 0%
+FAMOUS (70%), new rule same matches 36
+   cheap      mean 56 median 32 sold 77% when sold 72 best 386
+   normal     mean 46 median 10 sold 58% when sold 80 best 183
+   expensive  mean 44 median 2 sold 52% when sold 87 best 238
+   expensive minus normal -2 (95% -22 to 18) above zero 40%
+   expensive minus cheap -12 (95% -36 to 11) above zero 15%
+   normal minus cheap -10 (95% -31 to 9) above zero 15%
+market: products, quality, income bn, age of parts used, types
+   UNKNOWN, before          512.2 (+-2.8) 0.7018 (+-0.0011) 76.15 (+-1.2) 3.23 (+-0.008) 46 (+-0)
+   UNKNOWN, new rule        515.1 (+-2.6) 0.7014 (+-0.001) 77.46 (+-1.1) 3.228 (+-0.0083) 46 (+-0)
+   FAMOUS (70%), new rule   512.6 (+-2.8) 0.7024 (+-0.0011) 75.21 (+-1.1) 3.238 (+-0.0079) 46 (+-0)
+wary 3.8 216
+took an older part 0.4 216
+with a choice 1077.4 216
+undercut 0.9 216
+
+WHO BUYS
+wary/n0_p1 customers per match that sold 2.8 biggest customer brings 92% price/cost 1.30
+    rival 3-9 years behind        47 customers  $24M per match
+    rival 1-2 years behind        12 customers  $8M per match
+    rival modern enough            7 customers  $13M per match
+    buyer unknown                  1 customers  $0M per match
+    no rival at all               14 customers  $8M per match
+wary/n0_p2 customers per match that sold 2.2 biggest customer brings 85% price/cost 1.68
+    rival 3-9 years behind        18 customers  $35M per match
+    rival modern enough            3 customers  $8M per match
+    rival 1-2 years behind         8 customers  $3M per match
+    buyer unknown                  2 customers  $0M per match
+    no rival at all               15 customers  $23M per match
+wary/n0.7_p2 customers per match that sold 1.8 biggest customer brings 89% price/cost 1.77
+    rival 3-9 years behind        22 customers  $32M per match
+    buyer unknown                  4 customers  $0M per match
+    no rival at all                9 customers  $11M per match
+    rival 1-2 years behind         2 customers  $1M per match
+    rival modern enough            1 customers  $0M per match
+
+COPYING, COIN FLIP
+plans 1566 targets 334 first real 171
+ALL, by the first coin copied 171 left alone 163
+    share before, %            copied 35.8, left alone 33.0, difference +2.8 (95% -5.7 to +11.3) n 168/162
+    share 2-6 years later, %   copied 36.7, left alone 39.5, difference -2.8 (95% -9.4 to +3.7) n 148/153
+    earned, M                  copied 653.9, left alone 709.9, difference -56.0 (95% -161.6 to +56.5) n 171/163
+    new products later         copied 1.2, left alone 1.2, difference -0.0 (95% -0.3 to +0.3) n 171/163
+ALL, every plan in 2 years real against none copied 138 left alone 114
+    share before, %            copied 36.0, left alone 33.8, difference +2.1 (95% -7.7 to +11.7) n 135/114
+    share 2-6 years later, %   copied 37.3, left alone 39.5, difference -2.2 (95% -9.9 to +5.7) n 121/105
+    earned, M                  copied 565.9, left alone 558.3, difference +7.6 (95% -96.0 to +112.9) n 138/114
+    new products later         copied 1.3, left alone 1.2, difference +0.1 (95% -0.2 to +0.4) n 138/114
+NEWCOMER (1-2 products), by the first coin copied 109 left alone 115
+    share before, %            copied 19.1, left alone 19.0, difference +0.1 (95% -8.1 to +8.7) n 109/114
+    share 2-6 years later, %   copied 34.9, left alone 33.3, difference +1.5 (95% -6.2 to +9.2) n 99/109
+    earned, M                  copied 612.9, left alone 694.8, difference -81.9 (95% -209.2 to +47.7) n 109/115
+    new products later         copied 1.1, left alone 1.1, difference -0.0 (95% -0.4 to +0.3) n 109/115
+NEWCOMER (1-2 products), every plan in 2 years real against none copied 90 left alone 81
+    share before, %            copied 20.6, left alone 19.4, difference +1.2 (95% -8.0 to +10.5) n 90/81
+    share 2-6 years later, %   copied 36.1, left alone 34.1, difference +2.0 (95% -6.9 to +11.0) n 83/76
+    earned, M                  copied 528.5, left alone 551.8, difference -23.3 (95% -151.8 to +100.0) n 90/81
+    new products later         copied 1.1, left alone 1.0, difference +0.0 (95% -0.4 to +0.4) n 90/81
+ESTABLISHED (5+), by the first coin copied 19 left alone 15
+    share before, %            copied 58.9, left alone 69.9, difference -11.0 (95% -35.6 to +14.8) n 18/15
+    share 2-6 years later, %   copied 53.1, left alone 60.8, difference -7.7 (95% -32.6 to +16.0) n 14/13
+    earned, M                  copied 666.8, left alone 735.3, difference -68.5 (95% -345.0 to +229.2) n 19/15
+    new products later         copied 1.8, left alone 1.5, difference +0.3 (95% -0.7 to +1.2) n 19/15
+ESTABLISHED (5+), every plan in 2 years real against none copied 14 left alone 12
+    share before, %            copied 58.8, left alone 65.5, difference -6.6 (95% -36.1 to +23.1) n 13/12
+    share 2-6 years later, %   copied 46.9, left alone 56.3, difference -9.3 (95% -37.5 to +19.9) n 11/10
+    earned, M                  copied 495.2, left alone 628.2, difference -133.0 (95% -381.9 to +118.7) n 14/12
+    new products later         copied 2.0, left alone 1.4, difference +0.6 (95% -0.6 to +1.7) n 14/12

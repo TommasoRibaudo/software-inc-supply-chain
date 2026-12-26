@@ -1,0 +1,43 @@
+How varied is the market? Finished matches, six 2000 worlds, ten years: 24 without the mod, 12 before prices, 12 with prices. * = outside chance; with this many rows one or two appear by luck.
+{'none': 24, 'before': 12, 'prices': 12}
+                                              none  before  prices | prices - none                    | prices - before
+parts: top product share %                   29.77   36.99   36.02 |   +6.25 (+4.24 to +8.26) *       |   -0.97 (-3.63 to +1.68)  
+parts: products sharing the market            5.48    4.37    4.45 |   -1.03 (-1.30 to -0.76) *       |   +0.08 (-0.34 to +0.49)  
+parts: makers sharing the market              2.56    2.24    2.22 |   -0.34 (-0.55 to -0.13) *       |   -0.02 (-0.21 to +0.17)  
+parts: different products used              127.17  115.83  115.25 |  -11.92 (-16.66 to -7.18) *      |   -0.58 (-7.69 to +6.52)  
+parts: never used by anyone %                17.52   26.65   28.75 |  +11.22 (+7.09 to +15.36) *      |   +2.10 (-1.26 to +5.46)  
+parts: age when used, years                   3.17    3.13    3.17 |   -0.00 (-0.09 to +0.08)         |   +0.04 (-0.00 to +0.08)  
+parts: age spread                             1.45    1.40    1.37 |   -0.08 (-0.13 to -0.03) *       |   -0.03 (-0.05 to -0.01) *
+parts: quality spread                         0.15    0.14    0.14 |   -0.01 (-0.01 to -0.00) *       |   +0.00 (-0.01 to +0.01)  
+computers: parts two have in common %         6.04    6.91    6.78 |   +0.73 (-1.47 to +2.93)         |   -0.13 (-2.19 to +1.92)  
+parts: leader changes every 2 years %        81.92   71.90   70.56 |  -11.36 (-18.40 to -4.32) *      |   -1.33 (-4.02 to +1.36)  
+all products: quality spread                  0.13    0.13    0.13 |   -0.00 (-0.01 to +0.00)         |   -0.00 (-0.01 to +0.01)  
+all products: price spread %                 14.50   14.33   15.09 |   +0.59 (-0.92 to +2.11)         |   +0.77 (-0.50 to +2.04)  
+all products: top company share of sales %   59.15   58.30   57.88 |   -1.27 (-2.62 to +0.07)         |   -0.42 (-3.02 to +2.18)  
+all products: companies sharing sales         2.55    2.57    2.56 |   +0.01 (-0.05 to +0.07)         |   -0.01 (-0.14 to +0.11)  
+computers: quality spread                     0.14    0.12    0.15 |   +0.01 (-0.03 to +0.05)         |   +0.03 (-0.03 to +0.08)  
+computers: price spread %                    11.52   10.65   14.81 |   +3.29 (-1.88 to +8.45)         |   +4.16 (-3.47 to +11.79)  
+computers: top company share of sales %      59.38   61.11   60.53 |   +1.14 (-11.49 to +13.77)       |   -0.58 (-12.70 to +11.53)  
+computers: companies sharing sales            2.22    2.25    2.29 |   +0.07 (-0.36 to +0.49)         |   +0.04 (-0.70 to +0.77)  
+
+                                                  none A  none B  before  prices   prices-before (95%)     none B-none A
+tools: top product share %                         29.14   30.40   36.99   36.02   -0.97 (-3.63 to +1.68)   +1.26 (+0.24 to +2.27)*
+tools: products sharing the market                  5.62    5.34    4.37    4.45   +0.08 (-0.34 to +0.49)   -0.28 (-0.45 to -0.11)*
+tools: dearer product uses better part (corr)      -0.02    0.02   -0.01    0.03   +0.03 (+0.00 to +0.06)*   +0.04 (-0.00 to +0.07)
+tools: picks from the weak third %                 38.27   40.18   23.34   27.54   +4.20 (+0.85 to +7.55)*   +1.92 (-3.12 to +6.95)
+tools: picks from the middle third %               36.05   33.48   33.60   34.75   +1.15 (-2.89 to +5.19)   -2.57 (-5.67 to +0.53)
+tools: picks from the good third %                 25.68   26.33   43.06   37.71   -5.35 (-9.95 to -0.74)*   +0.65 (-1.75 to +3.06)
+computer parts: top product share %                32.92   37.83   34.71   34.79   +0.09 (-6.16 to +6.34)   +4.91 (-3.03 to +12.84)
+computer parts: products sharing the market         4.43    3.90    4.16    4.30   +0.14 (-0.67 to +0.95)   -0.53 (-1.16 to +0.10)
+computer parts: dearer product uses better part (corr)   -0.10    0.01   -0.09   -0.09   +0.01 (-0.09 to +0.10)   +0.10 (-0.16 to +0.37)
+computer parts: picks from the weak third %        41.61   40.62   22.49   31.63   +9.13 (-0.19 to +18.46)   -0.98 (-12.39 to +10.42)
+computer parts: picks from the middle third %      35.29   30.98   36.11   33.22   -2.89 (-13.10 to +7.32)   -4.32 (-9.79 to +1.15)
+computer parts: picks from the good third %        23.10   28.40   41.40   35.15   -6.25 (-12.98 to +0.48)   +5.30 (-6.15 to +16.75)
+products released                                 465.25  454.58  466.83  460.25   -6.58 (-30.93 to +17.77)   -10.67 (-31.92 to +10.58)
+makers with at least one buyer                     28.42   27.42   26.83   27.75   +0.92 (-2.20 to +4.04)   -1.00 (-4.04 to +2.04)
+
+Best deal for a buyer, by the rule's own numbers
+tools                1741 situations: best quality is the best deal 47%, cheapest  1%, something between 51%
+cheap computer        298 situations: best quality is the best deal 21%, cheapest 46%, something between 32%
+usual computer        298 situations: best quality is the best deal 39%, cheapest 24%, something between 37%
+expensive computer    298 situations: best quality is the best deal 55%, cheapest 13%, something between 32%

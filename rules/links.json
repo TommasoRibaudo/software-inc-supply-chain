@@ -1,0 +1,83 @@
+{
+  "game": "F:/SteamLibrary/steamapps/common/Software Inc",
+  "workshop": "F:/SteamLibrary/steamapps/workshop/content/362620",
+  "version": "0.4.0",
+  "upstream": { "HE": "3816253951", "SE": "3818468341", "GE": "3819013764" },
+  "packs": {
+    "Supply Chain": {
+      "tiers": [1, 2], "needs": ["SE", "GE"], "guarantor": true,
+      "description": "Software Expansion, Gaming Expansion and base game products build on each other. Only optional feature groups are affected, so nothing can be blocked. Switch on Software Expansion and Gaming Expansion first. Needs a new game."
+    },
+    "Supply Chain Strict": {
+      "tiers": [1, 2, 3], "needs": ["SE", "GE"], "guarantor": true,
+      "description": "Use INSTEAD of Supply Chain. Adds required tools: game engines need developer tools and game backends need a database. Needs a new game."
+    },
+    "Supply Chain Hardware": {
+      "tiers": [4], "needs": ["HE"], "guarantor": false, "split": true,
+      "description": "Every computer part becomes a product type of its own, and computers need a processor, motherboard, memory, drive and case that somebody sells. Switch on Hardware Expansion first. Needs a new game."
+    }
+  },
+  "guarantor": {
+    "name": "Infrastructure Vendors", "perYear": 0.12, "min": 2, "max": 3,
+    "types": ["Groupware", "Developer Tools", "Software Testing", "Database Software"], "force": "Database Software"
+  },
+  "split": {
+    "product": "Computer Part", "addonsFrom": "Parts and Peripherals", "copies": ["Personal Computer"],
+    "makers": [
+      { "name": "Processor Makers", "perYear": 0.2, "min": 2, "max": 3, "types": ["Processor"], "force": "Processor" },
+      { "name": "Board Makers", "perYear": 0.1, "min": 3, "max": 4, "types": ["Motherboard", "Memory", "Graphics Card", "Expansion Card"], "force": "Motherboard" },
+      { "name": "Drive and Case Makers", "perYear": 0.1, "min": 2, "max": 4, "types": ["Drive", "Case", "Power Supply", "Cooler"], "force": "Drive" }
+    ]
+  },
+  "links": [
+    { "tier": 1, "product": "GE Server Hosting", "group": "Hosted Server Infrastructure", "add": ["Database Software", "IT Service Management", "Web Development Software"] },
+    { "tier": 1, "product": "Enterprise Management", "group": "ERP Integration", "add": ["Accounting Software", "Customer Relationship Management"] },
+    { "tier": 1, "product": "Customer Relationship Management", "group": "Customer Connectivity", "add": ["Groupware"] },
+    { "tier": 1, "product": "IT Service Management", "group": "Service Integration", "add": ["Groupware", "System Utilities"] },
+    { "tier": 1, "product": "Accounting Software", "group": "Finance Exchange", "add": ["Database Software"] },
+    { "tier": 1, "product": "Project Management", "group": "Project Collaboration", "add": ["Database Software", "Groupware"] },
+    { "tier": 2, "product": "Office Software", "group": "Network", "add": ["Groupware"] },
+    { "tier": 3, "product": "Video Game Engine", "group": "Runtime Architecture", "add": ["Developer Tools"] },
+    { "tier": 3, "product": "Online Game Backend", "group": "Session and State Services", "add": ["Database Software"] },
+    { "tier": 3, "product": "Enterprise Management", "group": "Operations Engine", "add": ["Database Software"] },
+    { "tier": 3, "product": "Customer Relationship Management", "group": "Customer Engine", "add": ["Database Software"] },
+    { "tier": 3, "product": "IT Service Management", "group": "Service Operations", "add": ["Database Software"] },
+    { "tier": 3, "product": "GE Competitive Hacks", "group": "Advantage Profile Engine", "add": ["Developer Tools"] },
+    { "tier": 4, "product": "Personal Computer", "group": "Hardware", "add": ["Memory", "Drive", "Case", "Power Supply"] },
+    { "tier": 4, "product": "Personal Computer", "group": "Firmware", "add": ["Processor", "Motherboard"] }
+  ],
+  "newGroups": [
+    { "tier": 2, "product": "Video Game Engine", "name": "Team Projects", "spec": "Network",
+      "description": "Lets a whole studio build one game together. Needs developer tools, testing tools and project management.",
+      "requires": ["Developer Tools", "Software Testing", "Project Management"], "devTime": 3, "codeArt": 1, "submarkets": [2, 1, 2],
+      "features": [
+        { "name": "Shared project history", "description": "See who changed the level, and put it back the way it was.", "level": 1, "devTime": 3, "submarkets": [2, 1, 1] },
+        { "name": "Shared test runs", "description": "Every change is tried out before the rest of the team gets it.", "level": 1, "devTime": 3, "submarkets": [1, 2, 1] },
+        { "name": "Simultaneous level editing", "description": "Two designers in the same level, without overwriting each other.", "unlock": 1998, "level": 2, "devTime": 5, "submarkets": [2, 1, 3] }
+      ] },
+    { "tier": 2, "product": "2D Editor", "name": "Asset Library", "spec": "Network",
+      "description": "One shared home for the team's artwork. Needs a database.",
+      "requires": ["Database Software"], "devTime": 3, "codeArt": 1, "submarkets": [1, 2, 1],
+      "features": [
+        { "name": "Shared asset library", "description": "Everyone works from the same searchable collection of images.", "level": 1, "devTime": 3, "submarkets": [1, 2, 1] },
+        { "name": "Version history", "description": "Go back to last week's version when this week's was a mistake.", "level": 1, "devTime": 2, "submarkets": [1, 1, 1] },
+        { "name": "Team review", "description": "Comments and approvals right on the artwork.", "unlock": 1992, "level": 2, "devTime": 4, "submarkets": [0, 3, 1] }
+      ] },
+    { "tier": 2, "product": "3D Editor", "name": "Render Pipeline", "spec": "Network",
+      "description": "Moves scenes and models through a studio. Needs a database.",
+      "requires": ["Database Software"], "devTime": 3, "codeArt": 1, "submarkets": [1, 2, 1],
+      "features": [
+        { "name": "Asset database", "description": "Models, textures and materials in one searchable place.", "level": 1, "devTime": 3, "submarkets": [2, 1, 1] },
+        { "name": "Network rendering", "description": "Let every computer in the office work on the same picture overnight.", "level": 2, "devTime": 5, "submarkets": [0, 4, 1] },
+        { "name": "Scene versioning", "description": "Several artists can work on one scene without overwriting each other.", "unlock": 1992, "level": 2, "devTime": 4, "submarkets": [2, 1, 2] }
+      ] },
+    { "tier": 2, "product": "Audio Tool", "name": "Sound Library", "spec": "Network",
+      "description": "Share recordings across the studio. Needs a database.",
+      "requires": ["Database Software"], "devTime": 3, "codeArt": 1, "submarkets": [1, 1, 1],
+      "features": [
+        { "name": "Sample catalogue", "description": "Find that one door slam among ten thousand others.", "level": 1, "devTime": 3, "submarkets": [2, 1, 1] },
+        { "name": "Shared projects", "description": "Hand a session to a colleague with every recording attached.", "level": 1, "devTime": 3, "submarkets": [1, 2, 1] },
+        { "name": "Remote recording takes", "description": "Collect takes from several studios in one project.", "unlock": 1995, "level": 2, "devTime": 4, "submarkets": [1, 1, 3] }
+      ] }
+  ]
+}

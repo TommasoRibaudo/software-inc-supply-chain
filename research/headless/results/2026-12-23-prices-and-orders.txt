@@ -1,0 +1,89 @@
+RELOAD 2003.17 2004.17 links 1152 -> 1266 fields {12} {13} lost 0
+  paid since loading: 155 wrong 0 | new links 114 with new prices 114
+OLDMOD 2010 2011 links 1828 -> 1949 fields {9} {13} lost 0
+  paid since loading: 27 wrong 0 | new links 121 with new prices 1
+best_0                 all: 0.98 / 1 / 0.88 best match [6, 2, 4] | computer parts: 1.09 / 1 / 0.83 best match [8, 2, 2] per product-month [418, 306, 156]
+worst_0                all: 0.96 / 1 / 0.94 best match [3, 5, 4] | computer parts: 1.04 / 1 / 0.80 best match [3, 8, 1] per product-month [283, 258, 52]
+best_0.txt orders 368 late 0 paid $2161M, components $1593M, profit $569M
+best_1.txt orders 451 late 0 paid $1798M, components $1501M, profit $296M
+best_2.txt orders 182 late 0 paid $1521M, components $751M, profit $770M
+worst_0.txt orders 277 late 0 paid $1131M, components $852M, profit $280M
+worst_1.txt orders 303 late 0 paid $1086M, components $905M, profit $181M
+worst_2.txt orders 127 late 0 paid $778M, components $399M, profit $379M
+== best
+                                     cheap        normal     expensive
+uses of our products                 23.33         23.67         18.25
+of all possible %                     8.48          8.40          6.51
+computers with our parts              3.33          3.08          1.08
+paid by them $M                     239.66        289.78        236.13
+of which per unit $M                139.14        168.16        126.76
+our cash $M                         364.99        403.56        407.28
+market: new products                232.75        230.33        228.75
+market: their quality                 0.70          0.71          0.71
+market: types released               46.00         45.92         45.83
+== worst
+                                     cheap        normal     expensive
+uses of our products                 21.50         20.25         17.83
+of all possible %                     8.10          7.32          6.37
+computers with our parts              2.00          2.08          1.00
+paid by them $M                     145.02        160.48        133.39
+of which per unit $M                 84.51         93.77         64.84
+our cash $M                         273.08        286.02        290.05
+market: new products                230.08        231.17        232.67
+market: their quality                 0.71          0.70          0.70
+market: types released               45.75         45.92         45.83
+41 computers supplied by order, 0 orders open, 0 wrong, 33871700 parts delivered for 30748416 computers sold, $2161.4M paid
+0 of them for a product the player has sold since
+4987 links checked (866 on products older than the mod), 0 wrong, $14.6B paid in total
+best_0: 16160 links, 1228 with a unit price checked; 283 products of the group, 283 equal to the last month-end; 0 wrong
+45 computers supplied by order, 0 orders open, 0 wrong, 34006100 parts delivered for 31992938 computers sold, $1797.6M paid
+0 of them for a product the player has sold since
+5043 links checked (866 on products older than the mod), 0 wrong, $14.3B paid in total
+best_1: 16204 links, 1236 with a unit price checked; 281 products of the group, 281 equal to the last month-end; 0 wrong
+13 computers supplied by order, 0 orders open, 0 wrong, 17988700 parts delivered for 16409706 computers sold, $1521.1M paid
+0 of them for a product the player has sold since
+5089 links checked (866 on products older than the mod), 0 wrong, $14.6B paid in total
+best_2: 16221 links, 1221 with a unit price checked; 279 products of the group, 279 equal to the last month-end; 0 wrong
+26 computers supplied by order, 1 orders open, 0 wrong, 24810100 parts delivered for 22907078 computers sold, $1131.4M paid
+0 of them for a product the player has sold since
+5031 links checked (866 on products older than the mod), 0 wrong, $15.3B paid in total
+worst_0: 16192 links, 1247 with a unit price checked; 275 products of the group, 275 equal to the last month-end; 0 wrong
+28 computers supplied by order, 1 orders open, 0 wrong, 25909500 parts delivered for 22860382 computers sold, $1086.4M paid
+0 of them for a product the player has sold since
+4950 links checked (866 on products older than the mod), 0 wrong, $14.7B paid in total
+worst_1: 16106 links, 1210 with a unit price checked; 277 products of the group, 277 equal to the last month-end; 0 wrong
+12 computers supplied by order, 0 orders open, 0 wrong, 9755300 parts delivered for 8911608 computers sold, $778.1M paid
+0 of them for a product the player has sold since
+5109 links checked (866 on products older than the mod), 0 wrong, $16.2B paid in total
+worst_2: 16240 links, 1237 with a unit price checked; 278 products of the group, 278 equal to the last month-end; 0 wrong
+12 matches with and 12 without, 6 independent pairs
+                 without      with   change   range
+new products     290.417   295.833    +1.9%   +0.2% to +3.5%  <-- not zero
+quality            0.704     0.706    +0.4%   -0.6% to +1.4%
+income $B         48.361    49.371    +2.1%   -0.4% to +4.5%
+new OS            12.083    12.333    +2.1%   -6.1% to +10.2%
+OS quality         0.728     0.743    +2.0%   -1.5% to +5.6%
+OS income $B      11.098    12.067    +8.7%   +2.7% to +14.8%  <-- not zero
+new companies      9.167     8.667    -5.5%   -29.5% to +18.6%
+bankrupt           0.000     0.000
+AI cash $B        12.536    13.298    +6.1%   -0.6% to +12.7%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 22%
+
+[exited with code 0]
+po best cheap     profit/match 25M +-24 median 5 units 33.1M deals 45 price/components 1.13
+po best normal    profit/match 50M +-37 median 33 units 34.1M deals 40 price/components 1.33
+po best expensive profit/match 60M +-53 median 29 units 16.7M deals 21 price/components 1.91
+   best per match cheap/normal/expensive [0, 4, 4] of 12
+po worst cheap     profit/match 9M +-13 median 0 units 23.5M deals 26 price/components 1.08
+po worst normal    profit/match 22M +-25 median 8 units 18.0M deals 21 price/components 1.34
+po worst expensive profit/match 29M +-31 median 11 units 8.8M deals 14 price/components 1.86
+   best per match cheap/normal/expensive [0, 3, 6] of 12
+fn best cheap     profit/match 25M +-21 median 12 units 34.0M deals 45 price/components 1.16
+fn best normal    profit/match 47M +-37 median 14 units 33.9M deals 41 price/components 1.31
+fn best expensive profit/match 64M +-70 median 0 units 18.0M deals 13 price/components 1.86
+   best per match cheap/normal/expensive [2, 3, 3] of 12
+fn worst cheap     profit/match 15M +-14 median 5 units 25.9M deals 28 price/components 1.15
+fn worst normal    profit/match 23M +-15 median 14 units 24.8M deals 26 price/components 1.34
+fn worst expensive profit/match 32M +-32 median 0 units 9.8M deals 12 price/components 1.88
+   best per match cheap/normal/expensive [1, 6, 3] of 12

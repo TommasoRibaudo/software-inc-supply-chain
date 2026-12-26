@@ -1,0 +1,184 @@
+Big companies copy what makes money, tested 2026-12-24. Ten-year matches from six 2000 worlds. The player starts unknown and gets a new processor about every three years.
+c0/c1 = copying off/on, h1/h0 = price cap by name on/off. Millions of dollars kept by the player from processors. c1h0b = 36 more matches.
+c0h1/cheap             total  78.0 +-24.7 (n 18, sold 88%) | first  32.4 +-10.6 (n 17, sold 64%) | later  24.2 +-13.5 (n 27, sold 51%)
+c0h1/normal            total  62.0 +-14.3 (n 18, sold 83%) | first  42.6 +-16.6 (n 17, sold 52%) | later  14.3 +- 4.3 (n 25, sold 52%)
+c0h1/expensive         total  33.4 +- 8.7 (n 18, sold 72%) | first  21.6 +- 7.3 (n 16, sold 43%) | later   9.1 +- 3.9 (n 28, sold 35%)
+c1h1/cheap             total  63.0 +-10.7 (n 18, sold 100%) | first  22.9 +- 8.9 (n 17, sold 64%) | later  17.5 +- 5.7 (n 33, sold 39%)
+c1h1/normal            total  54.3 +-12.1 (n 18, sold 83%) | first  29.5 +- 9.5 (n 17, sold 52%) | later  17.5 +- 7.0 (n 27, sold 48%)
+c1h1/expensive         total  45.9 +-11.3 (n 18, sold 77%) | first  20.2 +- 7.2 (n 17, sold 52%) | later  16.6 +- 5.7 (n 29, sold 37%)
+c0h0/cheap             total  68.2 +-14.9 (n 18, sold 94%) | first  26.2 +- 8.9 (n 18, sold 55%) | later  15.6 +- 5.9 (n 31, sold 61%)
+c0h0/normal            total  46.6 +-15.7 (n 18, sold 77%) | first  34.4 +-16.3 (n 18, sold 33%) | later   8.0 +- 3.4 (n 24, sold 45%)
+c0h0/expensive         total 146.6 +-45.6 (n 18, sold 88%) | first 100.3 +-46.8 (n 17, sold 47%) | later  33.0 +-14.5 (n 28, sold 53%)
+c1h0/cheap             total  70.1 +-19.7 (n 18, sold 88%) | first  38.6 +-15.8 (n 18, sold 72%) | later  13.4 +- 7.3 (n 29, sold 44%)
+c1h0/normal            total  53.1 +-11.7 (n 18, sold 88%) | first  37.8 +-14.8 (n 15, sold 53%) | later   7.9 +- 2.6 (n 36, sold 41%)
+c1h0/expensive         total  97.6 +-25.8 (n 18, sold 77%) | first  66.2 +-27.6 (n 17, sold 41%) | later  21.3 +- 7.8 (n 27, sold 48%)
+c1h0b/cheap            total  69.6 +-13.3 (n 36, sold 86%) | first  30.8 +- 8.8 (n 33, sold 60%) | later  19.5 +- 6.9 (n 51, sold 41%)
+c1h0b/expensive        total 134.9 +-25.7 (n 36, sold 83%) | first 104.0 +-27.8 (n 34, sold 67%) | later  20.2 +- 5.7 (n 59, sold 32%)
+
+c0h1/cheap: 18 matches, player keeps $78M +- 25
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 2.9/2.3  2.9/2.4  2.4/2.3  2.7/2.3  2.3/2.2
+  Storage            on sale/makers, every two years: 5.3/2.9  5.4/2.9  5.4/2.8  4.9/3.0  5.1/3.1
+  Memory             on sale/makers, every two years: 5.3/3.6  5.3/2.9  4.9/2.8  5.0/3.1  4.8/3.1
+  Motherboard        on sale/makers, every two years: 3.6/2.7  3.9/2.7  3.8/2.3  3.5/2.4  3.0/2.2
+  Computer Case      on sale/makers, every two years: 6.9/3.3  6.9/3.1  6.7/2.9  6.2/3.2  5.8/3.6
+  Database Software  on sale/makers, every two years: 4.3/3.4  4.2/3.3  4.2/2.9  4.2/2.8  4.7/3.1
+  2D Editor          on sale/makers, every two years: 2.9/2.9  3.3/2.1  2.3/2.2  3.9/2.7  2.9/2.6
+  Audio Tool         on sale/makers, every two years: 3.9/3.3  2.7/2.4  3.2/2.5  3.3/2.7  3.1/2.4
+  released in the last five years 286, types nobody makes in half of the matches: none
+  richest company $1780M, bankrupt 0.0
+
+c0h1/normal: 18 matches, player keeps $62M +- 14
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 2.9/2.3  2.8/2.4  2.4/2.2  2.9/2.5  2.8/2.3
+  Storage            on sale/makers, every two years: 5.3/3.2  5.4/3.2  5.4/3.1  5.1/2.7  5.2/3.2
+  Memory             on sale/makers, every two years: 5.5/3.2  5.4/2.8  5.1/2.9  5.0/3.3  4.8/3.2
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.3/2.4  3.2/2.2  3.1/2.2  2.9/2.0
+  Computer Case      on sale/makers, every two years: 7.0/3.2  6.9/3.3  6.7/3.4  6.1/3.2  5.9/3.6
+  Database Software  on sale/makers, every two years: 4.2/3.2  4.6/2.9  4.2/2.8  4.3/3.1  4.6/3.2
+  2D Editor          on sale/makers, every two years: 3.0/3.0  3.3/2.3  2.5/2.4  4.0/2.9  2.5/2.2
+  Audio Tool         on sale/makers, every two years: 3.9/3.3  2.7/2.3  3.1/2.5  3.5/2.7  3.6/2.8
+  released in the last five years 288, types nobody makes in half of the matches: none
+  richest company $1309M, bankrupt 0.0
+
+c0h1/expensive: 18 matches, player keeps $33M +- 9
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 3.0/2.3  2.8/2.3  2.3/1.9  2.6/2.2  2.7/2.4
+  Storage            on sale/makers, every two years: 5.3/3.3  5.4/2.9  5.3/3.1  5.1/3.1  4.8/3.6
+  Memory             on sale/makers, every two years: 5.6/3.3  5.3/3.0  4.9/2.5  4.8/2.8  4.8/3.0
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.4/2.5  3.3/2.5  3.4/2.4  3.4/2.3
+  Computer Case      on sale/makers, every two years: 7.0/3.4  6.6/3.2  6.6/3.2  6.3/3.2  5.9/3.6
+  Database Software  on sale/makers, every two years: 4.4/3.3  4.7/3.1  4.4/2.8  4.3/3.1  4.6/3.1
+  2D Editor          on sale/makers, every two years: 3.2/3.2  3.7/2.4  2.8/2.6  4.2/2.9  2.9/2.6
+  Audio Tool         on sale/makers, every two years: 3.9/3.2  2.7/2.4  3.3/2.6  2.9/2.4  3.4/2.6
+  released in the last five years 292, types nobody makes in half of the matches: none
+  richest company $1401M, bankrupt 0.0
+
+c1h1/cheap: 18 matches, player keeps $63M +- 11
+  copies per match 4.9: Processor 2.6, Storage 1.7, Memory 0.7
+  out in: 2002 0.2, 2003 0.1, 2004 0.7, 2005 1.1, 2006 0.6, 2007 0.7, 2008 0.4, 2009 0.4, 2010 0.4, 2011 0.2, 2012 0.1
+  Processor          on sale/makers, every two years: 2.9/2.3  2.7/2.1  2.9/2.3  3.8/3.5  3.6/3.1
+  Storage            on sale/makers, every two years: 5.6/3.4  5.6/2.8  5.8/2.7  5.3/3.3  5.6/3.9
+  Memory             on sale/makers, every two years: 5.6/3.4  5.6/3.2  5.4/2.9  5.4/3.4  5.0/3.3
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.4/2.4  3.6/2.4  3.3/2.3  3.0/2.5
+  Computer Case      on sale/makers, every two years: 7.2/3.3  6.7/2.9  6.6/2.7  6.4/3.5  6.4/3.7
+  Database Software  on sale/makers, every two years: 4.3/3.2  4.6/3.1  4.4/3.2  4.3/3.0  4.7/2.9
+  2D Editor          on sale/makers, every two years: 3.1/3.0  3.6/2.5  2.5/2.4  4.2/3.1  3.1/2.7
+  Audio Tool         on sale/makers, every two years: 3.9/3.3  2.6/2.4  3.4/2.7  3.3/2.7  3.3/2.7
+  released in the last five years 292, types nobody makes in half of the matches: none
+  richest company $1468M, bankrupt 0.0
+
+c1h1/normal: 18 matches, player keeps $54M +- 12
+  copies per match 5.8: Processor 3.7, Storage 1.3, Memory 0.7, Database Software 0.1
+  out in: 2001 0.1, 2002 0.1, 2003 0.3, 2004 0.5, 2005 0.9, 2006 1.0, 2007 0.8, 2008 0.6, 2009 0.3, 2010 0.7, 2011 0.4, 2012 0.1
+  Processor          on sale/makers, every two years: 2.8/2.1  2.7/2.2  2.7/2.2  3.7/3.3  3.4/2.8
+  Storage            on sale/makers, every two years: 5.3/3.1  5.5/2.9  5.7/3.2  5.7/3.6  5.4/3.7
+  Memory             on sale/makers, every two years: 5.4/2.9  5.3/2.6  5.0/2.6  4.4/2.9  4.5/3.1
+  Motherboard        on sale/makers, every two years: 3.3/2.4  3.4/2.5  2.9/1.9  2.7/2.2  3.0/2.2
+  Computer Case      on sale/makers, every two years: 6.8/3.0  6.3/2.8  6.5/3.1  6.2/3.5  6.1/3.5
+  Database Software  on sale/makers, every two years: 4.3/3.3  4.5/3.0  4.6/2.7  4.2/2.6  4.4/2.9
+  2D Editor          on sale/makers, every two years: 3.1/3.1  3.5/2.3  2.5/2.3  3.7/2.6  3.2/2.8
+  Audio Tool         on sale/makers, every two years: 3.8/2.9  2.5/2.1  3.1/2.3  3.1/2.6  3.4/2.7
+  released in the last five years 288, types nobody makes in half of the matches: none
+  richest company $1689M, bankrupt 0.0
+
+c1h1/expensive: 18 matches, player keeps $46M +- 11
+  copies per match 5.6: Processor 3.0, Storage 1.9, Memory 0.7, Identity and Access Management 0.1
+  out in: 2001 0.1, 2002 0.3, 2003 0.2, 2004 0.6, 2005 0.8, 2006 0.6, 2007 1.1, 2008 0.6, 2009 0.4, 2010 0.6, 2011 0.4
+  Processor          on sale/makers, every two years: 2.8/2.2  2.8/2.2  2.8/2.4  3.6/3.3  2.9/2.6
+  Storage            on sale/makers, every two years: 5.3/3.0  5.7/3.3  6.0/3.9  5.6/3.5  5.6/3.4
+  Memory             on sale/makers, every two years: 5.6/3.2  5.5/2.9  5.2/2.8  4.8/3.1  4.9/3.3
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.2/2.4  3.1/2.3  3.1/2.4  2.9/2.3
+  Computer Case      on sale/makers, every two years: 6.8/3.4  6.6/3.2  6.5/3.0  6.2/3.4  5.7/3.3
+  Database Software  on sale/makers, every two years: 4.2/3.2  4.4/3.4  4.2/2.9  4.3/2.6  4.3/2.8
+  2D Editor          on sale/makers, every two years: 3.0/3.0  3.3/2.3  2.6/2.4  3.8/2.9  3.0/2.6
+  Audio Tool         on sale/makers, every two years: 3.9/3.2  2.7/2.3  3.3/2.6  3.2/2.8  3.2/2.6
+  released in the last five years 283, types nobody makes in half of the matches: none
+  richest company $1348M, bankrupt 0.0
+
+c0h0/cheap: 18 matches, player keeps $68M +- 15
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 2.9/2.3  2.7/2.2  2.4/2.0  2.7/2.3  2.8/2.5
+  Storage            on sale/makers, every two years: 5.4/3.2  5.7/2.9  5.5/2.8  5.2/2.9  5.1/2.9
+  Memory             on sale/makers, every two years: 5.7/3.3  5.5/3.1  5.1/2.7  4.9/3.0  5.1/3.3
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.3/2.5  2.9/2.2  2.9/2.2  2.9/2.2
+  Computer Case      on sale/makers, every two years: 7.0/3.6  6.7/3.3  6.6/3.2  6.2/3.3  5.8/3.4
+  Database Software  on sale/makers, every two years: 4.2/3.1  4.4/3.1  4.3/2.4  4.6/2.9  4.7/3.1
+  2D Editor          on sale/makers, every two years: 3.1/3.0  3.5/2.4  2.6/2.4  4.2/3.1  3.0/2.7
+  Audio Tool         on sale/makers, every two years: 3.9/3.4  2.9/2.5  3.4/2.7  3.2/2.8  2.9/2.6
+  released in the last five years 292, types nobody makes in half of the matches: none
+  richest company $1432M, bankrupt 0.0
+
+c0h0/normal: 18 matches, player keeps $47M +- 16
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 2.9/2.4  2.9/2.6  2.4/2.2  2.7/2.4  2.2/1.8
+  Storage            on sale/makers, every two years: 5.2/3.3  5.2/3.2  5.2/2.8  5.0/2.8  4.6/2.8
+  Memory             on sale/makers, every two years: 5.4/3.5  5.1/3.1  4.8/2.5  4.9/3.1  5.0/3.3
+  Motherboard        on sale/makers, every two years: 3.4/2.8  3.4/2.5  3.2/2.3  3.0/2.2  3.1/2.5
+  Computer Case      on sale/makers, every two years: 7.1/3.3  6.6/3.5  6.4/3.6  6.1/3.3  6.1/3.6
+  Database Software  on sale/makers, every two years: 4.3/3.0  4.5/2.9  4.2/2.6  4.5/3.2  4.6/3.1
+  2D Editor          on sale/makers, every two years: 3.0/3.0  3.4/2.3  2.8/2.5  3.8/2.8  2.8/2.4
+  Audio Tool         on sale/makers, every two years: 3.8/3.3  2.5/2.3  3.1/2.6  3.0/2.6  3.4/2.7
+  released in the last five years 285, types nobody makes in half of the matches: none
+  richest company $1324M, bankrupt 0.0
+
+c0h0/expensive: 18 matches, player keeps $147M +- 46
+  copies per match 0.0: 
+  out in: 
+  Processor          on sale/makers, every two years: 2.9/2.3  2.9/2.2  2.6/2.3  2.7/2.3  2.6/2.3
+  Storage            on sale/makers, every two years: 5.3/3.3  5.4/3.0  5.4/3.1  5.2/3.0  5.1/3.3
+  Memory             on sale/makers, every two years: 5.6/3.2  5.3/2.7  4.9/2.8  4.5/3.1  4.8/2.9
+  Motherboard        on sale/makers, every two years: 3.4/2.4  3.4/2.3  3.3/2.3  3.2/2.6  3.4/2.8
+  Computer Case      on sale/makers, every two years: 6.9/3.2  6.6/2.8  6.6/3.0  6.3/3.2  6.2/3.4
+  Database Software  on sale/makers, every two years: 4.3/3.3  4.6/3.3  3.9/2.9  4.1/3.1  4.5/2.9
+  2D Editor          on sale/makers, every two years: 3.2/3.1  3.8/2.6  2.9/2.6  4.2/2.9  3.0/2.5
+  Audio Tool         on sale/makers, every two years: 3.8/3.3  2.5/2.3  3.0/2.4  2.8/2.3  3.0/2.4
+  released in the last five years 289, types nobody makes in half of the matches: none
+  richest company $1507M, bankrupt 0.0
+
+c1h0/cheap: 18 matches, player keeps $70M +- 20
+  copies per match 5.4: Processor 2.7, Storage 1.9, Memory 0.6, Database Software 0.1
+  out in: 2002 0.1, 2003 0.2, 2004 0.8, 2005 0.5, 2006 1.0, 2007 0.5, 2008 0.9, 2009 0.6, 2010 0.2, 2011 0.4, 2012 0.1, 2013 0.1
+  Processor          on sale/makers, every two years: 2.9/2.3  2.9/2.3  2.7/2.1  3.5/3.2  3.4/2.9
+  Storage            on sale/makers, every two years: 5.5/3.3  5.7/3.0  5.9/3.2  5.7/3.6  5.3/3.5
+  Memory             on sale/makers, every two years: 5.5/3.2  5.4/2.9  5.2/2.7  5.3/2.9  5.2/3.4
+  Motherboard        on sale/makers, every two years: 3.4/2.8  3.4/2.5  3.2/2.1  3.3/2.2  3.2/2.3
+  Computer Case      on sale/makers, every two years: 7.1/3.2  6.7/3.0  6.7/3.0  6.2/3.2  6.1/3.4
+  Database Software  on sale/makers, every two years: 4.2/3.1  4.6/3.0  4.2/2.6  4.1/2.7  4.5/3.1
+  2D Editor          on sale/makers, every two years: 3.1/3.1  3.4/2.2  2.4/2.3  4.3/3.1  3.4/3.1
+  Audio Tool         on sale/makers, every two years: 4.0/3.3  2.8/2.4  3.3/2.6  2.9/2.4  2.8/2.2
+  released in the last five years 284, types nobody makes in half of the matches: none
+  richest company $1373M, bankrupt 0.0
+
+c1h0/normal: 18 matches, player keeps $53M +- 12
+  copies per match 5.0: Processor 2.8, Storage 1.4, Memory 0.7, Motherboard 0.1, Database Software 0.1
+  out in: 2001 0.1, 2002 0.2, 2003 0.6, 2004 0.2, 2005 0.7, 2006 0.7, 2007 0.7, 2008 0.7, 2009 0.6, 2010 0.2, 2011 0.3, 2012 0.1, 2013 0.1
+  Processor          on sale/makers, every two years: 2.9/2.3  2.9/2.3  2.9/2.3  3.4/3.1  3.6/2.9
+  Storage            on sale/makers, every two years: 5.4/3.2  5.5/2.9  5.8/3.4  5.4/3.8  5.4/4.2
+  Memory             on sale/makers, every two years: 5.5/3.1  5.4/3.3  5.1/2.9  5.3/3.2  5.2/3.7
+  Motherboard        on sale/makers, every two years: 3.4/2.7  3.5/2.6  3.4/2.4  3.4/2.5  3.1/2.4
+  Computer Case      on sale/makers, every two years: 6.9/3.1  6.6/2.8  6.6/2.9  6.3/3.1  6.2/3.3
+  Database Software  on sale/makers, every two years: 4.2/3.2  4.4/3.2  4.4/3.2  4.1/2.7  4.2/2.8
+  2D Editor          on sale/makers, every two years: 3.0/3.0  3.5/2.4  2.7/2.4  3.7/2.7  3.1/2.6
+  Audio Tool         on sale/makers, every two years: 3.9/3.3  2.8/2.4  3.4/2.7  3.3/2.7  3.6/2.9
+  released in the last five years 289, types nobody makes in half of the matches: none
+  richest company $1280M, bankrupt 0.0
+
+c1h0/expensive: 18 matches, player keeps $98M +- 26
+  copies per match 5.5: Processor 3.2, Storage 1.6, Memory 0.7, Database Software 0.1
+  out in: 2001 0.1, 2002 0.1, 2003 0.4, 2004 0.6, 2005 0.8, 2006 0.9, 2007 0.6, 2008 0.7, 2009 0.7, 2010 0.3, 2011 0.3, 2012 0.2
+  Processor          on sale/makers, every two years: 2.9/2.2  2.8/2.3  2.5/2.2  3.4/2.9  3.6/3.1
+  Storage            on sale/makers, every two years: 5.3/3.2  5.8/2.9  5.8/3.0  5.3/3.2  5.2/3.4
+  Memory             on sale/makers, every two years: 5.6/3.4  5.5/3.1  5.0/3.0  5.2/3.2  5.3/3.8
+  Motherboard        on sale/makers, every two years: 3.4/2.6  3.4/2.4  3.3/2.4  3.4/2.4  3.4/2.9
+  Computer Case      on sale/makers, every two years: 7.2/3.4  6.7/3.4  6.6/3.2  6.3/3.2  6.1/3.5
+  Database Software  on sale/makers, every two years: 4.5/3.5  4.6/3.1  4.7/3.2  4.3/3.0  4.3/2.8
+  2D Editor          on sale/makers, every two years: 3.1/3.1  3.6/2.4  2.7/2.4  3.8/2.9  2.6/2.3
+  Audio Tool         on sale/makers, every two years: 3.8/3.2  2.7/2.3  3.5/2.7  3.2/2.6  3.8/2.8
+  released in the last five years 290, types nobody makes in half of the matches: none
+  richest company $1329M, bankrupt 0.0

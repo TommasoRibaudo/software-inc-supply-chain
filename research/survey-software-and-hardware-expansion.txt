@@ -1,0 +1,217 @@
+
+## Accounting Software  [3818468341] unlock 1980 os=Computer inHouse=false
+   cats: Small Business Accounting(1980) | Corporate Accounting(1990) | Financial Consolidation(2000)
+   - [System] Ledger Engine subs=7
+   - [2D] Finance Workspace (optional) subs=7
+   - [Network] Finance Exchange (optional) subs=7
+
+## Backup and Recovery  [3818468341] unlock 1980 os=Computer inHouse=false
+   cats: Desktop Backup(1980) | Server Backup(1995) | Disaster Recovery Platform(2010)
+   - [System] Recovery Engine subs=11
+   - [2D] Backup Workspace (optional) subs=9
+   - [Network] Backup Transport (optional) subs=10
+
+## Build Automation  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: Build System(1985) | Continuous Integration Server(2000) | Delivery Platform(2010)
+   - [System] Pipeline Engine subs=11  DEPENDS: Developer Tools
+   - [2D] Build Workspace (optional) subs=9
+   - [Network] Build Service Network (optional) subs=10  DEPENDS: Version Control, Software Testing
+
+## Business Intelligence  [3818468341] unlock 1985 os=Computer inHouse=false
+   cats: Business Reporting(1985) | Analytics Dashboard(2000) | Enterprise Analytics(2010)
+   - [System] Analysis Engine subs=7
+   - [2D] Analytics Workspace (optional) subs=7
+   - [Network] Analytics Integration (optional) subs=7  DEPENDS: Database Software
+
+## Customer Relationship Management  [3818468341] unlock 1985 os=Computer inHouse=false
+   cats: Contact Manager(1985) | Sales CRM(1995) | Customer Service Platform(2005)
+   - [System] Customer Engine subs=7
+   - [2D] Customer Workspace (optional) subs=7
+   - [Network] Customer Connectivity (optional) subs=7  DEPENDS: Database Software
+
+## Database Software  [3818468341] unlock 1980 os=Computer inHouse=true
+   cats: Desktop Database(1980) | Database Server(1990) | Distributed Database(2010)
+   - [System] Data Engine subs=11
+   - [2D] Database Workspace (optional) subs=9
+   - [Network] Data Connectivity subs=9
+
+## Developer Tools  [3818468341] unlock 1980 os=Computer inHouse=true
+   cats: Programming Toolkit(1980) | Integrated Development Environment(1990) | Collaborative Development Platform(2010)
+   - [System] Development Engine subs=12
+   - [2D] Code Workspace (optional) subs=10
+   - [Network] Developer Integration (optional) subs=9  DEPENDS: Version Control
+
+## Document Management  [3818468341] unlock 1985 os=Computer inHouse=false
+   cats: Document Archive(1985) | Team Document Workspace(1995) | Records Management(2005)
+   - [System] Document Engine subs=7
+   - [2D] Document Workspace (optional) subs=7
+   - [Network] Document Exchange (optional) subs=7  DEPENDS: Database Software
+
+## Enterprise Management  [3818468341] unlock 1980 os=Computer inHouse=false
+   cats: Business Operations(1980) | Manufacturing ERP(1990) | Enterprise ERP(2000)
+   - [System] Operations Engine subs=7
+   - [2D] Business Workspace (optional) subs=7
+   - [Network] ERP Integration (optional) subs=7  DEPENDS: Database Software
+
+## Groupware  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: Business Mail Server(1985) | Team Groupware(1995) | Enterprise Collaboration Suite(2010)
+   - [System] Collaboration Services subs=10
+   - [2D] Groupware Workspace (optional) subs=9
+   - [Network] Messaging Connectivity subs=10  DEPENDS: Identity and Access Management
+
+## Human Resources Software  [3818468341] unlock 1980 os=Computer inHouse=false
+   cats: Personnel Administration(1980) | Workforce Planning(1995) | Talent Management(2005)
+   - [System] Personnel Engine subs=7
+   - [2D] Personnel Workspace (optional) subs=7
+   - [Network] Personnel Exchange (optional) subs=7  DEPENDS: Database Software
+
+## Identity and Access Management  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: User Directory(1985) | Single Sign-On Server(2000) | Enterprise Identity Platform(2010)
+   - [System] Identity Engine subs=11
+   - [2D] Identity Administration (optional) subs=9
+   - [Network] Identity Federation subs=10  DEPENDS: Database Software
+
+## Integration Middleware  [3818468341] unlock 1990 os=Computer inHouse=true
+   cats: Message Queue Server(1990) | Enterprise Integration Server(2000) | API Management Platform(2012)
+   - [System] Integration Runtime subs=10
+   - [2D] Integration Workspace (optional) subs=9
+   - [Network] Application Connectivity subs=9  DEPENDS: Database Software, Identity and Access Management
+
+## IT Service Management  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: Helpdesk Software(1985) | IT Asset Management(1995) | Enterprise Service Platform(2010)
+   - [System] Service Operations subs=11
+   - [2D] Service Workspace (optional) subs=9
+   - [Network] Service Integration (optional) subs=10  DEPENDS: Database Software, Network Management
+
+## Network Management  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: Network Monitor(1985) | Network Administration Suite(1995) | Infrastructure Monitoring Platform(2010)
+   - [System] Monitoring Engine subs=7
+   - [2D] Network Operations Workspace (optional) subs=7
+   - [Network] Network Collection subs=7
+
+## Project Management  [3818468341] unlock 1980 os=Computer inHouse=true
+   cats: Project Planner(1980) | Team Project Platform(1995) | Portfolio Management(2005)
+   - [System] Planning Engine subs=9
+   - [2D] Project Workspace (optional) subs=7
+   - [Network] Project Collaboration (optional) subs=8
+
+## Software Testing  [3818468341] unlock 1985 os=Computer inHouse=true
+   cats: Test Toolkit(1985) | Test Automation Suite(2000) | Performance Testing Platform(2010)
+   - [System] Test Execution subs=10  DEPENDS: Developer Tools
+   - [2D] Test Analysis Workspace (optional) subs=10
+   - [Network] Test Coordination subs=9
+
+## System Utilities  [3818468341] unlock 1980 os=Computer inHouse=false
+   cats: Desktop Utilities(1980) | Storage Toolkit(1990) | System Diagnostics Suite(2000)
+   - [System] Utility Engine subs=7
+   - [2D] Utility Workspace (optional) subs=7
+   - [Network] Diagnostic Exchange (optional) subs=7
+
+## Version Control  [3818468341] unlock 1980 os=Computer inHouse=true
+   cats: Local Revision Control(1980) | Centralized Version Control(1990) | Distributed Version Control(2005)
+   - [System] Revision Engine subs=10
+   - [2D] Revision Workspace (optional) subs=9
+   - [Network] Repository Exchange subs=9
+
+## Virtualization Software  [3818468341] unlock 1998 os=Computer inHouse=true
+   cats: Workstation Virtualization(1998) | Server Virtualization(2003) | Container Platform(2013)
+   - [System] Isolation Engine subs=7
+   - [2D] Virtual Infrastructure Workspace (optional) subs=7
+   - [Network] Virtual Infrastructure Network (optional) subs=7
+
+## Web Development Software  [3818468341] unlock 1993 os=Computer inHouse=true
+   cats: Web Authoring Tool(1993) | Content Management System(2000) | Web Application Platform(2010)
+   - [System] Web Engineering subs=10  DEPENDS: Developer Tools
+   - [2D] Web Authoring Workspace (optional) subs=9
+   - [Network] Web Publishing Integration (optional) subs=9  DEPENDS: Database Software, Version Control
+
+## Computer Case  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Tower Case(1980,HW) | Compact Case(1995,HW) | Workstation Chassis(1988,HW)
+   - [Hardware] Cooling subs=4
+   - [System] Expansion subs=4
+   - [3D] Construction subs=4
+   - [Network] Front I/O subs=4
+
+## Cooling Solution  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Air Cooler(1980,HW) | Liquid Cooler(2004,HW)
+   - [Hardware] Thermal Design subs=4
+   - [3D] Acoustics subs=4
+   - [System] Reliability subs=4
+   - [2D] Controls (optional) subs=2
+
+## Desktop Computer  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Home Desktop(1980,HW) | Office Desktop(1982,HW) | Workstation(1988,HW) | Gaming PC(1995,HW)
+   - [Hardware] System Performance subs=5
+   - [3D] System Design subs=5
+   - [Network] Connectivity subs=4
+   - [System] Platform subs=5
+
+## Expansion Card  [3816253951] unlock 1980 os=- inHouse=false
+   cats: I/O Expansion Card(1980,HW) | Network Adapter(1982,HW) | Sound Card(1987,HW)
+   - [Hardware] Interfaces subs=4
+   - [Network] Networking (optional) cats=Network Adapter subs=4
+   - [Audio] Audio (optional) cats=Sound Card subs=4
+   - [System] Compatibility subs=4
+
+## Graphics Card  [3816253951] unlock 1981 os=- inHouse=false
+   cats: Display Adapter(1981,HW) | 3D Graphics Card(1995,HW) | Workstation Graphics Card(1997,HW)
+   - [2D] Graphics subs=5
+   - [Hardware] Compute subs=5
+   - [3D] Cooling subs=5
+   - [Network] Display Output subs=5
+
+## Input Peripheral  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Keyboard(1980,HW) | Mouse(1984,HW) | Game Controller(1985,HW)
+   - [Hardware] Input Technology subs=5
+   - [3D] Ergonomics subs=4
+   - [Network] Connectivity subs=4
+   - [2D] Extras (optional) subs=3
+
+## Memory  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Standard Memory(1980,HW) | Performance Memory(1995,HW) | ECC Memory(1988,HW)
+   - [System] Capacity subs=3
+   - [Hardware] Performance subs=4
+   - [3D] Reliability subs=4
+   - [Network] Platform Support subs=3
+
+## Monitor  [3816253951] unlock 1980 os=- inHouse=false
+   cats: CRT Monitor(1980,HW) | LCD Monitor(1995,HW) | High Refresh Monitor(2005,HW)
+   - [2D] Panel Quality subs=4
+   - [Hardware] Responsiveness subs=4
+   - [3D] Ergonomics subs=4
+   - [Audio] Integrated Features (optional) subs=3
+
+## Motherboard  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Standard Motherboard(1980,HW) | Compact Motherboard(1985,HW) | Workstation Motherboard(1988,HW)
+   - [System] Platform subs=5
+   - [Hardware] Expansion subs=5
+   - [Network] Connectivity subs=5
+   - [3D] Board Engineering subs=5
+
+## Portable Computer  [3816253951] unlock 1985 os=- inHouse=false
+   cats: Laptop(1985,HW) | Mobile Workstation(1997,HW) | Thin-and-Light Laptop(2008,HW)
+   - [3D] Mobility subs=4
+   - [Hardware] Performance subs=4
+   - [System] Power subs=4
+   - [Network] Integrated Features subs=5
+
+## Power Supply  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Standard Power Supply(1980,HW) | Modular Power Supply(2004,HW) | High-Efficiency Power Supply(2004,HW)
+   - [Hardware] Power Delivery subs=4
+   - [System] Efficiency subs=4
+   - [Network] Protection subs=4
+   - [3D] Construction subs=4
+
+## Processor  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Desktop Processor(1980,HW) | Workstation Processor(1988,HW) | Enthusiast Processor(1995,HW)
+   - [System] Architecture subs=5
+   - [Hardware] Compute subs=6
+   - [3D] Efficiency subs=5
+   - [2D] Acceleration (optional) subs=3
+
+## Storage  [3816253951] unlock 1980 os=- inHouse=false
+   cats: Hard Disk Drive(1980,HW) | Solid State Drive(2007,HW) | NVMe Drive(2013,HW)
+   - [System] Capacity subs=3
+   - [Hardware] Performance subs=5
+   - [3D] Reliability subs=4
+   - [2D] Thermals (optional) subs=2

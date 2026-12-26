@@ -1,0 +1,121 @@
+Final version, 24 December 2026. Runs: fnew (new games, seeds 1-8), fresh (new games, seeds 101-116), fsave (saves, seeds 41-42), fmove (move to another plot)
+
+== fnew exit 0
+4
+open source started 7, versions 12, ended 3, running 4, level 0.71
+open source started 4, versions 14, ended 0, running 4, level 0.78
+open source started 6, versions 15, ended 2, running 4, level 0.74
+open source started 6, versions 13, ended 2, running 4, level 0.74
+open source started 5, versions 12, ended 1, running 4, level 0.71
+open source started 5, versions 14, ended 1, running 4, level 0.76
+open source started 6, versions 10, ended 2, running 4, level 0.70
+open source started 6, versions 11, ended 3, running 3, level 0.72
+     18 only 2 companies sell one
+     10 only one company sells one
+      3 they cost companies a lot
+== fsave exit 0
+4
+open source started 4, versions 9, ended 0, running 4, level 0.71
+open source started 5, versions 6, ended 1, running 4, level 0.66
+open source started 5, versions 14, ended 1, running 4, level 0.75
+open source started 4, versions 8, ended 1, running 3, level 0.70
+open source started 5, versions 11, ended 1, running 4, level 0.71
+open source started 8, versions 11, ended 4, running 4, level 0.68
+open source started 7, versions 12, ended 3, running 4, level 0.69
+open source started 7, versions 12, ended 3, running 4, level 0.70
+open source started 7, versions 6, ended 3, running 4, level 0.64
+open source started 6, versions 14, ended 2, running 4, level 0.71
+open source started 7, versions 13, ended 3, running 4, level 0.73
+open source started 8, versions 9, ended 4, running 4, level 0.64
+     36 only 2 companies sell one
+     18 only one company sells one
+      7 they cost companies a lot
+== fmove exit 0
+2
+open source started 2, versions 0, ended 0, running 2, level 0.60
+open source started 2, versions 3, ended 0, running 4, level 0.64
+open source started 0, versions 0, ended 0, running 0, level 0.00
+open source started 2, versions 1, ended 0, running 2, level 0.63
+      4 only 2 companies sell one
+      1 they cost companies a lot
+== payments
+12728 links checked (0 on products older than the mod), 22 wrong, $25.4B paid in total
+2934 more links ($4.1B) could not be checked: the game has dropped the computer from its records
+('NEW-2000_s1_on.json', 1004, 972, 318142, 316036)
+('NEW-2000_s1_on.json', 1004, 967, 144333, 143378)
+('NEW-2000_s1_on.json', 969, 820, 627, 612)
+('NEW-2000_s1_on.json', 969, 733, 20383, 19892)
+('NEW-2000_s1_on.json', 969, 857, 21347, 20833)
+('NEW-2000_s1_on.json', 969, 947, 489, 477)
+('NEW-2000_s7_on.json', 1103, 1065, 848735, 830452)
+('NEW-2000_s7_on.json', 1111, 796, 388762, 379589)
+of which shares of sales $9.5B; 1397 links that were free for a while not checked
+1254 links checked (0 on products older than the mod), 2 wrong, $1.8B paid in total
+156 more links ($0.1B) could not be checked: the game has dropped the computer from its records
+('NEW-2000_s51_on.json', 1047, 962, 373393, 368718)
+('NEW-2000_s51_on.json', 1029, 962, 212803, 206995)
+of which shares of sales $0.7B; 155 links that were free for a while not checked
+18202 links checked (7363 on products older than the mod), 0 wrong, $33.5B paid in total
+2105 more links ($0.0B) could not be checked: the game has dropped the computer from its records
+of which shares of sales $9.8B; 2368 links that were free for a while not checked
+1198 links checked (819 on products older than the mod), 0 wrong, $1.4B paid in total
+24 more links ($0.0B) could not be checked: the game has dropped the computer from its records
+of which shares of sales $0.4B; 84 links that were free for a while not checked
+== economy, saves
+12 matches with and 12 without, 6 independent pairs
+                 without      with   change   range
+new products     553.417   565.167    +2.1%   +0.3% to +3.9%  <-- not zero
+quality            0.708     0.704    -0.6%   -1.9% to +0.6%
+income $B         90.955    93.541    +2.8%   -6.6% to +12.3%
+new OS            20.417    21.333    +4.5%   -6.9% to +15.9%
+OS quality         0.713     0.721    +1.1%   -3.7% to +5.8%
+OS income $B      21.469    22.812    +6.3%   -3.6% to +16.1%
+new companies     19.583    17.833    -8.9%   -21.0% to +3.1%
+bankrupt           0.000     0.000
+AI cash $B        13.151    13.274    +0.9%   -22.9% to +24.7%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+fnew: 8 matches, free 5% of tool deals (3-13), last 4 years 6%, share fees $1.55B, running 3.9, users per project [0, 0, 0, 0, 1, 1, 1, 1, 2, 3, 4, 4, 4, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 9, 11, 11, 12, 12, 12, 13, 16]
+   Video Game Engine 11%, Anti-Cheat Software 11%, Developer Tools 8%, Audio Tool 6%, 3D Editor 5%, 2D Editor 3%, Database Software 2%, Online Game Backend 1%, Version Control 1%, Identity and Access Management 0%, Software Testing 0%, Network Management 0%, Groupware 0%
+fsave: 12 matches, free 7% of tool deals (3-13), last 4 years 4%, share fees $0.92B, running 3.9, users per project [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 7, 7, 7, 8, 9, 10, 15]
+   Video Game Engine 31%, Developer Tools 6%, Audio Tool 4%, Online Game Backend 3%, Version Control 2%, Database Software 1%, 2D Editor 1%, Anti-Cheat Software 0%, Identity and Access Management 0%, 3D Editor 0%, Network Management 0%, Software Testing 0%, Groupware 0%
+
+[exited with code 0]
+exit 0
+== fresh only
+n 16 16
+products   off  541.938 on  545.812    +0.7%  range -2.7% to +4.2%  t 0.4
+quality    off    0.712 on    0.709    -0.5%  range -4.6% to +3.6%  t -0.3
+income     off   74.662 on   71.780    -3.9%  range -12.1% to +4.4%  t -1.0
+software   off   38.331 on   36.345    -5.2%  range -16.3% to +5.9%  t -1.0
+computers  off   36.331 on   35.436    -2.5%  range -14.1% to +9.1%  t -0.4
+nhw        off  135.812 on  140.062    +3.1%  range -8.3% to +14.5%  t 0.6
+OS         off   17.215 on   17.673    +2.7%  range -14.3% to +19.7%  t 0.3
+top10      off   21.877 on   22.060    +0.8%  range -11.6% to +13.3%  t 0.1
+companies  off   58.625 on   59.438    +1.4%  range -2.1% to +4.9%  t 0.8
+cash       off   14.107 on   14.105    -0.0%  range -15.4% to +15.4%  t -0.0
+== final version, all
+n 24 24
+products   off  541.458 on  544.750    +0.6%  range -2.3% to +3.5%  t 0.4
+quality    off    0.707 on    0.707    -0.1%  range -3.5% to +3.3%  t -0.1
+income     off   75.131 on   71.193    -5.2%  range -11.9% to +1.5%  t -1.6
+software   off   38.339 on   36.132    -5.8%  range -14.2% to +2.7%  t -1.4
+computers  off   36.792 on   35.062    -4.7%  range -13.9% to +4.4%  t -1.0
+nhw        off  137.167 on  137.708    +0.4%  range -8.1% to +8.9%  t 0.1
+OS         off   17.336 on   17.589    +1.5%  range -12.6% to +15.5%  t 0.2
+top10      off   21.889 on   21.999    +0.5%  range -9.2% to +10.2%  t 0.1
+companies  off   59.125 on   59.542    +0.7%  range -2.0% to +3.4%  t 0.5
+cash       off   14.673 on   14.155    -3.5%  range -15.3% to +8.2%  t -0.6
+25819 links checked (0 on products older than the mod), 48 wrong, $50.5B paid in total
+6179 more links ($8.3B) could not be checked: the game has dropped the computer from its records
+('NEW-2000_s101_on.json', 1039, 956, 452308, 401292)
+('NEW-2000_s101_on.json', 1075, 890, 199, 128)
+('NEW-2000_s102_on.json', 1080, 908, 299976, 278083)
+('NEW-2000_s102_on.json', 1080, 935, 370362, 343332)
+('NEW-2000_s102_on.json', 1080, 1012, 232604, 215628)
+('NEW-2000_s103_on.json', 1059, 974, 6686, 5309)
+('NEW-2000_s103_on.json', 1059, 924, 5236, 4158)
+('NEW-2000_s103_on.json', 1059, 916, 605, 481)
+of which shares of sales $18.8B; 3182 links that were free for a while not checked
+
+[exited with code 0]

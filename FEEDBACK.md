@@ -1,0 +1,243 @@
+# Play feedback
+
+Notes from playing with the mod.
+
+## Built on 26 December 2026: from the match of 25 December
+
+Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden matches and looked at on screen (see `RESULTS.md`). **Not installed in the real game yet.** The notes below are the analysis from before.
+
+| Point | What it became |
+|---|---|
+| 1. Type | A Type column in the lower list, with the category behind it when it says something |
+| 2. Open source panel | Gone. A Licence column (Paid, Free, Open source, In-house) in the game's product lists; support is an action of the product |
+| 3. Own open source | **Removed.** Built and tested, but the player did not like it (26 December 2026). Do not build it again without asking. Volunteers still make free tools |
+| 4. Icons | One button, "Supply chain", with its own picture of a chain. Used in, costs and Part orders are views of that window. Notifications use the same picture |
+| 5. Project management | "Software and prices" in the project management window: price for companies, and Free choice / Prefer ours / Only ours. A message says what the leader built on |
+| 6. Its software | 75% speed on paper, up to 125% with good software, less when it is older than 3 years. One licence per 10 people a month; your own is free. Without the Software Expansion nothing changes |
+
+Not tested: whether rules chosen for a new project management task stay after its OK button.
+
+### 1. Used in: the lower list does not show the type of product
+
+- **Seen:** under "Built on Print Studio" the Category column says "Default" on every row. You cannot tell what Paragraph, AdPro or Desk are.
+- **Why (read in the code):** the lower list only has the category (`UsedInWindow.cs:156`, `BuyerCategory`), and many products have a single category called "Default". The upper list does show the type.
+- **Proposal:** a Type column in the lower list, with the category behind it only when it says something: "Office Software", "Database Software (Desktop)". For projects in development too. Small.
+
+### 2. Open source: a column in the software lists, no window of its own
+
+- **Wanted:** no Open source panel, but a column in all software lists.
+- **Opinion:** agree. Free or paid matters at the moment you choose a tool, and a separate window hides it.
+- **Proposal:**
+  - A "Licence" column with *Paid*, *Free* (old, nobody works on it any more) or *Open source* (gets new versions). In the game's product list, in the list where you pick a tool, and in Used in.
+  - Supporting a project moves to the details of that product: amount, next version, what it does for your name.
+  - The button at the bottom and the window go.
+- **To solve:**
+  - A project without a first version is not a product yet, so it is in no list. Its notification could carry the support choice, or you wait for version 1.
+  - Somewhere you must still see what you pay each month: filter or sort on the column, or "you pay $5,000" in it.
+- **What helps:** the game's own list code already contains something that reads its open source flag (`GUIListView`). Whether that is a ready-made column was not checked. That flag means "price is $0 and no subscription", so it would miss projects of ours that have a price. Check.
+
+### 3. Players make their own open source software and sell add-ons for it
+
+- **Opinion:** yes, as a business model with a real price: you give up sales to become the standard, and earn on what goes around it. It also answers a weakness from the match report: supporting a project now only pays if you sell the same type.
+- **What the game already has (read in its files):**
+  - A product with price $0 counts as open source. The game's text: "Release your product for free to gain popularity and put a strain on your competitors".
+  - Add-ons exist: Office Software (content pack), Game (expansion pack), Operating System (joystick), and in Software Expansion Accounting, Developer Tools, Enterprise Management and Web Development. **Not databases or 2D editors.**
+- **Probable conflict to fix first:** the mod's free products are those of the public domain (`SupplyLedger.IsFree`). Its payment rule uses the game's `HasToPay`, which does not look at the price. So companies probably still pay a share for a product the player gives away. Read in the code, not tried.
+- **Real examples:**
+
+| Example | What happened | For the game |
+|---|---|---|
+| MySQL | Free database, paid licences and support. Sun paid about $1B in 2008 | The closest to a database company |
+| Red Hat | Linux is free, companies pay for support. IBM paid $34B in 2019 | Income from companies, not from copies |
+| WordPress | Free core, paid plugins and hosting, also from others | Add-ons, and rivals can sell them too |
+| Netscape | Opened its browser in 1998 when a free rival was winning; it became Mozilla | A way out for a losing product |
+| Blender | Freed in 2002 after a collection of 100,000 euros; companies now pay into a fund | What the mod's support does today |
+| Elasticsearch | Amazon sold it as a service. Elastic changed the licence in 2021, Amazon started its own copy (OpenSearch) | The risk: rivals earn on your work, and closing it again costs you |
+
+- **Proposal, smallest first:**
+  1. **Release as open source:** companies use it for nothing, and your name for that type grows with every product built on it. You earn nothing on copies or shares.
+  2. **Earn on companies:** a "Professional" package or support contract that a small part of the users take, paid monthly like the contracts for business customers. Works for databases without a new add-on.
+  3. **Real add-ons** with the game's own system, for tool types that have none yet (database, 2D editor). Needs changes in the packs, so a new game.
+- **What keeps it a choice:**
+  - Rivals build on it for nothing too, and may sell their own add-on.
+  - Without new versions users leave, or volunteers take it over (a fork).
+  - Going back to paid costs you name and starts a fork.
+  - Best for an unknown company or a losing product; a famous leader should earn more by asking money.
+- **To decide:** can AI companies do this too? (Better if they can.) Only for tools, as now, or for all software?
+- **Period:** a 1980 game is early. The free software movement dates from 1983, the words "open source" from 1998. "Free software" before 1998 would be a nice detail.
+- **To test:** hidden matches with a player that sells the same product paid, free, and free with a paid package. Free must not win always, nor never.
+
+### 4. Bottom buttons: the icons are wrong and repeated
+
+- **Seen:** *Used in* has the hardware icon, but the window is mostly about software. The same icon comes back elsewhere, which is confusing.
+- **Why (read in the code):** all three buttons borrow a picture that the game already uses for something else. *Used in* has "Hardware", which many of the mod's notifications have too. *Open source* has "Software". *Part orders* has the box of the game's *Order copies* button, or "Hardware" if that is not found (`UsedInWindow.cs:83`, `OpenSourceWindow.cs:51`, `PartOrdersWindow.cs:52`). Not checked on screen which two look the same to the player.
+- **Proposal:** every button its own picture of what you do there, not of a kind of product:
+
+| Button | Picture |
+|---|---|
+| Used in | Links of a chain, or two connected boxes |
+| Part orders | A computer part; hardware is right here, but only here |
+| Open source | No button any more (see 2), so its icon goes too |
+| Notifications | The icon of the window they are about |
+
+- **Fewer buttons:** with 2 done, only *Used in* and *Part orders* are left. Part orders could also become a tab of *Used in*; then one button remains.
+- **The name:** "Used in" does not say much on a button. "Supply chain" would fit better if both are in one window.
+- **To check:** which icons the game has to choose from, and whether a mod can bring its own picture. Look at them small and next to the game's own buttons.
+
+### 5. Project management (a leader develops for you): which software, and which price for companies
+
+- **Raised:** how do *Price for companies*, the choice of software and the rest work when a project is run by project management?
+- **Two situations:** you design a product and hand it to the leader, or the leader designs new ones by itself ("Auto development").
+- **Today (read in the game's and the mod's code, not tried in a match):**
+
+| | You design, the leader runs it | The leader designs it |
+|---|---|---|
+| Software it is built on | What you picked | The leader picks; the mod has no say |
+| Price for companies | What you chose in the design screen | With "only sequels": the setting of the product before it. Otherwise it starts again at Cheap, or Normal once you are known. *Expensive* and *Not for sale* are then lost, without a message |
+| Quality from the parts, and what you pay for them | Works as for your own projects | The same |
+
+- **How the leader picks software:** the newest technology and the most features, plus a little chance. A licence may cost at most an equal part of a quarter of your money. Products under five years old seem to go first.
+- **What it does not look at:** the quality that counts in the mod, the percentage of sales, and the price per computer part. So it can pick a tool that makes your product worse and takes a large share, and you only see it afterwards.
+- **"Own licences"** makes the leader take yours nearly always, even a poor one. Products of your subsidiaries do not seem to count as your own.
+- **Proposal:**
+  1. **Price for companies** as a setting of the project management task: *Same as the last one* (default), Cheap, Normal, Expensive, Raise for regulars, Not for sale.
+  2. **Software** as a setting too, in the words subsidiaries already have: *Free choice*, *Prefer ours*, *Only ours*. The leader then picks with the mod's own rules: quality against price. This would replace the game's "own licences" switch.
+  3. **Maybe a limit:** "at most 5% of sales for tools". Then you decide the policy and the leader the product.
+  4. **Show it:** a notification when a project starts, with the software, the total share and the price for companies, and a button to open it.
+- **Keep it a choice:** a leader should pick well, not perfectly. A better Automation skill could mean better picks, so choosing yourself stays worth something.
+- **To check:** whether the mod can change the software right after the leader makes the design, before the licences are paid; and room for two settings in the game's window.
+
+### 6. Project management should run on project management software
+
+- **Wanted:** to use project management in the development panel, your company uses a Project Management product.
+- **Opinion:** yes. It is the clearest use of a tool in your own company: you see at once what it is for, and it gives a reason to make one yourself. It fits better than "designers work faster", which `COMPANY-TOOLS.md` gives this category now and calls weakly supported.
+- **What helps (read in the code):** the leader fills an effectiveness bar, and mistakes start when it is too low. The tool can work on that bar.
+- **Proposal:**
+  - Each project management task has a tool, chosen in its own window: any product on the market, or your own for free (in-house too).
+  - A better tool fills the bar faster, so one leader can carry more or makes fewer mistakes. An old one loses its effect.
+  - You pay the maker each month, by the number of people in the teams of that task.
+  - The settings of point 5 are in the same window.
+- **Decided (26 December 2026): not required. Without a tool, project management is just slower**, with no limit on the number of projects. The reasons:
+  - Required is clearest, but blocks the feature when nobody sells such software, or without the Software Expansion, which has this category.
+- **Overlap:** it should replace the Project Management place in `COMPANY-TOOLS.md`, not come on top of it. This could be the first company tool to build, as a test of that whole plan.
+- **Balance:** only the player has leaders, so AI companies gain nothing. The bonus must stay modest. In a rich company the monthly fee is small change; the real choice is between quality, age and making your own.
+
+## New: the distribution platform needs no software (26 December 2026)
+
+**Not built. Waiting for the player's decision.**
+
+- **Seen:** when you develop your own distribution platform, the design shows no required software, so you cannot use your own or somebody else's products for it.
+- **Why (read in the game's code):** the type "Distribution platform" is built into the game, outside the list of software types that data packs can change. It has three groups (Platform, Interface, Networking) and none of them needs a tool. `LINKS-PROPOSAL.md` left it alone on purpose: "only you make one, so no market comes out of it". That is wrong: in the save of 26 December, October 1987, four AI companies run a platform.
+- **Proposal:** Platform needs a Database, Interface needs a 2D Editor. Networking gets nothing for now: web software only starts in 1995. Your own products are free, as everywhere.
+- **Payment needs its own rule.** Tools take a share of a product's sales, but a platform earns commission on other companies' sales, so the normal rule would probably pay almost nothing. Idea: a share of that commission.
+- **AI platforms:** the game creates them ready-made, without a project. The mod would have to pick their database and editor, so that they can become customers of yours.
+- **Where:** in the code mod, because packs cannot reach this type. So it may work in a running match, without a new game.
+- **Check first:** the design window hides some panels for a platform; the list of required software may be one of them. Also how much commission platforms earn, and saving and loading.
+
+## Status (24 December 2026)
+
+About the notes of 24 December, further down.
+
+Everything below is fixed in `code-mod/Supply Chain Contracts`. It has been tested in hidden matches of the real game (see `RESULTS.md`, "New games, moving and open source"). **The windows and texts have not been looked at yet, and it is not installed in the real game.**
+
+| Feedback | What changes |
+|---|---|
+| Same percentage at every price | New "You ask" column next to "They pay", and an explanation: companies that do not know you will not pay more than about the Cheap price. Less than half a project shows as "fewer than 1" |
+| Nothing to click in the notification | It has the game's own button that opens the product |
+| Terms seemed to change in development | Terms are written down when the project starts, and used at release. Setting a price no longer records the name as 1 |
+| Double-click in Used in | Works in all four lists. A project that is not out yet opens its maker |
+| Percentage promised, never paid | The data survives a move to another building. Products without a deal get one when the save is loaded, without back pay |
+| Price "-" for other companies | Shows their setting, or "Free" for the public domain |
+| "Development licence" | Gone: "Free after release", or "Only needed in development" |
+| Mod in the market simulation | Takes part once a month in the years before a new game |
+| Open source projects | Volunteers fill gaps with free tools; new Open source window where you can support them |
+| Product without customers missing in Used in | Listed, with the reason nobody picks it and the price button |
+| Category of a database | Left as it is, by choice |
+
+Still to test, on screen: does the text fit in the windows, do the buttons and double-clicks work, and does a copy of the real save load.
+
+## Original notes
+
+### Price for companies: same percentage at Cheap, Normal and Expensive (24 December 2026)
+
+- **Seen:** the player released a database, WABiD (by their own account not a very good one). In *Price for companies*, "They pay" shows **0.4% to 0.9% of sales** for Cheap, Normal and Expensive alike.
+- **Problem:** the choice looks as if it makes no difference to what companies pay.
+- **Rest of the window at that moment:**
+
+| Price | They pay | Would choose it | You could earn |
+|---|---|---|---|
+| Cheap | 0.4% to 0.9% of sales | 0 of 7 projects | $11,339 |
+| Normal | 0.4% to 0.9% of sales | 0 of 7 projects | $0 |
+| Expensive | 0.4% to 0.9% of sales | 0 of 7 projects | $0 |
+| Not for sale | - | 0 of 7 projects | $0 |
+
+- Name: Unknown (0%), 0 customers. Expensive needs 60%. Rivals ask 0.3% to 7.3% of sales. Business reputation low: about 17% of companies will deal with the player, or 58% at Cheap.
+- Also visible in the same screenshot (not raised by the player): Cheap shows $11,339 while 0 of 7 projects would choose it.
+
+### Notification that a company uses my product: add a way to open it (24 December 2026)
+
+- **Seen:** a notification says that a company is using the player's product, but there is nothing to click.
+- **Wanted:** a "View" action on the notification that opens the product, or the *Used in* window.
+
+### Terms of a project in development seemed to change (24 December 2026)
+
+- **Seen:** the terms for a company's product that was, and still is, in development seemed to go from **0.4% to 0.9% of sales**. The player is not completely sure.
+- **Expected:** the README says the price is fixed when a project starts.
+- **From reading the code (not reproduced, not fixed):** it can happen. The terms of a project in development are not stored; *Used in* works them out again at every refresh, and they are worked out once more at release (`UsedInWindow.BuyerTerms`, `SupplyLedger.cs:194`). Two things would roughly double them, which fits 0.4% to 0.9%:
+  - a price change on the same day the project started (`CompanyPrices.Set` also records the name as 1, so the reduction for an unknown company is gone until the next daily update);
+  - the project's number of tools going from 2 to 1, as the share is divided by it. Whether that happens during development was not checked.
+- To narrow it down: the project's name, its start date, and whether the price was changed that day.
+
+### Used in: double-click a product to open its details (24 December 2026)
+
+- **Wanted:** double-clicking a product in either list of the *Used in* window (top and bottom) opens the details of that product or project.
+
+### Bug: Used in promises a percentage that is never paid (24 December 2026)
+
+- **Seen:** OpenAssets Studio 2 (BadDreet Productions) is built on WABiD. In development its terms showed 0.9% of sales. After release it says "Development licence", with 85,597 units sold and $0 paid.
+- **What happened:** the mod was on from the start of this game (`test start.sav`: `TermsSince` January 2000). In July 2001 a building was loaded ("Loading game: Lazy Square ... .build" in the game log). Right after it the mod started from scratch: `TermsSince` became July 2001, and the price history in the save only starts in August 2001.
+- **Why this product:** its project started on 1 June 2001, before the new start date. `SupplyLedger.AddLink` agrees terms only if `buyer.DevStart >= _since`, so its link was saved with a share of 0. `UsedInWindow.BuyerTerms` does not make that check and showed a percentage anyway.
+- **An earlier version of this note was wrong:** it said the mod was switched on in July 2001.
+- **Size:** 0.9% of its $3,068,617 sales so far would be about $27,600.
+- **To fix:** keep the data when a building is loaded, and give projects that lost their deal one again. Not fixed yet.
+- **Why the data is lost (read in the code, not reproduced):** the game has three load modes: Full, Building and Company. `PauseWindow.MoveCompany` packs the company up and loads it into the new building. `SupplyLedger.Serialize` and `Deserialize` ignore everything except Full, so the mod's data is not carried over. That covers agreed deals, prices for companies, payment totals, part orders and subsidiary settings.
+- **Probably also the change from 0.4% to 0.9%** noted above: a lost Cheap setting falls back to Normal, and Cheap is half of Normal.
+
+### Used in: the Price column is "-" for other companies' products (24 December 2026)
+
+- **Seen:** with "Only my products" unticked, the Price column shows "-" for every product of another company. Only the player's own products show a price.
+- **Why (read in the code):** `UsedInWindow.PartPrice` shows the setting only if `CompanyPrices.CanSet` is true, which means products of the player's group. Other companies do choose Cheap, Normal or Expensive too: their choices are in the save.
+- **Idea:** show their setting as well, so the player can compare with rivals before choosing a price.
+- **Related confusion:** "Development licence" was read as "they did not set a price". It means the product was started before the mod made deals, so only the game's own licence was paid. A clearer text or a tooltip would help.
+
+### Design: no more "Development licence" products, and run the mod in the market simulation (24 December 2026)
+
+- **Wanted:** "Development licence" should go. Either companies can still agree a percentage for products that already exist after the game has started, or the mod already works while the game simulates the market before the start. The player wants the simulation to include the mod in any case.
+- **Today (from the game log and `test start.sav`):** the mod reports 0 links before "Market presim" and 538 after it, with 0 projects handled. `TermsSince` is the first day of play. So everything made during the simulation has a share of 0.
+- **Proposal:**
+  1. Run the mod during the simulation: choice of parts, prices, names and deals. New games then start with a working market.
+  2. For games already running, and products that lost their deal: agree terms when the save is loaded, paid from then on, without back pay.
+- **Label:** a poor tool can ask 0% (`TopShare * place * place`), and that also shows as "Development licence". It needs its own text, such as "Free after release".
+- **To check:** whether the game lets a mod act during the simulation, how much longer starting a game takes (the simulation took 3.2 s for a 2000 start), and the balance: 20 years of payments change which companies are rich at the start. Test with hidden matches, many seeds.
+
+### Idea: open source projects in the public domain (24 December 2026)
+
+- **Wanted:** open source projects that appear in the public domain and fill gaps in the market, for example where companies charge too much or where few products are on sale.
+- **What helps already (read in the code):** the game treats public domain products as free for everyone (`SoftwareProduct.HasToPay`), and the mod follows that rule.
+- **What is missing:** products only get there when they are old, and companies only pick tools under five years old (`PartChoice.OnOffer`). So today's public domain products rarely fill a gap. Open source needs new releases.
+- **Suggestions, not decided:**
+  - Trigger: few makers of a type, or high prices, for some time. Not at once, and not always.
+  - Trade-off: free, but usually behind on quality or technology, so paid tools keep a reason to exist.
+  - It should also affect the player: a free rival if they charge too much, and a free tool when they need one.
+  - Tools only. Computer parts have to be manufactured, so they cannot be free.
+- **To work out:** who makes new versions, how good they get, whether the player can start or support one (for fans or a name, for example), and how the player hears about it.
+- **Related:** "Big companies copy what makes money" in CONTRACTS.md, which is another answer to high prices. Test the two together.
+
+### Used in: a product nobody uses yet is missing (24 December 2026)
+
+- **Seen:** the player's second database, WABiD 2.0 (Database Server, October 2003), is in My Releases but not in *Used in*. The player expected to be able to sell it to other companies and could not see why it was missing or how to do it.
+- **Why (code and autosave):** *Used in* lists a product only once a company uses it or is building with it. WABiD 2.0 has no customers yet.
+- **Wanted:** list every product the player can sell to companies, with 0 customers, and say why none choose it.
+- **What holds this one back, for the "why" text:** its technology is System 1999 and Network 1999, older than WABiD (2000 and 2001) and than what most projects that need a database ask for (2000 to 2001). Its licence during development costs $2,000, against $539 for WABiD and $406 for NorthTables 3. The category (Database Server or Desktop Database) plays no part in the choice.
+- **Idea:** let the category matter, so that business software prefers a server database and small tools a desktop one.
+- **Also:** the player looked for *Price for companies* in *Used in*, and could not set a price there because the product is not listed. Listing it would solve this too.

@@ -1,0 +1,57 @@
+== best
+                                     cheap        normal     expensive    notforsale
+uses of our products                 24.83         22.08         18.17          9.75
+of all possible %                    11.72         10.64          8.76          4.51
+computers with our parts              3.00          2.92          1.75          0.75
+paid by them $M                     137.52        178.39        147.89        117.87
+of which per unit $M                 56.13         94.40         58.34         46.25
+our cash $M                         391.31        422.68        411.77        356.90
+market: new products                175.67        173.25        172.92        174.75
+market: their quality                 0.70          0.70          0.71          0.70
+market: types released               45.83         45.67         45.83         45.58
+== worst
+                                     cheap        normal     expensive    notforsale
+uses of our products                 20.75         19.92         18.00          9.92
+of all possible %                     9.83          9.55          8.68          4.77
+computers with our parts              2.00          2.08          1.17          0.42
+paid by them $M                      92.49        102.53         99.53         62.72
+of which per unit $M                 49.15         53.84         53.02         21.73
+our cash $M                         294.33        299.20        300.66        260.10
+market: new products                174.08        174.08        174.67        171.58
+market: their quality                 0.70          0.71          0.70          0.71
+market: types released               45.50         45.58         45.67         45.42
+best_0           matches 12  picks cheap 1.22 normal 1 expensive 0.68 | income cheap 0.88 normal 1 expensive 0.94 | best choice per match: cheap 3 normal 5 expensive 4
+worst_0          matches 12  picks cheap 1.13 normal 1 expensive 0.72 | income cheap 0.91 normal 1 expensive 0.85 | best choice per match: cheap 3 normal 6 expensive 3
+
+[exited with code 0]
+best_0.txt 12 matches; picks [7633.4, 6278.4, 4251.4] income $M [38410.7, 43258.6, 40512.5] best per match (cheap, normal, expensive) [5, 5, 2] per product and month [782.0, 810.0, 1176.0]
+worst_0.txt 12 matches; picks [5323.0, 4708.8, 3434.0] income $M [27564.5, 30344.8, 27299.7] best per match (cheap, normal, expensive) [2, 6, 4] per product and month [456.0, 482.0, 1017.0]
+12 matches with and 12 without, 6 independent pairs
+                 without      with   change   range
+new products     291.833   295.000    +1.1%   -2.6% to +4.8%
+quality            0.706     0.705    -0.1%   -0.9% to +0.6%
+income $B         49.663    49.475    -0.4%   -6.1% to +5.4%
+new OS            11.917    12.750    +7.0%   +2.4% to +11.5%  <-- not zero
+OS quality         0.730     0.720    -1.4%   -7.9% to +5.1%
+OS income $B      11.888    12.175    +2.4%   -6.7% to +11.5%
+new companies      8.667     9.167    +5.8%   -17.8% to +29.4%
+bankrupt           0.000     0.000
+AI cash $B        12.529    13.761    +9.8%   -4.8% to +24.5%
+types released    46.000    45.917    -0.2%   -0.6% to +0.3%
+releases that two different seeds share: 22%
+== repeat with fresh seeds
+18 matches with and 18 without, 6 independent pairs
+                 without      with   change   range
+new products     292.389   291.000    -0.5%   -3.2% to +2.3%
+quality            0.709     0.707    -0.3%   -1.0% to +0.3%
+income $B         49.599    49.334    -0.5%   -7.0% to +5.9%
+new OS            12.056    12.222    +1.4%   -12.1% to +14.8%
+OS quality         0.752     0.737    -2.1%   -3.9% to -0.3%  <-- not zero
+OS income $B      12.340    11.752    -4.8%   -9.7% to +0.2%
+new companies      9.056     8.000   -11.7%   -22.1% to -1.2%  <-- not zero
+bankrupt           0.000     0.000
+AI cash $B        13.131    13.366    +1.8%   -11.7% to +15.3%
+types released    45.944    45.944    +0.0%   -0.5% to +0.5%
+releases that two different seeds share: 22%
+
+[exited with code 0]

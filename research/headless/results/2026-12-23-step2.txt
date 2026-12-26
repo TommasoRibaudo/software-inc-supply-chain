@@ -1,0 +1,280 @@
+Step 2 (part choice and quality effect), final version. Income leaves out part payments.
+
+## 1990-2020
+24 matches with and 24 without, 24 independent pairs
+                 without      with   change   range
+new products    1357.000  1372.042    +1.1%   -0.6% to +2.8%
+quality            0.712     0.703    -1.2%   -2.1% to -0.4%  <-- not zero
+income $B        223.378   229.475    +2.7%   -2.5% to +8.0%
+new OS            57.500    56.750    -1.3%   -4.8% to +2.2%
+OS quality         0.707     0.719    +1.6%   -1.4% to +4.5%
+OS income $B      58.198    63.239    +8.7%   +0.9% to +16.4%  <-- not zero
+new companies     38.583    39.750    +3.0%   -2.2% to +8.2%
+bankrupt           0.000     0.000
+AI cash $B        19.016    18.998    -0.1%   -13.1% to +12.9%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+24 matches
+hardware parts    2331 choices  rank 0.38  best part 38%  worst part 19%
+all              48970 choices  rank 0.32  best part 42%  worst part 12%
+software tools   46639 choices  rank 0.32  best part 42%  worst part 12%
+part and product quality move together: 0.03
+most used product, share of its type: 19%
+3041 links checked (147 on products older than the mod), 0 wrong, $96.9B paid in total
+1585 more links ($31.4B) could not be checked: the game has dropped the computer from its records
+
+## 2000-2010, six worlds
+24 matches with and 24 without, 6 independent pairs
+                 without      with   change   range
+new products     570.250   580.458    +1.8%   -0.4% to +4.0%
+quality            0.705     0.709    +0.6%   +0.1% to +1.2%  <-- not zero
+income $B         98.086   101.027    +3.0%   -3.7% to +9.7%
+new OS            21.875    21.750    -0.6%   -6.3% to +5.2%
+OS quality         0.732     0.736    +0.5%   -1.4% to +2.4%
+OS income $B      24.178    24.606    +1.8%   -7.3% to +10.9%
+new companies     17.958    18.250    +1.6%   -3.9% to +7.1%
+bankrupt           0.000     0.000
+AI cash $B        13.849    13.968    +0.9%   -16.4% to +18.1%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+24 matches
+software tools   17878 choices  rank 0.33  best part 41%  worst part 12%
+all              18812 choices  rank 0.33  best part 41%  worst part 12%
+hardware parts     934 choices  rank 0.40  best part 34%  worst part 19%
+part and product quality move together: 0.04
+most used product, share of its type: 36%
+2842 links checked (1652 on products older than the mod), 0 wrong, $52.7B paid in total
+80 more links ($0.0B) could not be checked: the game has dropped the computer from its records
+
+## Before step 2: choice of parts, 1990-2020
+18 matches
+software tools   35430 choices  rank 0.50  best part 26%  worst part 26%
+all              37104 choices  rank 0.50  best part 26%  worst part 26%
+hardware parts    1674 choices  rank 0.50  best part 29%  worst part 29%
+part and product quality move together: -0.01
+most used product, share of its type: 17%
+
+## First version, quality not centred, 2000-2010
+24 matches with and 24 without, 6 independent pairs
+                 without      with   change   range
+new products     570.250   579.542    +1.6%   -0.4% to +3.7%
+quality            0.705     0.717    +1.7%   +0.7% to +2.7%  <-- not zero
+income $B         98.086   105.058    +7.1%   -0.5% to +14.7%
+new OS            21.875    22.208    +1.5%   -4.5% to +7.5%
+OS quality         0.732     0.746    +1.8%   -1.1% to +4.7%
+OS income $B      24.178    26.088    +7.9%   +1.6% to +14.2%  <-- not zero
+new companies     17.958    17.417    -3.0%   -9.6% to +3.6%
+bankrupt           0.000     0.000
+AI cash $B        13.849    15.683   +13.2%   -5.5% to +32.0%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+
+## Quality effect off, 2000-2010
+24 matches with and 24 without, 6 independent pairs
+                 without      with   change   range
+new products     570.250   571.958    +0.3%   -2.2% to +2.8%
+quality            0.705     0.706    +0.2%   -0.7% to +1.2%
+income $B         98.086   101.823    +3.8%   -2.2% to +9.9%
+new OS            21.875    22.083    +1.0%   -7.5% to +9.4%
+OS quality         0.732     0.742    +1.4%   -2.0% to +4.8%
+OS income $B      24.178    25.093    +3.8%   -5.6% to +13.1%
+new companies     17.958    17.292    -3.7%   -11.5% to +4.1%
+bankrupt           0.000     0.000
+AI cash $B        13.849    14.676    +6.0%   -11.7% to +23.6%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+
+## First version, 1990-2020, 4 pairs, e1 (e = Effect 1 / 0.3, w = Worth 0.4 / 0.1, f0 = Fame 0)
+4 matches with and 4 without, 4 independent pairs
+                 without      with   change   range
+new products    1382.500  1381.000    -0.1%   -4.5% to +4.3%
+quality            0.717     0.745    +3.9%   +1.0% to +6.8%  <-- not zero
+income $B        232.139   229.357    -1.2%   -10.7% to +8.3%
+new OS            57.500    59.000    +2.6%   -5.1% to +10.3%
+OS quality         0.696     0.671    -3.5%   -10.6% to +3.6%
+OS income $B      60.632    53.936   -11.0%   -34.0% to +11.9%
+new companies     39.000    40.000    +2.6%   -1.2% to +6.4%
+bankrupt           0.000     0.000
+AI cash $B        16.408    20.721   +26.3%   +6.7% to +45.9%  <-- not zero
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+4 matches
+hardware parts     358 choices  rank 0.36  best part 38%  worst part 15%
+all               8504 choices  rank 0.32  best part 42%  worst part 11%
+software tools    8146 choices  rank 0.32  best part 42%  worst part 11%
+part and product quality move together: 0.20
+most used product, share of its type: 18%
+
+## First version, 1990-2020, 4 pairs, e3 (e = Effect 1 / 0.3, w = Worth 0.4 / 0.1, f0 = Fame 0)
+4 matches with and 4 without, 4 independent pairs
+                 without      with   change   range
+new products    1382.500  1348.250    -2.5%   -7.8% to +2.9%
+quality            0.717     0.714    -0.5%   -3.9% to +2.9%
+income $B        232.139   233.731    +0.7%   -20.6% to +22.0%
+new OS            57.500    57.500    +0.0%   -8.8% to +8.8%
+OS quality         0.696     0.710    +2.1%   -6.7% to +10.9%
+OS income $B      60.632    58.509    -3.5%   -38.0% to +31.0%
+new companies     39.000    40.000    +2.6%   -5.1% to +10.2%
+bankrupt           0.000     0.000
+AI cash $B        16.408    19.791   +20.6%   -29.4% to +70.7%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+4 matches
+software tools    7780 choices  rank 0.31  best part 43%  worst part 11%
+all               8143 choices  rank 0.31  best part 43%  worst part 12%
+hardware parts     363 choices  rank 0.38  best part 43%  worst part 21%
+part and product quality move together: 0.12
+most used product, share of its type: 18%
+
+## First version, 1990-2020, 4 pairs, w4 (e = Effect 1 / 0.3, w = Worth 0.4 / 0.1, f0 = Fame 0)
+4 matches with and 4 without, 4 independent pairs
+                 without      with   change   range
+new products    1382.500  1302.750    -5.8%   -11.4% to -0.2%  <-- not zero
+quality            0.717     0.702    -2.1%   -7.0% to +2.8%
+income $B        232.139   203.074   -12.5%   -27.7% to +2.7%
+new OS            57.500    56.750    -1.3%   -7.2% to +4.5%
+OS quality         0.696     0.716    +2.9%   -5.0% to +10.8%
+OS income $B      60.632    53.970   -11.0%   -31.8% to +9.8%
+new companies     39.000    39.750    +1.9%   -14.6% to +18.4%
+bankrupt           0.000     0.000
+AI cash $B        16.408    19.841   +20.9%   -27.8% to +69.7%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+4 matches
+hardware parts     310 choices  rank 0.34  best part 47%  worst part 16%
+all               7334 choices  rank 0.29  best part 45%  worst part 10%
+software tools    7024 choices  rank 0.29  best part 45%  worst part 10%
+part and product quality move together: 0.06
+most used product, share of its type: 20%
+
+## First version, 1990-2020, 4 pairs, w1 (e = Effect 1 / 0.3, w = Worth 0.4 / 0.1, f0 = Fame 0)
+4 matches with and 4 without, 4 independent pairs
+                 without      with   change   range
+new products    1382.500  1339.000    -3.1%   -5.5% to -0.8%  <-- not zero
+quality            0.717     0.719    +0.3%   -1.5% to +2.1%
+income $B        232.139   213.093    -8.2%   -21.4% to +5.0%
+new OS            57.500    57.500    +0.0%   -9.8% to +9.8%
+OS quality         0.696     0.706    +1.4%   -9.2% to +12.0%
+OS income $B      60.632    54.268   -10.5%   -35.7% to +14.7%
+new companies     39.000    38.500    -1.3%   -9.7% to +7.1%
+bankrupt           0.000     0.000
+AI cash $B        16.408    16.365    -0.3%   -41.6% to +41.1%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+4 matches
+software tools    7936 choices  rank 0.36  best part 39%  worst part 14%
+all               8273 choices  rank 0.37  best part 39%  worst part 15%
+hardware parts     337 choices  rank 0.39  best part 38%  worst part 21%
+part and product quality move together: 0.05
+most used product, share of its type: 18%
+
+## First version, 1990-2020, 4 pairs, f0 (e = Effect 1 / 0.3, w = Worth 0.4 / 0.1, f0 = Fame 0)
+4 matches with and 4 without, 4 independent pairs
+                 without      with   change   range
+new products    1382.500  1369.000    -1.0%   -3.8% to +1.8%
+quality            0.717     0.715    -0.3%   -1.6% to +1.1%
+income $B        232.139   217.536    -6.3%   -17.7% to +5.2%
+new OS            57.500    58.250    +1.3%   -5.1% to +7.7%
+OS quality         0.696     0.722    +3.9%   -7.6% to +15.3%
+OS income $B      60.632    57.740    -4.8%   -23.6% to +14.1%
+new companies     39.000    41.500    +6.4%   -2.0% to +14.8%
+bankrupt           0.000     0.000
+AI cash $B        16.408    19.149   +16.7%   -22.5% to +55.9%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+4 matches
+software tools    7170 choices  rank 0.27  best part 46%  worst part  8%
+all               7629 choices  rank 0.27  best part 46%  worst part  8%
+hardware parts     459 choices  rank 0.31  best part 42%  worst part 12%
+part and product quality move together: 0.07
+most used product, share of its type: 18%
+
+## Player owns: VideoGameEngine-best-1 (last number = business reputation)
+SCTEST-SC-2000_s61_on.json   quality 0.47  buyers   0 of  47 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s62_on.json   quality 0.90  buyers   4 of  45 ( 9%)  part payments $0.0M  licence fees $0.2M
+SCTEST-SA-2000_s61_on.json   quality 0.90  buyers   5 of  41 (12%)  part payments $0.0M  licence fees $0.3M
+SCTEST-SD-2000_s61_on.json   quality 0.88  buyers   0 of  48 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s61_on.json   quality 0.91  buyers   6 of  40 (15%)  part payments $0.0M  licence fees $0.2M
+SCTEST-SE-2000_s62_on.json   quality 0.79  buyers   0 of  55 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s61_on.json   quality 0.79  buyers   0 of  56 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s62_on.json   quality 0.91  buyers   6 of  43 (14%)  part payments $0.0M  licence fees $0.2M
+SCTEST-SF-2000_s61_on.json   quality 0.79  buyers   0 of  52 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SC-2000_s62_on.json   quality 0.47  buyers   0 of  43 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s62_on.json   quality 0.79  buyers   0 of  50 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SD-2000_s62_on.json   quality 0.88  buyers   0 of  42 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 4%, buyers 1.8, part payments $0.0M
+
+## Player owns: own-Processor-best-1 (last number = business reputation)
+SCTEST-SC-2000_s61_on.json   quality 0.31  buyers   1 of   2 (50%)  part payments $8.7M  licence fees $8.8M
+SCTEST-SD-2000_s61_on.json   quality 0.58  buyers   5 of   6 (83%)  part payments $360.5M  licence fees $361.3M
+SCTEST-SA-2000_s61_on.json   quality 0.72  buyers   3 of   6 (50%)  part payments $242.7M  licence fees $242.8M
+SCTEST-SB-2000_s61_on.json no recent product to give
+SCTEST-SE-2000_s61_on.json   quality 0.67  buyers   0 of   5 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s61_on.json   quality 0.63  buyers   0 of   6 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 37%, buyers 1.8, part payments $122.4M
+
+## Player owns: own-Computer-Case-best-1 (last number = business reputation)
+SCTEST-SD-2000_s61_on.json   quality 0.86  buyers   0 of   3 ( 0%)  part payments $10.8M  licence fees $10.8M
+SCTEST-SC-2000_s61_on.json   quality 0.22  buyers   0 of   2 ( 0%)  part payments $27.0M  licence fees $27.0M
+SCTEST-SA-2000_s61_on.json   quality 0.78  buyers   0 of   3 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s61_on.json   quality 0.48  buyers   0 of   1 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s61_on.json   quality 0.41  buyers   0 of   4 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s61_on.json   quality 0.87  buyers   0 of   2 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 0%, buyers 0.0, part payments $6.3M
+
+## Player owns: VideoGameEngine-worst-1 (last number = business reputation)
+SCTEST-SD-2000_s61_on.json   quality 0.53  buyers   0 of  54 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s61_on.json   quality 0.90  buyers   8 of  41 (20%)  part payments $0.0M  licence fees $0.5M
+SCTEST-SC-2000_s61_on.json   quality 0.47  buyers   0 of  42 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s61_on.json   quality 0.47  buyers   1 of  45 ( 2%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s62_on.json   quality 0.47  buyers   1 of  35 ( 3%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s61_on.json   quality 0.57  buyers   0 of  42 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s62_on.json   quality 0.90  buyers   5 of  48 (10%)  part payments $0.0M  licence fees $0.2M
+SCTEST-SF-2000_s61_on.json   quality 0.67  buyers   0 of  52 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s62_on.json   quality 0.67  buyers   0 of  54 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SC-2000_s62_on.json   quality 0.47  buyers   0 of  42 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s62_on.json   quality 0.57  buyers   0 of  53 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SD-2000_s62_on.json   quality 0.53  buyers   0 of  41 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 3%, buyers 1.2, part payments $0.0M
+
+## Player owns: own-Processor-worst-1 (last number = business reputation)
+SCTEST-SC-2000_s61_on.json   quality 0.31  buyers   0 of   3 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SD-2000_s61_on.json   quality 0.58  buyers   2 of   7 (29%)  part payments $234.6M  licence fees $234.9M
+SCTEST-SA-2000_s61_on.json   quality 0.72  buyers   3 of   5 (60%)  part payments $291.9M  licence fees $292.1M
+SCTEST-SB-2000_s61_on.json no recent product to give
+SCTEST-SE-2000_s61_on.json   quality 0.67  buyers   0 of   6 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s61_on.json   quality 0.63  buyers   0 of   7 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 18%, buyers 1.0, part payments $105.3M
+
+## Player owns: own-Computer-Case-worst-1 (last number = business reputation)
+SCTEST-SD-2000_s61_on.json   quality 0.56  buyers   0 of   3 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SC-2000_s61_on.json   quality 0.22  buyers   0 of   4 ( 0%)  part payments $23.7M  licence fees $23.7M
+SCTEST-SB-2000_s61_on.json   quality 0.48  buyers   0 of   2 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s61_on.json   quality 0.55  buyers   0 of   4 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s61_on.json   quality 0.87  buyers   0 of   4 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s61_on.json   quality 0.41  buyers   0 of   3 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 0%, buyers 0.0, part payments $3.9M
+
+## Player owns: VideoGameEngine-best-0.2 (last number = business reputation)
+SCTEST-SD-2000_s61_on.json   quality 0.88  buyers   0 of  40 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s61_on.json   quality 0.91  buyers   3 of  38 ( 8%)  part payments $0.0M  licence fees $0.1M
+SCTEST-SC-2000_s61_on.json   quality 0.47  buyers   0 of  47 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SB-2000_s62_on.json   quality 0.91  buyers   1 of  40 ( 2%)  part payments $0.0M  licence fees $0.1M
+SCTEST-SF-2000_s61_on.json   quality 0.79  buyers   0 of  49 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s61_on.json   quality 0.90  buyers   1 of  44 ( 2%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SA-2000_s62_on.json   quality 0.90  buyers   0 of  40 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s62_on.json   quality 0.79  buyers   0 of  52 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SD-2000_s62_on.json   quality 0.88  buyers   0 of  35 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s61_on.json   quality 0.79  buyers   0 of  52 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SE-2000_s62_on.json   quality 0.79  buyers   0 of  57 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SC-2000_s62_on.json   quality 0.47  buyers   0 of  46 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 1%, buyers 0.4, part payments $0.0M
+
+## Player owns: own-Processor-best-0.2 (last number = business reputation)
+SCTEST-SC-2000_s61_on.json   quality 0.31  buyers   1 of   4 (25%)  part payments $23.9M  licence fees $24.0M
+SCTEST-SD-2000_s61_on.json   quality 0.58  buyers   4 of   6 (67%)  part payments $249.3M  licence fees $249.7M
+SCTEST-SA-2000_s61_on.json   quality 0.72  buyers   3 of   6 (50%)  part payments $249.1M  licence fees $249.3M
+SCTEST-SB-2000_s61_on.json no recent product to give
+SCTEST-SE-2000_s61_on.json   quality 0.67  buyers   0 of   6 ( 0%)  part payments $0.0M  licence fees $0.0M
+SCTEST-SF-2000_s61_on.json   quality 0.63  buyers   0 of   5 ( 0%)  part payments $0.0M  licence fees $0.0M
+average share of buyers 28%, buyers 1.6, part payments $104.5M

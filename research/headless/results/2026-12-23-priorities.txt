@@ -1,0 +1,64 @@
+Different priorities per company, and the player's options. 23 December 2026. Six 2000 worlds, ten years, 12 matches per version (36 without the mod).
+prices = one rule for all, with age. pAge = priorities + age. pNoAge = priorities, no age. pNoPrice = priorities, no prices.
+pFit = no age, Fit 0.08, Focus 0.6. sharp = no age, Fit 0.08, Focus 0.9 (chosen). New = repeat with other seeds.
+
+                                             none     prices       pAge     pNoAge   pNoPrice       pFit    pFitNew      sharp   sharpNew
+top product share %                        29.72      36.02*     33.83*     33.03*     33.74*     31.72*     31.50      31.09      29.66 
+products sharing the buyers                 5.48       4.45*      4.90*      5.03*      4.96*      5.47       5.39       5.47       5.72*
+makers sharing the buyers                   2.60       2.22*      2.21*      2.31*      2.33*      2.44*      2.49       2.38*      2.55 
+never used %                               17.46      28.75*     17.02      15.54      17.62      11.78*      9.92*     11.59*     11.86*
+leader changes in two years %              80.65      70.56*     73.30*     70.90*     73.52      71.97*     74.05*     75.44*     74.21*
+picks from the weak third %                38.70      27.81*     31.92*     33.00*     26.50*     36.49      35.25*     33.18*     34.36*
+picks from the good third %                26.32      37.61*     30.86*     30.04      37.77*     28.14*     29.24*     32.17*     29.34*
+budget makers: from the good third %       26.75      36.83*     23.94      23.00      33.38*     21.59*     24.57      23.88      20.07*
+middle makers: from the good third %       25.70      37.38*     29.48*     29.70      37.65*     27.15      30.60*     31.30*     30.60*
+premium makers: from the good third %      26.48      38.08*     38.04*     37.30*     41.68*     33.36*     32.34*     38.49*     36.61*
+new products                              457.06     460.25     457.58     463.17     458.75     472.08     457.17     463.42     459.92 
+their quality                               0.71       0.70       0.71       0.71       0.70       0.71       0.71       0.70       0.71 
+their income $B                            65.20      63.07      63.29      66.60      63.67      66.47      62.20      64.28      66.53 
+types released                             46.00      46.00      46.00      46.00      46.00      46.00      46.00      46.00      46.00 
+AI cash $B                                 14.57      14.24      14.09      14.71      14.53      15.42      14.74      14.37      15.56 
+bankrupt                                    0.00       0.00       0.00       0.00       0.00       0.00       0.00       0.00       0.00 
+
+                                              none        prices          pAge        pNoAge      pNoPrice          pFit       pFitNew         sharp      sharpNew
+on sale                                      4.60          4.74*         4.65          4.67          4.70          4.71          4.64          4.68          4.73 
+makers                                       2.49          2.61*         2.51          2.58          2.57          2.58          2.60          2.55          2.60 
+one maker or none %                         13.58          9.05*        11.42         10.91         11.73         10.55*        11.42         11.32*        11.11 
+at least Good (quality 0.6+)                 3.37          3.45          3.39          3.37          3.36          3.41          3.38          3.33          3.44 
+gap best to worst quality                    0.30          0.30*         0.31          0.30          0.30          0.31          0.30          0.31          0.32 
+age of the oldest, years                     4.14          4.15          4.14          4.14          4.16          4.15          4.15          4.14          4.15 
+worth considering, age rule: yes             3.87          3.84          3.92          3.85          3.91          3.89          3.89          3.88          3.96 
+worth considering, age rule: no              4.64          4.77*         4.69          4.69          4.72          4.73          4.67          4.70          4.75 
+worth considering, no price rule             1.00          1.00          1.00          1.00          1.00          1.00          1.00          1.00          1.00 
+2D Editors on sale                           3.41          3.47          3.43          3.37          3.37          3.26          3.44          3.52          3.42 
+2D Editor makers                             2.81          2.72          2.77          2.84          2.75          2.60*         2.72          2.83          2.81 
+* = differs from the first column by more than chance (95% range over the six worlds)
+
+Best deal for a buyer by the rule's own numbers, no age (sharp + sharpNew)
+tools                3529 situations: best quality is the best deal 23%, cheapest  0%, something between 77%
+cheap computer        594 situations: best quality is the best deal  0%, cheapest 24%, something between 76%
+usual computer        594 situations: best quality is the best deal 29%, cheapest  0%, something between 71%
+expensive computer    594 situations: best quality is the best deal 100%, cheapest  0%, something between  0%
+
+Final code, age rule removed, 12 matches with seeds 691 and 692
+                                             none      final
+top product share %                        29.72      30.80 
+products sharing the buyers                 5.48       5.62 
+makers sharing the buyers                   2.60       2.48 
+never used %                               17.46      10.75*
+leader changes in two years %              80.65      73.72*
+picks from the weak third %                38.70      34.93 
+picks from the good third %                26.32      29.02*
+budget makers: from the good third %       26.75      21.92*
+middle makers: from the good third %       25.70      29.95*
+premium makers: from the good third %      26.48      35.24*
+new products                              457.06     461.00 
+their quality                               0.71       0.71 
+their income $B                            65.20      64.82 
+types released                             46.00      46.00 
+AI cash $B                                 14.57      15.43 
+bankrupt                                    0.00       0.00 
+RELOAD 2003.17 2005.17 links 1152 -> 1341 fields {12} {12} lost 0
+  paid since loading: 154 wrong 0 | new links 189 with new prices 189
+OLDMOD 2010 2012 links 1828 -> 2066 fields {9} {12} lost 0
+  paid since loading: 27 wrong 0 | new links 238 with new prices 77

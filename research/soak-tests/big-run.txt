@@ -1,0 +1,43 @@
+
+=== research/soak-tests/big90.json+research/soak-tests/big00.json+research/soak-tests/big10.json+research/soak-tests/big20.json+research/soak-tests/big30.json: 2030, 2819 products, 73 living AI companies of 74
+Required tool            made  first   last  longest gap  years without a pickable one (from first)
+Version Control                   52 1989.9 2029.4    1.3      0.0
+Software Testing                  33 1990.3 2030.0    3.6      0.0
+Network Management                45 1989.8 2029.4    1.9      0.0
+Identity and Access Management    42 1990.5 2029.3    1.5      0.0
+Database Software                 35 1990.3 2029.3    2.4      0.0
+Groupware                         41 1991.3 2029.8    2.8      0.0
+2D Editor                         47 1970.4 2029.9    3.5      0.0
+Developer Tools                   48 1980.2 2029.0    2.1      0.0
+Processor                         24 1982.3 2029.4    2.9      0.0
+Memory                            46 1980.9 2029.3    2.6      0.0
+Storage                           42 1981.1 2029.3    2.8      0.0
+Motherboard                       29 1980.2 2029.8    3.4      0.0
+Computer Case                     57 1981.3 2029.9    2.3      0.0
+Graphics Card                     29 1981.9 2029.3    4.0      0.0
+Linked group                                                    products since usable  with group  all paid  +own/known
+T1 GE Game Engine / Production Interchange                       16    12       12     12     12/12 first 1992.4
+T1 GE Modding Toolkit / Mod Package Exchange                     28    18       18     18     18/18 first 1994.8
+T1 GE Game Testing / QA Evidence Exchange                        19    14       14     14     14/14 first 1998.9
+T1 GE Dedicated Server Manager / Game Server Agent Network       13    13       13     13     13/13 first 1996.9
+T1 GE Game Protection / Entitlement Interchange                  21    16       16     16     16/16 first 1995.7
+T1 GE Game Distribution / Distribution Service Network           19    18       18     18     18/18 first 1992.4
+T1 GE Esports Platform / Competition Service Network             23    23       23     23     23/23 first 1996.3
+T1 GE Player Analytics / Play Evidence Exchange                  12    12       12     12     12/12 first 2000.5
+T1 Accounting Software / Finance Exchange                        45    32       31     31     31/31 first 1992.3
+T1 Project Management / Project Collaboration                    37    26       26     24     25/26 first 1995.9
+T1 Virtualization Software / Virtual Infrastructure Network      24    24       24     22     22/22 first 1998.8
+T1 Web Development Software / Web Authoring Workspace            46    46       46     46     46/46 first 1993.8
+T2 Office Software / Network                                     47    26       26     26     26/26 first 1994.5
+T3 GE Game Engine / Runtime Architecture                         16    16       16      0      3/12 first 1982.3
+T3 GE Game Backend / Session and State Services                  20    20       20      0       0/0 first 1990.2
+T3 GE Game Backend / Game Service Network                        20    20       20      0       0/0 first 1990.2
+T4 Desktop Computer / System Performance                         37    37       37     20     37/37 first 1983.3
+T4 Desktop Computer / Platform                                   37    37       37     28     36/37 first 1983.3
+T4 Desktop Computer / System Design                              37    37       37     27     36/37 first 1983.3
+T4 Portable Computer / Performance                               22    22       22     11     19/21 first 1986.0
+T4 GE XR Development / Spatial Authoring Workspace                8     8        8      8       8/8 first 1997.9
+T2 2D Editor / Asset Library                                     47    27       27     27     27/27 first 1996.9
+T2 3D Editor / Render Pipeline                                   22    20       20     20     20/20 first 1994.9
+T2 Audio Tool / Sound Library                                    40    19       19     19     19/19 first 1995.9
+released per 5 years {"1970":38,"1975":49,"1980":202,"1985":226,"1990":272,"1995":304,"2000":273,"2005":289,"2010":279,"2015":279,"2020":285,"2025":321,"2030":2}

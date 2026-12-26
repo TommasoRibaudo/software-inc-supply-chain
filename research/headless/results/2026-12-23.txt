@@ -1,0 +1,99 @@
+## 1990 to 2000, seeds 1-12
+12 matches with and 12 without, 12 independent pairs
+                 without      with   change   range
+new products     525.000   514.833    -1.9%   -4.6% to +0.8%
+quality            0.705     0.706    +0.1%   -1.1% to +1.4%
+income $B         67.830    66.644    -1.7%   -7.8% to +4.3%
+new OS            18.833    17.833    -5.3%   -12.6% to +2.0%
+OS quality         0.664     0.688    +3.6%   -1.1% to +8.3%
+OS income $B      16.069    15.906    -1.0%   -10.9% to +8.9%
+new companies     24.333    22.750    -6.5%   -14.6% to +1.6%
+bankrupt           0.000     0.000
+AI cash $B         9.853     9.603    -2.5%   -13.2% to +8.1%
+types released    44.667    45.250    +1.3%   -0.7% to +3.4%
+releases that two different seeds share: 11%
+1108 links checked (372 on products older than the mod), 0 wrong, $17.5B paid in total
+
+## Six 2000 worlds to 2010, seeds 1-4
+24 matches with and 24 without, 6 independent pairs
+                 without      with   change   range
+new products     572.208   580.958    +1.5%   -0.8% to +3.9%
+quality            0.708     0.704    -0.4%   -1.1% to +0.2%
+income $B         98.305   100.884    +2.6%   -2.0% to +7.3%
+new OS            22.250    22.167    -0.4%   -4.0% to +3.3%
+OS quality         0.719     0.733    +1.9%   -0.4% to +4.3%
+OS income $B      23.700    25.168    +6.2%   -2.8% to +15.2%
+new companies     19.083    18.042    -5.5%   -13.5% to +2.6%
+bankrupt           0.000     0.000
+AI cash $B        13.818    13.624    -1.4%   -13.8% to +11.0%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+2852 links checked (1652 on products older than the mod), 0 wrong, $49.0B paid in total
+80 more links ($0.0B) could not be checked: the game has dropped the computer from its records
+
+## 1990 to 2020, seeds 21-26 and 31-42
+18 matches with and 18 without, 18 independent pairs
+                 without      with   change   range
+new products    1362.222  1369.056    +0.5%   -1.9% to +2.9%
+quality            0.712     0.707    -0.7%   -1.7% to +0.3%
+income $B        222.932   220.299    -1.2%   -6.5% to +4.2%
+new OS            57.944    57.167    -1.3%   -4.7% to +2.0%
+OS quality         0.714     0.711    -0.5%   -6.0% to +5.0%
+OS income $B      59.814    56.837    -5.0%   -17.1% to +7.2%
+new companies     39.167    40.278    +2.8%   -3.7% to +9.4%
+bankrupt           0.000     0.000
+AI cash $B        18.707    18.553    -0.8%   -17.6% to +15.9%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 0%
+seed 21: makers $6.7B (6) -> $9.6B (8) | others $12.4B -> $14.2B | richest $1.6B -> $3.0B | paid $5.2B
+seed 22: makers $6.5B (7) -> $8.7B (6) | others $7.6B -> $18.6B | richest $3.4B -> $2.7B | paid $4.9B
+seed 23: makers $6.1B (8) -> $8.8B (6) | others $11.3B -> $16.3B | richest $1.4B -> $3.3B | paid $5.1B
+seed 24: makers $3.6B (7) -> $9.2B (8) | others $11.4B -> $11.4B | richest $1.9B -> $2.5B | paid $7.8B
+seed 25: makers $9.1B (8) -> $7.7B (8) | others $11.1B -> $15.0B | richest $2.8B -> $1.6B | paid $5.3B
+seed 26: makers $3.6B (4) -> $8.8B (9) | others $9.9B -> $10.4B | richest $1.8B -> $2.4B | paid $6.5B
+seed 31: makers $11.4B (7) -> $8.2B (8) | others $10.4B -> $11.3B | richest $2.1B -> $1.8B | paid $5.5B
+seed 32: makers $5.5B (6) -> $8.9B (6) | others $10.5B -> $10.6B | richest $1.4B -> $2.7B | paid $5.1B
+seed 33: makers $7.9B (9) -> $9.1B (8) | others $11.9B -> $10.1B | richest $2.2B -> $1.8B | paid $5.9B
+seed 34: makers $3.4B (6) -> $4.9B (5) | others $13.1B -> $10.2B | richest $1.4B -> $1.9B | paid $5.1B
+seed 35: makers $8.6B (7) -> $4.7B (6) | others $13.6B -> $9.3B | richest $2.8B -> $1.4B | paid $3.8B
+seed 36: makers $10.7B (6) -> $5.1B (8) | others $11.1B -> $10.0B | richest $2.8B -> $1.0B | paid $4.6B
+seed 37: makers $9.3B (8) -> $4.2B (6) | others $13.4B -> $7.2B | richest $2.2B -> $2.4B | paid $5.0B
+seed 38: makers $6.1B (5) -> $4.7B (8) | others $16.9B -> $9.2B | richest $3.1B -> $1.4B | paid $4.5B
+seed 39: makers $7.0B (7) -> $4.8B (6) | others $12.3B -> $13.8B | richest $2.3B -> $1.4B | paid $4.8B
+seed 40: makers $3.4B (5) -> $5.8B (8) | others $13.8B -> $10.2B | richest $1.5B -> $1.5B | paid $5.4B
+seed 41: makers $8.8B (9) -> $4.6B (6) | others $13.5B -> $16.9B | richest $3.5B -> $2.3B | paid $4.7B
+seed 42: makers $4.9B (7) -> $5.0B (8) | others $9.8B -> $6.8B | richest $1.2B -> $1.2B | paid $5.7B
+part makers       change $+0.0B, 95% range -1.7 to +1.7
+other companies   change $-0.2B, 95% range -2.4 to +2.0
+all AI companies  change $-0.2B, 95% range -3.3 to +3.0
+richest company   change $-0.2B, 95% range -0.7 to +0.4
+paid to makers    $5.3B per match
+part types paid: ['Computer Case', 'Memory', 'Motherboard', 'Processor', 'Storage']
+2150 links checked (78 on products older than the mod), 0 wrong, $70.3B paid in total
+1282 more links ($24.7B) could not be checked: the game has dropped the computer from its records
+
+## Hidden against on screen, six 2000 worlds, seed 0
+
+mod off, 6 worlds, 6 hidden matches
+                on screen     hidden     diff      t
+new products      574.333    571.000   -3.333   -0.3
+quality             0.707      0.702   -0.005   -1.8
+income $B         101.053     98.297   -2.756   -0.7
+new OS             22.000     21.833   -0.167   -0.2
+OS quality          0.738      0.740   +0.002    0.2
+OS income $B       25.638     25.566   -0.072   -0.1
+new companies      17.500     19.333   +1.833    1.2
+bankrupt            0.000      0.000   +0.000      -
+AI cash $B         14.565     15.341   +0.776    0.5
+
+mod on, 6 worlds, 6 hidden matches
+                on screen     hidden     diff      t
+new products      585.833    572.000  -13.833   -1.6
+quality             0.707      0.704   -0.003   -1.0
+income $B         102.486    102.661   +0.175    0.1
+new OS             22.167     22.000   -0.167   -1.0
+OS quality          0.735      0.737   +0.003    0.1
+OS income $B       25.318     25.594   +0.276    0.3
+new companies      16.333     17.167   +0.833    0.7
+bankrupt            0.000      0.000   +0.000      -
+AI cash $B         13.348     14.469   +1.121    2.0

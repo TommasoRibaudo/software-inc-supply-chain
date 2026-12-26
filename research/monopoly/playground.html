@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Monopoly market model</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--soft:#f3f3f1;--ink:#1a1a1a;--dim:#666;--line:#d5d5d2;--grid:#e7e7e7;--you:#257de0;--ref:#878787}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--soft:#262626;--ink:#efefef;--dim:#a5a5a5;--line:#474747;--grid:#303030;--you:#338ced}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:20px 16px}h1{font-size:21px;font-weight:600;margin:0}h2{font-size:14px;font-weight:600;margin:0 0 6px}p{margin:4px 0 14px;color:var(--dim)}
+.cols{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:26px}@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}button{font:inherit;font-size:13px;color:inherit;background:none;border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f{margin-bottom:12px}.f label{display:flex;justify-content:space-between;font-size:14px}.f output{font-weight:600;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--you)}
+.c{display:flex;gap:8px;align-items:baseline;font-size:14px;margin:5px 0}.c input{accent-color:var(--you)}
+.big{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:14px}.big b{font-size:20px}
+.key{display:flex;gap:16px;font-size:13px;color:var(--dim);margin-bottom:8px}.key svg{vertical-align:middle;margin-right:5px}
+.chart{margin-bottom:12px}.chart svg{width:100%;display:block}text{fill:var(--dim);font-size:12px}
+ol{padding-left:0;list-style:none;margin:0;font-size:14px}li{display:flex;gap:10px}li span{color:var(--dim);min-width:56px}
+</style></head><body><main>
+<h1>What happens if you squeeze?</h1><p>Your product against one rival for 30 years. A sketch based on the game's price formulas; the new rules are guesses.</p>
+<div class="sets" id="sets"></div>
+<div class="cols"><div>
+<h2>Your price</h2><div id="sliders"></div>
+<h2 style="margin-top:18px">Your ecosystem</h2><div id="eco"></div>
+<h2 style="margin-top:18px">What you do</h2><div id="acts"></div>
+</div><div>
+<div class="big" aria-live="polite" aria-atomic="true" id="sum"></div>
+<div class="key"><span><svg width="22" height="6"><path d="M0 3H22" stroke="var(--you)" stroke-width="2"/></svg>your choices</span><span><svg width="22" height="6"><path d="M0 3H22" stroke="var(--ref)" stroke-width="2" stroke-dasharray="2 4"/></svg>same, always fair price</span></div>
+<div id="charts"></div><h2>What happened</h2><ol id="ev"></ol></div></div></main>
+<script>// A simple market: you, one rival, and maybe a challenger, month by month. Not the game: a sketch to try rules on.
+// From the game: price curve, price limit, quality curve, ageing, recognition weights. Marked GUESS: everything in G.
+// 100 money = one month of the whole market at the fair price.
+const F = [.1,.14,.18,.24,.31,.42,.6,.8,.92,1.05,1.12,1.18,1.21,1.23,1.24,1.23,1.21,1.18,1.12,1.05,1,.9,.8,.65,.5,.38,.27,.2,.16,.12,.1,.09,.08,.07,.06,.05,.04,.03,.02,.01,0];
+const G = {
+  base: 0.10, phone: 0.15, apps: 0.45, ownApps: 0.10, most: 0.75, // what makes people stuck (hold)
+  room: 1.5,        // stuck buyers all leave at 1 + room x hold
+  wait: 0.6,        // stuck people who refuse the price: this part keeps the old version, the rest is gone
+  without: 0.05,    // how attractive buying nothing is, next to a good product at a fair price
+  quit: 0.025,      // subscribers who are not stuck and leave per month at 2x the price
+  sour: 0.005,      // recognition lost per month at 2x the price, by share of users
+  learn: 0.012,     // recognition won per month by selling a good product
+  lure: 28,         // months of full monopoly at 1x too much before a challenger comes
+  legal: 24, big: 0.7, damages: 0.3, opened: 24 // lawsuit: months, share, part of the overcharge, months of open format
+};
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+function appeal(r) { const x = clamp(r, 0, 2) * 20, i = Math.min(39, Math.floor(x)); return F[i] + (F[i + 1] - F[i]) * (x - i); }
+const limit = r => r <= 1.75 ? 1 : Math.max(0, (2 - r) / .25);
+const taste = q => clamp(Math.pow(q, 1.75) * (3 - 2 * q), 0, 1);
+
+function run(o, g) {
+  o = Object.assign({ rules: true, years: 30, early: 1, late: 1, squeezeYear: 10, stopYear: 99, phone: false, apps: false, ownApps: 0,
+    improve: true, rival: true, lawyers: 0, settle: false, rivalPrice: 1, retention: 72, subYear: 99, intro: false, better: 99 }, o);
+  g = Object.assign({}, G, g);
+  const life = o.retention, stay = Math.pow(.01, 1 / life);
+  const P = [
+    { name: 'you', q: .8, rec: .3, users: 0, born: 0, on: true },
+    { name: 'rival', q: .72, rec: .3, users: 0, born: 24, on: o.rival },
+    { name: 'challenger', q: .85, rec: .15, users: 0, born: 0, on: false }];
+  let paying = 0, young = []; let total = 0, over = 0, tension = 0, suitEnd = -1, suitNeed = 0, open = -1, claim = 0; const log = [], events = [];
+  const pool = 1 / (1 - stay); // users in the market once it has settled, in months of sales
+  for (let m = 0; m < o.years * 12; m++) {
+    const y = m / 12, price = y >= o.squeezeYear && y < o.stopYear ? o.late : o.early;
+    if (y === o.better) { P[1].q = .95; P[1].born = m; events.push([y, 'The rival brings out something better']); }
+    const all = P[0].users + P[1].users + P[2].users, share = all ? P[0].users / all : 0, full = clamp(all / pool, 0, 1);
+    // Everyone brings out a new version every four years. Coasting: yours never comes
+    P.forEach((p, i) => { if (p.on && m - p.born >= 48 && (i || o.improve || y < o.squeezeYear)) p.born = m; });
+    // Hold comes from what surrounds the product. Apps follow the users, and stay away above 2x the fair price
+    const sub = y >= o.subYear, paid = P[0].users ? paying / P[0].users : 0;
+    const forNew = sub && o.intro ? Math.min(1, price) : price; // new subscribers get the fair price for a year
+    let hold = o.rules ? g.base + (o.phone ? g.phone : 0) + (o.apps && price < 2 ? g.apps * share : 0) + g.ownApps * o.ownApps : 0;
+    hold = Math.min(g.most, hold) * (m < open ? .5 : 1);
+    const pull = P.map((p, i) => {
+      if (!p.on) return 0;
+      const age = Math.pow(.05, (m - p.born) / (life * p.q)), r = i ? (i === 2 ? .8 : o.rivalPrice) : forNew;
+      const boost = 1 + (!i && o.apps ? .5 * share : 0); // game: good apps make a system sell better
+      return taste(p.q) * appeal(r) * (.002 + .04 * p.rec) * age * boost * (!i && sub && m < o.subYear * 12 + 48 ? .75 : 1);
+    });
+    const none = o.rules ? g.without * taste(.8) * (.002 + .04 * .6) : 0;
+    const sum = pull[0] + pull[1] + pull[2] + none;
+    const mine = full * share * hold, stuck = mine * (1 - paid), free = 1 - mine; // stuck subscribers simply stay
+    const patience = o.rules ? clamp(1 - Math.pow(Math.max(0, forNew - 1) / (g.room * Math.max(.05, hold)), 2), 0, 1) : 0;
+    // In the game recognition also scales the sales themselves. Here half
+    const sold = P.map((p, i) => free * (sum ? pull[i] / sum : 0) * (i ? 1 : limit(forNew)) * (i ? 1 : .5 + .5 * Math.min(1, p.rec / .6)));
+    sold[0] += stuck * patience;
+    const greed = Math.max(0, price - 1), room = 1 + g.room * hold;
+    let keep = o.rules ? stay + (1 - stay) * hold : stay;
+    if (o.rules) keep *= 1 - g.quit * greed * (1 - hold) - (price > room ? g.quit * (price - room) / .25 : 0); else keep *= limit(price);
+    if (sub) { paying = paying * keep + sold[0]; young.push(sold[0]); if (young.length > 12) young.shift(); }
+    const fresh = o.intro ? Math.min(paying, young.reduce((a, b) => a + b, 0) * .75) : 0;
+    P.forEach((p, i) => { p.users = i ? p.users * stay + sold[i] : (p.users * (1 - paid)) * stay + stuck * (1 - patience) * (o.rules ? g.wait : 0) + (sub ? paying : sold[0]); if (p.on) p.rec = clamp(p.rec + g.learn * (1 - p.rec) * sold[i] * (p.q - .2) / .6 - .001 * p.rec, .02, 1); });
+    const bills = sub ? 8 * (fresh * forNew + (paying - fresh) * price) : 100 * sold[0] * price;
+    let income = bills - (o.improve || y < o.squeezeYear ? 8 : 0) - .4 * o.lawyers;
+    if (o.rules) {
+      P[0].rec = clamp(P[0].rec - g.sour * greed * share, .02, 1);
+      tension += greed * share / g.lure;
+      if (!P[2].on && tension >= 1) { P[2].on = true; P[2].born = m; events.push([y, 'A challenger enters']); }
+      if (share > g.big && greed > .15) { over++; claim += sub ? 8 * (paying - fresh) * greed : 100 * sold[0] * greed; }
+      if (over >= 36 && suitEnd < 0 && m >= open) { suitEnd = m + g.legal; suitNeed = Math.ceil(3 + 6 * greed); events.push([y, 'Lawsuit: abuse of a monopoly']); if (o.settle) { income -= claim * g.damages * .75; events.push([y, 'Settled']); suitEnd = -1; over = 0; claim = 0; } }
+      if (suitEnd === m) {
+        if (o.lawyers >= suitNeed) events.push([y, 'Won in court']);
+        else { income -= claim * g.damages; open = m + g.opened; events.push([y, 'Lost: damages, open file format']); }
+        suitEnd = -1; over = 0; claim = 0;
+      }
+    }
+    total += income;
+    log.push({ year: y, share, income, rec: P[0].rec, hold, price });
+  }
+  const at = yr => log[Math.min(log.length - 1, yr * 12 - 1)];
+  return { total, log, events, at };
+}
+if (typeof module !== 'undefined') module.exports = { run, G };
+</script><script>
+const $ = i => document.getElementById(i);
+const sliders = [['early', 'Price before the squeeze', .6, 2, .05, 'x'], ['late', 'Price in the squeeze', .8, 2.2, .05, 'x'], ['squeezeYear', 'Squeeze starts, year', 0, 28, 1, ''], ['length', 'Squeeze lasts, years', 1, 30, 1, ''], ['lawyers', 'Lawyers', 0, 12, 1, '']];
+const eco = [['phone', 'A phone that runs your system'], ['apps', 'Other companies make apps for it'], ['ownApps', 'You make apps too']];
+const acts = [['subscription', 'Subscription from year 10'], ['intro', 'New subscribers pay the fair price for a year'], ['settle', 'Settle every lawsuit'], ['coast', 'Stop improving once the squeeze starts'], ['betterRival', 'A better rival arrives in year 15'], ['alone', 'No rival at all'], ['today', "Today's game: none of the new rules"]];
+const base = { early: 1, late: 1, squeezeYear: 12, length: 30, lawyers: 0 }, all = { phone: 1, apps: 1, ownApps: 1 }, sub = { subscription: 1, intro: 1 };
+const sets = { 'Adobe run': { ...all, ...sub, late: 1.5 }, 'Adobe run with lawyers': { ...all, ...sub, late: 1.5, lawyers: 6 }, 'Squeeze with one product': { ...sub, late: 1.5 }, 'Too greedy': { ...all, ...sub, late: 2 }, 'Better rival, one product': { betterRival: 1 }, 'Better rival, ecosystem': { ...all, betterRival: 1 }, "Alone in today's game": { today: 1, alone: 1, early: 1.75, late: 1.75 } };
+$('sliders').innerHTML = sliders.map(([k, n, a, b, s]) => `<div class="f"><label for="${k}">${n}<output id="${k}-o"></output></label><input type="range" id="${k}" min="${a}" max="${b}" step="${s}"></div>`).join('');
+for (const [box, list] of [['eco', eco], ['acts', acts]]) $(box).innerHTML = list.map(([k, n]) => `<div class="c"><input type="checkbox" id="${k}"><label for="${k}">${n}</label></div>`).join('');
+$('sets').innerHTML = Object.keys(sets).map(n => `<button aria-pressed="false">${n}</button>`).join('');
+const buttons = [...$('sets').children];
+function load(n) { const s = { ...base, ...sets[n] }; sliders.forEach(([k]) => $(k).value = s[k]); [...eco, ...acts].forEach(([k]) => $(k).checked = !!s[k]); draw(n); }
+function read() { const v = {}; sliders.forEach(([k]) => v[k] = +$(k).value); [...eco, ...acts].forEach(([k]) => v[k] = $(k).checked);
+  return { rules: !v.today, early: v.early, late: v.late, squeezeYear: v.squeezeYear, stopYear: v.squeezeYear + v.length, phone: v.phone, apps: v.apps, ownApps: +v.ownApps, lawyers: v.lawyers, settle: v.settle, improve: !v.coast, better: v.betterRival ? 15 : 99, rival: !v.alone, subYear: v.subscription ? 10 : 99, intro: v.intro }; }
+const yearly = (r, k, x) => Array.from({ length: 30 }, (_, y) => r.log.slice(y * 12, y * 12 + 12).reduce((s, l) => s + l[k], 0) / 12 * x);
+function chart(name, a, b, lo, hi, unit) { const W = 640, H = 130, L = 40, T = 8, B = 20, X = i => L + i * (W - L - 8) / 29, Y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  const path = d => d.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(Math.max(lo, Math.min(hi, v))).toFixed(1)).join(''), ticks = lo < 0 ? [lo, 0, hi] : [lo, (lo + hi) / 2, hi];
+  return `<div class="chart"><h2>${name}</h2><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}: ${Math.round(a[0])}${unit} in year 1, ${Math.round(a[14])}${unit} in year 15, ${Math.round(a[29])}${unit} in year 30. At a fair price ${Math.round(b[29])}${unit} in year 30">` + ticks.map(t => `<path d="M${L} ${Y(t)}H${W - 8}" stroke="var(--grid)"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${Math.round(t)}${unit}</text>`).join('') + [1, 10, 20, 30].map(y => `<text x="${X(y - 1)}" y="${H - 4}" text-anchor="middle">${y}</text>`).join('') + `<path d="${path(b)}" fill="none" stroke="var(--ref)" stroke-width="2" stroke-dasharray="2 4"/><path d="${path(a)}" fill="none" stroke="var(--you)" stroke-width="2" stroke-linejoin="round"/></svg></div>`; }
+function draw(n) { buttons.forEach(b => b.setAttribute('aria-pressed', b.textContent === n)); sliders.forEach(([k, , , , s, u]) => $(k + '-o').textContent = (s < 1 ? (+$(k).value).toFixed(2) : $(k).value) + u);
+  const o = read(), r = run(o), f = run({ ...o, early: 1, late: 1, improve: true, lawyers: 0 }), d = Math.round(100 * (r.total / f.total - 1)), end = r.log[359];
+  $('sum').innerHTML = `<b>${d > 0 ? d + '% more' : d < 0 ? -d + '% less' : 'Exactly as much'}</b> money over 30 years ${d ? 'than' : 'as'} always asking the fair price.<br>You end with ${Math.round(100 * end.share)}% of users and ${Math.round(100 * end.rec)}% market recognition.`;
+  const ia = yearly(r, 'income', 1), ib = yearly(f, 'income', 1), hi = Math.ceil(Math.max(100, ...ia, ...ib) / 50) * 50, lo = Math.min(...ia, ...ib) < -4 ? -50 : 0;
+  $('charts').innerHTML = chart('Your share of users, by year', yearly(r, 'share', 100), yearly(f, 'share', 100), 0, 100, '%') + chart('Income per month (100 = the whole market buying once at a fair price)', ia, ib, lo, hi, '') + chart('Market recognition', yearly(r, 'rec', 100), yearly(f, 'rec', 100), 0, 100, '%');
+  $('ev').innerHTML = r.events.map(e => `<li><span>Year ${Math.floor(e[0]) + 1}</span>${e[1]}</li>`).join('') || '<li>Nobody pushed back.</li>'; }
+buttons.forEach(b => b.onclick = () => load(b.textContent)); document.querySelectorAll('input').forEach(i => i.oninput = () => draw());
+load('Adobe run');
+</script></body></html>

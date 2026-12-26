@@ -1,0 +1,43 @@
+
+=== research/soak-tests/main95.json+research/soak-tests/main02.json+research/soak-tests/main10.json: 2010, 1624 products, 71 living AI companies of 72
+Required tool            made  first   last  longest gap  years without a pickable one (from first)
+Version Control                   21 1994.0 2009.8    1.5      0.0
+Software Testing                  17 1994.9 2010.0    1.4      0.0
+Network Management                12 1994.8 2009.7    3.3      0.0
+Identity and Access Management    14 1995.2 2009.5    1.8      0.0
+Database Software                 16 1994.2 2009.3    1.6      0.0
+Groupware                         16 1996.2 2009.9    1.5      0.0
+2D Editor                         26 1970.2 2006.9    3.6      0.0
+Developer Tools                   30 1980.2 2009.0    2.5      0.0
+Processor                         15 1982.9 2007.9    3.0      0.0
+Memory                            25 1982.0 2008.3    1.8      0.0
+Storage                           28 1981.4 2008.7    1.7      0.0
+Motherboard                       17 1981.5 2008.8    2.5      0.0
+Computer Case                     37 1982.5 2009.2    2.1      0.0
+Graphics Card                     17 1982.9 2008.8    2.5      0.0
+Linked group                                                    products since usable  with group  all paid  +own/known
+T1 GE Game Engine / Production Interchange                        8     3        3      3       3/3 first 1996.9
+T1 GE Modding Toolkit / Mod Package Exchange                     15     6        6      6       6/6 first 1995.2
+T1 GE Game Testing / QA Evidence Exchange                        11     4        4      4       4/4 first 1999.8
+T1 GE Dedicated Server Manager / Game Server Agent Network        6     6        6      6       6/6 first 1996.9
+T1 GE Game Protection / Entitlement Interchange                  13     4        4      4       4/4 first 1997.5
+T1 GE Game Distribution / Distribution Service Network           10     4        4      4       4/4 first 2001.3
+T1 GE Esports Platform / Competition Service Network             10    10       10     10     10/10 first 1997.3
+T1 GE Player Analytics / Play Evidence Exchange                   4     4        4      4       4/4 first 1998.3
+T1 Accounting Software / Finance Exchange                        29    13       13     13     13/13 first 1995.3
+T1 Project Management / Project Collaboration                    30    10       10     10     10/10 first 1997.2
+T1 Virtualization Software / Virtual Infrastructure Network       6     6        6      5       5/5 first 1998.8
+T1 Web Development Software / Web Authoring Workspace            19    19       19     19     19/19 first 1993.5
+T2 Office Software / Network                                     33     8        8      8       8/8 first 1998.8
+T3 GE Game Engine / Runtime Architecture                          8     8        8      0       1/3 first 1980.9
+T3 GE Game Backend / Session and State Services                   6     6        6      0       0/0 first 1995.3
+T3 GE Game Backend / Game Service Network                         6     6        6      0       0/0 first 1995.3
+T4 Desktop Computer / System Performance                         24    24       24      0       0/0 first 1981.9
+T4 Desktop Computer / Platform                                   24    24       24      0       0/0 first 1981.9
+T4 Desktop Computer / System Design                              24    24       24      0       0/0 first 1981.9
+T4 Portable Computer / Performance                               17    17       17      0       0/0 first 1985.9
+T4 GE XR Development / Spatial Authoring Workspace                1     1        1      0       0/1 first 2007.9
+T2 2D Editor / Asset Library                                     26     0        0      0       0/0 
+T2 3D Editor / Render Pipeline                                    8     0        0      0       0/0 
+T2 Audio Tool / Sound Library                                    22     0        0      0       0/0 
+released per 5 years {"1970":35,"1975":42,"1980":184,"1985":224,"1990":250,"1995":287,"2000":304,"2005":295,"2010":3}

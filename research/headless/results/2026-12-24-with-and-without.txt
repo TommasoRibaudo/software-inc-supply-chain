@@ -1,0 +1,174 @@
+With and without the mod, 24 December 2026. All matches are in the archive (python archive.py find "big comparison", python archive.py find "everything against nothing").
+
+## A. Contracts mod against no contracts mod, six saved worlds of 2000, 20 years, idle player. The packs are on in both.
+72 matches with and as many without, from 6 starts
+                                       without      with   change   range of the change
+HEALTH products a year                   50.11     49.13    -0.98   -1.92 to -0.03  (-2%)  <-- not chance
+different types released                 46.00     45.99    -0.01   -0.05 to +0.02  (-0%)
+free products a year                      7.14      7.83    +0.69   -0.22 to +1.59  (+10%)
+quality                                   0.71      0.70    -0.00   -0.01 to -0.00  (-1%)  <-- not chance
+quality, last 5 years                     0.71      0.71    -0.00   -0.01 to +0.00  (-0%)
+copies sold, millions a year             74.13     71.60    -2.53   -6.05 to +0.98  (-3%)
+spent by customers, $B a year             8.17      8.09    -0.08   -0.56 to +0.41  (-1%)
+companies alive                          61.67     61.36    -0.31   -1.45 to +0.84  (-0%)
+old companies gone                       28.86     28.10    -0.76   -2.22 to +0.69  (-3%)
+new companies alive                      30.86     29.79    -1.07   -2.20 to +0.06  (-3%)
+top 5 companies, % of sales              67.38     66.16    -1.22   -5.06 to +2.61  (-2%)
+leader per type, % of sales              50.92     48.96    -1.96   -3.92 to +0.01  (-4%)
+types with one maker, %                   9.18     10.45    +1.27   +0.20 to +2.33  (+14%)  <-- not chance
+paid to other makers, % of sales          0.10      2.59    +2.48   +2.29 to +2.68  (+2373%)  <-- not chance
+richest company, % of cash               11.39     10.83    -0.57   -1.91 to +0.78  (-5%)
+companies in debt                         0.00      0.00    +0.00   +0.00 to +0.00
+EARNING cash of all AI, $B               18.53     18.15    -0.37   -1.92 to +1.18  (-2%)
+cash of the median AI, $M               146.25    140.13    -6.12   -24.68 to +12.44  (-4%)
+cash of the median newcomer, $M         188.80    188.02    -0.78   -28.84 to +27.29  (-0%)
+newcomers over $100M, %                  62.19     61.76    -0.43   -3.05 to +2.18  (-1%)
+newcomers share of sales, %              57.00     55.17    -1.83   -7.87 to +4.22  (-3%)
+median product after costs, $M           44.48     46.87    +2.39   +0.13 to +4.65  (+5%)  <-- not chance
+products under $1M, %                     1.36      1.11    -0.26   -0.56 to +0.05  (-19%)
+weak products (<0.5), median $M          15.93     16.92    +0.99   -0.45 to +2.43  (+6%)
+good products (>0.8), median $M          61.67     65.86    +4.19   -1.16 to +9.53  (+7%)
+
+## B. The same from one saved world of 1990
+12 matches with and as many without, from 1 starts
+                                       without      with   change   range of the change
+HEALTH products a year                   49.04     47.52    -1.52   -3.29 to +0.26  (-3%)
+different types released                 45.92     46.00    +0.08   -0.10 to +0.27  (+0%)
+free products a year                      6.30      7.97    +1.68   +0.57 to +2.79  (+27%)  <-- not chance
+quality                                   0.70      0.70    -0.00   -0.01 to +0.01  (-0%)
+quality, last 5 years                     0.71      0.70    -0.00   -0.02 to +0.01  (-1%)
+copies sold, millions a year             57.43     60.10    +2.68   -4.26 to +9.61  (+5%)
+spent by customers, $B a year             6.96      7.02    +0.06   -0.73 to +0.85  (+1%)
+companies alive                          61.83     60.67    -1.17   -4.44 to +2.11  (-2%)
+old companies gone                       26.92     28.50    +1.58   -1.60 to +4.77  (+6%)
+new companies alive                      33.75     34.17    +0.42   -1.95 to +2.79  (+1%)
+top 5 companies, % of sales              69.05     63.92    -5.14   -12.94 to +2.67  (-7%)
+leader per type, % of sales              52.35     50.76    -1.58   -6.13 to +2.96  (-3%)
+types with one maker, %                   9.09      7.61    -1.49   -5.73 to +2.76  (-16%)
+paid to other makers, % of sales          0.09      2.84    +2.76   +2.59 to +2.92  (+3181%)  <-- not chance
+richest company, % of cash               11.59      8.74    -2.85   -6.15 to +0.45  (-25%)
+companies in debt                         0.00      0.00    +0.00   +0.00 to +0.00
+EARNING cash of all AI, $B               14.07     14.20    +0.12   -2.26 to +2.50  (+1%)
+cash of the median AI, $M               116.43    122.33    +5.90   -21.57 to +33.37  (+5%)
+cash of the median newcomer, $M         150.54    187.29   +36.75   -19.47 to +92.96  (+24%)
+newcomers over $100M, %                  59.30     61.37    +2.08   -5.13 to +9.28  (+4%)
+newcomers share of sales, %              80.14     70.78    -9.36   -25.59 to +6.87  (-12%)
+median product after costs, $M           37.79     40.00    +2.21   -3.19 to +7.62  (+6%)
+products under $1M, %                     2.16      1.95    -0.21   -0.74 to +0.33  (-10%)
+weak products (<0.5), median $M          12.66     15.65    +2.99   +0.39 to +5.58  (+24%)  <-- not chance
+good products (>0.8), median $M          48.68     55.00    +6.32   -3.19 to +15.82  (+13%)
+
+## C. New games of 20 years: expansions only (first) against packs 0.3.0 and the contracts mod (second)
+Per type numbers do not compare: without the packs all parts are one type.
+
+NEW-1980, matches: new-base 24, new-full 24
+                                        new-base    new-full   difference with the first
+HEALTH products a year                     39.52       40.05   -1.13 to +2.18
+different types released                   25.00       33.00   +8.00 to +8.00 <--
+free products a year                        5.68        7.45   +0.28 to +3.25 <--
+quality                                     0.70        0.71   -0.02 to +0.03
+quality, last 5 years                       0.70        0.71   -0.02 to +0.03
+copies sold, millions a year               45.70       46.38   -2.99 to +4.35
+spent by customers, $B a year               5.34        5.36   -0.40 to +0.44
+companies alive                            69.12       68.88   -2.03 to +1.53
+new companies alive                        54.08       53.67   -2.47 to +1.64
+top 5 companies, % of sales                60.06       61.93   -2.08 to +5.81
+leader per type, % of sales                56.04       57.79   +0.18 to +3.32 <--
+types with one maker, %                    17.67       15.29   -6.83 to +2.08
+paid to other makers, % of sales            0.08        3.45   +3.14 to +3.61 <--
+richest company, % of cash                  7.88        7.33   -1.95 to +0.86
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 14.57       13.94   -2.04 to +0.77
+cash of the median AI, $M                 111.33      108.79   -19.96 to +14.88
+cash of the median newcomer, $M           120.36      122.16   -20.35 to +23.94
+newcomers over $100M, %                    54.48       52.38   -5.67 to +1.47
+newcomers share of sales, %                73.17       71.22   -11.08 to +7.18
+median product after costs, $M             50.95       53.28   -2.26 to +6.93
+products under $1M, %                       1.25        1.25   -0.40 to +0.41
+weak products (<0.5), median $M            18.90       22.62   -2.29 to +9.73
+good products (>0.8), median $M            76.28       80.70   -5.45 to +14.30
+computers released                         48.67       47.54   -3.75 to +1.50
+parts released                            130.83      127.54   -8.16 to +1.57
+longest wait for a computer, years          1.36        1.38   -0.10 to +0.13
+
+NEW-2000, matches: new-base 24, new-full 24
+                                        new-base    new-full   difference with the first
+HEALTH products a year                     43.17       45.89   +1.16 to +4.28 <--
+different types released                   25.00       33.00   +8.00 to +8.00 <--
+free products a year                        5.55        6.94   +0.27 to +2.50 <--
+quality                                     0.69        0.70   -0.01 to +0.04
+quality, last 5 years                       0.69        0.70   -0.02 to +0.03
+copies sold, millions a year               66.39       65.69   -5.85 to +4.44
+spent by customers, $B a year               7.99        7.96   -0.54 to +0.48
+companies alive                            68.75       72.21   +1.39 to +5.53 <--
+new companies alive                        43.21       42.00   -3.61 to +1.20
+top 5 companies, % of sales                63.99       62.76   -5.51 to +3.03
+leader per type, % of sales                51.38       51.59   -2.70 to +3.10
+types with one maker, %                    13.50       13.76   -3.74 to +4.26
+paid to other makers, % of sales            0.09        3.02   +2.77 to +3.08 <--
+richest company, % of cash                  8.74       10.39   +0.17 to +3.13 <--
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 18.50       18.53   -2.33 to +2.39
+cash of the median AI, $M                 137.98      126.69   -30.77 to +8.18
+cash of the median newcomer, $M           155.60      126.90   -51.44 to -5.98 <--
+newcomers over $100M, %                    60.00       56.36   -8.07 to +0.79
+newcomers share of sales, %                48.59       38.55   -19.90 to -0.17 <--
+median product after costs, $M             69.16       64.95   -10.82 to +2.40
+products under $1M, %                       0.86        0.88   -0.30 to +0.32
+weak products (<0.5), median $M            35.28       27.30   -15.66 to -0.31 <--
+good products (>0.8), median $M            97.07       95.70   -13.73 to +10.99
+computers released                         42.25       39.25   -6.26 to +0.26
+parts released                            122.17      119.46   -8.25 to +2.83
+longest wait for a computer, years          1.53        1.72   -0.09 to +0.47
+
+## D. The player gets a good new product every 3 years for 10 years: 2DEditor. Business reputation 0.3, no staff
+24 matches with and as many without, from 6 starts
+                                       without      with   change   range of the change
+products given                            3.96      3.92    -0.04   -0.24 to +0.16  (-1%)
+quality                                   0.71      0.71    +0.01   -0.01 to +0.03  (+1%)
+cash gained, $M                           3.11      2.29    -0.82   -2.15 to +0.50  (-26%)
+from other companies, $M                  1.72      1.26    -0.46   -2.24 to +1.32  (-27%)
+made a loss, %                            0.00     16.67   +16.67   -4.76 to +38.09
+over $5M, %                              16.67     12.50    -4.17   -14.88 to +6.55  (-25%)
+over $20M, %                              0.00      0.00    +0.00   +0.00 to +0.00
+without  cash gained, worst to best tenth: 1  1  half 2  8  10
+with     cash gained, worst to best tenth: -0  -0  half 2  5  10
+
+## D. The player gets a good new product every 3 years for 10 years: Processor. Business reputation 0.3, no staff
+24 matches with and as many without, from 6 starts
+                                       without      with   change   range of the change
+products given                            3.71      3.88    +0.17   -0.05 to +0.38  (+4%)
+quality                                   0.63      0.70    +0.08   -0.02 to +0.17  (+12%)
+cash gained, $M                           5.57     38.62   +33.04   -17.82 to +83.91  (+593%)
+from other companies, $M                  0.24     65.76   +65.53   -20.19 to +151.24  (+27813%)
+made a loss, %                            0.00      0.00    +0.00   +0.00 to +0.00
+over $5M, %                              50.00     75.00   +25.00   +1.53 to +48.47  (+50%)  <-- not chance
+over $20M, %                              0.00     33.33   +33.33   -6.17 to +72.84
+without  cash gained, worst to best tenth: 0  1  half 5  9  20
+with     cash gained, worst to best tenth: 1  2  half 8  147  160
+
+## D. The player gets a good new product every 3 years for 10 years: Game. Business reputation 0.3, no staff
+24 matches with and as many without, from 6 starts
+                                       without      with   change   range of the change
+products given                            3.67      3.67    +0.00   -0.37 to +0.37  (+0%)
+quality                                   0.91      0.91    -0.00   -0.01 to +0.01  (-0%)
+cash gained, $M                          10.66     10.78    +0.12   -2.47 to +2.71  (+1%)
+from other companies, $M                  0.00      0.00    +0.00   +0.00 to +0.00
+made a loss, %                            0.00      4.17    +4.17   -6.55 to +14.88
+over $5M, %                              75.00     75.00    +0.00   -16.60 to +16.60  (+0%)
+over $20M, %                             16.67     20.83    +4.17   -21.63 to +29.97  (+25%)
+without  cash gained, worst to best tenth: 1  3  half 9  24  25
+with     cash gained, worst to best tenth: -0  1  half 8  22  32
+
+## D. The player gets a good new product every 3 years for 10 years: OfficeSoftware. Business reputation 0.3, no staff
+24 matches with and as many without, from 6 starts
+                                       without      with   change   range of the change
+products given                            3.62      3.75    +0.12   -0.15 to +0.40  (+3%)
+quality                                   0.74      0.74    +0.00   -0.02 to +0.03  (+1%)
+cash gained, $M                           6.65      6.04    -0.61   -3.68 to +2.47  (-9%)
+from other companies, $M                  0.00      0.00    +0.00   +0.00 to +0.00
+made a loss, %                            8.33     16.67    +8.33   -5.22 to +21.88  (+100%)
+over $5M, %                              41.67     54.17   +12.50   -1.87 to +26.87  (+30%)
+over $20M, %                              8.33      0.00    -8.33   -21.88 to +5.22  (-100%)
+without  cash gained, worst to best tenth: -0  0  half 3  16  24
+with     cash gained, worst to best tenth: -0  -0  half 6  12  16

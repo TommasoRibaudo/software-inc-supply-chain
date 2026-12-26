@@ -1,0 +1,227 @@
+The 13 new links, packs 0.4.0. 25 December 2026. New games of 20 years, idle player.
+WB = packs 0.3.1 (30 matches from 2000, 12 from 1980), XF and XF8 = final 13 links with Strict, W0 = only the software links, WG = with Graphics Card, WPG = with Graphics Card and Power Supply, LN1 = all 16 links, VAV/VPS/VEX/VGF = all 16 without Antivirus/Power Supply/Expansion Card/Graphics Card.
+
+=== Final set, health
+
+NEW-2000, matches: WB 30, XF 18, xl0 6
+                                              WB          XF         xl0   difference with the first
+HEALTH products a year                     46.29       46.09       45.37   -1.59 to +1.19   -2.77 to +0.93
+different types released                   33.00       33.00       33.00   +0.00 to +0.00   +0.00 to +0.00
+free products a year                        6.19        5.86        6.18   -1.27 to +0.60   -2.01 to +1.99
+quality                                     0.69        0.71        0.69   -0.01 to +0.04   -0.04 to +0.05
+quality, last 5 years                       0.69        0.70        0.69   -0.02 to +0.04   -0.06 to +0.05
+copies sold, millions a year               67.59       65.99       60.48   -8.19 to +4.99   -13.36 to -0.86 <--
+spent by customers, $B a year               7.80        7.76        6.95   -0.70 to +0.62   -1.63 to -0.07 <--
+companies alive                            72.13       72.28       70.17   -1.50 to +1.79   -3.94 to +0.01
+new companies alive                        43.00       44.22       44.00   -1.15 to +3.59   -3.53 to +5.53
+top 5 companies, % of sales                63.39       64.11       64.19   -3.23 to +4.67   -5.25 to +6.84
+leader per type, % of sales                52.62       53.37       51.15   -2.12 to +3.61   -5.00 to +2.06
+types with one maker, %                    11.82       13.47       11.62   -1.79 to +5.09   -3.17 to +2.76
+paid to other makers, % of sales            2.85        3.04        3.21   -0.03 to +0.42   +0.10 to +0.62 <--
+richest company, % of cash                 10.90       10.00       10.62   -2.61 to +0.82   -2.70 to +2.14
+companies in debt                           0.00        0.00        0.00   +0.00 to +0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 20.99       21.20       17.94   -2.22 to +2.64   -7.05 to +0.95
+cash of the median AI, $M                 134.45      141.09      113.36   -13.78 to +27.06   -45.12 to +2.93
+cash of the median newcomer, $M           144.56      142.36      106.61   -28.65 to +24.26   -69.48 to -6.43 <--
+newcomers over $100M, %                    57.09       58.47       52.87   -3.59 to +6.35   -11.42 to +2.99
+newcomers share of sales, %                37.19       39.76       38.12   -5.75 to +10.90   -5.96 to +7.83
+median product after costs, $M             61.53       62.72       59.00   -6.16 to +8.53   -8.03 to +2.96
+products under $1M, %                       1.52        2.00        1.77   -0.02 to +0.98   -0.17 to +0.67
+weak products (<0.5), median $M            26.44       28.10       23.39   -6.00 to +9.31   -10.69 to +4.58
+good products (>0.8), median $M            97.83       96.99       93.09   -11.34 to +9.67   -16.49 to +7.01
+computers released                         38.17       33.94       35.50   -7.31 to -1.13 <--   -6.51 to +1.18
+parts released                            120.60      107.00      116.33   -19.31 to -7.89 <--   -14.34 to +5.81
+longest wait for a computer, years          1.76        2.12        1.91   -0.03 to +0.75   -0.39 to +0.68
+
+NEW-1980, matches: LB1 12, XF8 12, xl8 6
+                                             LB1         XF8         xl8   difference with the first
+HEALTH products a year                     41.93       41.98       41.58   -1.41 to +1.52   -1.56 to +0.85
+different types released                   33.00       33.00       33.00   +0.00 to +0.00   +0.00 to +0.00
+free products a year                        5.33        4.67        5.35   -1.70 to +0.38   -1.08 to +1.12
+quality                                     0.69        0.70        0.68   -0.04 to +0.05   -0.05 to +0.05
+quality, last 5 years                       0.68        0.69        0.68   -0.04 to +0.06   -0.05 to +0.05
+copies sold, millions a year               43.34       48.00       44.12   -0.08 to +9.40   -6.03 to +7.59
+spent by customers, $B a year               5.07        5.40        5.20   -0.13 to +0.79   -0.50 to +0.75
+companies alive                            69.00       70.75       70.00   -0.82 to +4.32   -2.77 to +4.77
+new companies alive                        50.42       53.50       50.83   -0.75 to +6.92   -4.10 to +4.93
+top 5 companies, % of sales                64.82       60.88       63.20   -6.58 to -1.29 <--   -6.98 to +3.73
+leader per type, % of sales                56.03       56.09       54.82   -2.53 to +2.65   -5.17 to +2.75
+types with one maker, %                    15.66       16.20       11.71   -3.14 to +4.23   -9.65 to +1.76
+paid to other makers, % of sales            3.27        3.64        3.58   +0.07 to +0.67 <--   -0.05 to +0.67
+richest company, % of cash                  9.37        9.11        9.92   -2.73 to +2.21   -2.26 to +3.36
+companies in debt                           0.00        0.00        0.00   +0.00 to +0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 14.48       16.93       14.07   +0.49 to +4.41 <--   -2.26 to +1.44
+cash of the median AI, $M                 111.63      124.60       98.38   -13.83 to +39.77   -38.85 to +12.34
+cash of the median newcomer, $M           128.40      131.49      105.80   -34.99 to +41.18   -59.58 to +14.38
+newcomers over $100M, %                    52.68       53.92       53.44   -4.51 to +6.98   -6.16 to +7.66
+newcomers share of sales, %                62.87       69.38       55.84   -10.37 to +23.38   -23.13 to +9.07
+median product after costs, $M             47.28       54.62       53.06   -0.95 to +15.62   -4.11 to +15.66
+products under $1M, %                       2.57        1.82        1.86   -1.46 to -0.03 <--   -1.94 to +0.51
+weak products (<0.5), median $M            17.09       17.13       27.48   -3.64 to +3.72   +2.64 to +18.14 <--
+good products (>0.8), median $M            77.99       82.11       93.37   -9.70 to +17.94   -1.52 to +32.28
+computers released                         46.00       46.33       50.17   -3.66 to +4.32   -0.53 to +8.86
+parts released                            123.17      123.42      117.50   -9.60 to +10.10   -15.06 to +3.73
+longest wait for a computer, years          1.53        1.46        1.39   -0.25 to +0.11   -0.40 to +0.11
+
+=== Final set per product, from 2000
+
+NEW-2000, matches 30 and 18. Per match in 20 years
+                                    made             income $M     paid by others $Mproducts built with it
+2D Editor              19.9    20.1        2313.1  2079.4        1070.7   900.8 <--     508.7   533.6 <-- 
+3D Editor              16.8    17.9        1879.1  1857.4         250.4   227.0         189.9   185.8     
+Accounting             30.2    33.2 <--    5020.1  4537.7           0.0    32.9 <--       0.0    24.5 <-- 
+Anti-Cheat Softwar     28.5    27.7         333.8   334.1         110.4    99.9         144.1   139.3     
+Antivirus              22.4    23.2 <--    1388.5  1389.1           0.0     0.0           0.0     0.0     
+Audio Tool             17.9    19.3        1701.3  1547.0         275.0   233.7         204.0   204.1     
+Case                   27.4    19.6 <--    1290.7  1211.0         114.8   113.0          28.6    26.6     
+Cooler                 25.0    18.2 <--     661.8   665.4           0.0     0.0           0.0     0.0     
+Customer Manager       39.0    43.7 <--    3836.0  3724.9           0.0    32.4 <--       0.0    24.5 <-- 
+Database               34.3    34.6        4695.5  4193.1         423.6   315.5 <--     223.2   240.7 <-- 
+Developer Tools        32.1    31.9        4266.0  4153.2          58.8   244.9 <--      76.8    90.8 <-- 
+Drive                  19.8    16.3 <--    1838.3  1785.2         454.2   459.2          28.7    25.9     
+Business Suite         28.4    29.3        6268.9  5673.7           0.0     0.0           0.0     0.0     
+Expansion Card         18.3    17.9         941.9  1006.4           0.0     0.0           0.0     0.0     
+Online Cheats          12.5    12.8        7343.1  7513.2           0.0     0.0           0.0     0.0     
+Server Hosting         15.7    15.8        1309.1  1264.4           0.0     0.0           0.0     0.0     
+Game                  230.7   229.7       39570.4 37456.3           0.0     0.0           0.0     0.0     
+Graphics Card          12.0    12.5        2103.1  2376.6           0.0     0.0           0.0     0.0     
+Groupware              31.1    33.2 <--    4376.8  4064.2          41.6    70.4 <--      33.6    90.9 <-- 
+Helpdesk               24.4    23.3         880.8   737.8 <--       0.0    12.3 <--       0.0    12.8 <-- 
+Memory                 21.1    20.2        1208.3  1320.7         318.1   335.4          28.2    26.2     
+Motherboard            13.0    13.1        2012.1  2221.8         487.1   490.9          27.7    26.2     
+Office Software        14.6    14.4        1269.2  1318.4           0.0     0.0           0.0     0.0     
+Game Backend           21.5    20.3         524.1   525.8         129.4   124.7         142.9   137.6     
+Operating System       41.1    39.9       35329.9 37591.3           2.0     1.9           0.0     0.0     
+Computer               38.2    33.9 <--   25684.6 27221.2           0.0     0.0           0.0     0.0     
+Power Supply           22.6    18.6 <--    1052.2  1217.2 <--       0.0   217.0 <--       0.0    26.3 <-- 
+Processor              39.3    37.8        2789.1  2963.2         729.7   739.4          27.5    24.6     
+Project Management     28.0    32.2 <--    3390.6  3196.0           0.0     8.6 <--       0.0    28.2 <-- 
+Testing Tool           23.1    23.7         842.3   912.0          10.5     7.8 <--      30.1    29.4     
+System Utilities       31.8    32.4         594.7   518.5           0.0     6.2 <--       0.0    20.6 <-- 
+Game Engine            35.6    34.6        1017.8   969.8         188.5   183.9         199.7   195.3     
+Web Software           33.0    37.4 <--    4174.5  4299.8           0.0    12.4 <--       0.0    12.9 <-- 
+  links used by at least one in 50 products, share of products before and after:
+  Customer Manager   with 2D Editor            77% to  86%
+  Customer Manager   with Database             82% to  87%
+  Customer Manager   with Groupware             0% to  80%
+  Business Suite     with Accounting            0% to  84%
+  Business Suite     with Customer Manager      0% to  84%
+  Online Cheats      with Developer Tools       0% to  81%
+  Server Hosting     with Helpdesk              0% to  81%
+  Server Hosting     with Web Software          0% to  82%
+  Helpdesk           with Groupware             0% to  79%
+  Helpdesk           with System Utilities      0% to  88%
+  Office Software    with 2D Editor            82% to  78%
+  Computer           with Motherboard          73% to  77%
+  Computer           with Power Supply          0% to  77%
+  System Utilities   with 2D Editor            76% to  87%
+  Game Engine        with Project Management    0% to  82%
+
+=== Final set per product, from 1980
+
+NEW-1980, matches 12 and 12. Per match in 20 years
+                                    made             income $M     paid by others $Mproducts built with it
+2D Editor              18.6    18.3        1593.7  2102.7 <--     697.4   917.0 <--     426.7   444.8     
+3D Editor               3.9     4.8         377.4   516.9           6.8    13.8           8.4    11.5     
+Accounting             28.8    27.7        2819.6  3493.4 <--       0.0     0.3 <--       0.0     2.0 <-- 
+Anti-Cheat Softwar     13.8    12.7          97.8   111.2           2.8     2.9           4.1     5.6     
+Antivirus              25.2    25.1        1032.3  1123.6           0.0     0.0           0.0     0.0     
+Audio Tool             16.8    15.5        1522.0  1677.9         311.1   375.6         207.5   206.8     
+Case                   27.0    27.8        1201.5  1269.6         118.8   105.8          29.0    30.4     
+Cooler                 12.3    10.1         266.5   264.7           0.0     0.0           0.0     0.0     
+Customer Manager       25.5    25.9        1103.5  1225.4           0.0     0.4 <--       0.0     2.5 <-- 
+Database               32.7    32.8        2477.9  2924.1          25.8   118.7 <--      47.8    96.2 <-- 
+Developer Tools        37.1    36.7        2260.0  2615.1          30.5    77.0 <--      51.2    57.1 <-- 
+Drive                  23.6    21.6        1730.6  1797.4         422.4   427.3          27.7    29.9     
+Business Suite         27.2    25.8        3502.9  4268.9 <--       0.0     0.0           0.0     0.0     
+Expansion Card         20.8    21.4        1076.6  1123.5           0.0     0.0           0.0     0.0     
+Online Cheats           4.9     4.7        1184.2  1525.1           0.0     0.0           0.0     0.0     
+Server Hosting          3.4     3.5         143.5   138.2           0.0     0.0           0.0     0.0     
+Game                  239.7   234.3       28694.1 31536.7           0.0     0.0           0.0     0.0     
+Graphics Card          12.4    12.8        2251.2  2391.9           0.0     0.0           0.0     0.0     
+Groupware              21.0    20.5        1262.3  1298.7           4.2     8.1 <--       8.2    18.1 <-- 
+Helpdesk               20.2    17.9         522.7   631.8           0.0     0.3 <--       0.0     0.9 <-- 
+Memory                 17.5    18.4        1155.0  1256.5         293.6   280.6          28.3    30.0     
+Motherboard            14.7    15.2        2107.8  2104.5         460.5   471.6          28.8    30.8     
+Office Software        15.7    15.2        1140.4  1234.8           0.0     0.0           0.0     0.0     
+Game Backend           13.3    13.8         234.9   196.9 <--       2.1     1.1           4.1     5.5     
+Operating System       37.8    36.8       21401.6 22007.6           1.4     1.3           0.0     0.0     
+Computer               46.0    46.3       23127.4 22316.6           0.0     0.0           0.0     0.0     
+Power Supply           24.2    23.0        1003.2  1182.0 <--       0.0   203.5 <--       0.0    28.5 <-- 
+Processor              40.4    40.4        2970.6  3075.0         685.1   679.5          26.6    28.9     
+Project Management     24.4    24.4        1544.7  1632.9           0.0     0.5 <--       0.0     3.7 <-- 
+Testing Tool           19.1    19.9         551.3   593.0           1.3     0.4 <--       4.9     3.6     
+System Utilities       34.0    35.0         606.6   607.2           0.0     0.2 <--       0.0     3.8 <-- 
+Game Engine            38.0    39.8        1091.5  1136.9         331.8   337.1         203.4   196.9     
+Web Software            5.0     5.1         182.6   172.7           0.0     0.3 <--       0.0     0.9 <-- 
+  links used by at least one in 50 products, share of products before and after:
+  Antivirus          with 2D Editor            70% to  74%
+  Audio Tool         with Database              8% to   4%
+  Customer Manager   with 2D Editor            81% to  86%
+  Customer Manager   with Database             28% to  97%
+  Customer Manager   with Groupware             0% to  27%
+  Database           with 2D Editor            67% to  80%
+  Business Suite     with 2D Editor            77% to  82%
+  Business Suite     with Accounting            0% to   8%
+  Business Suite     with Customer Manager      0% to  10%
+  Business Suite     with Database             15% to  86%
+  Online Cheats      with Developer Tools       0% to 100%
+  Server Hosting     with Database             63% to  26%
+  Server Hosting     with Helpdesk              0% to  26%
+  Server Hosting     with Web Software          0% to  26%
+  Groupware          with 2D Editor            84% to  90%
+  Helpdesk           with Database             23% to  99%
+  Helpdesk           with Groupware             0% to  22%
+  Helpdesk           with System Utilities      0% to  21%
+  Office Software    with 2D Editor            76% to  86%
+  Office Software    with Audio Tool           79% to  86%
+  Computer           with Drive                60% to  65%
+  Computer           with Power Supply          0% to  62%
+  Computer           with Processor            58% to  62%
+  Testing Tool       with 2D Editor            77% to  87%
+  System Utilities   with 2D Editor            67% to  73%
+  Game Engine        with Project Management    0% to   9%
+  Web Software       with 2D Editor            53% to  59%
+  Web Software       with Database             67% to  75%
+  Web Software       with Developer Tools      62% to  54%
+
+=== Light pack from 2000: YO = 0.3.1, second = 0.4.0
+
+NEW-2000, matches: YO 18, xl0 18
+                                              YO         xl0   difference with the first
+HEALTH products a year                     45.67       46.21   -1.27 to +2.36
+different types released                   33.00       33.00   +0.00 to +0.00
+free products a year                        6.91        5.99   -2.19 to +0.33
+quality                                     0.70        0.70   -0.03 to +0.03
+quality, last 5 years                       0.69        0.70   -0.03 to +0.03
+copies sold, millions a year               64.70       66.15   -5.19 to +8.09
+spent by customers, $B a year               7.63        7.58   -0.82 to +0.72
+companies alive                            71.22       71.28   -2.21 to +2.32
+new companies alive                        41.39       42.72   -1.93 to +4.60
+top 5 companies, % of sales                66.20       63.93   -6.00 to +1.45
+leader per type, % of sales                53.60       51.31   -4.93 to +0.36
+types with one maker, %                    13.50       10.94   -5.76 to +0.64
+paid to other makers, % of sales            2.79        2.93   -0.13 to +0.41
+richest company, % of cash                 11.00       10.11   -2.56 to +0.78
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 19.82       19.97   -2.70 to +2.98
+cash of the median AI, $M                 127.05      125.75   -20.00 to +17.40
+cash of the median newcomer, $M           132.56      135.77   -25.61 to +32.02
+newcomers over $100M, %                    58.56       55.93   -7.70 to +2.42
+newcomers share of sales, %                36.81       35.14   -10.95 to +7.61
+median product after costs, $M             61.71       60.72   -7.79 to +5.82
+products under $1M, %                       1.57        1.96   -0.02 to +0.80
+weak products (<0.5), median $M            27.86       24.90   -9.94 to +4.02
+good products (>0.8), median $M            99.18       95.73   -17.93 to +11.02
+computers released                         38.17       35.22   -6.65 to +0.76
+parts released                            114.06      115.39   -5.73 to +8.40
+longest wait for a computer, years          1.90        1.97   -0.43 to +0.57
+
+=== Computer variants from 2000
+NEW-2000, matches: WB 30, W0 18, XF 18, WG 18, WPG 18, LN1 12
+                                              WB          W0          XF          WG         WPG         LN1   difference with the first
+HEALTH products a year                     46.29       46.21       46.09       45.36       46.37       45.11   -1.40 to +1.24   -1.59 to +1.19   -2.82 to +0.97   -1.19 to +1.35   -2.80 to +0.45
+free products a year                        6.19        5.70        5.86        6.29        5.86        7.10   -1.30 to +0.32   -1.27 to +0.60   -1.36 to +1.55   -1.32 to +0.66   -0.14 to +1.94
+computers released                         38.17       36.33       33.94       31.89       31.56       31.42   -5.26 to +1.59   -7.31 to -1.13 <--   -9.50 to -3.05 <--   -9.77 to -3.45 <--   -10.77 to -2.73 <--
+parts released                            120.60      110.94      107.00      112.17      117.33      110.42   -15.57 to -3.75 <--   -19.31 to -7.89 <--   -14.81 to -2.05 <--   -10.72 to +4.18   -17.74 to -2.62 <--
+longest wait for a computer, years          1.76        2.12        2.12        2.07        2.01        2.50   -0.03 to +0.77   -0.03 to +0.75   -0.07 to +0.69   -0.01 to +0.51   +0.00 to +1.49 <--

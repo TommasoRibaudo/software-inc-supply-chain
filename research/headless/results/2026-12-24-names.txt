@@ -1,0 +1,154 @@
+== bo5pb2ols
+unknown_cheap 18
+unknown_normal 18
+unknown_expensive 18
+known_cheap 18
+known_normal 18
+known_expensive 18
+famous_cheap 18
+famous_normal 18
+famous_expensive 18
+unknown_cheap 18
+unknown_normal 18
+unknown_expensive 18
+unknown_cheap    mean 26 +- 10 median 7 nothing sold 5
+unknown_normal   mean 22 +- 9 median 0 nothing sold 12
+unknown_expensive mean 45 +- 15 median 22 nothing sold 8
+known_cheap      mean 35 +- 12 median 10 nothing sold 3
+known_normal     mean 35 +- 16 median 9 nothing sold 7
+known_expensive  mean 59 +- 18 median 15 nothing sold 8
+famous_cheap     mean 30 +- 11 median 8 nothing sold 4
+famous_normal    mean 37 +- 16 median 1 nothing sold 9
+famous_expensive mean 64 +- 22 median 20 nothing sold 6
+unknown_cheap  18 matches | won 25 of 292 (8.6%) | computers until 2002: 13
+unknown_normal 18 matches | won 9 of 314 (2.9%) | computers until 2002: 5/1
+unknown_expensive 18 matches | won 15 of 301 (5.0%) | computers until 2002:
+known_cheap    18 matches | won 45 of 326 (13.8%) | computers until 2002: 2
+known_normal   18 matches | won 28 of 310 (9.0%) | computers until 2002: 15
+known_expensive 18 matches | won 17 of 312 (5.4%) | computers until 2002: 8
+famous_cheap   18 matches | won 47 of 313 (15.0%) | computers until 2002: 3
+famous_normal  18 matches | won 28 of 293 (9.6%) | computers until 2002: 15
+famous_expensive 18 matches | won 22 of 296 (7.4%) | computers until 2002: 
+unknown_cheap    18 | forecast picks C/N/E [600, 195, 189] | income C/N/E [3803, 951, 1686] | best month C/N/E [552, 2, 30] | own price: picks 600 real 35 (older 2) -> forecast/real 17.2 ; income 3803 real 489 -> 7.8
+unknown_normal   18 | forecast picks C/N/E [660, 169, 160] | income C/N/E [4462, 726, 1307] | best month C/N/E [568, 2, 43] | own price: picks 169 real 11 (older 0) -> forecast/real 15.4 ; income 726 real 234 -> 3.1
+unknown_expensive 18 | forecast picks C/N/E [790, 235, 206] | income C/N/E [5619, 1184, 1921] | best month C/N/E [685, 6, 50] | own price: picks 206 real 17 (older 0) -> forecast/real 12.1 ; income 1921 real 790 -> 2.4
+known_cheap      18 | forecast picks C/N/E [850, 591, 248] | income C/N/E [5772, 5406, 6040] | best month C/N/E [439, 190, 182] | own price: picks 850 real 63 (older 11) -> forecast/real 13.5 ; income 5772 real 516 -> 11.2
+known_normal     18 | forecast picks C/N/E [867, 558, 250] | income C/N/E [7342, 5331, 6466] | best month C/N/E [409, 155, 195] | own price: picks 558 real 33 (older 3) -> forecast/real 16.9 ; income 5331 real 663 -> 8.0
+known_expensive  18 | forecast picks C/N/E [841, 528, 234] | income C/N/E [7260, 5619, 6043] | best month C/N/E [440, 158, 185] | own price: picks 234 real 20 (older 0) -> forecast/real 11.7 ; income 6043 real 829 -> 7.3
+famous_cheap     18 | forecast picks C/N/E [838, 598, 304] | income C/N/E [6974, 10787, 13607] | best month C/N/E [277, 234, 256] | own price: picks 838 real 78 (older 27) -> forecast/real 10.7 ; income 6974 real 609 -> 11.4
+famous_normal    18 | forecast picks C/N/E [900, 596, 296] | income C/N/E [8720, 9861, 12170] | best month C/N/E [329, 250, 234] | own price: picks 596 real 51 (older 13) -> forecast/real 11.7 ; income 9861 real 761 -> 13.0
+famous_expensive 18 | forecast picks C/N/E [888, 596, 284] | income C/N/E [9444, 10988, 14409] | best month C/N/E [313, 247, 211] | own price: picks 284 real 24 (older 2) -> forecast/real 11.8 ; income 14409 real 1031 -> 14.0
+unknown_cheap    mean 24 +- 9 median 5 nothing sold 4
+unknown_normal   mean 24 +- 9 median 3 nothing sold 8
+unknown_expensive mean 20 +- 7 median 3 nothing sold 9
+unknown_cheap  18 matches | won 31 of 328 (9.5%) | computers until 2002: 21
+unknown_normal 18 matches | won 17 of 295 (5.8%) | computers until 2002: 10
+unknown_expensive 18 matches | won 19 of 278 (6.8%) | computers until 2002:
+unknown_cheap    18 | forecast picks C/N/E [734, 218, 163] | income C/N/E [4067, 517, 484] | best month C/N/E [698, 0, 0] | own price: picks 734 real 42 (older 8) -> forecast/real 17.5 ; income 4067 real 403 -> 10.1
+unknown_normal   18 | forecast picks C/N/E [690, 211, 184] | income C/N/E [5045, 590, 559] | best month C/N/E [638, 0, 0] | own price: picks 211 real 18 (older 0) -> forecast/real 11.7 ; income 590 real 299 -> 2.0
+unknown_expensive 18 | forecast picks C/N/E [810, 269, 235] | income C/N/E [5707, 747, 684] | best month C/N/E [731, 0, 0] | own price: picks 235 real 19 (older 2) -> forecast/real 12.4 ; income 684 real 255 -> 2.7
+unknown_expensive {'alternatives 2': 7, 'Processor': 15, 'alternatives 3': 3, 'alternatives 0': 5}
+unknown_cheap {'alternatives 3': 2, 'Processor': 16, 'Storage': 4, 'alternatives 2': 7, 'alternatives 4': 7, 'alternatives 1': 4, 'Memory': 4, 'alternatives 0': 5, 'Motherboard': 1}
+famous_expensive {'alternatives 2': 10, 'Processor': 19, 'alternatives 4': 2, 'Storage': 3, 'alternatives 3': 3, 'alternatives 0': 7}
+12 matches with and 12 without, 6 independent pairs
+                 without      with   change   range
+new products     295.417   293.417    -0.7%   -2.1% to +0.7%
+quality            0.707     0.704    -0.3%   -1.5% to +0.9%
+income $B         49.704    49.909    +0.4%   -2.2% to +3.0%
+new OS            11.833    12.250    +3.5%   -2.4% to +9.4%
+OS quality         0.737     0.731    -0.8%   -5.0% to +3.3%
+OS income $B      11.123    12.283   +10.4%   +3.3% to +17.5%  <-- not zero
+new companies      8.667     9.083    +4.8%   -12.1% to +21.7%
+bankrupt           0.000     0.000
+AI cash $B        13.578    13.809    +1.7%   -7.5% to +10.9%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 22%
+
+[exited with code 0]
+== bep5uye8j
+unknown_cheap 18
+unknown_normal 18
+unknown_expensive 18
+known_cheap 18
+known_normal 18
+known_expensive 18
+real_cheap 18
+real_normal 18
+real_expensive 18
+famous_cheap 18
+famous_normal 18
+famous_expensive 18
+unknown_cheap    mean 25 +- 10 median 3 nothing sold 7
+unknown_normal   mean 20 +- 9 median 0 nothing sold 10
+unknown_expensive mean 15 +- 7 median 0 nothing sold 11
+known_cheap      mean 25 +- 9 median 10 nothing sold 2
+known_normal     mean 39 +- 11 median 17 nothing sold 5
+known_expensive  mean 32 +- 12 median 6 nothing sold 8
+famous_cheap     mean 39 +- 12 median 15 nothing sold 3
+famous_normal    mean 40 +- 16 median 8 nothing sold 6
+famous_expensive mean 67 +- 27 median 9 nothing sold 7
+real_cheap       mean 20 +- 9 median 3 nothing sold 7
+real_normal      mean 13 +- 5 median 2 nothing sold 8
+real_expensive   mean 18 +- 6 median 5 nothing sold 8
+unknown_cheap  18 matches | won 26 of 303 (8.6%) | computers until 2002: 21
+unknown_normal 18 matches | won 18 of 311 (5.8%) | computers until 2002: 7/
+unknown_expensive 18 matches | won 10 of 289 (3.5%) | computers until 2002:
+known_cheap    18 matches | won 40 of 300 (13.3%) | computers until 2002: 2
+known_normal   18 matches | won 24 of 309 (7.8%) | computers until 2002: 16
+known_expensive 18 matches | won 17 of 308 (5.5%) | computers until 2002: 1
+famous_cheap   18 matches | won 52 of 316 (16.5%) | computers until 2002: 3
+famous_normal  18 matches | won 27 of 310 (8.7%) | computers until 2002: 20
+famous_expensive 18 matches | won 20 of 304 (6.6%) | computers until 2002: 
+real_cheap     18 matches | won 21 of 286 (7.3%) | computers until 2002: 13
+real_normal    18 matches | won 17 of 311 (5.5%) | computers until 2002: 11
+real_expensive 18 matches | won 16 of 291 (5.5%) | computers until 2002: 8/
+unknown_cheap    18 | forecast picks C/N/E [682, 190, 145] | income C/N/E [3776, 536, 503] | best month C/N/E [692, 0, 0] | own price: picks 682 real 44 (older 11) -> forecast/real 15.5 ; income 3776 real 424 -> 8.9
+unknown_normal   18 | forecast picks C/N/E [787, 251, 200] | income C/N/E [6361, 766, 635] | best month C/N/E [745, 0, 0] | own price: picks 251 real 23 (older 2) -> forecast/real 10.9 ; income 766 real 362 -> 2.1
+unknown_expensive 18 | forecast picks C/N/E [758, 198, 157] | income C/N/E [5791, 511, 427] | best month C/N/E [746, 0, 0] | own price: picks 157 real 10 (older 2) -> forecast/real 15.7 ; income 427 real 152 -> 2.8
+known_cheap      18 | forecast picks C/N/E [813, 490, 167] | income C/N/E [5856, 4933, 3297] | best month C/N/E [475, 185, 134] | own price: picks 813 real 69 (older 18) -> forecast/real 11.8 ; income 5856 real 689 -> 8.5
+known_normal     18 | forecast picks C/N/E [808, 490, 196] | income C/N/E [6411, 4488, 3628] | best month C/N/E [438, 173, 158] | own price: picks 490 real 34 (older 3) -> forecast/real 14.4 ; income 4488 real 759 -> 5.9
+known_expensive  18 | forecast picks C/N/E [777, 467, 190] | income C/N/E [6945, 4963, 4146] | best month C/N/E [421, 170, 144] | own price: picks 190 real 17 (older 1) -> forecast/real 11.2 ; income 4146 real 597 -> 6.9
+famous_cheap     18 | forecast picks C/N/E [879, 633, 321] | income C/N/E [7610, 11400, 13233] | best month C/N/E [251, 272, 247] | own price: picks 879 real 85 (older 20) -> forecast/real 10.3 ; income 7610 real 766 -> 9.9
+famous_normal    18 | forecast picks C/N/E [866, 537, 256] | income C/N/E [8087, 8371, 10207] | best month C/N/E [370, 220, 220] | own price: picks 537 real 45 (older 7) -> forecast/real 11.9 ; income 8371 real 670 -> 12.5
+famous_expensive 18 | forecast picks C/N/E [868, 551, 261] | income C/N/E [8169, 9218, 10741] | best month C/N/E [334, 253, 228] | own price: picks 261 real 24 (older 4) -> forecast/real 10.9 ; income 10741 real 742 -> 14.5
+real_cheap       18 | forecast picks C/N/E [660, 256, 173] | income C/N/E [3625, 641, 528] | best month C/N/E [647, 7, 0] | own price: picks 660 real 37 (older 6) -> forecast/real 17.8 ; income 3625 real 450 -> 8.0
+real_normal      18 | forecast picks C/N/E [666, 232, 185] | income C/N/E [4841, 599, 531] | best month C/N/E [671, 3, 0] | own price: picks 232 real 19 (older 1) -> forecast/real 12.2 ; income 599 real 230 -> 2.6
+real_expensive   18 | forecast picks C/N/E [740, 263, 212] | income C/N/E [4785, 594, 521] | best month C/N/E [737, 3, 0] | own price: picks 212 real 19 (older 1) -> forecast/real 11.2 ; income 521 real 253 -> 2.1
+10 computers supplied by order, 0 orders open, 0 wrong, 13528000 parts delivered for 12436672 computers sold, $938.8M paid
+unknown_expensive: 24381 links, 1858 with a unit price checked; 419 products of the group, 419 equal to the last month-end; 0 wrong
+7691 links checked (1299 on products older than the mod), 0 wrong, $22.9B paid in total
+17 computers supplied by order, 1 orders open, 0 wrong, 15077500 parts delivered for 13560829 computers sold, $1323.9M paid
+known_expensive: 24342 links, 1840 with a unit price checked; 425 products of the group, 425 equal to the last month-end; 0 wrong
+7632 links checked (1299 on products older than the mod), 0 wrong, $23.4B paid in total
+24 computers supplied by order, 2 orders open, 0 wrong, 30526000 parts delivered for 27338075 computers sold, $2456.5M paid
+famous_expensive: 24232 links, 1842 with a unit price checked; 421 products of the group, 421 equal to the last month-end; 0 wrong
+7524 links checked (1299 on products older than the mod), 0 wrong, $22.7B paid in total
+29 computers supplied by order, 1 orders open, 0 wrong, 28699000 parts delivered for 25132573 computers sold, $1419.1M paid
+real_cheap: 24458 links, 1809 with a unit price checked; 427 products of the group, 427 equal to the last month-end; 0 wrong
+7758 links checked (1299 on products older than the mod), 0 wrong, $22.1B paid in total
+real cheap average name so far [0.14, 0.13, 0.12, 0.12, 0.1, 0.08, 0.1, 0.1, 0.06, 0.1, 0.1, 0.09, 0.1, 0.14, 0.11, 0.11, 0.12, 0.11]
+real normal average name so far [0.08, 0.06, 0.08, 0.08, 0.09, 0.1, 0.09, 0.09, 0.04, 0.08, 0.08, 0.07, 0.08, 0.11, 0.09, 0.09, 0.09, 0.09]
+real expensive average name so far [0.08, 0.06, 0.08, 0.08, 0.09, 0.1, 0.1, 0.1, 0.09, 0.09, 0.09, 0.09, 0.09, 0.04, 0.08, 0.08, 0.07, 0.08]
+
+[exited with code 0]
+== bc9kaajhg
+unknown_cheap 18
+unknown_normal 18
+unknown_expensive 18
+unknown_cheap    mean 25 +- 9 median 6 nothing sold 0
+unknown_normal   mean 23 +- 9 median 4 nothing sold 8
+unknown_expensive mean 14 +- 5 median 0 nothing sold 10
+unknown_cheap  18 matches | won 34 of 302 (11.3%) | computers until 2002: 2
+unknown_normal 18 matches | won 22 of 297 (7.4%) | computers until 2002: 9/
+unknown_expensive 18 matches | won 15 of 291 (5.2%) | computers until 2002:
+unknown_cheap    18 | forecast picks C/N/E [716, 237, 196] | income C/N/E [5848, 3874, 3829] | best month C/N/E [576, 122, 0] | own price: picks 716 real 48 (older 13) -> forecast/real 14.9 ; income 5848 real 534 -> 10.9
+unknown_normal   18 | forecast picks C/N/E [760, 284, 246] | income C/N/E [7492, 4044, 3981] | best month C/N/E [588, 145, 0] | own price: picks 284 real 22 (older 1) -> forecast/real 12.9 ; income 4044 real 308 -> 13.1
+unknown_expensive 18 | forecast picks C/N/E [671, 234, 194] | income C/N/E [6444, 3468, 3430] | best month C/N/E [528, 134, 0] | own price: picks 194 real 16 (older 0) -> forecast/real 12.1 ; income 3430 real 222 -> 15.5
+41 computers supplied by order, 2 orders open, 0 wrong, 40195700 parts delivered for 36339476 computers sold, $1981.4M paid
+unknown_cheap: 24260 links, 1848 with a unit price checked; 424 products of the group, 424 equal to the last month-end; 0 wrong
+22 computers supplied by order, 1 orders open, 0 wrong, 26724000 parts delivered for 23641402 computers sold, $1696.0M paid
+unknown_normal: 24358 links, 1849 with a unit price checked; 423 products of the group, 423 equal to the last month-end; 0 wrong
+16 computers supplied by order, 0 orders open, 0 wrong, 13628300 parts delivered for 12009301 computers sold, $839.0M paid
+unknown_expensive: 24199 links, 1828 with a unit price checked; 421 products of the group, 421 equal to the last month-end; 0 wrong
+
+[exited with code 0]

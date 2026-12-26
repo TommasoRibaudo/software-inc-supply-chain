@@ -1,0 +1,36 @@
+
+=== research/soak-tests/ge1-strict90.json+research/soak-tests/ge1-strict00.json+research/soak-tests/ge1-strict10.json+research/soak-tests/ge1-strict20.json: 2020, 2190 products, 62 living AI companies of 63
+Required tool            made  first   last  longest gap  years without a pickable one (from first)
+Network Management                21 1997.8 2019.5    2.3      0.0
+Database Software                 19 1998.3 2019.7    1.9      0.0
+Groupware                         20 1999.3 2019.9    2.3      0.0
+2D Editor                         35 1970.3 2019.8    3.6      0.0
+Developer Tools                   40 1980.2 2018.9    1.7      0.0
+Identity and Access Management    22 1998.3 2019.0    1.5      0.0
+Processor                         24 1981.8 2019.4    2.9      0.0
+Memory                            42 1980.8 2019.5    1.3      0.0
+Storage                           44 1981.2 2019.9    1.4      0.0
+Motherboard                       28 1980.2 2019.0    3.1      0.0
+Computer Case                     51 1980.9 2019.8    2.0      0.0
+Version Control                   26 1997.4 2019.5    2.4      0.0
+Software Testing                  23 1997.9 2019.7    2.0      0.0
+Linked group                                                    products since usable  with group  all paid  +own/known
+T1 GE Server Hosting / Hosted Server Infrastructure              22    17       17     17     17/17 first 2001.0
+T1 Accounting Software / Finance Exchange                        37    16       16     16     16/16 first 1998.9
+T1 Project Management / Project Collaboration                    33    15       15     14     15/15 first 2000.8
+T1 Virtualization Software / Virtual Infrastructure Network      14    14       14     11     11/11 first 1998.8
+T1 Web Development Software / Web Authoring Workspace            28    28       28     28     28/28 first 1993.3
+T2 Office Software / Network                                     40    14       14     14     14/14 first 2002.0
+T3 Video Game Engine / Runtime Architecture                      76    76       76     76     76/76 first 1980.3
+T3 Online Game Backend / Session and State Services              18    18       18     18     18/18 first 1999.7
+T3 Online Game Backend / Game Service Network                    18    18       18     18     18/18 first 1999.7
+T3 Anti-Cheat Software / Fair Play Service Integration           26    26       26     26     26/26 first 1998.5
+T4 Desktop Computer / System Performance                         34    34       34     17     31/34 first 1983.3
+T4 Desktop Computer / Platform                                   34    34       34     28     34/34 first 1983.3
+T4 Desktop Computer / System Design                              34    34       34     26     32/34 first 1983.3
+T4 Portable Computer / Performance                               21    21       21     14     21/21 first 1985.9
+T2 Video Game Engine / Team Projects                             76    39       39     39     39/39 first 1999.7
+T2 2D Editor / Asset Library                                     35     9        9      9       9/9 first 2002.0
+T2 3D Editor / Render Pipeline                                   12     6        6      6       6/6 first 2005.8
+T2 Audio Tool / Sound Library                                    40    13       11     11     11/11 first 2000.3
+released per 5 years {"1970":37,"1975":56,"1980":188,"1985":229,"1990":241,"1995":263,"2000":286,"2005":285,"2010":299,"2015":304,"2020":2}

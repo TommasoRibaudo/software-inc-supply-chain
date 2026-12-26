@@ -1,0 +1,452 @@
+Business customers, 24 December 2026.
+'before' = the matches of 'With and without the mod' (code 8f4178a0b620).
+
+######## PART 1: THE FINAL VERSION (businesses must have heard of a product)
+
+== Whole market, six saved worlds of 2000, 20 years
+starts 6, matches: before 72, no mod 72, business 36
+                                         before     no mod   business   no mod against before              business against before         
+HEALTH products a year                    49.13      50.11      48.69   +0.03 to +1.92  <-- real           -1.57 to +0.69                  
+different types released                  45.99      46.00      46.00   -0.02 to +0.05                     -0.02 to +0.05                  
+free products a year                       7.83       7.14       7.53   -1.59 to +0.22                     -1.61 to +1.01                  
+quality                                    0.70       0.71       0.71   +0.00 to +0.01  <-- real           -0.00 to +0.01                  
+quality, last 5 years                      0.71       0.71       0.71   -0.00 to +0.01                     -0.00 to +0.01                  
+copies sold, millions a year              71.60      74.13      71.85   -0.98 to +6.05                     -1.57 to +2.07                  
+spent by customers, $B a year              8.09       8.17       8.07   -0.41 to +0.56                     -0.56 to +0.51                  
+companies alive                           61.36      61.67      60.47   -0.84 to +1.45                     -2.58 to +0.80                  
+old companies gone                        28.10      28.86      29.81   -0.69 to +2.22                     +0.20 to +3.22  <-- real        
+new companies alive                       29.79      30.86      30.61   -0.06 to +2.20                     -1.00 to +2.64                  
+top 5 companies, % of sales               66.16      67.38      67.19   -2.61 to +5.06                     -2.77 to +4.84                  
+leader per type, % of sales               48.96      50.92      50.83   -0.01 to +3.92                     +0.66 to +3.09  <-- real        
+types with one maker, %                   10.45       9.18      10.94   -2.33 to -0.20  <-- real           -1.53 to +2.53                  
+paid to other makers, % of sales           2.59       0.10       2.50   -2.68 to -2.29  <-- real           -0.31 to +0.14                  
+richest company, % of cash                10.83      11.39      11.86   -0.78 to +1.91                     -1.71 to +3.78                  
+companies in debt                          0.00       0.00       0.00   +0.00 to +0.00                     +0.00 to +0.00                  
+EARNING cash of all AI, $B                18.15      18.53      19.33   -1.18 to +1.92                     -0.55 to +2.91                  
+cash of the median AI, $M                140.13     146.25     141.76   -12.44 to +24.68                   -11.64 to +14.89                
+cash of the median newcomer, $M          188.02     188.80     179.90   -27.29 to +28.84                   -37.47 to +21.24                
+newcomers over $100M, %                   61.76      62.19      61.52   -2.18 to +3.05                     -1.75 to +1.28                  
+newcomers share of sales, %               55.17      57.00      55.65   -4.22 to +7.87                     -5.41 to +6.36                  
+median product after costs, $M            46.87      44.48      44.58   -4.65 to -0.13  <-- real           -4.28 to -0.30  <-- real        
+products under $1M, %                      1.11       1.36       2.39   -0.05 to +0.56                     +0.85 to +1.72  <-- real        
+weak products (<0.5), median $M           16.92      15.93      13.36   -2.43 to +0.45                     -4.30 to -2.83  <-- real        
+good products (>0.8), median $M           65.86      61.67      73.41   -9.53 to +1.16                     +1.72 to +13.39  <-- real       
+
+== Per type of business software
+starts 6, matches: before 72, business 36
+                                         before   business   business against before         
+all these types: $M a year              1281.59    1269.15   -86.60 to +61.72                
+all these types: products                 17.18      16.40   -1.24 to -0.31  <-- real        
+everything else: $M a year              7072.62    7099.45   -562.79 to +616.46              
+everything else: products                 31.95      32.28   -0.47 to +1.14                  
+Human Resources Softwa: $M a year         46.03      47.29   -5.09 to +7.61                  
+Human Resources Softwa: products           0.95       0.85   -0.20 to -0.02  <-- real        
+Human Resources Softwa: makers             3.54       2.89   -1.23 to -0.07  <-- real        
+Enterprise Management: $M a year          72.62      78.67   -0.96 to +13.06                 
+Enterprise Management: products            0.72       0.67   -0.06 to -0.03  <-- real        
+Enterprise Management: makers              2.85       2.75   -0.30 to +0.11                  
+Business Intelligence: $M a year          53.84      60.31   +3.48 to +9.46  <-- real        
+Business Intelligence: products            0.60       0.58   -0.09 to +0.05                  
+Business Intelligence: makers              2.67       2.53   -0.48 to +0.21                  
+Groupware: $M a year                     153.70     146.13   -25.60 to +10.44                
+Groupware: products                        1.06       1.02   -0.14 to +0.06                  
+Groupware: makers                          4.28       4.14   -0.79 to +0.51                  
+Identity and Access Ma: $M a year        142.09     131.06   -51.87 to +29.80                
+Identity and Access Ma: products           1.09       1.05   -0.14 to +0.06                  
+Identity and Access Ma: makers             4.53       4.69   -0.29 to +0.63                  
+Integration Middleware: $M a year         55.19      55.39   -12.13 to +12.52                
+Integration Middleware: products           0.61       0.57   -0.10 to +0.01                  
+Integration Middleware: makers             2.22       1.89   -0.66 to -0.01  <-- real        
+Network Management: $M a year             40.61      39.29   -7.10 to +4.46                  
+Network Management: products               0.77       0.70   -0.13 to -0.01  <-- real        
+Network Management: makers                 2.61       2.44   -0.56 to +0.23                  
+IT Service Management: $M a year          32.05      37.87   +4.06 to +7.59  <-- real        
+IT Service Management: products            0.82       0.82   -0.09 to +0.08                  
+IT Service Management: makers              3.04       2.89   -0.73 to +0.42                  
+Database Software: $M a year             200.31     183.64   -57.61 to +24.26                
+Database Software: products                1.04       1.00   -0.11 to +0.04                  
+Database Software: makers                  4.82       4.72   -0.92 to +0.72                  
+Version Control: $M a year                83.42      80.22   -11.09 to +4.67                 
+Version Control: products                  1.22       1.19   -0.10 to +0.04                  
+Version Control: makers                    3.53       3.67   -0.69 to +0.96                  
+Developer Tools: $M a year                40.92      40.41   -2.13 to +1.09                  
+Developer Tools: products                  0.69       0.72   -0.02 to +0.09                  
+Developer Tools: makers                    2.14       1.97   -0.59 to +0.25                  
+Accounting Software: $M a year            58.93      59.88   -5.75 to +7.65                  
+Accounting Software: products              0.78       0.68   -0.20 to -0.00  <-- real        
+Accounting Software: makers                3.10       2.56   -1.29 to +0.20                  
+Customer Relationship : $M a year         38.06      40.51   -2.50 to +7.41                  
+Customer Relationship : products           1.12       0.99   -0.25 to +0.01                  
+Customer Relationship : makers             3.61       3.19   -0.89 to +0.06                  
+Project Management: $M a year             45.92      48.30   -5.74 to +10.50                 
+Project Management: products               0.75       0.68   -0.14 to -0.00  <-- real        
+Project Management: makers                 3.03       2.89   -0.76 to +0.48                  
+Document Management: $M a year            44.33      46.07   -2.87 to +6.35                  
+Document Management: products              0.84       0.73   -0.22 to +0.00                  
+Document Management: makers                3.08       2.81   -0.72 to +0.16                  
+Backup and Recovery: $M a year            27.71      27.89   -3.09 to +3.46                  
+Backup and Recovery: products              0.84       0.84   -0.04 to +0.03                  
+Backup and Recovery: makers                2.72       2.47   -0.65 to +0.15                  
+Virtualization Softwar: $M a year         46.85      48.62   -3.85 to +7.39                  
+Virtualization Softwar: products           0.49       0.50   -0.06 to +0.07                  
+Virtualization Softwar: makers             2.04       1.81   -0.46 to -0.01  <-- real        
+Build Automation: $M a year               31.68      31.95   -2.11 to +2.67                  
+Build Automation: products                 0.89       0.91   -0.01 to +0.05                  
+Build Automation: makers                   2.31       2.58   +0.11 to +0.44  <-- real        
+Software Testing: $M a year               33.57      32.47   -3.28 to +1.07                  
+Software Testing: products                 0.91       0.93   -0.02 to +0.06                  
+Software Testing: makers                   2.46       2.56   -0.15 to +0.34                  
+Web Development Softwa: $M a year         33.75      33.19   -3.42 to +2.29                  
+Web Development Softwa: products           1.00       0.99   -0.10 to +0.08                  
+Web Development Softwa: makers             2.60       2.72   -0.20 to +0.45                  
+
+== New games with all packs, 20 years (first column before, second business customers)
+
+NEW-1980, matches: 173223 24, G2 12
+                                          173223          G2   difference with the first
+HEALTH products a year                     40.05       40.17   -1.62 to +1.87
+different types released                   33.00       33.00   +0.00 to +0.00
+free products a year                        7.45        6.58   -2.25 to +0.52
+quality                                     0.71        0.71   -0.03 to +0.03
+quality, last 5 years                       0.71        0.71   -0.03 to +0.03
+copies sold, millions a year               46.38       43.72   -6.80 to +1.48
+spent by customers, $B a year               5.36        5.07   -0.72 to +0.14
+companies alive                            68.88       70.25   -1.76 to +4.51
+new companies alive                        53.67       52.92   -3.43 to +1.93
+top 5 companies, % of sales                61.93       59.27   -7.67 to +2.36
+leader per type, % of sales                57.79       57.83   -1.78 to +1.86
+types with one maker, %                    15.29       16.92   -2.92 to +6.17
+paid to other makers, % of sales            3.45        3.29   -0.46 to +0.13
+richest company, % of cash                  7.33        8.99   -0.48 to +3.79
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 13.94       15.61   +0.01 to +3.34 <--
+cash of the median AI, $M                 108.79      105.04   -24.60 to +17.10
+cash of the median newcomer, $M           122.16      105.78   -43.98 to +11.23
+newcomers over $100M, %                    52.38       51.54   -5.95 to +4.27
+newcomers share of sales, %                71.22       65.30   -17.97 to +6.13
+median product after costs, $M             53.28       50.22   -9.30 to +3.18
+products under $1M, %                       1.25        2.11   +0.34 to +1.37 <--
+weak products (<0.5), median $M            22.62       16.81   -11.88 to +0.25
+good products (>0.8), median $M            80.70       85.50   -10.91 to +20.49
+computers released                         47.54       49.33   -1.40 to +4.98
+parts released                            127.54      129.00   -5.75 to +8.66
+longest wait for a computer, years          1.38        1.40   -0.14 to +0.18
+
+NEW-2000, matches: 173223 24, G2 12
+                                          173223          G2   difference with the first
+HEALTH products a year                     45.89       46.49   -1.02 to +2.22
+different types released                   33.00       33.00   +0.00 to +0.00
+free products a year                        6.94        6.18   -1.93 to +0.42
+quality                                     0.70        0.69   -0.05 to +0.02
+quality, last 5 years                       0.70        0.69   -0.05 to +0.03
+copies sold, millions a year               65.69       66.29   -6.20 to +7.42
+spent by customers, $B a year               7.96        7.61   -1.04 to +0.34
+companies alive                            72.21       73.50   -1.32 to +3.90
+new companies alive                        42.00       43.92   -0.73 to +4.56
+top 5 companies, % of sales                62.76       62.72   -4.38 to +4.31
+leader per type, % of sales                51.59       52.72   -1.99 to +4.27
+types with one maker, %                    13.76       12.63   -5.54 to +3.27
+paid to other makers, % of sales            3.02        2.81   -0.42 to +0.01
+richest company, % of cash                 10.39       11.69   -0.85 to +3.45
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 18.53       21.03   -1.05 to +6.06
+cash of the median AI, $M                 126.69      123.25   -26.18 to +19.30
+cash of the median newcomer, $M           126.90      136.78   -22.27 to +42.04
+newcomers over $100M, %                    56.36       57.35   -4.92 to +6.89
+newcomers share of sales, %                38.55       40.73   -10.63 to +14.99
+median product after costs, $M             64.95       60.32   -11.79 to +2.51
+products under $1M, %                       0.88        1.76   +0.41 to +1.36 <--
+weak products (<0.5), median $M            27.30       25.79   -7.82 to +4.81
+good products (>0.8), median $M            95.70       98.96   -14.07 to +20.59
+computers released                         39.25       38.92   -3.60 to +2.93
+parts released                            119.46      116.58   -11.66 to +5.91
+longest wait for a computer, years          1.72        1.96   -0.34 to +0.81
+
+== Player, products come without contracts (BusBare=1), HR software, business reputation 0.8, Name 0.1 and 0.95
+name 0.1
+starts 6, matches: cheap 12, normal 12, expensive 12
+cash gained, $M                           28.36       9.65       5.22   -53.79 to +16.38                   -53.85 to +7.58                 
+cheap        cash gained, $M: worst 3, worst tenth 4, middle 11, best tenth 71, best 104
+normal       cash gained, $M: worst -1, worst tenth 1, middle 3, best tenth 28, best 48
+expensive    cash gained, $M: worst -3, worst tenth 0, middle 4, best tenth 13, best 15
+  price 1 share of businesses at the end 0.115
+  price 0 share of businesses at the end 0.0341667
+  price 2 share of businesses at the end 0.0216667
+name 0.95
+starts 6, matches: cheap 12, normal 12, expensive 12
+cash gained, $M                           47.36      40.92      49.72   -23.21 to +10.32                   -19.84 to +24.54                
+cheap        cash gained, $M: worst 16, worst tenth 23, middle 42, best tenth 87, best 96
+normal       cash gained, $M: worst 2, worst tenth 11, middle 39, best tenth 66, best 88
+expensive    cash gained, $M: worst 1, worst tenth 4, middle 55, best tenth 111, best 118
+  price 1 share of businesses at the end 0.2175
+  price 0 share of businesses at the end 0.165
+  price 2 share of businesses at the end 0.168333
+
+== Player, unknown (reputation 0.3). heard = final version, all = businesses know everything, famous = Name 0.95
+HR
+starts 6, matches: heard 12, all 12, famous 12
+                                          heard        all     famous   all against heard                  famous against heard            
+products given                             2.75       3.00       3.25   -0.47 to +0.97                     +0.03 to +0.97  <-- real        
+quality                                    0.75       0.76       0.75   -0.10 to +0.11                     -0.05 to +0.05                  
+cash gained, $M                            5.89       4.53      11.71   -6.48 to +3.75                     -4.22 to +15.85                 
+from other companies, $M                   0.00       0.00       0.00   +0.00 to +0.00                     +0.00 to +0.00                  
+made a loss, %                             0.00      16.67       0.00   -26.18 to +59.52                   +0.00 to +0.00                  
+over $5M, %                               58.33      33.33      66.67   -89.28 to +39.28                   -68.92 to +85.58                
+over $20M, %                               0.00       0.00       8.33   +0.00 to +0.00                     -13.09 to +29.76                
+heard        cash gained, $M: worst 0, worst tenth 0, middle 6, best tenth 14, best 17
+all          cash gained, $M: worst -1, worst tenth -0, middle 3, best tenth 8, best 19
+famous       cash gained, $M: worst 0, worst tenth 2, middle 10, best tenth 20, best 46
+
+Groupware
+starts 6, matches: heard 12, all 12, famous 12
+                                          heard        all     famous   all against heard                  famous against heard            
+products given                             4.00       3.92       4.00   -0.30 to +0.13                     +0.00 to +0.00                  
+quality                                    0.69       0.72       0.75   -0.02 to +0.08                     -0.01 to +0.13                  
+cash gained, $M                            5.59      12.38      35.62   -8.91 to +22.50                    +11.08 to +48.99  <-- real      
+from other companies, $M                   0.96       0.40       1.11   -1.44 to +0.32                     -1.66 to +1.97                  
+made a loss, %                            33.33      16.67       0.00   -59.52 to +26.18                   -87.53 to +20.87                
+over $5M, %                               25.00      41.67      91.67   -10.43 to +43.77                   +23.82 to +109.52  <-- real     
+over $20M, %                               8.33      16.67      66.67   -13.09 to +29.76                   +36.91 to +79.76  <-- real      
+heard        cash gained, $M: worst -1, worst tenth -0, middle 1, best tenth 16, best 32
+all          cash gained, $M: worst -1, worst tenth -0, middle 2, best tenth 52, best 63
+famous       cash gained, $M: worst 1, worst tenth 6, middle 30, best tenth 61, best 130
+
+== Contracts and categories
+K_market  matches 12 paid/taken 1.026 without 3906, contracts cheap/normal/expensive/raised in %: [15, 29, 52, 3]
+K_market2  matches 24 paid/taken 1.033 without 2908, contracts cheap/normal/expensive/raised in %: [15, 31, 51, 3]
+G2  matches 24 paid/taken 0.975 without 6635, contracts cheap/normal/expensive/raised in %: [31, 31, 35, 3]
+
+                                                                 n   $M/yr  price without sellers biggest  qual   age offers
+Business Intelligence / Business Reporting                      24    63.5   1.29    0.00     2.9    0.69  0.83   4.3    3.2
+Database Software / Database Server                             23   182.3   1.22    0.00     2.8    0.73  0.81   5.3    2.3
+Database Software / Distributed Database                         2   201.8   1.31    0.00     1.0    1.00  0.68   3.5    0.5
+Enterprise Management / Business Operations                     24    83.9   1.27    0.00     3.4    0.60  0.81   4.1    3.6
+Groupware / Business Mail Server                                24    68.5   1.17    0.00     3.8    0.58  0.85   3.8    4.5
+Groupware / Team Groupware                                      21   170.8   1.31    0.00     2.2    0.80  0.78   6.0    1.3
+Human Resources Software / Personnel Administration             24    56.7   1.26    0.00     3.3    0.68  0.85   4.6    4.5
+IT Service Management / Helpdesk Software                       24    48.4   1.29    0.00     3.3    0.63  0.81   3.5    4.3
+Identity and Access Management / Enterprise Identity Platform    2   333.9   1.03    0.00     1.5    0.85  0.70   3.6    1.0
+Identity and Access Management / Single Sign-On Server          22   163.3   1.29    0.01     2.2    0.79  0.77   6.4    1.5
+Identity and Access Management / User Directory                 24    48.5   1.23    0.00     3.7    0.63  0.85   4.1    5.3
+Integration Middleware / Message Queue Server                   24    55.5   1.27    0.00     2.7    0.69  0.82   4.8    3.2
+Network Management / Network Monitor                            24    42.4   1.26    0.00     3.2    0.62  0.84   4.0    3.8
+Version Control / Centralized Version Control                   20    68.2   1.30    0.01     1.9    0.85  0.77   7.4    0.8
+Version Control / Distributed Version Control                    1   102.9   1.50    0.00     1.0    1.00  0.87   6.7    0.0
+
+== Payments
+54177 links checked (3989 on products older than the mod), 0 wrong, $138.8B paid in total
+16755 more links ($5.8B) could not be checked: the game has dropped the computer from its records
+of which shares of sales $42.4B; 9171 links that were free for a while not checked
+
+######## PART 2: THE VERSION BEFORE IT (businesses knew every product)
+The player matches below are NOT fair: a product taken over from another company brought its running contracts along.
+
+Business customers, 24 December 2026. 'before' = the matches of 'With and without the mod' (code 8f4178a0b620), the rest is the final version.
+
+== Whole market, six saved worlds of 2000, 20 years
+starts 6, matches: before 72, no mod 72, business 36
+                                         before     no mod   business   no mod against before              business against before         
+HEALTH products a year                    49.13      50.11      48.41   +0.03 to +1.92  <-- real           -1.69 to +0.24                  
+different types released                  45.99      46.00      46.00   -0.02 to +0.05                     -0.02 to +0.05                  
+free products a year                       7.83       7.14       7.94   -1.59 to +0.22                     -1.10 to +1.32                  
+quality                                    0.70       0.71       0.71   +0.00 to +0.01  <-- real           -0.00 to +0.01                  
+quality, last 5 years                      0.71       0.71       0.71   -0.00 to +0.01                     -0.00 to +0.01                  
+copies sold, millions a year              71.60      74.13      73.57   -0.98 to +6.05                     -1.47 to +5.41                  
+spent by customers, $B a year              8.09       8.17       8.05   -0.41 to +0.56                     -0.29 to +0.20                  
+companies alive                           61.36      61.67      61.22   -0.84 to +1.45                     -1.25 to +0.98                  
+old companies gone                        28.10      28.86      29.69   -0.69 to +2.22                     +0.22 to +2.97  <-- real        
+new companies alive                       29.79      30.86      31.25   -0.06 to +2.20                     +0.10 to +2.81  <-- real        
+top 5 companies, % of sales               66.16      67.38      66.13   -2.61 to +5.06                     -3.62 to +3.57                  
+leader per type, % of sales               48.96      50.92      51.92   -0.01 to +3.92                     +1.47 to +4.46  <-- real        
+types with one maker, %                   10.45       9.18      10.25   -2.33 to -0.20  <-- real           -1.69 to +1.30                  
+paid to other makers, % of sales           2.59       0.10       2.47   -2.68 to -2.29  <-- real           -0.19 to -0.05  <-- real        
+richest company, % of cash                10.83      11.39      10.58   -0.78 to +1.91                     -3.12 to +2.63                  
+companies in debt                          0.00       0.00       0.00   +0.00 to +0.00                     +0.00 to +0.00                  
+EARNING cash of all AI, $B                18.15      18.53      18.90   -1.18 to +1.92                     -0.42 to +1.91                  
+cash of the median AI, $M                140.13     146.25     146.43   -12.44 to +24.68                   -9.07 to +21.67                 
+cash of the median newcomer, $M          188.02     188.80     205.08   -27.29 to +28.84                   -22.33 to +56.45                
+newcomers over $100M, %                   61.76      62.19      62.68   -2.18 to +3.05                     -1.57 to +3.42                  
+newcomers share of sales, %               55.17      57.00      56.19   -4.22 to +7.87                     -9.74 to +11.77                 
+median product after costs, $M            46.87      44.48      46.53   -4.65 to -0.13  <-- real           -2.78 to +2.11                  
+products under $1M, %                      1.11       1.36       2.37   -0.05 to +0.56                     +0.99 to +1.53  <-- real        
+weak products (<0.5), median $M           16.92      15.93      12.63   -2.43 to +0.45                     -6.97 to -1.61  <-- real        
+good products (>0.8), median $M           65.86      61.67      76.91   -9.53 to +1.16                     +3.82 to +18.27  <-- real       
+
+== Per type of business software
+starts 6, matches: before 72, business 36
+                                         before   business   business against before         
+all these types: $M a year              1281.59    1263.30   -112.58 to +76.01               
+all these types: products                 17.18      16.28   -1.43 to -0.35  <-- real        
+everything else: $M a year              7072.62    7108.63   -173.72 to +245.74              
+everything else: products                 31.95      32.12   -0.34 to +0.68                  
+Human Resources Softwa: $M a year         46.03      49.97   -1.10 to +8.98                  
+Human Resources Softwa: products           0.95       0.82   -0.22 to -0.04  <-- real        
+Human Resources Softwa: makers             3.54       2.89   -1.13 to -0.18  <-- real        
+Enterprise Management: $M a year          72.62      81.82   +6.58 to +11.82  <-- real       
+Enterprise Management: products            0.72       0.68   -0.09 to +0.02                  
+Enterprise Management: makers              2.85       2.47   -1.15 to +0.40                  
+Business Intelligence: $M a year          53.84      60.31   +1.92 to +11.02  <-- real       
+Business Intelligence: products            0.60       0.55   -0.09 to +0.01                  
+Business Intelligence: makers              2.67       2.31   -1.03 to +0.31                  
+Groupware: $M a year                     153.70     139.00   -34.96 to +5.55                 
+Groupware: products                        1.06       1.03   -0.11 to +0.05                  
+Groupware: makers                          4.28       3.89   -0.69 to -0.09  <-- real        
+Identity and Access Ma: $M a year        142.09     124.84   -36.71 to +2.20                 
+Identity and Access Ma: products           1.09       1.06   -0.09 to +0.03                  
+Identity and Access Ma: makers             4.53       4.11   -1.65 to +0.82                  
+Integration Middleware: $M a year         55.19      60.72   -4.92 to +16.00                 
+Integration Middleware: products           0.61       0.60   -0.07 to +0.04                  
+Integration Middleware: makers             2.22       2.14   -0.38 to +0.21                  
+Network Management: $M a year             40.61      39.60   -9.57 to +7.56                  
+Network Management: products               0.77       0.78   -0.11 to +0.13                  
+Network Management: makers                 2.61       2.67   -0.46 to +0.57                  
+IT Service Management: $M a year          32.05      34.94   -2.66 to +8.45                  
+IT Service Management: products            0.82       0.77   -0.11 to +0.01                  
+IT Service Management: makers              3.04       2.72   -0.59 to -0.05  <-- real        
+Database Software: $M a year             200.31     160.13   -72.54 to -7.82  <-- real       
+Database Software: products                1.04       0.97   -0.13 to +0.01                  
+Database Software: makers                  4.82       4.14   -1.55 to +0.19                  
+Version Control: $M a year                83.42      91.71   +2.92 to +13.66  <-- real       
+Version Control: products                  1.22       1.25   -0.04 to +0.10                  
+Version Control: makers                    3.53       4.17   -0.12 to +1.40                  
+Developer Tools: $M a year                40.92      44.27   -0.22 to +6.92                  
+Developer Tools: products                  0.69       0.68   -0.03 to +0.03                  
+Developer Tools: makers                    2.14       2.14   -0.14 to +0.14                  
+Accounting Software: $M a year            58.93      61.37   -4.14 to +9.02                  
+Accounting Software: products              0.78       0.68   -0.15 to -0.04  <-- real        
+Accounting Software: makers                3.10       2.69   -0.75 to -0.06  <-- real        
+Customer Relationship : $M a year         38.06      41.77   +1.29 to +6.12  <-- real        
+Customer Relationship : products           1.12       0.94   -0.26 to -0.10  <-- real        
+Customer Relationship : makers             3.61       3.33   -0.74 to +0.18                  
+Project Management: $M a year             45.92      49.10   -3.85 to +10.20                 
+Project Management: products               0.75       0.64   -0.21 to -0.00  <-- real        
+Project Management: makers                 3.03       2.53   -0.85 to -0.15  <-- real        
+Document Management: $M a year            44.33      46.91   -3.67 to +8.84                  
+Document Management: products              0.84       0.71   -0.17 to -0.07  <-- real        
+Document Management: makers                3.08       2.64   -0.89 to +0.00                  
+Backup and Recovery: $M a year            27.71      28.50   -0.85 to +2.44                  
+Backup and Recovery: products              0.84       0.85   -0.04 to +0.05                  
+Backup and Recovery: makers                2.72       2.83   -0.13 to +0.35                  
+Virtualization Softwar: $M a year         46.85      49.64   -2.42 to +8.00                  
+Virtualization Softwar: products           0.49       0.49   -0.08 to +0.08                  
+Virtualization Softwar: makers             2.04       2.06   -0.32 to +0.35                  
+Build Automation: $M a year               31.68      31.14   -3.36 to +2.28                  
+Build Automation: products                 0.89       0.89   -0.05 to +0.07                  
+Build Automation: makers                   2.31       2.39   -0.14 to +0.31                  
+Software Testing: $M a year               33.57      33.42   -4.89 to +4.59                  
+Software Testing: products                 0.91       0.88   -0.11 to +0.06                  
+Software Testing: makers                   2.46       2.31   -0.49 to +0.19                  
+Web Development Softwa: $M a year         33.75      34.13   -2.37 to +3.12                  
+Web Development Softwa: products           1.00       0.99   -0.09 to +0.08                  
+Web Development Softwa: makers             2.60       2.72   -0.35 to +0.60                  
+
+Contracts:  matches 36 paid/taken 1.024 without 277, contracts cheap/normal/expensive/raised in %: [17, 30, 50, 3]
+
+== Per category at the end
+                                                                 n   $M/yr  price without sellers biggest  qual   age offers
+Business Intelligence / Business Reporting                      36    67.4   1.25    0.00     3.2    0.64  0.81   4.5    3.0
+Database Software / Database Server                             29   187.4   1.19    0.00     3.1    0.70  0.78   5.3    1.9
+Database Software / Distributed Database                         2   297.0   1.30    0.00     1.0    1.00  0.90   3.1    1.0
+Enterprise Management / Business Operations                     36    95.3   1.30    0.00     3.5    0.62  0.80   4.1    3.6
+Groupware / Business Mail Server                                36    68.3   1.17    0.00     3.9    0.58  0.82   4.0    4.8
+Groupware / Team Groupware                                      27   143.8   1.35    0.00     2.4    0.80  0.78   5.6    1.3
+Human Resources Software / Personnel Administration             36    60.7   1.22    0.00     3.5    0.64  0.82   4.7    4.5
+IT Service Management / Helpdesk Software                       36    46.9   1.26    0.00     3.5    0.65  0.84   3.9    3.8
+Identity and Access Management / Enterprise Identity Platform    1    52.6   1.43    0.00     2.0    0.91  0.73   6.6    1.0
+Identity and Access Management / Single Sign-On Server          28   173.5   1.15    0.00     2.9    0.73  0.81   5.0    2.0
+Identity and Access Management / User Directory                 36    52.8   1.20    0.00     3.4    0.68  0.85   4.1    4.6
+Integration Middleware / Message Queue Server                   36    52.9   1.28    0.00     2.9    0.68  0.81   4.6    3.2
+Network Management / Network Monitor                            36    48.3   1.24    0.00     3.3    0.63  0.84   4.2    4.3
+Version Control / Centralized Version Control                   29    76.9   1.26    0.01     2.2    0.79  0.79   6.6    1.2
+
+== New games with all packs, 20 years (first column before, second business customers)
+
+NEW-1980, matches: 173223 24, G1 12
+                                          173223          G1   difference with the first
+HEALTH products a year                     40.05       40.47   -1.27 to +2.11
+different types released                   33.00       33.00   +0.00 to +0.00
+free products a year                        7.45        6.17   -2.41 to -0.14 <--
+quality                                     0.71        0.70   -0.04 to +0.03
+quality, last 5 years                       0.71        0.70   -0.04 to +0.03
+copies sold, millions a year               46.38       46.89   -3.97 to +4.99
+spent by customers, $B a year               5.36        5.52   -0.30 to +0.62
+companies alive                            68.88       68.75   -2.19 to +1.94
+new companies alive                        53.67       52.67   -3.20 to +1.20
+top 5 companies, % of sales                61.93       61.82   -4.21 to +3.99
+leader per type, % of sales                57.79       57.76   -2.03 to +1.97
+types with one maker, %                    15.29       16.92   -3.12 to +6.37
+paid to other makers, % of sales            3.45        3.39   -0.39 to +0.28
+richest company, % of cash                  7.33        8.70   -0.81 to +3.53
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 13.94       14.06   -1.85 to +2.10
+cash of the median AI, $M                 108.79      102.10   -31.16 to +17.77
+cash of the median newcomer, $M           122.16      118.97   -39.01 to +32.62
+newcomers over $100M, %                    52.38       51.50   -7.51 to +5.76
+newcomers share of sales, %                71.22       66.82   -17.39 to +8.58
+median product after costs, $M             53.28       54.21   -7.71 to +9.56
+products under $1M, %                       1.25        2.14   +0.05 to +1.72 <--
+weak products (<0.5), median $M            22.62       23.74   -7.25 to +9.49
+good products (>0.8), median $M            80.70       87.30   -4.38 to +17.57
+computers released                         47.54       48.83   -2.19 to +4.77
+parts released                            127.54      128.25   -7.08 to +8.49
+longest wait for a computer, years          1.38        1.44   -0.06 to +0.18
+
+NEW-2000, matches: 173223 24, G1 12
+                                          173223          G1   difference with the first
+HEALTH products a year                     45.89       46.22   -1.35 to +2.01
+different types released                   33.00       33.00   +0.00 to +0.00
+free products a year                        6.94        5.96   -2.05 to +0.09
+quality                                     0.70        0.70   -0.04 to +0.03
+quality, last 5 years                       0.70        0.70   -0.04 to +0.03
+copies sold, millions a year               65.69       64.61   -7.24 to +5.08
+spent by customers, $B a year               7.96        7.84   -0.63 to +0.40
+companies alive                            72.21       71.58   -3.10 to +1.85
+new companies alive                        42.00       43.42   -2.04 to +4.87
+top 5 companies, % of sales                62.76       64.31   -4.13 to +7.25
+leader per type, % of sales                51.59       53.21   -1.18 to +4.42
+types with one maker, %                    13.76       14.65   -3.00 to +4.77
+paid to other makers, % of sales            3.02        2.94   -0.39 to +0.23
+richest company, % of cash                 10.39       11.32   -1.42 to +3.28
+companies in debt                           0.00        0.00   +0.00 to +0.00
+EARNING cash of all AI, $B                 18.53       20.50   -1.17 to +5.10
+cash of the median AI, $M                 126.69      128.08   -24.44 to +27.21
+cash of the median newcomer, $M           126.90      122.47   -36.24 to +27.38
+newcomers over $100M, %                    56.36       54.20   -9.40 to +5.08
+newcomers share of sales, %                38.55       36.95   -11.21 to +8.01
+median product after costs, $M             64.95       59.95   -12.93 to +2.92
+products under $1M, %                       0.88        1.77   +0.45 to +1.35 <--
+weak products (<0.5), median $M            27.30       23.03   -10.31 to +1.77
+good products (>0.8), median $M            95.70      102.07   -7.51 to +20.25
+computers released                         39.25       39.92   -2.78 to +4.11
+parts released                            119.46      120.25   -6.04 to +7.62
+longest wait for a computer, years          1.72        1.64   -0.38 to +0.22
+
+== Player sells HR software for ten years, business reputation 0.8
+name 0.1
+starts 6, matches: cheap 12, normal 12, expensive 12
+cash gained, $M                           79.29      53.63      49.24   -54.35 to +3.02                    -46.80 to -13.31  <-- real      
+cheap        cash gained, $M: worst 30, worst tenth 41, middle 89, best tenth 112, best 136
+normal       cash gained, $M: worst 13, worst tenth 22, middle 34, best tenth 108, best 113
+expensive    cash gained, $M: worst 22, worst tenth 23, middle 47, best tenth 66, best 119
+  price 1 share of businesses at the end 0.316667
+  price 0 share of businesses at the end 0.13
+  price 2 share of businesses at the end 0.065
+name 0.95
+starts 6, matches: cheap 12, normal 12, expensive 12
+cash gained, $M                           82.87      85.91      93.55   -30.86 to +36.96                   -20.95 to +42.31                
+cheap        cash gained, $M: worst 30, worst tenth 33, middle 78, best tenth 129, best 145
+normal       cash gained, $M: worst 45, worst tenth 48, middle 83, best tenth 117, best 135
+expensive    cash gained, $M: worst 47, worst tenth 48, middle 83, best tenth 144, best 172
+  price 1 share of businesses at the end 0.265833
+  price 0 share of businesses at the end 0.219167
+  price 2 share of businesses at the end 0.2225
+
+== Tried and left out
+B0.6  matches 12 paid/taken 0.912 without 5846, contracts cheap/normal/expensive/raised in %: [53, 34, 9, 3]
+B0.7  matches 12 paid/taken 0.940 without 7741, contracts cheap/normal/expensive/raised in %: [49, 39, 9, 3]
+B0.8  matches 12 paid/taken 1.016 without 4631, contracts cheap/normal/expensive/raised in %: [46, 38, 13, 3]
+A5  matches 24 paid/taken 1.248 without 1337, contracts cheap/normal/expensive/raised in %: [8, 30, 59, 3]
+V_0.2_0.8  matches 12 paid/taken 1.187 without 381, contracts cheap/normal/expensive/raised in %: [18, 32, 47, 3]
+V_0.2_0.65  matches 12 paid/taken 1.140 without 925, contracts cheap/normal/expensive/raised in %: [23, 34, 39, 4]
+V_0.25_0.9  matches 12 paid/taken 1.195 without 27, contracts cheap/normal/expensive/raised in %: [19, 28, 50, 2]
+B0.x: Cheap = 0.6, 0.7, 0.8 of usual, a name does not help. A5: name helps 0.9, price sensitivity 0.1 and 0.25. V: price sensitivity of large customers, then how much a name helps.

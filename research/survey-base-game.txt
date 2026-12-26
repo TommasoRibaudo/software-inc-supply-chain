@@ -1,0 +1,75 @@
+
+## Operating System  [base-game] unlock null os=- inHouse=false
+   cats: Computer(null) | Console(null,HW) | Phone(1995,HW)
+   - [System] System subs=7
+   - [Hardware] Hardware cats=Console,Phone subs=7
+   - [2D] Interface subs=6
+   - [3D] 3D rendering (optional) cats=Computer,Console,1990,Phone,1995 subs=0
+   - [Audio] Audio subs=3
+   - [Network] Network (optional) cats=Computer,Console,1995,Phone,2000 subs=3
+
+## 2D Editor  [base-game] unlock null os=Computer inHouse=true
+   cats: 
+   - [2D] 2D graphics subs=13
+   - [System] System subs=2
+
+## 3D Editor  [base-game] unlock 1985 os=Computer inHouse=true
+   cats: 
+   - [3D] 3D graphics subs=12
+   - [System] System subs=2
+
+## Audio Tool  [base-game] unlock null os=Computer inHouse=true
+   cats: 
+   - [Audio] Audio subs=8
+   - [2D] Interface subs=5  DEPENDS: 2D Editor
+   - [System] System subs=4
+
+## Game  [base-game] unlock null os=True inHouse=false
+   cats: RPG(null) | Adventure(null) | Simulation(null) | Sports(null) | RTS(null) | FPS(1990)
+   - [System] Game subs=6
+   - [2D] 2D subs=3  DEPENDS: 2D Editor
+   - [3D] 3D (optional) subs=6  DEPENDS: 3D Editor
+   - [Audio] Audio subs=3  DEPENDS: Audio Tool
+   - [Network] Multiplayer (optional) subs=1
+
+## Office Software  [base-game] unlock null os=Computer inHouse=false
+   cats: 
+   - [2D] Interface subs=8  DEPENDS: 2D Editor
+   - [System] System (optional) subs=8
+   - [Network] Network (optional) subs=2
+   - [Audio] Audio playback (optional) subs=1  DEPENDS: Audio Tool
+
+## Antivirus  [base-game] unlock null os=Computer/Phone inHouse=false
+   cats: 
+   - [System] System subs=4
+   - [2D] Interface (optional) subs=4  DEPENDS: 2D Editor
+   - [Network] Networking (optional) subs=7
+
+## Logistics Application  [base-game] unlock null os=- inHouse=false
+   cats: 
+   - [System] Command line subs=3
+   - [2D] User interface (optional) subs=1
+   - [Network] Database management (optional) subs=3
+
+## Website  [base-game] unlock 1990 os=- inHouse=false
+   cats: 
+   - [2D] Static pages subs=4
+   - [System] Dynamic pages (optional) subs=3
+   - [Network] Back end application (optional) subs=0
+
+## Game Assets  [base-game] unlock null os=- inHouse=false
+   cats: 
+   - [2D] 2D art subs=2
+   - [Audio] Sound effects (optional) subs=2
+   - [3D] 3D models (optional) subs=3
+
+## Embedded System  [base-game] unlock null os=- inHouse=false
+   cats: 
+   - [System] Clock subs=7
+   - [2D] User interface (optional) subs=0
+
+## Distribution platform  [base-game] unlock null os=- inHouse=false
+   cats: 
+   - [System] Platform subs=3
+   - [2D] Interface subs=2
+   - [Network] Networking subs=5

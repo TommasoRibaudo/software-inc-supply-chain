@@ -1,0 +1,164 @@
+
+## Game  [3819013764] unlock null os=- inHouse=false OVERRIDE=True
+   cats: RPG(null) | Adventure(null) | Simulation(null) | Sports(null) | RTS(null) | FPS(1990) | Shoot em Up(1980) | Beat em Up(1985) | Precision Platformer(1990) | Metroidvania(1994) | Party RPG(1980) | Tactical RPG(1985) | Action RPG(1992) | Creature Collection RPG(1996) | Turn-Based Strategy(1980) | 4X Strategy(1985) | Grand Strategy(1990) | Auto Battler(2015) | City Builder(1985) | Theme Park Management(1990) | Factory Automation(2000) | Colony Survival(2005) | Life Simulation(1985) | Virtual Pet(1990) | Farming Life(1995) | Social Sandbox(2000) | Vehicle Simulator(1980) | Flight Simulator(1985) | Racing Simulator(1990) | Space Simulator(1995) | Interactive Fiction(1977) | Point and Click Adventure(1985) | Visual Novel(1990) | Detective Adventure(1995) | Logic Puzzle(1980) | Physics Puzzle(1990) | Rhythm Game(1997) | Puzzle Adventure(2000) | Team Sports(1980) | Sports Management(1985) | Local Party Game(1990) | Extreme Sports(1995) | Survival Horror(1990) | Zombie Survival(1998) | Crafting Survival(2003) | Extraction Survival(2015) | Arena Shooter(1995) | Team Objective Shooter(2000) | MOBA(2005) | Battle Royale(2015) | Online RPG(1995) | Persistent Sandbox(2000) | Social Virtual World(2003) | Shared-World Adventure(2010) | Duel Fighting(1985) | Weapon Fighting(1990) | Arena Fighting(1998) | Platform Fighting(1999) | Traditional Roguelike(1980) | Action Roguelite(2008) | Deckbuilding Roguelike(2013) | Tactical Roguelite(2015) | Stealth Action(1993) | Immersive Simulation(1994) | Tactical Infiltration(1998) | Sandbox Heist(2005) | Digital Board Game(1980) | Digital Card Game(1985) | Collectible Card Game(1995) | Virtual Tabletop(2005) | VR Arcade(1993) | VR Simulation(2013) | Room-Scale VR Adventure(2016) | Mixed Reality Game(2023) | Learning Game(1980) | Training Simulation(1990) | Science Sandbox(2000) | Scenario-Based Serious Game(2005) | Text Strategy(1973) | Type-in Game(1974)
+   - [System] Game design subs=323
+   - [2D] 2D Graphics (optional) subs=31  DEPENDS: 2D Editor, GE Game Engine
+   - [3D] 3D Graphics (optional) subs=24  DEPENDS: 3D Editor
+   - [Audio] Audio subs=21  DEPENDS: Audio Tool
+   - [Network] Multiplayer (optional) subs=34  DEPENDS: GE Game Backend, GE Anti Cheat
+
+## GE Accessibility Tools  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Input Adaptation Toolkit(1980) | Accessible Game Interface SDK(2000) | Inclusive Play Validation Suite(2015)
+   - [System] Accessible Interaction Runtime subs=9  DEPENDS: GE Game Engine
+   - [2D] Accessibility Design Workspace subs=9  DEPENDS: 2D Editor
+   - [Network] Accessibility Qualification Exchange (optional) subs=9
+
+## GE Animation Tools  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Sprite Animation Studio(1980) | Skeletal Animation Toolkit(1990) | Motion Capture Pipeline(2000)
+   - [System] Motion Runtime subs=9  DEPENDS: GE Game Engine
+   - [2D] Motion Authoring Workspace subs=9  DEPENDS: 2D Editor
+   - [Network] Motion Production Exchange (optional) subs=9
+
+## GE Anti Cheat  [3819013764] unlock 1990 os=Computer inHouse=true
+   cats: Client Integrity Monitor(1990) | Server Authority Suite(2005) | Behavioral Fair Play Platform(2015)
+   - [System] Fair Play Validation subs=10  DEPENDS: GE Game Testing
+   - [2D] Enforcement Review Console subs=9
+   - [Network] Fair Play Service Integration subs=9
+
+## GE Audio Middleware  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Game Sound Runtime(1980) | Adaptive Music System(1990) | Spatial Audio Platform(2005)
+   - [System] Audio Runtime subs=9
+   - [Audio] Interactive Sound Authoring subs=9  DEPENDS: Audio Tool
+   - [Network] Audio Engine Integration (optional) subs=9  DEPENDS: GE Game Engine
+
+## GE Cheat Software  [3819013764] unlock 1980 os=Computer inHouse=false
+   cats: Single-Player Cheat Console(1980) | Cheat Reference Database(1990) | Sandbox Cheat Suite(2000)
+   - [System] Cheat Rule Engine subs=9  DEPENDS: GE Savegame Tools
+   - [2D] Cheat Reference Workspace subs=9
+   - [Network] Cheat Catalog Exchange (optional) subs=9
+
+## GE Community Platform  [3819013764] unlock 1990 os=Computer inHouse=false
+   cats: Game Fan Hub(1990) | Creator Workshop Hub(2005) | Creator Ecosystem Platform(2015)
+   - [System] Community Content Logic subs=9  DEPENDS: GE Modding Toolkit
+   - [2D] Community Experience subs=9
+   - [Network] Community Service Network subs=9
+
+## GE Competitive Hacks  [3819013764] unlock 1995 os=Computer inHouse=false
+   cats: Advantage Overlay(1995) | Competitive Hack Suite(2005) | Private Hack Platform(2015)
+   - [System] Advantage Profile Engine subs=9  DEPENDS: GE Game Testing
+   - [2D] Hack Client Workspace subs=9
+   - [Network] Hack Catalog Distribution (optional) subs=9
+
+## GE Dedicated Server Manager  [3819013764] unlock 1995 os=Computer inHouse=true
+   cats: Dedicated Server Control Panel(1995) | Multi-Game Server Manager(2005) | Game Server Fleet Orchestrator(2015)
+   - [System] Game Server Lifecycle subs=9  DEPENDS: GE Game Backend
+   - [2D] Server Operations Panel subs=9  DEPENDS: 2D Editor
+   - [Network] Game Server Agent Network (optional) subs=9
+
+## GE Esports Platform  [3819013764] unlock 1995 os=Computer inHouse=false
+   cats: Tournament Organizer(1995) | Ranked League Platform(2005) | Broadcast and Spectator Suite(2012)
+   - [System] Competition Operations subs=9  DEPENDS: GE Game Backend
+   - [2D] Competition and Broadcast Workspace subs=9
+   - [Network] Competition Service Network (optional) subs=9  DEPENDS: GE Anti Cheat
+
+## GE Game Backend  [3819013764] unlock 1990 os=Computer inHouse=true
+   cats: Session Service SDK(1990) | Live Operations Backend(2000) | Persistent World Infrastructure(2005)
+   - [System] Session and State Services subs=10
+   - [2D] Live Operations Console subs=9
+   - [Network] Game Service Network subs=9
+
+## GE Game Distribution  [3819013764] unlock 1990 os=Computer inHouse=false
+   cats: Game Library Launcher(1990) | Digital Game Store(2000) | Subscription Catalog Platform(2010)
+   - [System] Library and Delivery Logic subs=9
+   - [2D] Store and Library Experience subs=9
+   - [Network] Distribution Service Network (optional) subs=9  DEPENDS: GE Game Backend
+
+## GE Game Emulation  [3819013764] unlock 1985 os=Computer inHouse=false
+   cats: Retro Game Emulator(1985) | Compatibility Runtime(1995) | Game Preservation Workbench(2005)
+   - [System] Compatibility Execution subs=9
+   - [2D] Preservation Workspace subs=9
+   - [Network] Preservation Interchange (optional) subs=9
+
+## GE Game Engine  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: 2D Runtime(1980) | 3D Engine(1985) | Studio Engine Platform(2000)
+   - [System] Runtime Architecture subs=9
+   - [2D] Engine Workbench subs=9
+   - [Network] Production Interchange (optional) subs=9
+
+## GE Game Protection  [3819013764] unlock 1985 os=Computer inHouse=true
+   cats: Offline Copy Protection(1985) | License Management SDK(1995) | Online Entitlement Service(2005)
+   - [System] Ownership Validation subs=9  DEPENDS: GE Game Testing
+   - [2D] Ownership Support Console subs=9
+   - [Network] Entitlement Interchange (optional) subs=9
+
+## GE Game Streaming  [3819013764] unlock 1995 os=Computer inHouse=false
+   cats: Local Remote Play(1995) | Cloud Game Streaming Service(2005) | Adaptive Cloud Gaming Platform(2015)
+   - [System] Interactive Stream Control subs=9  DEPENDS: GE Game Backend
+   - [2D] Streaming Player Experience subs=9
+   - [Network] Interactive Stream Network subs=9
+
+## GE Game Testing  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Playtest Workbench(1980) | Automated Game Test Runner(1995) | Compatibility Lab(2000)
+   - [System] Test Execution Engine subs=9  DEPENDS: GE Game Engine, GE Accessibility Tools
+   - [2D] QA Review Workspace subs=9
+   - [Network] QA Evidence Exchange (optional) subs=9
+
+## GE Level Editor  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Tile Map Editor(1980) | Scene and Terrain Editor(1985) | Procedural World Studio(2000)
+   - [System] World Construction subs=9  DEPENDS: GE Game Engine
+   - [2D] World Authoring View subs=9
+   - [Network] World Interchange (optional) subs=9  DEPENDS: GE Modding Toolkit
+
+## GE Localization Tools  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Game Translation Workbench(1980) | Dialogue Localization Studio(1995) | Global Game Release Pipeline(2010)
+   - [System] Language Build Runtime subs=9  DEPENDS: GE Narrative Designer
+   - [2D] Localization Review Workspace subs=9  DEPENDS: 2D Editor
+   - [Network] Language Production Exchange (optional) subs=9
+
+## GE Modding Toolkit  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Local Mod Toolkit(1980) | Total Conversion SDK(1995) | Workshop Integration Platform(2005)
+   - [System] Mod Extension Contracts subs=9  DEPENDS: GE Game Engine
+   - [2D] Mod Authoring Workspace subs=9
+   - [Network] Mod Package Exchange (optional) subs=9
+
+## GE Narrative Designer  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Dialogue Editor(1980) | Quest Designer(1990) | Branching Narrative Studio(2000)
+   - [System] Narrative State Engine subs=9  DEPENDS: GE Game Engine
+   - [2D] Story Authoring Workspace subs=9
+   - [Network] Narrative Interchange (optional) subs=9
+
+## GE Physics Middleware  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: 2D Physics Runtime(1980) | Rigid Body Simulation SDK(1995) | Destruction and Material Simulator(2005)
+   - [System] Simulation Solver subs=9  DEPENDS: GE Game Engine
+   - [2D] Simulation Inspection subs=9
+   - [Network] Simulation Integration (optional) subs=9
+
+## GE Player Analytics  [3819013764] unlock 1995 os=Computer inHouse=true
+   cats: Playtest Research Workbench(1995) | Game Telemetry Platform(2005) | Live Balance Research Suite(2015)
+   - [System] Play Evidence Processing subs=9  DEPENDS: GE Game Testing
+   - [2D] Player Research Workspace subs=9  DEPENDS: 2D Editor
+   - [Network] Play Evidence Exchange (optional) subs=9  DEPENDS: GE Game Backend
+
+## GE Savegame Tools  [3819013764] unlock 1980 os=Computer inHouse=true
+   cats: Savegame Editor(1980) | Save Migration Utility(1995) | Game Profile Manager(2005)
+   - [System] Save Format Engine subs=9
+   - [2D] Save and Profile Workspace subs=9
+   - [Network] Save Interchange (optional) subs=9
+
+## GE Server Hosting  [3819013764] unlock 1995 os=Computer inHouse=false
+   cats: Game Server Hosting Platform(1995) | Virtual Server Hosting Platform(2005) | Root and Dedicated Hosting Platform(2010)
+   - [System] Hosting Provisioning Control subs=9  DEPENDS: GE Dedicated Server Manager
+   - [2D] Hosting Customer and Operations Panel subs=9  DEPENDS: 2D Editor
+   - [Network] Hosted Server Infrastructure subs=9  DEPENDS: GE Game Backend
+
+## GE Trainer Software  [3819013764] unlock 1980 os=Computer inHouse=false
+   cats: Single-Title Trainer(1980) | Multi-Game Trainer Suite(1995) | Accessible Practice Trainer(2005)
+   - [System] Trainer Profile Engine subs=10  DEPENDS: GE Savegame Tools
+   - [2D] Trainer Control Panel subs=9
+   - [Network] Trainer Compatibility Exchange (optional) subs=9
+
+## GE XR Development  [3819013764] unlock 1993 os=Computer inHouse=true
+   cats: VR Device Integration SDK(1993) | Room-Scale VR Toolkit(2013) | Mixed Reality Authoring Suite(2023)
+   - [System] Tracked Interaction Runtime subs=9  DEPENDS: GE Game Engine
+   - [3D] Spatial Authoring Workspace subs=9  DEPENDS: 3D Editor
+   - [Network] Spatial Project Exchange (optional) subs=9

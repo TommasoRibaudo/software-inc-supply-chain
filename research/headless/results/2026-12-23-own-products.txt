@@ -1,0 +1,48 @@
+Own and ordered computers, best and worst parts, six 2000 worlds, 3 years
+== best parts
+  copy 3, mod on: own project 1030 change 0.0111, quality 0.7200 to 0.7345
+  copy 3, mod on: order started True, quality 0.8111, released 1087 quality 0.7345 sold 636113
+  copy 2, mod on: own project 1024 change 0.0187, quality 0.7200 to 0.7445
+  copy 2, mod on: order started True, quality 0.8186, released 1086 quality 0.7443 sold 173605
+  copy 0, mod on: own project 1030 change 0.0092, quality 0.7200 to 0.7321
+  copy 0, mod on: order started True, quality 0.8092, released 1093 quality 0.7321 sold 183611
+  copy 0, mod on: own project 1060 change 0.0175, quality 0.7200 to 0.7429
+  copy 0, mod on: order started True, quality 0.8175, released 1130 quality 0.7429 sold 852086
+  copy 1, mod on: own project 1034 change 0.0192, quality 0.7200 to 0.7451
+  copy 1, mod on: order started True, quality 0.8192, released 1094 quality 0.7451 sold 218320
+  copy 1, mod on: own project 1050 change 0.0266, quality 0.7200 to 0.7550
+  copy 1, mod on: order started True, quality 0.8266, released 1108 quality 0.7550 sold 785967
+== worst parts
+  copy 2, mod on: own project 1024 change -0.0410, quality 0.7200 to 0.6675
+  copy 2, mod on: order started True, quality 0.7589, released 1086 quality 0.6674 sold 166311
+  copy 3, mod on: own project 1030 change -0.0335, quality 0.7200 to 0.6771
+  copy 3, mod on: order started True, quality 0.7665, released 1088 quality 0.6771 sold 654312
+  copy 0, mod on: own project 1030 change -0.0337, quality 0.7200 to 0.6768
+  copy 0, mod on: order started True, quality 0.7663, released 1093 quality 0.6768 sold 147543
+  copy 0, mod on: own project 1060 change -0.0400, quality 0.7200 to 0.6687
+  copy 0, mod on: order started True, quality 0.7600, released 1127 quality 0.6687 sold 763774
+  copy 1, mod on: own project 1034 change -0.0361, quality 0.7200 to 0.6737
+  copy 1, mod on: order started True, quality 0.7639, released 1095 quality 0.6737 sold 211903
+  copy 1, mod on: own project 1050 change -0.0462, quality 0.7200 to 0.6610
+  copy 1, mod on: order started True, quality 0.7538, released 1109 quality 0.6610 sold 668415
+
+Market, six 2000 worlds x 2, 10 years
+12 matches with and 12 without, 6 independent pairs
+                 without      with   change   range
+new products     579.417   581.000    +0.3%   -3.2% to +3.7%
+quality            0.706     0.704    -0.3%   -1.8% to +1.3%
+income $B        101.069   100.943    -0.1%   -3.8% to +3.5%
+new OS            21.417    22.250    +3.9%   -1.6% to +9.4%
+OS quality         0.726     0.737    +1.5%   -3.0% to +6.0%
+OS income $B      23.711    25.067    +5.7%   -9.5% to +20.9%
+new companies     16.417    18.333   +11.7%   -5.2% to +28.5%
+bankrupt           0.000     0.000
+AI cash $B        14.343    14.501    +1.1%   -12.8% to +15.0%
+types released    46.000    46.000    +0.0%   +0.0% to +0.0%
+releases that two different seeds share: 11%
+12 matches
+software tools    8933 choices  rank 0.34  best part 39%  worst part 13%
+all               9436 choices  rank 0.35  best part 39%  worst part 13%
+hardware parts     503 choices  rank 0.36  best part 34%  worst part 13%
+part and product quality move together: 0.03
+most used product, share of its type: 37%
