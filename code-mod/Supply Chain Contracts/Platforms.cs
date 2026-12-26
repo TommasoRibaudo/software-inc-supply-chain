@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Text;
 using Tyd;
 using UnityEngine;
+using UnityEngine.UI;
 
 // Distribution platforms are built on tools too: a database for the store itself and a 2D editor for what customers see.
 // The game keeps this type apart from all others, so data packs cannot change it.
@@ -27,6 +28,15 @@ public class Platforms
     private SpecFeature[] _without = null;
     private SoftwareType _changed = null;
     private bool _failed = false;
+    // Tools that somebody sells, one for each group
+    private bool[] _wanted = new bool[2];
+    // The buttons that open the design window of a platform, switched off while it is open
+    private List<Button> _off = new List<Button>();
+    // The game hides the list of tools for a platform, so it is moved to a visible place while that window is open
+    private GameObject _place = null;
+    private Transform _home = null;
+    private Transform[] _moved = null;
+    private int[] _order = null;
 
     public void Clear()
     {
@@ -39,6 +49,9 @@ public class Platforms
     // The type stays in memory between games, so it has to go back to how it was
     public void Stop()
     {
+        for (int i = 0; i < _off.Count; i++) { if (_off[i] != null) { _off[i].interactable = true; } }
+        _off.Clear();
+        PutListBack();
         if (_changed == null || _without == null) { return; }
         for (int i = 0; i < Groups.Length; i++) { _changed.Features[Groups[i]] = _without[i]; }
         _changed = null;
@@ -49,7 +62,7 @@ public class Platforms
     {
         if (!On) { return; }
         _sold.Clear();
-        Require(sim, now, choice);
+        Require(now, choice);
         Watch(sim, now, choice, false);
         // Only what is sold from now on counts
         Count(sim, now, false);
@@ -58,7 +71,7 @@ public class Platforms
     public void OnDay(MarketSimulation sim, SDateTime now, PartChoice choice)
     {
         if (!On) { return; }
-        Require(sim, now, choice);
+        Require(now, choice);
         Watch(sim, now, choice, true);
         Pay(sim, now);
     }
@@ -95,34 +108,122 @@ public class Platforms
     }
 
     // A tool is only required once somebody sells it. Before that nobody could build a platform at all.
-    private void Require(MarketSimulation sim, SDateTime now, PartChoice choice)
+    private void Require(SDateTime now, PartChoice choice)
     {
-        SoftwareType type = sim.DigitalDistSoft;
-        if (type == null || _failed) { return; }
-        if (_with == null) { ReadGroups(); }
-        if (_failed) { return; }
-        if (_changed != type)
+        for (int i = 0; i < Tools.Length; i++) { _wanted[i] = choice.AnyOnSale(Tools[i], GameSettings.Instance.MyCompany, now); }
+    }
+
+    // Every frame. The game opens the design window of a platform without its list of required software, and fails when there should be one.
+    // So the tools are only required while that window is open, and the window is told to fill itself again.
+    public void OnFrame()
+    {
+        if (!On || _failed || HUD.Instance == null || HUD.Instance.docWindow == null) { return; }
+        DesignDocumentWindow window = HUD.Instance.docWindow;
+        bool open = window.Window != null && window.Window.Shown && window.IsDistribution();
+        if (!open)
         {
             Stop();
-            SpecFeature[] before = new SpecFeature[Groups.Length];
-            for (int i = 0; i < Groups.Length; i++)
-            {
-                FeatureBase found;
-                before[i] = type.Features.TryGetValue(Groups[i], out found) ? found as SpecFeature : null;
-                if (before[i] == null)
-                {
-                    Fail("the platform has no group " + Groups[i]);
-                    return;
-                }
-                _with[i].ID = before[i].ID;
-            }
-            _without = before;
-            _changed = type;
+            return;
         }
+        if (_changed != null) { return; }
+        Change(window.SelectedType);
+        if (_changed == null) { return; }
+        // The game only picks tools by itself on its first page, and a platform has a page of its own
+        int page = window.CurrentPage;
+        window.CurrentPage = 0;
+        try { window.UpdateTypeRelatedCombos(true); }
+        finally { window.CurrentPage = page; }
+        // Takes away the buttons of that first page again
+        window.UpdatePageTitle();
+        ShowList(window);
+        // Opening it a second time would fail in the same way
+        foreach (Button button in Resources.FindObjectsOfTypeAll<Button>())
+        {
+            if (!button.interactable || !Opens(button)) { continue; }
+            button.interactable = false;
+            _off.Add(button);
+        }
+    }
+
+    // Into the empty space below the name
+    private void ShowList(DesignDocumentWindow window)
+    {
+        if (_place != null || window.NeedsRect == null || window.NeedsLabel == null || window.ProductName == null) { return; }
+        Transform home = window.NeedsRect.parent;
+        VerticalLayoutGroup model = home == null ? null : home.GetComponent<VerticalLayoutGroup>();
+        Transform rows = window.ProductName.transform.parent;
+        if (model == null || window.NeedsLabel.transform.parent != home || rows == null || rows.parent == null) { return; }
+        _place = new GameObject("SupplyChainTools");
+        RectTransform rect = _place.AddComponent<RectTransform>();
+        rect.SetParent(rows.parent, false);
+        rect.anchorMin = new Vector2(0f, 0f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.offsetMin = new Vector2(2f, 2f);
+        rect.offsetMax = new Vector2(-2f, -100f);
+        VerticalLayoutGroup group = _place.AddComponent<VerticalLayoutGroup>();
+        group.padding = model.padding;
+        group.spacing = model.spacing;
+        group.childAlignment = model.childAlignment;
+        group.childControlWidth = model.childControlWidth;
+        group.childControlHeight = model.childControlHeight;
+        group.childForceExpandWidth = model.childForceExpandWidth;
+        group.childForceExpandHeight = false;
+        _home = home;
+        _moved = new Transform[] { window.NeedsLabel.transform, window.NeedsRect };
+        _order = new int[] { _moved[0].GetSiblingIndex(), _moved[1].GetSiblingIndex() };
+        for (int i = 0; i < _moved.Length; i++) { _moved[i].SetParent(rect, false); }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+    }
+
+    private void PutListBack()
+    {
+        if (_moved != null && _home != null)
+        {
+            // Lowest place first, so each one ends where it was
+            int first = _order[0] <= _order[1] ? 0 : 1;
+            for (int i = 0; i < 2; i++)
+            {
+                int which = i == 0 ? first : 1 - first;
+                if (_moved[which] == null) { continue; }
+                _moved[which].SetParent(_home, false);
+                _moved[which].SetSiblingIndex(_order[which]);
+            }
+        }
+        if (_place != null) { UnityEngine.Object.Destroy(_place); }
+        _place = null;
+        _home = null;
+        _moved = null;
+        _order = null;
+    }
+
+    public static bool Opens(Button button)
+    {
+        for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++) { if (button.onClick.GetPersistentMethodName(i) == "OpenDistribution") { return true; } }
+        return false;
+    }
+
+    private void Change(SoftwareType type)
+    {
+        if (type == null) { return; }
+        if (_with == null) { ReadGroups(); }
+        if (_failed) { return; }
+        SpecFeature[] before = new SpecFeature[Groups.Length];
         for (int i = 0; i < Groups.Length; i++)
         {
-            SpecFeature wanted = choice.AnyOnSale(Tools[i], GameSettings.Instance.MyCompany, now) ? _with[i] : _without[i];
-            if (type.Features[Groups[i]] != wanted) { type.Features[Groups[i]] = wanted; }
+            FeatureBase found;
+            before[i] = type.Features.TryGetValue(Groups[i], out found) ? found as SpecFeature : null;
+            if (before[i] == null)
+            {
+                Fail("the platform has no group " + Groups[i]);
+                return;
+            }
+            _with[i].ID = before[i].ID;
+        }
+        _without = before;
+        _changed = type;
+        for (int i = 0; i < Groups.Length; i++)
+        {
+            if (_wanted[i]) { type.Features[Groups[i]] = _with[i]; }
         }
     }
 
@@ -326,7 +427,7 @@ public class Platforms
         double earned = 0.0;
         foreach (double e in _earned.Values) { earned += e; }
         CultureInfo c = CultureInfo.InvariantCulture;
-        return "platforms " + (_changed == null ? "as in the game" : "need tools") + ", tools picked " + Links.Count + ", commission " + earned.ToString("0", c) + ", paid to tools " + paid.ToString("0", c);
+        return "platforms " + (!On || _failed ? "as in the game" : "need " + (_wanted[0] ? "a" : "no") + " database and " + (_wanted[1] ? "a" : "no") + " 2D editor") + ", tools picked " + Links.Count + ", commission " + earned.ToString("0", c) + ", paid to tools " + paid.ToString("0", c);
     }
 
     public string Save()

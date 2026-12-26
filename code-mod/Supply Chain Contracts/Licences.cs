@@ -35,11 +35,14 @@ public class Licences : ModBehaviour
         _wait -= Time.unscaledDeltaTime;
         if (_wait > 0f) { return; }
         _wait = 0.3f;
-        AddColumn(HUD.Instance.GetProductWindow(null));
-        AddColumn(HUD.Instance.GetProductWindow("DesignDoc"));
+        // The game copies this window to make the others. Touched before it is shown, it would hand them columns that do not work.
+        ProductWindow main = HUD.Instance.GetProductWindow(null);
+        ProductWindow picker = HUD.Instance.GetProductWindow("DesignDoc");
+        if (main != null && main.Window != null && main.Window.Shown) { AddColumn(main); }
+        AddColumn(picker);
         AddColumn(HUD.Instance.PlayerProductWindow);
         List<ProductWindow> lists = WindowManager.FindWindowType<ProductWindow>();
-        for (int i = 0; i < lists.Count; i++) { AddColumn(lists[i]); }
+        for (int i = 0; i < lists.Count; i++) { if (lists[i] != main) { AddColumn(lists[i]); } }
         List<ProductDetailWindow> details = WindowManager.FindWindowType<ProductDetailWindow>();
         for (int i = 0; i < details.Count; i++) { AddAction(details[i]); }
         if (_window == null || !_window.Shown) { return; }
@@ -53,6 +56,7 @@ public class Licences : ModBehaviour
     {
         if (window == null || window.ProductList == null) { return; }
         GUIListView list = window.ProductList;
+        RemoveCopies(list);
         // The game fills its own columns first
         if (list["ProductReview"] == null || list[ColumnName] != null) { return; }
         list.AddColumn(ColumnName, Label, delegate(object a, object b) { return string.Compare(Label(a).ToString(), Label(b).ToString()); }, false, 130f, null);
@@ -60,6 +64,20 @@ public class Licences : ModBehaviour
         if (added == null) { return; }
         added.Header.text = "Licence";
         added.transform.SetSiblingIndex(list["ProductReview"].transform.GetSiblingIndex() + 1);
+    }
+
+    // A window copied from one that was open already has its columns twice, and the first ones are dead
+    private static void RemoveCopies(GUIListView list)
+    {
+        if (list.ContentPanel == null || list.GUIColumns == null || list.GUIColumns.Count == 0) { return; }
+        Transform panel = list.ContentPanel.transform;
+        for (int i = panel.childCount - 1; i >= 0; i--)
+        {
+            GUIColumn column = panel.GetChild(i).GetComponent<GUIColumn>();
+            if (column == null || list.GUIColumns.Contains(column)) { continue; }
+            column.gameObject.SetActive(false);
+            UnityEngine.Object.Destroy(column.gameObject);
+        }
     }
 
     private static object Label(object x)

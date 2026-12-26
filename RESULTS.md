@@ -660,3 +660,21 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 - **Fame that helps less with price did not weaken leaders.** The first 12 matches suggested it (62% to 54%, without a shop share), but no later round showed it. It did halve the contracts at Expensive, and a famous player gained less there: $49M with the old rules, $15M with both changes, $31M with only the shop share. The ranges are wide.
 - The shop share does not stop one strong product from winning most contracts. It only means that the others still earn something.
 - One maker held every contract in about 2% of the markets with 3 or more makers after 20 years, so the market of the match of 26 December is an exception.
+
+
+## Distribution platforms need software
+
+26 December 2026, 156 hidden matches, rules on (`Platforms=1`) against off (`Platforms=0`). Tables: `research/headless/results/2026-12-26-platforms.txt`. `python platforms.py FOLDER ...` counts the platforms.
+
+| Matches | Platforms at the end, off | On | Commission that goes to tools |
+|---|---|---|---|
+| 2000 to 2010, six worlds, 36 and 36 | 3.8 | 3.8 | 3.8% |
+| 1990 to 2010, one world, 30 and 30 | 3.7 | 3.6 | about 3% |
+| New game 1972 to 2000, 6 and 6 | 3.8 | 3.8 | 2.7% |
+| New game 1972 to 1976 and to 1982, 6 and 6 | 4 | 4 | 2% to 3% |
+
+- **Platforms stay.** No match ended with fewer than 2, with or without the rules. The game lets about 4 AI companies run one.
+- **The market stays healthy.** In the worlds from 1990 and 2000, none of the 23 measures moved more than chance explains.
+- The first 12 matches from 1990 had fewer platforms with the rules (3.5 against 3.9). It did not come back in 18 more with fresh seeds.
+- The code was improved between batches (design window, picker). The rules for AI companies stayed the same.
+- A player's platform was built in 1990 and in 2000, saved, loaded and played on for 5 years without errors. A copy of the player's match of 1987 ran for 5 years without errors.

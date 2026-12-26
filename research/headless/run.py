@@ -135,7 +135,9 @@ def play(a, i, mod, jobs):
     given = re.findall(r'RUNNER gave (?:product (\d+)|nothing)', text)
     for x in re.findall(r'Supply Chain Contracts: (projects .*)', text): print('  copy %d: %s' % (i, x), flush=True)
     watching = len(re.findall('Supply Chain Contracts: watching', text))
-    if watching != (len(jobs) * (2 if a.make.startswith('make') or a.make == 'move' else 1) if mod == 'on' else 0): problem = 'mod was not %s' % mod
+    fresh = sum(s.startswith('NEW:') for s, _ in jobs)      # a new game can be read twice: when it is made and when the mod starts
+    want = len(jobs) * (2 if a.make.startswith('make') or a.make == 'move' else 1) if mod == 'on' else 0
+    if not want <= watching <= want + (fresh if want else 0): problem = 'mod was not %s' % mod
     if 'Steamworks successfully initialized' not in text: problem = 'no connection to Steam, so no Workshop mods'
     a.run.log('=== copy %d, mod %s, matches %s\n' % (i, mod, ' '.join('%s/%d' % (clean(s), r) for s, r in jobs)) + '\n'.join(l for l in text.split('\n') if re.search(r'RUNNER|Supply Chain Contracts|Exception|PROBLEM', l)) + '\n')
     if problem: print('PROBLEM copy %d: %s, see %s' % (i, problem, log), flush=True); return

@@ -86,6 +86,7 @@ public class MatchRunner : ModBehaviour
                 else if (_state == 6) { Follow(); }
                 else if (_state == 20) { AutoStep(); }
                 else if (_state == 21) { AutoWork(); }
+                else if (_state == 29) { StoreOpen(); }
                 else if (_state == 30) { StoreWindow(); }
                 else if (_state == 31) { StoreBuild(); }
                 else if (_state == 32) { StorePlay(); }
@@ -295,21 +296,108 @@ public class MatchRunner : ModBehaviour
         return parts;
     }
 
+    // The game switches a mod off after an error that the mod does not catch itself, and hides what went wrong
+    private static void Problem(string step, Exception e)
+    {
+        Debug.Log("RUNNER own store problem while " + step + ": " + e.Message + " " + e.StackTrace.Replace("at ", "in "));
+    }
+
+    private static List<UnityEngine.UI.Button> StoreButtons(string when)
+    {
+        List<UnityEngine.UI.Button> found = new List<UnityEngine.UI.Button>();
+        foreach (UnityEngine.UI.Button b in Resources.FindObjectsOfTypeAll<UnityEngine.UI.Button>())
+        {
+            for (int i = 0; i < b.onClick.GetPersistentEventCount(); i++) { if (b.onClick.GetPersistentMethodName(i) == "OpenDistribution") { found.Add(b); } }
+        }
+        string text = "";
+        for (int i = 0; i < found.Count; i++) { text += " " + found[i].name + " works " + found[i].interactable; }
+        Debug.Log("RUNNER own store buttons " + when + ": " + found.Count + text);
+        return found;
+    }
+
+    private static string Place(Transform x)
+    {
+        string text = "";
+        while (x != null)
+        {
+            RectTransform q = x as RectTransform;
+            string parts = "";
+            foreach (Component c in x.GetComponents<Component>()) { if (c is UnityEngine.UI.LayoutGroup || c is UnityEngine.UI.LayoutElement || c is UnityEngine.UI.ContentSizeFitter || c is UnityEngine.UI.ScrollRect || c is UnityEngine.UI.Mask) { parts += " " + c.ToString(); } }
+            text += "\n   " + x.name + " #" + x.GetSiblingIndex() + "/" + (x.parent == null ? 0 : x.parent.childCount) + " on " + x.gameObject.activeSelf + (q == null ? "" : " rect " + q.rect + " anchors " + q.anchorMin + q.anchorMax + " pivot " + q.pivot + " offsets " + q.offsetMin + q.offsetMax) + parts;
+            x = x.parent;
+            if (x != null && x.GetComponent<GUIWindow>() != null) { break; }
+        }
+        return text;
+    }
+
+    private static void Tree(Transform x, string before, int deep)
+    {
+        RectTransform q = x as RectTransform;
+        UnityEngine.UI.Text words = x.GetComponent<UnityEngine.UI.Text>();
+        Debug.Log("RUNNER own store tree " + before + x.name + " on " + x.gameObject.activeSelf + (q == null ? "" : " " + q.rect) + (words == null ? "" : " \"" + words.text + "\""));
+        if (deep <= 0) { return; }
+        for (int i = 0; i < x.childCount; i++) { Tree(x.GetChild(i), before + "  ", deep - 1); }
+    }
+
+    private void StoreOpen()
+    {
+        try
+        {
+            // One day first, so the mod has seen the market
+            Example.SkipDay(1);
+            Debug.Log("RUNNER own store: a day passed, window there " + (HUD.Instance.digitalDistributionWindow != null) + ", design window there " + (HUD.Instance.docWindow != null));
+            StoreButtons("before");
+            HUD.Instance.digitalDistributionWindow.OpenDistribution();
+        }
+        catch (Exception e) { Problem("opening", e); }
+        _state = 30;
+        _wait = Time.realtimeSinceStartup + 2f;
+    }
+
+    private bool _again = false;
+
     private void StoreWindow()
     {
+        // Opened a second time without closing it, as with an impatient click
+        if (!_again)
+        {
+            _again = true;
+            try
+            {
+                StoreLook();
+                foreach (UnityEngine.UI.Button b in StoreButtons("while open")) { if (b.interactable) { b.onClick.Invoke(); } }
+            }
+            catch (Exception e) { Problem("opening again", e); }
+            _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        _again = false;
+        _state = 31;
+        _wait = Time.realtimeSinceStartup + (_jobs[_next].Split('|')[5].EndsWith(":show") ? 45f : 0.5f);
+        try { StoreLook(); }
+        catch (Exception e) { Problem("looking", e); }
+    }
+
+    private void StoreLook()
+    {
         DesignDocumentWindow window = HUD.Instance.docWindow;
-        Debug.Log("RUNNER own store window shown " + window.Window.Shown + ", panel " + window.NeedsRect.gameObject.activeSelf + ", asks for " + window.NeedsList.Count);
+        Debug.Log("RUNNER own store window shown " + window.Window.Shown + ", modal " + window.Window.Modal + ", list visible " + window.NeedsRect.gameObject.activeInHierarchy + ", asks for " + window.NeedsList.Count);
+        if (_again)
+        {
+            Debug.Log("RUNNER own store place of list" + Place(window.NeedsRect));
+            Debug.Log("RUNNER own store place of heading" + Place(window.NeedsLabel.transform));
+            Debug.Log("RUNNER own store place of name" + Place(window.ProductName.transform));
+        }
         foreach (KeyValuePair<UnityEngine.UI.Button, KeyValuePair<string, SoftwareProduct>> need in window.NeedsList)
         {
             Debug.Log("RUNNER own store asks " + need.Value.Key + ", chosen " + (need.Value.Value == null ? "nothing" : need.Value.Value.Name) + ", active " + need.Key.gameObject.activeSelf + ", button " + need.Key.GetComponentInChildren<UnityEngine.UI.Text>().text);
         }
-        _state = 31;
-        _wait = Time.realtimeSinceStartup + (_jobs[_next].Split('|')[5].EndsWith(":show") ? 45f : 0.5f);
     }
 
     private void StoreBuild()
     {
-        HUD.Instance.docWindow.Window.Close();
+        try
+        {
         Company player = GameSettings.Instance.MyCompany;
         SDateTime now = SDateTime.Now();
         MarketSimulation sim = GameSettings.Instance.simulation;
@@ -333,6 +421,9 @@ public class MatchRunner : ModBehaviour
             Debug.Log("RUNNER own store needs " + need + ": " + (pick == null ? "nobody sells one" : pick.ID + " quality " + N(pick.RealQuality) + (pick.DevCompany == player ? " own" : "")));
             if (pick != null) { parts[need] = pick; }
         }
+        // The tools are only asked for while the window is open
+        try { HUD.Instance.docWindow.Window.Close(); }
+        catch (Exception e) { Problem("closing", e); }
         List<SoftwareProduct> tools = new List<SoftwareProduct>(parts.Values);
         DesignDocument design = new DesignDocument("SC Store", type, category, parts, new SoftwareProduct[0], 0f, false, new double[] { 1.0, 1.0, 1.0 }, now, player, null, false, 0.0,
             features, new Dictionary<string, TechLevel>(model.TechLevels), null, null, null, null, null, tools, false, 0u, null);
@@ -359,11 +450,24 @@ public class MatchRunner : ModBehaviour
         Debug.Log("RUNNER own store in beta " + alpha.InBeta + ", number " + alpha.SWID);
         _state = 32;
         _wait = Time.realtimeSinceStartup + 1f;
+        }
+        catch (Exception e)
+        {
+            Problem("building", e);
+            Debug.Log("RUNNER failed: store");
+            _jobs = new string[0];
+        }
     }
 
     private void StorePlay()
     {
+        try
+        {
         Company player = GameSettings.Instance.MyCompany;
+        StoreButtons("after closing");
+        DesignDocumentWindow after = HUD.Instance.docWindow;
+        Debug.Log("RUNNER own store list is back in " + after.NeedsRect.parent.name + " at " + after.NeedsLabel.transform.GetSiblingIndex() + " and " + after.NeedsRect.GetSiblingIndex());
+        Debug.Log("RUNNER own store type outside the window asks for " + GameSettings.Instance.simulation.DigitalDistSoft.GetNeeds((string)null).Length);
         _own.PromoteAction();
         GameSettings.ForcePause = false;
         DistributionPlatform store = player.Distribution;
@@ -383,6 +487,13 @@ public class MatchRunner : ModBehaviour
         if (player.Cashflow.TryGetValue("Distribution", out booked)) { for (int i = Math.Max(0, booked.Count - days); i < booked.Count; i++) { digital += booked[i]; counted++; } }
         Debug.Log("RUNNER own store users " + (store == null ? 0u : store.ActualUsers) + ", the game booked " + N(digital) + " in " + counted + " entries");
         _own = null;
+        }
+        catch (Exception e)
+        {
+            Problem("playing", e);
+            Debug.Log("RUNNER failed: store");
+            _jobs = new string[0];
+        }
     }
 
     // Everything the player would click: design, development, beta. The team's work is filled in.
@@ -547,10 +658,7 @@ public class MatchRunner : ModBehaviour
         if (job[5].StartsWith("store"))
         {
             if (job[4] != "") { GiveToPlayer(job[4].Split(':'), "gave"); }
-            // One day first, so the mod has seen the market
-            Example.SkipDay(1);
-            HUD.Instance.digitalDistributionWindow.OpenDistribution();
-            _state = 30;
+            _state = 29;
             _wait = Time.realtimeSinceStartup + 2f;
             return;
         }

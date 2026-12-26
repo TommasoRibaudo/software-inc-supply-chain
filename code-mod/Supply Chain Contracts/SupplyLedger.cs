@@ -250,6 +250,7 @@ public class SupplyLedger : ModBehaviour
     {
         GameSettings game = GameSettings.Instance;
         if (!_hooked || game == null || game.simulation == null) { return; }
+        if (Running) { Stores.OnFrame(); }
         if (!_waiting)
         {
             if (_sim == null && !Running && game.PreSimActive) { Wait(); }

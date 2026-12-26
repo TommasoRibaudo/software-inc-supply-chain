@@ -4,7 +4,7 @@ Notes from playing with the mod.
 
 ## Built on 26 December 2026: from the match of 25 December
 
-Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden matches and looked at on screen (see `RESULTS.md`). **Not installed in the real game yet.** The notes below are the analysis from before.
+Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden matches and looked at on screen (see `RESULTS.md`). **Installed in the real game on 26 December 2026.** The notes below are the analysis from before.
 
 | Point | What it became |
 |---|---|
@@ -122,17 +122,29 @@ Not tested: whether rules chosen for a new project management task stay after it
 - **Overlap:** it should replace the Project Management place in `COMPANY-TOOLS.md`, not come on top of it. This could be the first company tool to build, as a test of that whole plan.
 - **Balance:** only the player has leaders, so AI companies gain nothing. The bonus must stay modest. In a rich company the monthly fee is small change; the real choice is between quality, age and making your own.
 
-## New: the distribution platform needs no software (26 December 2026)
+## Installed (26 December 2026)
 
-**Not built. Waiting for the player's decision.**
+The five points that were kept, the distribution platform and the tool picker fix are in the real game. Autosave 44 loads there. Backup of the mod and saves from before: `backups/2026-12-26 real game before install`.
 
-- **Seen:** when you develop your own distribution platform, the design shows no required software, so you cannot use your own or somebody else's products for it.
-- **Why (read in the game's code):** the type "Distribution platform" is built into the game, outside the list of software types that data packs can change. It has three groups (Platform, Interface, Networking) and none of them needs a tool. `LINKS-PROPOSAL.md` left it alone on purpose: "only you make one, so no market comes out of it". That is wrong: in the save of 26 December, October 1987, four AI companies run a platform.
-- **Proposal:** Platform needs a Database, Interface needs a 2D Editor. Networking gets nothing for now: web software only starts in 1995. Your own products are free, as everywhere.
-- **Payment needs its own rule.** Tools take a share of a product's sales, but a platform earns commission on other companies' sales, so the normal rule would probably pay almost nothing. Idea: a share of that commission.
-- **AI platforms:** the game creates them ready-made, without a project. The mod would have to pick their database and editor, so that they can become customers of yours.
-- **Where:** in the code mod, because packs cannot reach this type. So it may work in a running match, without a new game.
-- **Check first:** the design window hides some panels for a platform; the list of required software may be one of them. Also how much commission platforms earn, and saving and loading.
+**For later:** the tool picker says "free" when a share of sales is under 0.05%, although the licence is Paid (seen with FinalStop Studio). It should say "under 0.1%".
+
+## New: the distribution platform needs software (26 December 2026)
+
+**Built, tested in hidden matches and on screen, and installed in the real game on 26 December 2026.** Code: `Platforms.cs`. Numbers: RESULTS.md, "Distribution platforms need software".
+
+- **Seen:** a distribution platform of your own asked for no software, so you could not use your own or somebody else's products for it.
+- **Now:** its Platform group needs a Database and its Interface group a 2D Editor. Networking needs nothing. A tool is only asked for while somebody sells one.
+- **Design window:** the game hides the tool list for a platform, so the mod moves it under the name. Tools are filled in, with quality and price, and can be changed.
+- **Payment:** each tool gets a share of the platform's commission (about 0.4% to 3% each in the windows seen). Your own products are free. The commission is worked out with the game's own formula; it was not compared with the game's books, because the test platform earned nothing.
+- **AI platforms** choose a database and an editor too, and choose again with each new version. They can become customers of yours, and *Used in* shows them.
+- **Not included:** AI platforms do not get better or worse from their tools, and pay no licence fee up front. *What my products cost* does not list your own platform.
+- `Platforms=0` in the mod's settings switches it off.
+
+**Found on the way:** the new Licence column emptied the list where you pick a tool, for every product. Fixed in `Licences.cs`. The installed version does not have that column, so it never had the problem.
+
+## Idea: digital sales stop growing after 2015 (26 December 2026)
+
+**Not built. Waiting for the player's decision.** The game has a fixed table of digital against shop sales for each year. It follows real life well until about 2014, then almost stops: 56% digital in 2015, 60% in 2020 and 61% from 2021 on, for good. In real life it was 74% in the US in 2016 and about 90% in the UK in 2022.
 
 ## Status (24 December 2026)
 
