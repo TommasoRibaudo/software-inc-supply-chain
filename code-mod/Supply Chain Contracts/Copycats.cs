@@ -435,15 +435,35 @@ public class Copycats
             _copied[Key(ai.ID, plan.Type)] = MonthOf(now);
             Defend(sim, now, plan);
             Debug.Log("Supply Chain Contracts: copy " + plan.Type + " by " + ai.ID + " of " + plan.LeaderID + " out in " + project.ReleaseDate.RealYear);
-            if (GameSettings.Instance.MyCompany == null) { continue; }
-            uint player = GameSettings.Instance.MyCompany.ID;
-            if (plan.LeaderID == player || _yearly.ContainsKey(Key(player, plan.Type)))
+            string message = Message(sim, now, ai, plan);
+            if (message != null)
             {
-                string why = plan.LeaderID == player ? " saw how much you earn with your " + plan.Type : " saw how much products like your " + plan.Type + " earn";
-                NotificationManager.AddNotification(ai.Name + why + " and is making its own. It should be out in " + project.ReleaseDate.RealYear + ".",
+                NotificationManager.AddNotification(message + " It should be out in " + project.ReleaseDate.RealYear + ".",
                     Icons.Name, NotificationManager.NotificationType.Warning);
             }
         }
+    }
+
+    // What the player hears about a copy, or null when it is none of their business
+    private string Message(MarketSimulation sim, SDateTime now, SimulatedCompany copier, CopyPlan plan)
+    {
+        Company player = GameSettings.Instance.MyCompany;
+        if (player == null) { return null; }
+        if (plan.LeaderID == player.ID) { return copier.Name + " saw how much you earn with your " + plan.Type + " and is making its own."; }
+        if (!EarnsWell(sim, now, Key(player.ID, plan.Type))) { return null; }
+        Company leader = null;
+        foreach (Company company in sim.GetAllCompanies()) { if (company.ID == plan.LeaderID) { leader = company; } }
+        string whose = leader == null ? "others earn with their " : leader.Name + " earns with its ";
+        return copier.Name + " saw how much " + whose + plan.Type + " and is making its own. It will compete with yours too.";
+    }
+
+    // The same measure that makes a copy tempting: more in a few years than a normal product earns in its life
+    private bool EarnsWell(MarketSimulation sim, SDateTime now, string key)
+    {
+        if (!_yearly.ContainsKey(key)) { return false; }
+        // Not known yet in the first month after loading a game
+        double normal = _normal > 0.0 ? _normal : NormalProduct(sim, now);
+        return normal > 0.0 && Pace(key) * Years > normal;
     }
 
     private static SimulatedCompany Get(MarketSimulation sim, uint id)

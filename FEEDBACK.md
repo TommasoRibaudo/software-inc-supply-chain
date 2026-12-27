@@ -2,6 +2,27 @@
 
 Notes from playing with the mod.
 
+## Installed, not seen in the game yet: "saw how much products like your Processor earn", while mine earns nothing (26 December 2026)
+
+- **Seen:** "NexusFeace Solutions saw how much products like your Processor earn and is making its own. It should be out in 2002." The player's processor hardly sells, so the message makes no sense to them.
+- **Wanted:** nobody whose product earns as little as this one should get the message.
+- **What really happened (game log and `Autosave 46.sav`, February 2002):** the copy was not about the player. NexusFeace copied Hise Ltd.
+
+| Processor | Maker | Released | Units sold | Income |
+|---|---|---|---|---|
+| Axiom 403 | Hise Ltd. | July 2000 | 998,754 | $142.0M |
+| COCK I | The player | May 2001 | 141 | $3,859 |
+
+- **Why it appears (read in the code):** `Copycats.OnDay` tells the player when they are the one being copied, or when `_yearly` has any entry for them with that type. Any income above the making cost puts them in that list, so a few dollars are enough: the save had $6.85 for this player. How much they earn was never checked.
+- **The text also misleads:** "products like your Processor" sounds as if the player's product is one of the successful ones. It does not name the company that was copied.
+- **Built (`Copycats.cs`):**
+  1. Somebody else is copied: the player is only told if they earn well with that type themselves. The measure is the one the copying companies use: what the player would earn in two years (`Pace` x `Years`) is more than a normal product earns in its life.
+  2. The message names the company that was copied: "NexusFeace Solutions saw how much Hise Ltd. earns with its Processor and is making its own. It will compete with yours too."
+  3. The player is the one being copied: the message is as it was.
+- **Only the message changes.** Companies keep copying by the same rules, so the balance stays the same.
+- **Tested:** the code check passes, also after the game's rewriting. The new rule was run outside the game on the figures in the save of this match: no message for the player, also if a normal product earned only $1M. A bit under the line gives no message, a bit over it does.
+- **Not tested:** the message itself in the game.
+
 ## Built on 26 December 2026: from the match of 25 December
 
 Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden matches and looked at on screen (see `RESULTS.md`). **Installed in the real game on 26 December 2026.** The notes below are the analysis from before.

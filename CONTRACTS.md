@@ -196,7 +196,7 @@ When someone earns a lot with a part or tool, the richest companies notice, and 
 | How often? | Once a year for each type of product |
 | How long does it take? | They wait until they have room for a project, then need the game's normal development time |
 | What does the copy cost them? | The game's normal costs, and the project they would have done instead |
-| What do you see? | A message when they start, with the year it should be out |
+| What do you see? | A message when they start, with the year it should be out: always when you are the one being copied, and when somebody else is, only if you earn well with that type yourself |
 | Who can be copied? | Everyone, by the same rule. Your subsidiaries never copy by themselves |
 
 How it works: the game lets each company start projects from its own list of product types. The mod sets that list to the copy until the project has started, then puts the usual list back. The game does the rest. If the mod is removed from a save in those few days, that company keeps making only that one type.
