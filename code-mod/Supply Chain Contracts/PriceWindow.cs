@@ -18,7 +18,7 @@ public class PriceWindow : ModBehaviour
     public static PriceWindow Instance;
 
     // From low to high, as a player reads it
-    private static readonly int[] Order = new int[] { CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Raised, CompanyPrices.NotForSale };
+    private static readonly int[] Order = new int[] { CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Extortion, CompanyPrices.NotForSale };
 
     private GUIWindow _window;
     private GUIListView _list;
@@ -234,22 +234,10 @@ public class PriceWindow : ModBehaviour
         if (row == null) { _meaning.text = "Pick a price"; }
         else if (row.Mode == CompanyPrices.Cheap) { _meaning.text = _forecast.Name < Names().ForNormal ? "Cheap: the way in while few companies know you. You earn less from each one." : "Cheap: you earn less from each one, but budget companies do not mind if it is a bit old."; }
         else if (row.Mode == CompanyPrices.Expensive) { _meaning.text = _forecast.Name < Names().ForExpensive ? "Expensive: a gamble. Few companies pay this much to a name they do not know, but those that do bring in a lot." : "Expensive: you earn more from each one, but some will go to a rival and nobody gets used to you."; }
-        else if (row.Mode == CompanyPrices.Raised) { _meaning.text = Regulars() == 0 ? "Raise for regulars: nobody is used to your products yet, so this is the same as Normal." : "Raise for regulars: Normal for new customers, more for companies used to your products (" + RegularsText() + "). Many pay, but they get ready to leave and your name suffers."; }
+        else if (row.Mode == CompanyPrices.Extortion) { _meaning.text = "Extortion: the highest price. It pays off when companies have few other makers to go to. With many rivals most of them leave."; }
         else if (row.Mode == CompanyPrices.NotForSale) { _meaning.text = _forecast.Business != null ? "Not for sale: no new customers. Contracts that are already signed run out." : "Not for sale: only you and your subsidiaries can build with it."; }
         else { _meaning.text = _forecast.Name < Names().ForNormal ? "Normal: companies prefer a name they know, so you may lose some of them." : "Normal: the usual price for this quality."; }
         if (row != null) { _meaning.text += CourtText(row.Mode); }
-    }
-
-    private int Regulars()
-    {
-        return _forecast.Regulars + (_forecast.Business == null ? 0 : _forecast.Business.Regulars);
-    }
-
-    private string RegularsText()
-    {
-        string text = _forecast.Projects > 0 ? _forecast.Regulars + " of " + _forecast.Projects + " projects" : "";
-        if (_forecast.Business == null) { return text; }
-        return text + (text == "" ? "" : ", ") + _forecast.Business.Regulars + " business customers";
     }
 
     private string BusinessNote(SoftwareProduct product)
@@ -264,7 +252,7 @@ public class PriceWindow : ModBehaviour
     private string CourtText(int mode)
     {
         MonopolyCourt court = SupplyLedger.Instance.Court;
-        if (!court.On || (mode != CompanyPrices.Expensive && mode != CompanyPrices.Raised)) { return ""; }
+        if (!court.On || (mode != CompanyPrices.Expensive && mode != CompanyPrices.Extortion)) { return ""; }
         double share = court.ShareOf(_product.DevCompany, _product.Type.Name);
         if (share < court.Share) { return ""; }
         int months = court.MonthsSoFar(_product.DevCompany, _product.Type.Name);
@@ -281,7 +269,9 @@ public class PriceWindow : ModBehaviour
     {
         int customers = Names().Customers(_product.DevCompany, _product.Type);
         string text = "Your name: " + Names().Label(_forecast.Name) + " (" + Math.Round(_forecast.Name * 100.0) + "%).";
-        if (_forecast.Name >= Names().ForExpensive) { return text + " You can ask a high price."; }
+        if (_forecast.Makers.Count == 0 && (_forecast.Projects > 0 || (_forecast.Business != null && _forecast.Business.Yearly > 0.0))) { return text + " Nobody else makes this, so companies hardly mind a high price."; }
+        if (_forecast.Name >= Names().ForExtortion) { return text + " You can ask any price."; }
+        if (_forecast.Name >= Names().ForExpensive) { return text + " You can ask a high price. For Extortion you want " + Math.Round(Names().ForExtortion * 100.0) + "%."; }
         if (_forecast.Name < Names().ForNormal) { text += " Few companies know you yet, so many choose someone else unless you are cheap. For Normal you want " + Math.Round(Names().ForNormal * 100.0) + "%."; }
         return text + " For Expensive you want " + Math.Round(Names().ForExpensive * 100.0) + "%. It grows with fans" + (_product.Type.Licensable() ? " and customers (" + customers + " so far)." : ".");
     }
@@ -324,10 +314,15 @@ public class PriceWindow : ModBehaviour
 
     private static string Amount(double low, double high, bool perUnit)
     {
+        if (!perUnit && high < 0.0005) { return "nothing extra"; }
+        return Range(low, high, perUnit) + (perUnit ? " per unit" : " of sales");
+    }
+
+    private static string Range(double low, double high, bool perUnit)
+    {
         string a = perUnit ? Utilities.Currency(low, true, false) : (low * 100.0).ToString("0.0") + "%";
         string b = perUnit ? Utilities.Currency(high, true, false) : (high * 100.0).ToString("0.0") + "%";
-        if (!perUnit && high < 0.0005) { return "nothing extra"; }
-        return (a == b ? a : a + " to " + b) + (perUnit ? " per unit" : " of sales");
+        return a == b ? a : a + " to " + b;
     }
 
     private static object RowName(object x) { return CompanyPrices.Name(((PriceRow)x).Mode); }
@@ -344,8 +339,7 @@ public class PriceWindow : ModBehaviour
         PriceRow row = (PriceRow)x;
         if (row.Mode == CompanyPrices.NotForSale) { return "-"; }
         BusinessForecast b = row.Forecast.Business;
-        // On average, because only old customers pay a raised price
-        double paid = b == null ? 0.0 : (row.Mode == CompanyPrices.Raised && b.Share[row.Mode] > 0.0 ? b.Income[row.Mode] / b.Share[row.Mode] / b.Yearly * b.Large[row.Mode] : b.Large[row.Mode]);
+        double paid = b == null ? 0.0 : b.Large[row.Mode];
         return Join(row.Forecast.Projects == 0 ? "" : Amount(row.Forecast.Low[row.Mode], row.Forecast.High[row.Mode], row.Forecast.PerUnit), b == null ? "" : Yearly(row, paid));
     }
 

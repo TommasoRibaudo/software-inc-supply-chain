@@ -14,31 +14,19 @@ public class Hold
     // Each other type of product from the same maker that they use too, because it all works together
     public double PerOther = 0.125;
     public double MostOthers = 0.25;
-    // What is left of the habit after paying a raised price: they start to look around
-    public double Anger = 0.5;
-    // Asked on top of the normal price from somebody who cannot do without. Tools: a share of sales for all tools together. Computer parts: in standard component prices.
-    public double RaiseShare = 0.075;
-    public double RaiseUnit = 0.3;
-    // How much a company with perfect business sense holds back, because it thinks of later
-    public double Patience = 0.4;
 
     private const int Years = 10;
     private const int OtherYears = 5;
 
-    // Products that agreed to a raised price: buyer and part
-    private HashSet<string> _raised = new HashSet<string>();
-    // The same for the Expensive price: whoever pays that does not get attached
+    // Products that agreed to more than the normal price, by buyer and part: whoever pays that does not get attached
     private HashSet<string> _dear = new HashSet<string>();
     // By buyer, type and maker
     private Dictionary<string, double> _used = null;
     // By buyer and maker: the types
     private Dictionary<string, HashSet<string>> _types = null;
-    // By maker and type: customers of the last years who paid a raised price
-    private Dictionary<string, int> _angry = null;
 
     public void Clear()
     {
-        _raised.Clear();
         _dear.Clear();
         Forget();
     }
@@ -48,7 +36,6 @@ public class Hold
     {
         _used = null;
         _types = null;
-        _angry = null;
     }
 
     // The player and their subsidiaries count as one
@@ -60,7 +47,7 @@ public class Hold
 
     public double Of(Company buyer, Company maker, string type)
     {
-        // Nobody asks more for what is free
+        // Nobody gets attached to what is free
         if (buyer == null || maker == null || maker == GameSettings.Instance.simulation.PublicDomain) { return 0.0; }
         if (_used == null) { Count(); }
         uint b = Who(buyer);
@@ -74,23 +61,10 @@ public class Hold
         return Math.Min(1.0, used + Math.Min(MostOthers, others * PerOther));
     }
 
-    public int Angry(Company maker, SoftwareType type)
-    {
-        if (_angry == null) { Count(); }
-        int found;
-        return _angry.TryGetValue(Who(maker) + ":" + type.Name, out found) ? found : 0;
-    }
-
-    public bool Raised(uint buyer, uint part)
-    {
-        return _raised.Contains(buyer + ":" + part);
-    }
-
     // Written down with the deal, because the price can change afterwards
     public void Remember(uint buyer, uint part, PartTerms terms)
     {
-        if (terms.Raise > 0.0) { _raised.Add(buyer + ":" + part); }
-        else if (terms.Mode == CompanyPrices.Expensive) { _dear.Add(buyer + ":" + part); }
+        if (terms.Mode == CompanyPrices.Expensive || terms.Mode == CompanyPrices.Extortion) { _dear.Add(buyer + ":" + part); }
     }
 
     private class Use
@@ -111,7 +85,6 @@ public class Hold
     {
         _used = new Dictionary<string, double>();
         _types = new Dictionary<string, HashSet<string>>();
-        _angry = new Dictionary<string, int>();
         SDateTime now = SDateTime.Now();
         Company free = GameSettings.Instance.simulation.PublicDomain;
         List<SupplyLink> links = SupplyLedger.Instance.Links;
@@ -141,17 +114,9 @@ public class Hold
             if (use.Part.DevCompany == free || b == m) { continue; }
             double used;
             _used.TryGetValue(place + ":" + m, out used);
-            bool raised = Raised(use.Buyer.ID, use.Part.ID);
             double more = _dear.Contains(use.Buyer.ID + ":" + use.Part.ID) ? 0.0 : PerProduct;
-            _used[place + ":" + m] = raised ? used * Anger : Math.Min(MostProducts, used + more);
+            _used[place + ":" + m] = Math.Min(MostProducts, used + more);
             if ((now - use.Buyer.Release).Year >= OtherYears) { continue; }
-            if (raised)
-            {
-                int n;
-                string angry = m + ":" + use.Type;
-                _angry.TryGetValue(angry, out n);
-                _angry[angry] = n + 1;
-            }
             string pair = b + ":" + m;
             HashSet<string> types;
             if (!_types.TryGetValue(pair, out types))
@@ -163,21 +128,9 @@ public class Hold
         }
     }
 
-    // Only the price that is raised for old customers. A name that suffered allows less.
-    public void Apply(PartTerms terms, int mode, bool component, int parts, double hold, double name, CompanyNames names)
-    {
-        terms.Raise = 0.0;
-        if (mode != CompanyPrices.Raised || hold <= 0.0) { return; }
-        double most = component ? RaiseUnit : RaiseShare / Math.Max(1, parts);
-        terms.Raise = most * hold * Math.Min(1.0, name / Math.Max(0.01, names.ForNormal));
-        if (component) { terms.Price += terms.Raise; }
-        else { terms.Share += terms.Raise; }
-    }
-
     public string Save()
     {
         StringBuilder text = new StringBuilder("SCHOLD1");
-        foreach (string key in _raised) { text.Append('|').Append(key); }
         foreach (string key in _dear) { text.Append("|E").Append(key); }
         return text.ToString();
     }
@@ -189,8 +142,8 @@ public class Hold
         if (all[0] != "SCHOLD1") { return; }
         for (int i = 1; i < all.Length; i++)
         {
-            if (all[i].StartsWith("E")) { _dear.Add(all[i].Substring(1)); }
-            else if (all[i] != "") { _raised.Add(all[i]); }
+            // Without an E: Extortion in saves from before 27 December 2026
+            if (all[i] != "") { _dear.Add(all[i].StartsWith("E") ? all[i].Substring(1) : all[i]); }
         }
     }
 }

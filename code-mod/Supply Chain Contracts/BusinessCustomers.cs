@@ -20,8 +20,13 @@ public class BusinessCustomers
     // The usual price, compared with what shops would have taken. Known makers ask more than usual, so that together businesses spend as much as shops did.
     public double UsualPrice = 0.85;
     public double ExpensivePrice = 1.5;
-    // On top of the usual price from a customer that cannot do without
-    public double RaisePrice = 0.5;
+    // And Extortion
+    public double ExtortionPrice = 2.0;
+    // What is asked on top of the Expensive price hurts this many times as much when there are enough other makers, and not at all when there are none
+    public double Outrage = 3.0;
+    // How much of the price still counts for a business that has only one maker to go to
+    public double Alone = 0.35;
+    private double _crowd = 1.0;
     // What a perfect product is worth compared with a useless one, and what asking more than the cheap price weighs
     public double LargeQuality = 1.2;
     public double SmallQuality = 0.8;
@@ -101,7 +106,7 @@ public class BusinessCustomers
         }
         return "business markets " + Markets.Count + ", contracts " + contracts + " of " + all + ", yearly " + (yearly / 1e6).ToString("0.0", c) + "M, taken " + (_taken / 1e6).ToString("0.0", c) + "M, paid " + (_paid / 1e6).ToString("0.0", c)
             + "M, chose anew " + _signed + ", stayed " + _stayed + ", went without " + _without + ", ended early " + _ended + ", not taken " + _skipped
-            + ", business prices " + _modes[CompanyPrices.Cheap] + " " + _modes[CompanyPrices.Normal] + " " + _modes[CompanyPrices.Expensive] + " " + _modes[CompanyPrices.Raised];
+            + ", business prices " + _modes[CompanyPrices.Cheap] + " " + _modes[CompanyPrices.Normal] + " " + _modes[CompanyPrices.Expensive] + " " + _modes[CompanyPrices.Extortion];
     }
 
     private static int MonthOf(SDateTime time)
@@ -370,7 +375,7 @@ public class BusinessCustomers
             if (product.DevCompany != GameSettings.Instance.MyCompany) { continue; }
             // Nobody has to print boxes for it
             product.StockNotifications = false;
-            double usual = sim.GetIdealMarketPrice(product.Category, product.SubscriptionBased) * product.PerceivedValue(now, true);
+            double usual = GameVersions.UsualPrice(sim, product, now);
             if (usual > 0.0 && (product.Price > usual * 1.02 || product.Price < usual * 0.7)) { product.ChangePrice((float)usual); }
         }
     }
@@ -396,7 +401,7 @@ public class BusinessCustomers
     {
         if (mode == CompanyPrices.Cheap) { return CheapPrice; }
         if (mode == CompanyPrices.Expensive) { return ExpensivePrice; }
-        if (mode == CompanyPrices.Raised && maker == customer.Maker) { return 1.0 + RaisePrice * customer.Held; }
+        if (mode == CompanyPrices.Extortion) { return ExtortionPrice; }
         return 1.0;
     }
 
@@ -408,10 +413,10 @@ public class BusinessCustomers
         double taste = 0.7 + 0.6 * PartChoice.Trait(number, 0u);
         double value = (customer.Large ? LargeQuality : SmallQuality) * taste * PartChoice.QualityOf(product);
         // Only what is asked on top of the cheap price counts, and less so when everybody knows the maker
-        value -= (customer.Large ? LargeCost : SmallCost) * (PriceFor(customer, maker, mode) - CheapPrice) * (1.0 - NameHelps * rules.Names.Of(product.DevCompany, product.Type));
+        value -= (Alone + (1.0 - Alone) * _crowd) * (customer.Large ? LargeCost : SmallCost) * (PriceFor(customer, maker, mode) - CheapPrice + (Outrage * _crowd - 1.0) * Math.Max(0.0, PriceFor(customer, maker, mode) - ExpensivePrice)) * (1.0 - NameHelps * rules.Names.Of(product.DevCompany, product.Type));
         value += Spread * (2.0 * PartChoice.Trait(number + 104729u * (uint)choice, product.ID) - 1.0);
         value -= YearOlder * Math.Max(0.0, SDateTime.GetMonths(PartChoice.OutSince(product), now) / 12.0);
-        value -= rules.NameFeel * (customer.Large ? 1.0 : 0.5) * rules.Names.Short(product, mode);
+        value -= rules.NameFeel * _crowd * (customer.Large ? 1.0 : 0.5) * rules.Names.Short(product, mode);
         value += rules.Fame * product.Userbase / mostUsers;
         if (maker == customer.Maker) { value += rules.Loyal + rules.Habits.Feel * customer.Held; }
         return value;
@@ -469,6 +474,7 @@ public class BusinessCustomers
                 {
                     offers = Offers(selling, market, now);
                     mostUsers = MostUsers(offers);
+                    _crowd = SupplyLedger.Instance.Choice.Crowd(offers, null);
                     heard = new double[offers.Count];
                     for (int k = 0; k < offers.Count; k++) { heard[k] = Heard(offers[k]); }
                 }
@@ -500,9 +506,8 @@ public class BusinessCustomers
                 double held = stays ? customer.Held : 0.0;
                 if (!stays) { customer.Held = 0.0; }
                 customer.Price = PriceFor(customer, maker, chosen);
-                // As with companies that build on a product: a raised price makes them look around, an expensive one creates no habit
-                if (chosen == CompanyPrices.Raised && held > 0.0) { customer.Held = held * habits.Anger; }
-                else { customer.Held = Math.Min(habits.MostProducts, held + (chosen == CompanyPrices.Expensive ? 0.0 : habits.PerProduct)); }
+                // As with companies that build on a product: a high price creates no habit
+                customer.Held = Math.Min(habits.MostProducts, held + (chosen == CompanyPrices.Expensive || chosen == CompanyPrices.Extortion ? 0.0 : habits.PerProduct));
                 customer.Maker = maker;
                 // The total is what it paid for this product, not to whoever came before
                 if (customer.Product != best.ID) { customer.PaidTotal = customer.PaidLastMonth = 0.0; }
@@ -555,19 +560,20 @@ public class BusinessCustomers
             SoftwareProduct p = all[i];
             if (p == product || !Buys(p) || p.Category != product.Category || Gone(p) || Hold.Who(p.DevCompany) == us || !IsOffer(p, now)) { continue; }
             rivals.Add(p);
+            f.Makers.Add(Hold.Who(p.DevCompany));
         }
         f.Rivals = rivals.Count;
+        _crowd = SupplyLedger.Instance.Choice.Crowd(rivals, product.DevCompany);
         bool usable = product.FairPrice(now);
         double mostUsers = Math.Max(MostUsers(rivals), product.Userbase);
         f.Heard = Heard(product);
         double[] heard = new double[rivals.Count];
         for (int k = 0; k < rivals.Count; k++) { heard[k] = Heard(rivals[k]); }
         CompanyPrices prices = SupplyLedger.Instance.Choice.Prices;
-        for (int m = 0; m < CompanyPrices.Count; m++) { f.Large[m] = m == CompanyPrices.NotForSale ? 0.0 : f.Yearly * LargeShare / Larges * (m == CompanyPrices.Cheap ? CheapPrice : (m == CompanyPrices.Expensive ? ExpensivePrice : 1.0)); }
+        for (int m = 0; m < CompanyPrices.Count; m++) { f.Large[m] = m == CompanyPrices.NotForSale ? 0.0 : f.Yearly * LargeShare / Larges * (m == CompanyPrices.Cheap ? CheapPrice : (m == CompanyPrices.Expensive ? ExpensivePrice : (m == CompanyPrices.Extortion ? ExtortionPrice : 1.0))); }
         for (int j = 0; j < market.Customers.Count; j++)
         {
             BusinessCustomer customer = market.Customers[j];
-            if (customer.Maker == us && customer.Held > 0.0) { f.Regulars++; }
             uint number = Number(market, customer);
             for (int t = 0; t < Tries; t++)
             {

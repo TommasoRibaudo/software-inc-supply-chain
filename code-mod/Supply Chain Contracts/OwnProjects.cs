@@ -199,7 +199,7 @@ public class OwnProjects : ModBehaviour
         string cost = Cost(Today(part, standard), standard);
         if (cost == "") { return "-"; }
         // The stars are reviews and often differ from the quality that counts here
-        return SoftwareType.GetQualityLabel(part.RealQuality) + ", " + (standard > 0f ? cost + " a unit" : (cost == "free" ? cost : cost + (Platforms.IsPlatform(HUD.Instance.docWindow.SelectedType) ? " of commission" : " of sales"))) + (Today(part, standard).Raise > 0.0 ? ", raised for you" : "");
+        return SoftwareType.GetQualityLabel(part.RealQuality) + ", " + (standard > 0f ? cost + " a unit" : (cost == "free" ? cost : cost + (Platforms.IsPlatform(HUD.Instance.docWindow.SelectedType) ? " of commission" : " of sales")));
     }
 
     private int PickerOrder(object a, object b)

@@ -206,7 +206,7 @@ The 2D Editor is the right product: games, office software, antivirus, audio too
 
 In the mod since 24 December 2026 (`Hold.cs`), tested in hidden matches. The changed window has not been seen on screen.
 
-**A new choice in Price for companies: Raise for regulars.** New customers pay Normal. Companies that are used to your products pay more. AI owners can choose it too, also against you.
+**Replaced on 27 December 2026 by Extortion, a plain price above Expensive for everyone, see [CONTRACTS.md](CONTRACTS.md). This section and its tables describe the old rule.** It was a choice in Price for companies: Raise for regulars. New customers paid Normal. Companies that were used to your products paid more. AI owners could choose it too, also against you.
 
 | | How it works (all numbers are guesses) |
 |---|---|
@@ -267,7 +267,7 @@ In the mod since 24 December 2026 (`MonopolyCourt.cs`), tested in hidden matches
 | Squeezing | You ask Expensive or Raise for regulars today, and customers pay more than the normal price because of it |
 | Warning | After 12 months: "Companies complain about you". The price window also says it before you choose |
 | Stopping | Back to a normal price and the complaints fade as fast as they came, even while old deals run on |
-| Lawsuit | From 24 months, a chance of about one in six each month. The company that paid the most extra sues for 1.5 times everything above the normal price, in the game's own window: settle, or let your lawyers work on it. The more of the market you own, the less time they get. Small sums (under $100,000 extra) never go to court |
+| Lawsuit | From 24 months, a chance of about one in six each month. The company that paid the most extra sues for 1.5 times everything above the normal price, in the game's own window: settle, or let your lawyers work on it. The more of the market you own, the sooner the chance to settle ends and the more reputation the case costs; your lawyers get slightly more time. Small sums (under $100,000 extra) never go to court |
 | Other companies | The same rule. They have no lawyers in the game, so they give 75% of the extra back, to you too, and ask normal prices for five years |
 
 **In real matches** (24 per choice, ten years; what other companies paid you minus the claims, against always Normal, with the 95% range). The player paid every claim in full, so lawyers can only make this better:

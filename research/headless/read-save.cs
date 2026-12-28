@@ -58,7 +58,7 @@ public static class ReadSave {
     var stores = G(sim, "DistributionPlatforms");
     o.Write("],\"platforms\":[" + string.Join(",", ((IEnumerable)stores).Cast<object>().Select(x => { var s = G(x, "Software"); var t = G(s, "_tools") as IDictionary; return "{\"owner\":" + G(G(x, "Owner"), "ID") + ",\"software\":" + G(s, "ID") + ",\"founded\":" + D(G(x, "Founded")) + ",\"release\":" + D(G(s, "Release")) + ",\"users\":" + G(x, "ActualUsers") + ",\"cut\":" + N(G(x, "_cut")) + ",\"share\":" + N(G(x, "MarketShare")) + ",\"tools\":[" + (t == null ? "" : string.Join(",", t.Keys.Cast<object>().Select(k => k.ToString()).ToArray())) + "]}"; }).ToArray()));
     o.Write("],\"stores\":" + Q(Value(r, "Platforms")));
-    o.Write(",\"costs\":" + Q(Value(r, "Costs")) + ",\"orders\":" + Q(Value(r, "Orders")) + ",\"community\":" + Q(Value(r, "Community")) + ",\"business\":" + Q(Value(r, "Business")) + ",\"ledger\":" + Q(Ledger(r)) + "}\n");
+    o.Write(",\"costs\":" + Q(Value(r, "Costs")) + ",\"orders\":" + Q(Value(r, "Orders")) + ",\"community\":" + Q(Value(r, "Community")) + ",\"court\":" + Q(Value(r, "Court")) + ",\"business\":" + Q(Value(r, "Business")) + ",\"ledger\":" + Q(Ledger(r)) + "}\n");
   }
   // A text the mod saved under this name
   static string Value(object o, string key, int d = 0) {

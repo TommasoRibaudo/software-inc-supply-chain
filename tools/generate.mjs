@@ -49,7 +49,8 @@ for (const [pack, def] of Object.entries(rules.packs)) {
   }
   // A product can be both copied and changed: the game first collects all products, then applies all changes.
   for (const [n, f] of touched) { const t = types.get(n); for (const x of t.scripts) if (f.includes(x)) put(x, fs.readFileSync(path.join(dirs[t.mod], x))); put(`SoftwareTypes/SC ${n}.tyd`, `SoftwareType\n{\n    Name ${q(n)}\n    Override True\n    Features\n    ${f}\n}\n`); }
-  put('meta.tyd', `Name ${q(pack)}\nDescription ${q(def.description)}\nAuthor "Supply Chain"\nVersion ${rules.version}\n`);
+  put('meta.tyd', `Name ${q(pack)}\nDescription ${q(def.description)}\nAuthor "TommasoRibaudo"\nVersion ${rules.version}\n`);
+  if (def.thumbnail) put('Thumbnail.png', fs.readFileSync(path.join(ROOT, def.thumbnail)));   // the game uploads it as the Workshop picture
   put('built-from.txt', `Built by tools/generate.mjs. Do not edit.\n${def.needs.map(k => `${k} ${rules.upstream[k]} version ${versions[k]}`).join('\n')}\n`);
   console.log(`${pack}: ${touched.size} overrides (${[...touched.keys()].join(', ')}); copies: ${[...copies].join(', ') || 'none'}`);
 }

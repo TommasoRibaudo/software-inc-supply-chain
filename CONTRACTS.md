@@ -109,7 +109,7 @@ For every product of yours that others build on, you choose what they pay. It op
 | Cheap | 0.15 x standard price less than normal | half the usual share of sales |
 | Normal | the price that follows quality, above | the same |
 | Expensive | 0.3 x standard price more | 1.5 x the usual share, plus 1% divided by the number of tools |
-| Raise for regulars | Normal, plus up to 0.3 x standard price for companies used to you | Normal, plus up to 7.5% divided by the number of tools |
+| Extortion | 0.6 x standard price more | 2 x the usual share, plus 2% divided by the number of tools |
 | Not for sale | only you and your subsidiaries can start new products with it | the same |
 
 - The window shows, for each choice, what they pay, how many of the projects started in the past year would pick your product, and what you could earn. It also shows what rivals ask, and the main reason if few want it: business reputation, age, or a shop price that is too high.
@@ -126,12 +126,12 @@ For every product of yours that others build on, you choose what they pay. It op
 The same rules count for you, your subsidiaries and all other companies.
 
 - **Name**, 0 to 100% per type of product: fans of that type (the game's own number), or half of the fans elsewhere. Each product other companies released in the last five years with your part inside adds 6% of what is missing, up to half.
-- **Normal needs 25%, Expensive needs 60%, Cheap needs nothing.** What is missing counts against you: 0.6 (on the scale of the quality term) x the gap.
+- **Normal needs 25%, Expensive 60%, Extortion 85%, Cheap needs nothing.** What is missing counts against you: 0.6 (on the scale of the quality term) x the gap. With fewer than three other makers it counts less, and with none not at all.
 - **No price cap by name any more** (24 December 2026). It can be switched on for tests with `Haggle=1`. What is missing in your name still counts against you.
 - **Business reputation:** at Cheap, half of the companies that would not deal with you still do. If they have no other option, they deal with anyone.
-- **Other companies choose Cheap, Normal or Expensive themselves**, when a product is new and once a year after that, with the same forecast you see. Less business sense means more mistakes. About 20% Cheap, 70% Normal, 10% Expensive.
-- **Companies get used to a maker** (`Hold.cs`): 25% for each product in a row built with its products of one type, up to 75%, plus 12.5% for each other type from the same maker, up to 25%. At 100% staying is worth 0.1 on the scale of the quality term. Switching to another maker sets the first part back to 0. A product bought at Expensive adds nothing.
-- **Raise for regulars** asks more from them, in proportion. Whoever pays it is half as used to the maker afterwards, and for five years counts against the maker's name instead of for it. Other companies use it too, about 110 deals per ten years, and also towards you. The list where you pick a tool then says "raised for you".
+- **Other companies choose Cheap, Normal, Expensive or Extortion themselves**, when a product is new and once a year after that, with the same forecast you see. Less business sense means more mistakes. All versions of a product by one maker get the same price, so a maker does not compete with itself. How often they choose Extortion depends on the competition: almost always without another maker, about one in ten with five or more ([RESULTS.md](RESULTS.md), "Extortion and competition").
+- **Companies get used to a maker** (`Hold.cs`): 25% for each product in a row built with its products of one type, up to 75%, plus 12.5% for each other type from the same maker, up to 25%. At 100% staying is worth 0.1 on the scale of the quality term. Switching to another maker sets the first part back to 0. A product bought at Expensive or Extortion adds nothing.
+- **Extortion** is a price like the others, one step above Expensive and the same for everyone. The fewer other makers there are, the better it works. Other companies use it too, also towards you. Until 27 December 2026 this was "Raise for regulars": Normal for new customers and more for companies used to the maker. Nobody had asked for that rule and it was hard to understand, so it is gone. Old saves that used it now ask Extortion.
 - **The monopoly lawsuit** (`MonopolyCourt.cs`): whoever supplies 70% of a type to other companies' new products and asks more than normal gets a warning after a year. From two years on, the customer who paid the most extra can sue for 1.5 times everything paid above normal, in the game's own lawsuit window. Other companies give 75% back and ask normal prices for five years. Settings for tests: `Court`, `CourtPay` (1 pays at once, needed in hidden matches), `CourtShare`, `CourtMonths`, `Claim`, `Refund`. Details: [MONOPOLY.md](MONOPOLY.md), "Second rule".
 - **A tool without any rival** is priced on its own quality (`place` = 0.5 + half its quality). Before, losing the last rival made a tool cheaper. Computer parts are unchanged.
 

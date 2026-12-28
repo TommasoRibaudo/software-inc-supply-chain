@@ -311,8 +311,7 @@ public class OpenSource
         project.Version++;
         string name = project.Version == 1 ? project.Name : project.Name + " " + project.Version;
         SDateTime began = new SDateTime(now.Minute, now.Hour, now.Day, now.Month, now.Year - 1);
-        SoftwareProduct product = new SoftwareProduct(name, type, category, systems, 1.0, 1.0, work, work, new double[] { target, target, target }, 0.5, 0f, false, focus, began, now, 0, false,
-            sim.PublicDomain, before, sim.GetID(), 0.0, features, techs, null, 0u, null, 0f, new Dictionary<SoftwareProduct, float>(), null, null);
+        SoftwareProduct product = GameVersions.FreeProduct(sim, name, type, category, systems, work, target, focus, began, now, before, features, techs);
         sim.PublicDomain.Products.Add(product);
         sim.AddProduct(product, false);
         return product;

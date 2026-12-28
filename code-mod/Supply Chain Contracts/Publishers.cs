@@ -264,7 +264,10 @@ public class Publishers
         for (int i = 0; i < window.TogglePanel.childCount; i++)
         {
             Toggle other = window.TogglePanel.GetChild(i).GetComponent<Toggle>();
-            if (other != null && other != _toggle && other.isOn) { more = true; }
+            if (other == null || other == _toggle || !other.isOn) { continue; }
+            // Since 2.0 there is also a tick box that costs nothing
+            float cut;
+            if (PublisherDeal.DealRoyalty.TryGetValue(other.name, out cut) && cut > 0f) { more = true; }
         }
         for (int i = 0; i < window.DealPanel.childCount; i++)
         {

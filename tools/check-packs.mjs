@@ -17,7 +17,7 @@ function combine(dirs) {
 }
 export function checkPacks(dist = path.join(ROOT, 'dist')) {
   const base = path.join(ROOT, 'research/base-game'), up = k => path.join(rules.workshop, rules.upstream[k]), all = [];
-  for (const packs of [['Supply Chain'], ['Supply Chain Strict'], ['Supply Chain Hardware'], ['Supply Chain', 'Supply Chain Hardware'], ['Supply Chain Strict', 'Supply Chain Hardware']]) {
+  for (const packs of [['Supply Chain Links'], ['Supply Chain Strict'], ['Supply Chain Hardware'], ['Supply Chain Links', 'Supply Chain Hardware'], ['Supply Chain Strict', 'Supply Chain Hardware']]) {
     // With only what the packs need, and with every expansion on
     const need = new Set(packs.flatMap(p => rules.packs[p].needs));
     for (const ks of [Object.keys(rules.upstream).filter(k => need.has(k)), Object.keys(rules.upstream)]) {

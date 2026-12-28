@@ -71,6 +71,8 @@ Use a different seed for every match. Matches from the same start with seed 0 ca
 
 Treat a surprising result as a question, not an answer. The tables compare about ten things at once, so now and then one looks real by luck. Repeat it with fresh seeds before believing it.
 
+**New games before the run `medium` (27 December 2026, 22:37) mix two difficulties.** The first new game of each copy was played on Beginner and the others on Medium, because the game preselects Beginner while there are no saved games. On Beginner customers spend about 20% less on new products. Comparisons with the same number of copies and matches on both sides are not affected. Since then every new game is Medium.
+
 Limits: the player does nothing in these matches, and windows and clicks are not tested. Those still need the real game.
 
 New games and moving:

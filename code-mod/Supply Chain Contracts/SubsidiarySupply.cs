@@ -101,7 +101,8 @@ public class SubsidiarySupply : ModBehaviour
     private static void Place(Transform box, GameObject panel)
     {
         Button lowest = null;
-        Button[] buttons = panel.GetComponentsInChildren<Button>(false);
+        // Since 2.0 the lowest one is there but hidden, so its place is free
+        Button[] buttons = panel.GetComponentsInChildren<Button>(true);
         for (int i = 0; i < buttons.Length; i++)
         {
             if (lowest == null || buttons[i].transform.position.y < lowest.transform.position.y) { lowest = buttons[i]; }
@@ -115,7 +116,8 @@ public class SubsidiarySupply : ModBehaviour
         rect.anchorMax = above.anchorMax;
         rect.pivot = above.pivot;
         rect.sizeDelta = above.sizeDelta;
-        rect.anchoredPosition = above.anchoredPosition - new Vector2(0f, above.rect.height + 4f);
+        rect.anchoredPosition = above.anchoredPosition;
+        if (lowest.gameObject.activeSelf) { rect.anchoredPosition -= new Vector2(0f, above.rect.height + 4f); }
     }
 
     private void Show(CompanyDetailWindow window)

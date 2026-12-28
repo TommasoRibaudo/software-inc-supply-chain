@@ -1,0 +1,41 @@
+Software Expansion and Gaming Expansion by PapaGordon add a lot of new software to make: databases, developer tools, accounting, helpdesks, game engines. This mod makes those products need each other.
+
+A 2D editor can have a shared asset library, but that library has to be stored in a database. A game engine that whole teams can work in needs developer tools, testing tools and project management. Somebody has to make those, and it can be you.
+
+[img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/links-1-game-engine.png[/img]
+
+[h2]You always have a choice[/h2]
+Only optional features need another product. You can still make a plain 2D editor without a database. If you want the shared library in it, pick a database: license one from a competitor, or make your own first. An old database holds your editor back, so it pays to look for a recent one.
+
+[img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/links-2-choose-database.png[/img]
+
+Your competitors face the same choice. Make a good database and it can end up inside their 2D editors, accounting software and server hosting.
+
+[h2]What needs what[/h2]
+[list]
+[*]2D Editor, 3D Editor and Audio Tool: a new group of features for teams, which needs a Database
+[*]Game Engine: a new group of features for teams, which needs Developer Tools, a Testing Tool and Project Management
+[*]Server Hosting: Database, Helpdesk and Web Software
+[*]Business Suite: Accounting and a Customer Manager
+[*]Accounting: Database
+[*]Project Management: Database and Groupware
+[*]Customer Manager and Office Software: Groupware
+[*]Helpdesk: Groupware and System Utilities
+[/list]
+Apart from the new groups, these belong to the network features of each product. There is also a new kind of company that makes databases, developer tools, testing tools and groupware, so you don't have to be the first.
+
+[h2]Better together with Supply Chain Contracts[/h2]
+This mod decides which products need each other. My other mod, Supply Chain Contracts, decides what the makers earn from it: a share of every copy sold. Both work without the other, but they were made to be played together.
+
+[h2]Before you subscribe[/h2]
+[list]
+[*]You need [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3818468341]Software Expansion[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819013764]Gaming Expansion[/url]. In New Game, tick both of them and this mod. The order doesn't matter.
+[*]It needs a new game. Saves you already have keep their old rules.
+[*]Start in 2000 if you want everything from day one. In a 1980 start, network features only arrive in the 1990s.
+[*]Leave Modern Softwares off. It changes the same games as Gaming Expansion.
+[*]For Software Inc. 1.8.42. It does not work on the 2.0 beta yet, and neither do the normal versions of the two expansions.
+[*]When one of the expansions gets an update, this mod may need one too. Until then you might miss a new feature.
+[/list]
+
+[h2]Credits[/h2]
+The products come from Software Expansion and Gaming Expansion by PapaGordon, and this mod contains changed copies of some of their files, used with permission. Please report problems with the links here and not to PapaGordon.

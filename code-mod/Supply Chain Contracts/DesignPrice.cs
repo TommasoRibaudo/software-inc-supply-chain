@@ -140,7 +140,7 @@ public class DesignPrice : ModBehaviour
         // The game still needs a fair shop price behind the scenes
         if (only)
         {
-            float usual = (float)(GameSettings.Instance.simulation.GetIdealMarketPrice(category, window.SubscriptionToggle.isOn) * category.PerceivedValue(window.GetFeatures(), window.GetTechLevelDict(false)));
+            float usual = (float)GameVersions.UsualPrice(window, category);
             if (usual > 0f && Math.Abs(window.Price / usual - 1f) > 0.02f) { window.SelectDefaultPrice(); }
         }
         if (!_chosen) { _mode = Usual(choice, type, window.SequelTo, player); }

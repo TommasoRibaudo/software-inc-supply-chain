@@ -162,7 +162,7 @@ public class MonopolyCourt
         {
             if (product.IsMock || product.InHouse || product.Type == null || product.DevCompany == null || (now - product.Release).Year >= 5) { continue; }
             int mode = choice.Prices.Mode(product);
-            if (mode == CompanyPrices.Raised || mode == CompanyPrices.Expensive) { asking.Add(Hold.Who(product.DevCompany) + ":" + product.Type.Name); }
+            if (mode == CompanyPrices.Extortion || mode == CompanyPrices.Expensive) { asking.Add(Hold.Who(product.DevCompany) + ":" + product.Type.Name); }
         }
         HashSet<MonopolyCase> growing = new HashSet<MonopolyCase>();
         for (int i = 0; i < links.Count; i++)
@@ -278,7 +278,7 @@ public class MonopolyCourt
             if (product.Type == null || product.Type.Name != c.Type || product.DevCompany == null || product.IsMock) { continue; }
             if (CompanyPrices.InGroup(product.DevCompany)) { selling = true; }
             int mode = choice.Prices.Mode(product);
-            if (product.DevCompany == maker && (mode == CompanyPrices.Raised || mode == CompanyPrices.Expensive)) { choice.Prices.Set(product, CompanyPrices.Normal, choice.Names.ForPrice(product, CompanyPrices.Normal)); }
+            if (product.DevCompany == maker && (mode == CompanyPrices.Extortion || mode == CompanyPrices.Expensive)) { choice.Prices.Set(product, CompanyPrices.Normal, choice.Names.ForPrice(product, CompanyPrices.Normal)); }
         }
         Debug.Log("Supply Chain Contracts: court " + c.Type + ", " + maker.ID + " gave back " + all.ToString("0", CultureInfo.InvariantCulture) + " after " + c.Months + " months");
         if (ours > 0.0 || selling)

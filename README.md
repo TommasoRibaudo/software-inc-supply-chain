@@ -4,10 +4,12 @@ A data mod for Software Inc. that makes the products from **Hardware Expansion**
 
 ## The three packs
 
-| Pack | What it links | Switch on first |
+The links of the first pack, **Supply Chain Links**, are also built into the code mod below (`ProductLinks.cs`). It adds them itself when a new game starts, so players need one mod and no copied files. The pack stays here as a fallback and for playing without the code mod.
+
+| Pack | What it links | Needs |
 |---|---|---|
-| **Supply Chain** | Optional feature groups only, so a missing tool never blocks a product | Software Expansion, Gaming Expansion |
-| **Supply Chain Strict** | The same, plus links on mandatory groups: game engines and online cheats need developer tools; game backends, business suites, customer managers and helpdesks need a database. Use it **instead of** Supply Chain, not with it | Software Expansion, Gaming Expansion |
+| **Supply Chain Links** | Optional feature groups only, so a missing tool never blocks a product | Software Expansion, Gaming Expansion |
+| **Supply Chain Strict** | The same, plus links on mandatory groups: game engines and online cheats need developer tools; game backends, business suites, customer managers and helpdesks need a database. Use it **instead of** Supply Chain Links, not with it | Software Expansion, Gaming Expansion |
 | **Supply Chain Hardware** | Every computer part is a product type of its own, and computers need a processor, motherboard, memory, drive, case and power supply. Mandatory. Works alongside either pack above | Hardware Expansion |
 
 ## What this repository leaves out
@@ -22,7 +24,7 @@ Saved games and the archive of test matches are left out too. This is an unoffic
 
 ## Playing
 
-1. New Game, then switch on the expansions **first** and these packs after them. In the other order the game refuses them.
+1. New Game, then switch on the expansions and these packs. The order does not matter: the packs only change products that the expansions leave alone, and the products they share are exact copies (checked on the New Game screen on 27 December 2026).
 2. It needs a new game. Existing saves keep the rules they were created with.
 3. Leave Modern Softwares off. It replaces the same `Game` type as Gaming Expansion.
 
@@ -30,7 +32,7 @@ In a 1980 start, the database and other network links do nothing until the first
 
 ## Rebuilding (after one of the expansions updates)
 
-The expansions update themselves through Steam. Version 0.4.0 of these packs (13 more links, see [LINKS-PROPOSAL.md](LINKS-PROPOSAL.md)) is built for Hardware 2.0.1, Software 1.0.0 and Gaming 1.0.1, the updates of 24 December 2026; each pack's `built-from.txt` says what it was built from.
+The expansions update themselves through Steam. Version 0.4.0 of these packs (13 more links, see [LINKS-PROPOSAL.md](LINKS-PROPOSAL.md)) is built for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2; each pack's `built-from.txt` says what it was built from.
 
     node tools/validate.mjs
     node tools/generate.mjs --install
@@ -55,8 +57,9 @@ Test results are in [RESULTS.md](RESULTS.md); design notes in [PLAN.md](PLAN.md)
 - **Better parts and tools win more buyers.** AI companies now compare quality, licence fee and popularity among the options that are modern enough. The parts they pick make their product a little better or worse.
 - **The same goes for your own products.** The design window shows the quality of each tool and the effect of all of them. Ideas for subsidiaries: [SUBSIDIARIES.md](SUBSIDIARIES.md).
 - **Good parts cost more, weak ones less.** The list where you pick a part has a "Quality and price" column. Computer parts have a price per unit, tools ask a share of sales. Your own computer parts come at making cost. Companies differ: some want cheap parts, some the best, some stay with a supplier.
-- **You set the price for other companies.** Select a product in My Releases and click *Price for companies*: Cheap, Normal, Expensive, Raise for regulars (companies used to your products pay more) or Not for sale. The window shows what they would pay, how many projects started in the past year would choose your product, and what you could earn. It counts for new projects only.
+- **You set the price for other companies.** Select a product in My Releases and click *Price for companies*: Cheap, Normal, Expensive, Extortion (well above Expensive) or Not for sale. The window shows what they would pay, how many projects started in the past year would choose your product, and what you could earn. It counts for new projects only.
 - **You also set it while designing.** The design screen has a *Price for companies* button for everything other companies can buy, with a forecast for the product you are designing.
+- **Products of the expansions need each other.** The same links as in the Supply Chain Links pack, added when a new game starts. Links whose products are missing are skipped, so Software Expansion alone also works. The game stores them in the save. `[Links]` with a 0 in the settings file switches them off.
 - **Distribution platforms need software.** A platform needs a Database and a 2D Editor, yours or somebody else's, and each gets a share of its commission. AI platforms choose theirs too, so they can become your customers.
 - **Digital sales keep growing.** The game stops at 61% digital in 2021. With the mod it reaches 90% in 2026.
 - **Publishers share in everything.** With a new deal a publisher also gets its cut of what companies and businesses pay for your product. Let it use the product for free, and it asks a smaller cut.
@@ -68,6 +71,8 @@ Test results are in [RESULTS.md](RESULTS.md); design notes in [PLAN.md](PLAN.md)
 - **Open source by volunteers:** when companies have had little choice of a tool for a year or more, or pay a lot for it, volunteers may start a free one. Anyone can build on it, you too, and it competes with yours. You can pay for it every month, from the actions of the product: it gets better sooner, for your rivals as well, and companies that need that type get to know your name.
 - **Your subsidiaries can use your parts.** In a subsidiary's window, below Specialization: *free choice*, *prefer ours* or *only ours*. It counts for projects they start themselves. Products you order keep the parts you picked. The price is fixed when a project starts.
 
+It works on Software Inc. 1.8.42 and on the 2.0 beta (tested on 2.0.8 with the base game only, see [RESULTS.md](RESULTS.md)). The data packs do not load on 2.0 yet.
+
 To use it:
 
 1. Copy the folder into `DLLMods` in the game folder. The game asks you to accept its agreement about code mods, and asks again whenever the files change.
@@ -76,3 +81,11 @@ To use it:
 It works in existing saves. Payments count from the first time you load the save with the mod on, with no back pay. Products that were already out make a deal at that moment. In a new game the mod also works in the years the game simulates before the start, so starting takes longer. Payments need computers built from parts, so they need the Hardware pack. Multiplayer is not supported: payments stop when another player is present.
 
 Check the code without starting the game: `bash tools/check-code-mod.sh`. It also repeats the game's rewriting step, which rejects some correct code. Still load the mod once and look for "load errors" in the log. Test results are in [RESULTS.md](RESULTS.md).
+
+## Licence
+
+Copyright (C) 2026 TommasoRibaudo. The code and texts in this repository are free software under the [GNU General Public License](LICENSE), version 3 or any later version. You may use, change and share them. If you share a changed version, share its source under the same licence.
+
+As an additional permission under section 7 of that licence, you may combine this code with Software Inc. and the libraries that come with it, and share the result. Those keep their own licences.
+
+The licence does not cover content from Software Inc. or from the expansions by PapaGordon. That includes the packs you build with `tools/generate.mjs`, which contain copies of the expansions' files.

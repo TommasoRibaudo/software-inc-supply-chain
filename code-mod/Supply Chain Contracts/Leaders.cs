@@ -19,7 +19,7 @@ public class Leaders : ModBehaviour
     private const int PeopleALicence = 10;
     private const int GoodYears = 3;
 
-    private static readonly int[] Prices = new int[] { LeaderRule.SamePrice, CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Raised, CompanyPrices.NotForSale };
+    private static readonly int[] Prices = new int[] { LeaderRule.SamePrice, CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Extortion, CompanyPrices.NotForSale };
     private static readonly string[] Supplies = new string[] { "Free choice", "Prefer ours", "Only ours" };
 
     private Dictionary<uint, LeaderRule> _rules = new Dictionary<uint, LeaderRule>();

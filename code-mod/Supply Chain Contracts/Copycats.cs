@@ -259,7 +259,7 @@ public class Copycats
         if (!Answers || ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true) || ai.IsSubsidiary()) { return; }
         if (_normal <= 0.0 || ai.Money < Capital * _normal || Busy(ai) || Working(ai, copy.Type) != null || !HasRoom(ai, now)) { return; }
         SoftwareProduct own = Newest(sim, Key(ai.ID, copy.Type));
-        if (own == null || SDateTime.GetMonths(own.Release, now) < 12f || sim.Random.NextDouble() > PartChoice.Clamp(ai.BusinessSavy)) { return; }
+        if (own == null || SDateTime.GetMonths(own.Release, now) < 12f || sim.Random.NextDouble() > GameVersions.BusinessSense(ai)) { return; }
         CopyPlan plan = new CopyPlan();
         plan.CompanyID = plan.LeaderID = ai.ID;
         plan.Type = copy.Type;
@@ -354,7 +354,7 @@ public class Copycats
             double appeal = most / normal;
             if (appeal <= 1.0 || Busy(ai) || Makes(ai, example.Type.Name, now) || !HasRoom(ai, now)) { continue; }
             asked = true;
-            double chance = Nerve * PartChoice.Clamp(ai.BusinessSavy) * Math.Min(1.0, appeal - 1.0);
+            double chance = Nerve * GameVersions.BusinessSense(ai) * Math.Min(1.0, appeal - 1.0);
             if (sim.Random.NextDouble() < chance) { return ai; }
         }
         return null;
@@ -408,7 +408,7 @@ public class Copycats
                 // Once there is room for a project, the next one it starts is the copy
                 if (ai.FocusLeft > 0f)
                 {
-                    if (plan.Usual == null) { Narrow(ai, plan); }
+                    if (plan.Usual == null || !IsNarrow(ai, plan)) { Narrow(ai, plan); }
                     plan.Tries++;
                 }
                 else { Restore(ai, plan); }
@@ -475,6 +475,12 @@ public class Copycats
         return null;
     }
 
+    // Since 2.0 a company that gets a new CEO also gets a new list, and then ours is out of date
+    private static bool IsNarrow(SimulatedCompany ai, CopyPlan plan)
+    {
+        return ai.Categories.Count == 1 && ai.Categories[0].Key == plan.Type && ai.Categories[0].Value == plan.Category;
+    }
+
     // With one entry in its list, that is what the company makes next. The usual list is kept in our save until it is put back.
     private static void Narrow(SimulatedCompany ai, CopyPlan plan)
     {
@@ -493,6 +499,11 @@ public class Copycats
     private static void Restore(SimulatedCompany ai, CopyPlan plan)
     {
         if (plan.Usual == null) { return; }
+        if (!IsNarrow(ai, plan))
+        {
+            plan.Usual = null;
+            return;
+        }
         ai.Categories.Clear();
         string[] usual = plan.Usual.Split(';');
         for (int i = 0; i < usual.Length; i++)

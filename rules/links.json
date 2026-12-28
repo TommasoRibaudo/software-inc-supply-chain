@@ -4,17 +4,18 @@
   "version": "0.4.0",
   "upstream": { "HE": "3816253951", "SE": "3818468341", "GE": "3819013764" },
   "packs": {
-    "Supply Chain": {
+    "Supply Chain Links": {
+      "thumbnail": "workshop/thumbnail-links.png",
       "tiers": [1, 2], "needs": ["SE", "GE"], "guarantor": true,
-      "description": "Software Expansion, Gaming Expansion and base game products build on each other. Only optional feature groups are affected, so nothing can be blocked. Switch on Software Expansion and Gaming Expansion first. Needs a new game."
+      "description": "Software Expansion, Gaming Expansion and base game products build on each other. Only optional feature groups are affected, so nothing can be blocked. Needs Software Expansion, Gaming Expansion and a new game. Contains changed copies of files from both expansions, by PapaGordon."
     },
     "Supply Chain Strict": {
       "tiers": [1, 2, 3], "needs": ["SE", "GE"], "guarantor": true,
-      "description": "Use INSTEAD of Supply Chain. Adds required tools: game engines need developer tools and game backends need a database. Needs a new game."
+      "description": "Use INSTEAD of Supply Chain Links. Adds required tools: game engines need developer tools and game backends need a database. Needs Software Expansion, Gaming Expansion and a new game. Contains changed copies of files from both expansions, by PapaGordon."
     },
     "Supply Chain Hardware": {
       "tiers": [4], "needs": ["HE"], "guarantor": false, "split": true,
-      "description": "Every computer part becomes a product type of its own, and computers need a processor, motherboard, memory, drive and case that somebody sells. Switch on Hardware Expansion first. Needs a new game."
+      "description": "Every computer part becomes a product type of its own, and computers need a processor, motherboard, memory, drive and case that somebody sells. Needs Hardware Expansion and a new game. Contains changed copies of files from that expansion, by PapaGordon."
     }
   },
   "guarantor": {

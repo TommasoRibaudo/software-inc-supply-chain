@@ -12,8 +12,6 @@ public class PartTerms
     // Computer parts: how much of Price comes from the player's choice of price
     public double Extra = 0.0;
     public int Mode = 0;
-    // How much of Price or Share an old customer pays on top
-    public double Raise = 0.0;
     // Which part of Price or Share is above the normal price, from 0 to 1
     public double Over = 0.0;
     // Tools: share of the product's sales

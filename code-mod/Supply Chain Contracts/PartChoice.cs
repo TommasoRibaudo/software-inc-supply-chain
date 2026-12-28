@@ -43,14 +43,22 @@ public class PartChoice
     // How well makers are known, and how much buyers mind a price that is too high for the maker's name, on the same scale as Worth
     public CompanyNames Names = new CompanyNames();
     public double NameFeel = 0.6;
+    // With this many other makers to choose from, buyers mind a high price from a small name fully. With none they have to take what there is.
+    public double Crowded = 3.0;
+    private double _crowd = 1.0;
     // How used companies are to a maker's products
     public Hold Habits = new Hold();
-    // Only for testing: whether other companies may raise the price for old customers
+    // Only for testing: whether other companies may choose Extortion
     public bool Raises = true;
     // Other companies choose their own prices
     public bool Thinkers = true;
     private Dictionary<uint, SDateTime> _thought = new Dictionary<uint, SDateTime>();
     private int[] _aiModes = new int[CompanyPrices.Count];
+    // Only for the log: the same by number of other makers (0, 1, 2, 3 to 4, 5 or more), and what each price would have earned there compared with Normal
+    private const int Crowds = 5;
+    private int[,] _crowdModes = new int[Crowds, CompanyPrices.Count];
+    private double[,] _crowdIncome = new double[Crowds, CompanyPrices.Count];
+    private int[] _crowdCount = new int[Crowds];
     private const int ThoughtsADay = 8;
 
     // The game plans a project around the newest part, so companies also look at parts this many years behind it. Otherwise the newest maker has no rivals.
@@ -91,7 +99,7 @@ public class PartChoice
 
     private List<SoftwareProduct> _market = new List<SoftwareProduct>();   // all parts of one type on sale
 
-    private int _raisedDeals, _projects, _parts, _withChoice, _swapped, _best, _ours, _refused, _noOther, _chosen;
+    private int _projects, _parts, _withChoice, _swapped, _best, _ours, _refused, _noOther, _chosen;
     private Dictionary<SoftwareProduct, List<string>> _news = new Dictionary<SoftwareProduct, List<string>>();
     private double _shift;
 
@@ -103,7 +111,7 @@ public class PartChoice
             + " income " + _surveyIncome[1].ToString("0.0", c) + " " + _surveyIncome[0].ToString("0.0", c) + " " + _surveyIncome[2].ToString("0.0", c) + " best " + _surveyBest[1] + " " + _surveyBest[0] + " " + _surveyBest[2]
             + " unit " + _unitIncome[1].ToString("0.0", c) + " " + _unitIncome[0].ToString("0.0", c) + " " + _unitIncome[2].ToString("0.0", c) + " unitbest " + _unitBest[1] + " " + _unitBest[0] + " " + _unitBest[2]
             + " unitpicks " + _unitPicks[1].ToString("0.0", c) + " " + _unitPicks[0].ToString("0.0", c) + " " + _unitPicks[2].ToString("0.0", c) + " real " + _unitChosen + " older " + _unitOlder + " worth " + _unitWorth.ToString("0.0", c) + " name " + (_nameSum / Math.Max(1, _nameCount)).ToString("0.00", c) : "")
-            + ", rivals' prices " + _aiModes[1] + " " + _aiModes[0] + " " + _aiModes[2] + " " + _aiModes[4] + ", raised deals " + _raisedDeals + ", undercut " + _undercut
+            + ", rivals' prices " + _aiModes[1] + " " + _aiModes[0] + " " + _aiModes[2] + " " + _aiModes[4] + ", undercut " + _undercut + ", prices by crowd" + CrowdText()
             + ", average quality change " + (_projects == 0 ? 0.0 : _shift / _projects).ToString("0.0000", c);
     }
 
@@ -142,8 +150,10 @@ public class PartChoice
         _needed.Clear();
         _thought.Clear();
         _aiModes = new int[CompanyPrices.Count];
+        _crowdModes = new int[Crowds, CompanyPrices.Count];
+        _crowdIncome = new double[Crowds, CompanyPrices.Count];
+        _crowdCount = new int[Crowds];
         _undercut = 0;
-        _raisedDeals = 0;
         foreach (Company company in _sim.GetAllCompanies())
         {
             SimulatedCompany ai = company as SimulatedCompany;
@@ -207,9 +217,58 @@ public class PartChoice
             int mode = BestPrice(maker, part);
             _aiModes[mode]++;
             Prices.Set(part, mode, Names.ForPrice(part, mode));
+            // Older versions get the same price, or the maker would compete with itself
+            for (int j = 0; j < all.Count; j++)
+            {
+                if (!SameLine(all[j], part) || (now - all[j].Release).Year >= MaxAge) { continue; }
+                _thought[all[j].ID] = now;
+                Prices.Set(all[j], mode, Names.ForPrice(all[j], mode));
+            }
         }
         _all = null;
         _typicalSales.Clear();
+    }
+
+    // From 0 (one maker owns the market) to 1. also: a maker that is not in the list, or null.
+    public double Crowd(List<SoftwareProduct> offers, Company also)
+    {
+        if (Crowded <= 0.0) { return 1.0; }
+        HashSet<uint> makers = new HashSet<uint>();
+        if (also != null) { makers.Add(Hold.Who(also)); }
+        for (int i = 0; i < offers.Count; i++) { if (offers[i].DevCompany != null) { makers.Add(Hold.Who(offers[i].DevCompany)); } }
+        return Clamp((makers.Count - 1) / Crowded);
+    }
+
+    private void Record(Forecast f, int chosen)
+    {
+        double normal = f.Income[CompanyPrices.Normal];
+        if (normal <= 0.0) { return; }
+        int makers = f.Makers.Count;
+        int crowd = makers <= 2 ? makers : (makers <= 4 ? 3 : 4);
+        _crowdCount[crowd]++;
+        _crowdModes[crowd, chosen]++;
+        for (int m = 0; m < CompanyPrices.Count; m++) { _crowdIncome[crowd, m] += Math.Min(5.0, f.Income[m] / normal); }
+    }
+
+    private string CrowdText()
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        string text = "";
+        int[] order = new int[] { CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Extortion };
+        for (int i = 0; i < Crowds; i++)
+        {
+            text += (i == 0 ? "" : " /");
+            for (int k = 0; k < order.Length; k++) { text += " " + _crowdModes[i, order[k]]; }
+            for (int k = 0; k < order.Length; k++) { text += " " + _crowdIncome[i, order[k]].ToString("0.00", c); }
+            text += " " + _crowdCount[i];
+        }
+        return text;
+    }
+
+    // Another version of the same thing by the same maker
+    private static bool SameLine(SoftwareProduct a, SoftwareProduct b)
+    {
+        return a != b && !a.IsMock && !a.InHouse && a.DevCompany == b.DevCompany && a.Type == b.Type && a.Category == b.Category;
     }
 
     private void RememberNames(SDateTime now)
@@ -226,6 +285,13 @@ public class PartChoice
     private int BestPrice(SimulatedCompany maker, SoftwareProduct part)
     {
         Forecast f = Ask(part);
+        int mode = BestPrice(maker, part, f);
+        if (!SupplyLedger.Instance.Court.Watched(maker, part.Type.Name)) { Record(f, mode); }
+        return mode;
+    }
+
+    private int BestPrice(SimulatedCompany maker, SoftwareProduct part, Forecast f)
+    {
         bool business = false;
         if (f.Business != null)
         {
@@ -234,12 +300,13 @@ public class PartChoice
                 f.Income[m] += f.Business.Income[m];
                 if (f.Business.Income[m] > 0.0) { business = true; }
             }
+            f.Makers.UnionWith(f.Business.Makers);
         }
-        // Whoever thinks ahead knows that a raised price drives customers away later
-        f.Income[CompanyPrices.Raised] *= Raises ? 1.0 - Habits.Patience * Clamp(maker.BusinessSavy) : 0.0;
+        // Only for testing
+        if (!Raises) { f.Income[CompanyPrices.Extortion] = 0.0; }
         // After a lawsuit it has to behave for some years
-        if (SupplyLedger.Instance.Court.Watched(maker, part.Type.Name)) { f.Income[CompanyPrices.Raised] = f.Income[CompanyPrices.Expensive] = 0.0; }
-        double doubt = 0.4 * (1.0 - Clamp(maker.BusinessSavy));
+        if (SupplyLedger.Instance.Court.Watched(maker, part.Type.Name)) { f.Income[CompanyPrices.Extortion] = f.Income[CompanyPrices.Expensive] = 0.0; }
+        double doubt = 0.4 * (1.0 - GameVersions.BusinessSense(maker));
         int best = -1;
         double most = 0.0;
         for (int mode = 0; mode < CompanyPrices.Count; mode++)
@@ -251,12 +318,14 @@ public class PartChoice
                 best = mode;
             }
         }
-        if (best >= 0 && f.Projects >= 3)
+        // Whoever is alone needs no crowd of customers to know that they have no choice
+        if (best >= 0 && (f.Projects >= 3 || (f.Projects > 0 && f.Makers.Count == 0)))
         {
             if (!SupplyLedger.Instance.Copies.IsNewCopy(part, SDateTime.Now())) { return best; }
             // A copy still has to win its customers: it goes cheaper when that brings clearly more of them and costs at most half the income
             int low = best;
-            if (best == CompanyPrices.Expensive && Wins(f, CompanyPrices.Normal, best, low)) { low = CompanyPrices.Normal; }
+            if (best == CompanyPrices.Extortion && Wins(f, CompanyPrices.Expensive, best, low)) { low = CompanyPrices.Expensive; }
+            if ((best == CompanyPrices.Expensive || best == CompanyPrices.Extortion) && Wins(f, CompanyPrices.Normal, best, low)) { low = CompanyPrices.Normal; }
             if (best != CompanyPrices.Cheap && Wins(f, CompanyPrices.Cheap, best, low)) { low = CompanyPrices.Cheap; }
             if (low != best) { _undercut++; }
             return low;
@@ -396,7 +465,6 @@ public class PartChoice
                 if (IsBest(part, offers)) { _best++; }
             }
             if (count > 0) { gap += part.RealQuality - sum / count; }
-            if (Prices.Mode(part) == CompanyPrices.Raised && Publishers.Pays(part, ai) && Habits.Of(ai, part.DevCompany, types[i]) > 0.0) { _raisedDeals++; }
             if (part.DevCompany == GameSettings.Instance.MyCompany && !InGroup(ai))
             {
                 _chosen++;
@@ -495,7 +563,8 @@ public class PartChoice
                 {
                     if (_all[i] != part && !OnOffer(_all[i], type, ai, now)) { continue; }
                     market.Add(_all[i]);
-                    if (_all[i] != part && !Prices.Blocked(_all[i], ai) && Usable(_all[i], type, project)) { offers.Add(_all[i]); }
+                    // Other companies set one price for all their versions. The player sets them one by one.
+                    if (_all[i] != part && !(SameLine(_all[i], part) && !InGroup(part.DevCompany)) && !Prices.Blocked(_all[i], ai) && Usable(_all[i], type, project)) { offers.Add(_all[i]); }
                 }
                 f.Projects++;
                 int parts = project.Needs.Count;
@@ -511,6 +580,7 @@ public class PartChoice
                     if (free) { f.FreeRival = offers[i]; }
                     f.RivalFeeLow = Math.Min(f.RivalFeeLow, free ? 0.0 : offers[i].GetLicenseCost(false));
                     rivals.Add(offers[i].ID);
+                    if (offers[i].DevCompany != null) { f.Makers.Add(Hold.Who(offers[i].DevCompany)); }
                     f.RivalLow = Math.Min(f.RivalLow, ask);
                     f.RivalHigh = Math.Max(f.RivalHigh, ask);
                 }
@@ -520,6 +590,7 @@ public class PartChoice
                 HashSet<uint> known = OldSuppliers(ai, type);
                 double mostUsers = Math.Max(1.0, part.Userbase);
                 for (int i = 0; i < offers.Count; i++) { mostUsers = Math.Max(mostUsers, offers[i].Userbase); }
+                _crowd = Crowd(offers, part.DevCompany);
                 // What the others are worth to this company, once per try
                 double[] best = new double[Tries];
                 for (int t = 0; t < Tries; t++)
@@ -532,7 +603,6 @@ public class PartChoice
                         best[t] = Math.Max(best[t], worth);
                     }
                 }
-                if (Habits.Of(ai, part.DevCompany, type) > 0.0) { f.Regulars++; }
                 for (int mode = 0; mode < CompanyPrices.Count; mode++)
                 {
                     if (mode == CompanyPrices.NotForSale) { continue; }
@@ -678,7 +748,6 @@ public class PartChoice
         double usual = terms.Price;
         double usualShare = terms.Share;
         Prices.Apply(terms, mode, component, parts, name, Names);
-        if (mode == CompanyPrices.Raised) { Habits.Apply(terms, mode, component, parts, Habits.Of(buyer, part.DevCompany, part.Type.Name), part.DevCompany == null ? 1.0 : Names.Of(part.DevCompany, part.Type), Names); }
         terms.Mode = mode;
         terms.Extra = component ? terms.Price - usual : 0.0;
         double paid = component ? terms.Price : terms.Share;
@@ -781,6 +850,7 @@ public class PartChoice
         double affordable = Math.Max(0.0, Math.Min(ai.Money, sales * MaxFeeShare));
         HashSet<uint> known = OldSuppliers(ai, type);
         SoftwareProduct best = current;
+        _crowd = Crowd(offers, null);
         double bestValue = double.MinValue;
         for (int i = 0; i < offers.Count; i++)
         {
@@ -824,8 +894,9 @@ public class PartChoice
             mostUsers = Math.Max(mostUsers, offer.Userbase);
         }
         HashSet<uint> known = OldSuppliers(ai, type);
-        double sense = Clamp(ai.BusinessSavy);
+        double sense = GameVersions.BusinessSense(ai);
         SoftwareProduct best = null;
+        _crowd = Crowd(market, null);
         double most = double.MinValue;
         for (int i = 0; i < market.Count; i++)
         {
@@ -837,7 +908,7 @@ public class PartChoice
             PartTerms terms = Terms(offer, market, ai, 0.0, parts, Prices.Mode(offer));
             double liking = 0.0;
             if (owner != null) { liking = Fit * (2.0 * Trait(ai.ID, owner.ID + 2u) - 1.0) + (known.Contains(owner.ID) ? Loyal : 0.0) + Habits.Feel * Habits.Of(ai, owner, type); }
-            if (pays) { liking -= NameFeel * Names.Short(offer, terms.Mode); }
+            if (pays) { liking -= NameFeel * _crowd * Names.Short(offer, terms.Mode); }
             double quality = offer.RealQuality + (sim.Random.NextDouble() - sim.Random.NextDouble()) * Misjudge * (1.0 - sense);
             double value = (Worth * Taste(ai) * quality + liking + Fame * (1.0 - sense) * offer.Userbase / mostUsers) / parts - (pays ? terms.Share : 0.0);
             if (value > most)
@@ -935,7 +1006,7 @@ public class PartChoice
     private double Value(SimulatedCompany ai, SimulatedCompany.ProductPrototype project, SoftwareProduct offer, PartTerms terms, double component, double sales, double error, HashSet<uint> known, double mostUsers)
     {
         Company owner = offer.DevCompany;
-        double sense = Clamp(ai.BusinessSavy);
+        double sense = GameVersions.BusinessSense(ai);
         // The standard component's share of the retail price
         double weight = component > 0.0 && project.Price > 0f ? component / project.Price : 0.0;
         double cost = PartTerms.MakingCost * weight;
@@ -948,7 +1019,7 @@ public class PartChoice
         liking -= YearBehind * YearsBehind(offer, project) * (terms.Mode == CompanyPrices.Cheap && OnBudget(ai) ? 1.0 - Focus : 1.0);
         if (component > 0.0 && Publishers.Pays(offer, ai)) { liking -= PriceFeel * terms.Extra; }
         // Nobody pays a high price to a company they have never heard of
-        if (owner != null && Publishers.Pays(offer, ai)) { liking -= NameFeel * Names.Short(offer, terms.Mode); }
+        if (owner != null && Publishers.Pays(offer, ai)) { liking -= NameFeel * _crowd * Names.Short(offer, terms.Mode); }
         return sales * ((Worth * Taste(ai) * quality + liking + Fame * (1.0 - sense) * offer.Userbase / mostUsers) / project.Needs.Count - cost) - Fee(ai, project, offer);
     }
 

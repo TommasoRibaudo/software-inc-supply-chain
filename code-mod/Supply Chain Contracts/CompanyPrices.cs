@@ -21,8 +21,8 @@ public class CompanyPrices
     public const int Cheap = 1;
     public const int Expensive = 2;
     public const int NotForSale = 3;
-    // Normal for new customers, more for those who are used to the maker's products
-    public const int Raised = 4;
+    // Well above Expensive
+    public const int Extortion = 4;
     public const int Count = 5;
 
     // Only for testing: the choice for products where nothing was chosen
@@ -33,10 +33,13 @@ public class CompanyPrices
     // Computer parts, in standard component prices
     public double CheapUnit = 0.15;
     public double ExpensiveUnit = 0.3;
+    public double ExtortionUnit = 0.6;
     // Tools: times the usual share, and a little on top because poor tools usually ask nothing
     public double CheapShare = 0.5;
     public double ExpensiveShare = 1.5;
     public double ExpensiveExtra = 0.01;
+    public double ExtortionShare = 2.0;
+    public double ExtortionExtra = 0.02;
 
     // A low price takes away this much of the doubt about a company with a bad reputation
     public double CheapTrust = 0.5;
@@ -47,7 +50,7 @@ public class CompanyPrices
     {
         if (mode == Cheap) { return "Cheap"; }
         if (mode == Expensive) { return "Expensive"; }
-        if (mode == Raised) { return "Raise for regulars"; }
+        if (mode == Extortion) { return "Extortion"; }
         return mode == NotForSale ? "Not for sale" : "Normal";
     }
 
@@ -187,7 +190,8 @@ public class CompanyPrices
         double normal = component ? terms.Price : terms.Share;
         double cheap = component ? normal - CheapUnit : normal * CheapShare;
         double expensive = component ? normal + ExpensiveUnit : normal * ExpensiveShare + ExpensiveExtra / Math.Max(1, parts);
-        double paid = mode == Cheap ? cheap : (mode == Normal || mode == Raised ? normal : expensive);
+        double extortion = component ? normal + ExtortionUnit : normal * ExtortionShare + ExtortionExtra / Math.Max(1, parts);
+        double paid = mode == Cheap ? cheap : (mode == Normal ? normal : (mode == Extortion ? extortion : expensive));
         if (name < names.ForNormal) { paid = Math.Min(paid, cheap + (normal - cheap) * name / names.ForNormal); }
         else if (name < names.ForExpensive) { paid = Math.Min(paid, normal + (expensive - normal) * (name - names.ForNormal) / (names.ForExpensive - names.ForNormal)); }
         if (component) { terms.Price = paid; }

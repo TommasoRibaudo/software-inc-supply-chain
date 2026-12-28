@@ -715,3 +715,102 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 - **Saving and loading:** a match saved with a deal goes on paying the share, and does not take the deal for a new one. A copy of Autosave 44 plays 7 months without errors from the mod.
 - **Deal window:** with Marketing, 2D editor: 19.2% became 17.1%. 23 publishers kept their offer. The box is gone for a game.
 - **The rest of the market:** nothing changes for a match without a player's deal. By reading the code there is nothing it could change. In 6 matches each way (2000 to 2010) the cash of all AI companies moved more than chance ($15.7B against $13.4B), but not in 12 more with fresh seeds ($13.9B against $13.5B). There two other measures moved: old companies gone (16.7 against 14.3) and the median good product ($51M against $56M, the other way in the first set). Even two matches with the same rules and seed do not come out the same.
+
+## Code mod without the Supply Chain packs, and the 2.0 beta (26 December 2026)
+
+New games from 2000, two years, seeds 1 and 2, with and without the code mod. Software Inc. 1.8.42. The player owns a recent 2D Editor. Hidden matches, so windows were not tested here.
+
+| | Base game only | Three expansions, no packs |
+|---|---|---|
+| Matches finished with the mod | 2 of 2 | 2 of 2 |
+| Links at the start | 228 and 213 | 1,063 and 969 |
+| Business markets | 0 | 9 |
+| Platforms need | 2D Editor | Database and 2D Editor |
+| Part orders | 0 | 0 |
+
+Seen on screen in the base game match with seed 1: the player's 2D Editor is used in 4 products, 7 more are being built on it, and other companies paid $264,271 for it.
+
+**2.0 beta (Beta 2, build 27551349): the code mod did not compile** on 26 December. The game changed `SimulatedCompany.BusinessSavy` (gone), `PerceivedValue` (other arguments) and the `SoftwareProduct` constructor. Ported the next day, see below.
+
+## The code mod on the 2.0 beta (27 December 2026)
+
+Software Inc. 2.0.8, base game only. The same source now compiles on 1.8.42 and 2.0.8. What differs is in `GameVersions.cs`. In 2.0 a company's business sense is a skill of its CEO.
+
+New games from 2000, ten years, without the mod and with it:
+
+| | 2.0, seeds 11 to 18 | 2.0, seeds 31 to 42 | 1.8.42, seeds 11 to 18 |
+|---|---|---|---|
+| Products a year | 9.99 / 9.69 | 9.70 / 9.88 | 7.90 / 8.11 |
+| Copies sold, millions a year | 15.41 / 12.52 | 13.39 / 13.26 | 13.22 / 14.23 |
+| Richest company, % of cash | 10.7 / 14.8 | 13.6 / 13.8 | 16.4 / 13.3 |
+| Paid to other makers, % of sales | 0.10 / 0.43 | 0.11 / 0.52 | 0.14 / 0.69 |
+| Free products a year | 0.01 / 0.39 | 0.00 / 0.38 | 0.38 / 0.65 |
+
+With seeds 11 to 18 the mod seemed to cost sales and to make the richest company richer. Twelve fresh seeds did not show either, so nothing was changed for it.
+
+- **The player as a supplier:** with a new 2D Editor every two years at Cheap, companies chose the player 6.3 times in ten years on 2.0 and 6.8 times on 1.8 (seeds 51 to 56).
+- **Copying is rare in the base game:** 1 copy in 8 matches on 1.8 and none in 20 on 2.0. Even with `Nerve=50 Richest=30` there was none on either version, because hardly any product earns enough to be worth it. With `CopyYears=30` as well, 82 were planned and 71 started in three matches on 2.0, so the code itself works there.
+- **Lawsuits:** rivals gave money back in normal play. The player was sued when they were the only seller and raised the price, once for $9.2M (went to court) and once for $18.1M (settled).
+- **Also run on 2.0:** loading a save, moving to another plot, subsidiaries that use only our parts, project management, building a distribution platform, publisher deals with free use, and the player's own release.
+- **Seen on screen:** Supply chain window (three views), Price for companies, the leader's rules, the tool list for platforms, the publisher's free use option and the subsidiary's parts setting, which is kept in the save. The Supply chain, price and subsidiary windows were also checked in dark mode.
+
+**Not tested on 2.0:** any expansion, so no business markets. The normal versions of Software Expansion and Gaming Expansion do not load there. PapaGordon has separate "Unstable" versions for 2.0. Our packs Supply Chain and Supply Chain Strict do not load on 2.0 either.
+
+## Extortion and competition (27 December 2026)
+
+Extortion replaced "Raise for regulars" and is a plain price above Expensive. The goal: the fewer competitors, the more companies choose it, and the better it pays. All matches: six worlds from 2000, ten years, version 1.8.42. `research/headless/crowd.py` makes the first table.
+
+Rivals' decisions by number of other makers (seeds 511 and 512, 12 matches; makers under a court order are left out). "Earns" is the mod's own forecast compared with Normal, not measured income.
+
+| Other makers | Decisions | Cheap | Normal | Expensive | Extortion | Expensive earns | Extortion earns |
+|---|---|---|---|---|---|---|---|
+| none | 270 | 0% | 0% | 1% | 99% | 1.74 | 2.45 |
+| 1 | 962 | 9% | 31% | 22% | 38% | 1.53 | 1.48 |
+| 2 | 1406 | 16% | 41% | 26% | 18% | 1.08 | 0.72 |
+| 3 to 4 | 2295 | 28% | 31% | 29% | 12% | 0.83 | 0.48 |
+| 5 or more | 585 | 37% | 25% | 28% | 11% | 0.74 | 0.42 |
+
+Before the change (seed 411, 6 matches) Extortion was chosen 18%, 35%, 29%, 34% and 25% of the time. What changed it: buyers mind a high price less when they have few makers to go to, a sole seller no longer needs three interested projects before raising its price, and other companies price all versions of a product together.
+
+What a player with one 2D Editor every three years was paid by companies in ten years, measured. The range is the 95% range over the six worlds.
+
+| Price | Only seller (12 matches each) | Against Normal | With rivals (6 matches each) | Against Normal |
+|---|---|---|---|---|
+| Normal | $106.7M | | $1.4M | |
+| Expensive | $130.3M | +22% (-13 to +57) | $0.6M | -59% (-104 to -14) |
+| Extortion | $135.5M | +27% (-7 to +61) | $0.4M | -68% (-116 to -20) |
+
+- **As only seller the gain is likely but not certain:** the range includes zero. The player was also sued in 5 of 12 matches at Extortion ($4M to $32M) and in 8 of 12 at Expensive ($3M to $15M). Those claims are not taken off the table. Fewer companies stayed too: 22 uses against 42 at Normal.
+- **Market with and without rivals using Extortion** (12 matches each): of 23 measures one moved, the newcomers' share of sales, up from 20% to 31% (+0.4 to +22). With this many measures that can be chance.
+- **Payments:** 19,647 checked, 0 wrong.
+- **On the 2.0 beta** (2.0.8, base game only, 6 matches of ten years, seeds 601 to 606): the same direction. Rivals chose Extortion in 91% of 100 decisions without another maker, 25% with one, 9% with two and 1% with three or four. The player's own income by price was not compared there.
+- **Seen on screen on 2.0:** Supply chain window, Price for companies, payments after a month, the complaint, the lawsuit window ("settle or take it to court", about $30M) and the messages about volunteers. In save `TEST 3 Extortion` nobody else makes a 2D editor, and the forecast gives $45.0M for Extortion against $19.3M for Normal.
+
+## The data packs with the updated expansions (27 December 2026)
+
+Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The light pack was still called Supply Chain; it is now Supply Chain Links. 133 hidden matches on 1.8.42: new games from 2000 with an idle player, ten years (runs `pk4_*`, `pk4b_*`, `pk4d_*`), and five years for the player's own products (`pk4m_*`).
+
+- **Every combination works:** expansions only, Supply Chain, Strict, and Strict with Hardware, ten games each with and ten without the code mod. No product type disappears and no company goes into debt.
+- **The links are used.** With the code mod, 71% of new 2D Editors contain a Database, 94% of Game Engines Developer Tools, and 80% of Office Software Groupware. Without the packs all three are 0%.
+- **The light pack without the code mod, 30 games against 30:** 5% more products (50.5 to 53.1 a year), more companies alive (71 to 74), and the median product earns less ($60M to $52M). Total spending by customers stays within chance (-0.84 to +0.10 on $7.9 billion a year). The first ten games showed 10% less spending; twenty fresh ones did not repeat it.
+- **With the code mod, ten against ten:** only the income of good products moved outside chance ($89M to $71M). Not repeated.
+- **Strict with Hardware releases fewer computer parts:** 57 against 67 in ten years without the code mod, 59 against 65 with it. Same as in the packs before.
+- **The player can build with the new links:** 2D Editor, Game Engine, Business Suite, Server Hosting and Office Software, one match each, also ordered from a subsidiary, and with the player's own Database where one is needed.
+- **New Game screen, on screen:** the packs can be ticked before or after the expansions, and even without them. The game combines mods in the order it loads them, not the order you tick them. For these packs that makes no difference: no expansion changes the same products, and the products that both contain are identical. It also accepts Supply Chain and Strict together; use only one.
+- **Design window, on screen (game from 2010):** the new groups Asset Library (2D Editor) and Team Projects (Game Engine) are optional, and ticking them asks for the right tools. Expected interest of a plain 2D Editor rose from 11% to 37% with the library and two of its features. A tool can be used when its tech level is at least that of the group: at 2007 no database was new enough, at 2005 two were.
+- **2.0 beta: the packs cannot load.** They carry Software Expansion's scripts for "Paid consultants" and "Guided support" and the 1.8 script of Office Software. These use the list `support.Tickets`, and 2.0 replaced that list with a counter. The normal Software Expansion fails on the same line.
+- **Not tested:** a 1980 start with these versions, and releasing a product designed on screen.
+
+## The links built into the code mod (27 December 2026)
+
+`ProductLinks.cs` adds the links of the Supply Chain Links pack when a new game starts, without copied files. Hidden matches on 1.8.42 (runs `one_*`), new games with an idle player.
+
+- **Same rules as the pack:** all features, prices, categories and company types in a save are identical. Only the order of four product types and one company type differs.
+- **They stay in the save:** after ten more years the rules are unchanged, with the mod on or off.
+- **Missing expansions:** Software Expansion alone gives 9 of the 11 links. Gaming Expansion alone and the base game give none, and start normally. Together with the Links pack, or with Strict and Hardware, it also starts.
+- **The links are used** (46 matches of ten years): 70% of new 2D Editors contain a Database (3D Editors 72%, Audio Tools 73%), 91% of Game Engines Developer Tools and 89% of Office Software Groupware. Without links all are 0%.
+- **Same market as with the pack.** In the first 46 against 46 matches customers seemed to spend 7% less with the built-in links. That was chance: 120 against 120 fresh matches gave $7.43 against $7.35 billion a year (+0.08, range -0.14 to +0.30; runs `ab_*`). Of 23 other measures three were just outside their range, all in favour of the built-in links or too small to matter.
+- **1980 start, 4 matches of 25 years:** the first 2D Editors with an Asset Library came out between 1997 and 1999.
+- **Payments:** about 1 in 1,000 is slightly too low, with and without links. These products came out in the month the game starts, and their first sales are not counted.
+- **2.0 beta (2.0.8, base game):** compiles, loads and plays two years. The links themselves cannot be tested there, because the expansions do not load.
+- **Not tested on screen:** the design window with the built-in links. It was seen with the pack, which has the same rules.

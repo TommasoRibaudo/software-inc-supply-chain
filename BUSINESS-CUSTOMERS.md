@@ -6,7 +6,7 @@ Status: built on 24 December 2026 (steps 1 and 2), test results in [RESULTS.md](
 
 **Price for companies** gets a second kind of customer: businesses that use your product themselves. It only exists for products meant for businesses.
 
-- Same window, same five choices: Cheap, Normal, Expensive, Raise for regulars, Not for sale.
+- Same window, same five choices: Cheap, Normal, Expensive, Extortion, Not for sale.
 - They sign for a few years at the price of that day, the same rule as for companies that build with it.
 - **No new windows.** One button in the design screen, customers in the *Used in* list.
 - Consumer products do not change at all.
@@ -82,7 +82,7 @@ Today a company that builds with your product keeps the price of the day its pro
 - Each month, 1 in 36 businesses reaches the end of its contract and compares all products again. Staying with you gets the same small bonus that loyal companies give a supplier today.
 - **This makes the price a real choice.** Cheap wins customers now, but you are tied to that price for three years. Expensive earns more from whoever signs, but the others are gone for three years.
 - **Decided on 24 December 2026: a signed price stays fixed until the contract ends.** A new price counts at once for new customers, and for existing ones only when they renew. At that moment they compare all products again and may leave.
-- *Raise for regulars* (the monopoly rule) follows this too: for business customers it only counts at renewal. Otherwise signing everyone at Cheap and raising the next day would always be best.
+- *Extortion* is twice the usual price for everyone. With three or more other makers, businesses mind the part above Expensive three times as much. With fewer they mind it less, and a business with only one maker to go to minds any price only about a third as much. As with the other prices, a customer who has signed pays it from the next contract on.
 - Not for sale stops new contracts, and the old ones run out.
 - Nothing to sign or negotiate: Price for companies is your offer, and they take it or leave it. Accept and decline stay where they are useful, in Part orders.
 - Income builds up slowly instead of peaking at release, and it is steadier. Small companies must be able to survive the first year.

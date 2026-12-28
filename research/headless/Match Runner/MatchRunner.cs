@@ -118,7 +118,7 @@ public class MatchRunner : ModBehaviour
         _moved = false;
         if (start.StartsWith("NEW:"))
         {
-            string[] packs = LoadSetting("Packs", "").Split(',');
+            string[] packs = LoadSetting("Packs", "").Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);   // none: the base game
             int on = 0;
             for (int i = 0; i < GameData.ModPackages.Count; i++)
             {
@@ -170,7 +170,8 @@ public class MatchRunner : ModBehaviour
         }
         int seed = int.Parse(_jobs[_next].Split('|')[2]);
         if (seed != 0) { UnityEngine.Random.InitState(seed); }
-        GameData.SelectedDifficulty = screen.GetDifficulty();
+        // The screen starts at Beginner as long as there is no saved game, and at Medium after that, so the first match would differ from the rest
+        GameData.SelectedDifficulty = DifficultyValues.GetDifficulty("Medium");
         GameData.CompanyName = "SC Test";
         GameData.StartingMoney = 1000000.0;
         GameData.LoanAmount = 0;
@@ -1295,4 +1296,7 @@ public class TestServer : IServerHost
 {
     public string ServerName { get; set; }
     public float Power { get; set; }
+    // Asked for since 2.0
+    public float GetServerSecurity() { return 1f; }
+    public int GetServerCount() { return 1; }
 }

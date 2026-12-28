@@ -1,7 +1,7 @@
 // Writes requirements-map.html: every "product needs tool" link in the installed mods, with the ones from rules/links.json highlighted.
 import fs from 'node:fs'; import path from 'node:path';
 import { ROOT, rules, loadAll } from './lib.mjs';
-const { types, versions } = loadAll(), PACK = { 1: 'Supply Chain', 2: 'Supply Chain', 3: 'Supply Chain Strict', 4: 'Supply Chain Hardware' };
+const { types, versions } = loadAll(), PACK = { 1: 'Supply Chain Links', 2: 'Supply Chain Links', 3: 'Supply Chain Strict', 4: 'Supply Chain Hardware' };
 const E = [];
 for (const t of types.values()) for (const g of t.groups) for (const d of g.deps) E.push({ p: t.name, g: g.name, t: d, must: !g.optional, ours: false, ok: true, src: { base: 'Base game', HE: 'Hardware Expansion', SE: 'Software Expansion', GE: 'Gaming Expansion' }[t.mod] });
 for (const l of [...rules.links, ...rules.newGroups.map(g => ({ ...g, group: g.name, add: g.requires, isNew: true }))]) for (const d of l.add)

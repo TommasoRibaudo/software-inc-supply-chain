@@ -26,6 +26,9 @@ public class SupplyLedger : ModBehaviour
     // What the player agreed with publishers
     public Publishers Publishing = new Publishers();
 
+    // Which products of the expansions need each other
+    public ProductLinks Needs = new ProductLinks();
+
     private HashSet<string> _known = new HashSet<string>();
     private MarketSimulation _sim;
     private bool _hooked = false;
@@ -78,10 +81,9 @@ public class SupplyLedger : ModBehaviour
         Choice.YearBehind = Number("YearBehind", Choice.YearBehind);
         Choice.Survey = Number("Survey", 0.0) > 0.0;
         Choice.Habits.Feel = Number("Hold", Choice.Habits.Feel);
-        Choice.Habits.RaiseShare = Number("RaiseShare", Choice.Habits.RaiseShare);
-        Choice.Habits.RaiseUnit = Number("RaiseUnit", Choice.Habits.RaiseUnit);
-        Choice.Habits.Anger = Number("Anger", Choice.Habits.Anger);
-        Choice.Habits.Patience = Number("Patience", Choice.Habits.Patience);
+        Choice.Prices.ExtortionShare = Number("ExtortionShare", Choice.Prices.ExtortionShare);
+        Choice.Prices.ExtortionExtra = Number("ExtortionExtra", Choice.Prices.ExtortionExtra);
+        Choice.Prices.ExtortionUnit = Number("ExtortionUnit", Choice.Prices.ExtortionUnit);
         Choice.Raises = Number("Raises", 1.0) > 0.0;
         Court.On = Number("Court", 1.0) > 0.0;
         Court.Auto = (int)Number("CourtPay", 0.0);
@@ -89,9 +91,11 @@ public class SupplyLedger : ModBehaviour
         Court.Months = Number("CourtMonths", Court.Months);
         Court.Claim = Number("Claim", Court.Claim);
         Court.Refund = Number("Refund", Court.Refund);
+        Choice.Crowded = Number("Crowded", Choice.Crowded);
         Choice.NameFeel = Number("NameFeel", Choice.NameFeel);
         Choice.Names.PerCustomer = Number("PerCustomer", Choice.Names.PerCustomer);
         Choice.Names.ForNormal = Number("ForNormal", Choice.Names.ForNormal);
+        Choice.Names.ForExtortion = Number("ForExtortion", Choice.Names.ForExtortion);
         Choice.Names.ForExpensive = Number("ForExpensive", Choice.Names.ForExpensive);
         Choice.Names.Fixed = Number("Name", Choice.Names.Fixed);
         Choice.Prices.CheapTrust = Number("CheapTrust", Choice.Prices.CheapTrust);
@@ -123,7 +127,9 @@ public class SupplyLedger : ModBehaviour
         Businesses.LargeShare = Number("BusLarge", Businesses.LargeShare);
         Businesses.CheapPrice = Number("BusCheap", Businesses.CheapPrice);
         Businesses.ExpensivePrice = Number("BusExpensive", Businesses.ExpensivePrice);
-        Businesses.RaisePrice = Number("BusRaise", Businesses.RaisePrice);
+        Businesses.Alone = Number("BusAlone", Businesses.Alone);
+        Businesses.Outrage = Number("BusOutrage", Businesses.Outrage);
+        Businesses.ExtortionPrice = Number("BusExtortion", Businesses.ExtortionPrice);
         Businesses.LargeQuality = Number("BusLargeQuality", Businesses.LargeQuality);
         Businesses.SmallQuality = Number("BusSmallQuality", Businesses.SmallQuality);
         Businesses.LargeCost = Number("BusLargeCost", Businesses.LargeCost);
@@ -139,6 +145,8 @@ public class SupplyLedger : ModBehaviour
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Needs.On = Number("Links", 1.0) > 0.0;
+        Needs.Start();
         Publishers.AddCondition();
         MonopolyCourt.AddTexts();
         GameSettings.GameReady += OnGameReady;
@@ -163,6 +171,7 @@ public class SupplyLedger : ModBehaviour
         GameSettings.OnQuit -= OnGameQuit;
         TimeOfDay.OnDayPassed -= OnDay;
         TimeOfDay.OnMonthPassed -= OnMonth;
+        Needs.Stop();
         Copies.Stop(_sim);
         StopRunning();
         Publishers.RemoveCondition();
@@ -258,6 +267,7 @@ public class SupplyLedger : ModBehaviour
     {
         GameSettings game = GameSettings.Instance;
         if (!_hooked || game == null || game.simulation == null) { return; }
+        Needs.OnFrame();
         if (Running)
         {
             Stores.OnFrame();

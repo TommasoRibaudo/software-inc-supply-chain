@@ -8,6 +8,7 @@ public class CompanyNames
     // With at least this name a price is taken seriously. Cheap needs none.
     public double ForNormal = 0.25;
     public double ForExpensive = 0.6;
+    public double ForExtortion = 0.85;
     // Fans of other types of products count for this much
     public double Elsewhere = 0.5;
     // What each product that other companies built with theirs adds, and the most it can add
@@ -35,7 +36,7 @@ public class CompanyNames
     public double Needed(int mode)
     {
         if (mode == CompanyPrices.Cheap) { return 0.0; }
-        return mode == CompanyPrices.Normal || mode == CompanyPrices.Raised ? ForNormal : ForExpensive;
+        return mode == CompanyPrices.Normal ? ForNormal : (mode == CompanyPrices.Extortion ? ForExtortion : ForExpensive);
     }
 
     // How far the name falls short of the price
@@ -57,10 +58,7 @@ public class CompanyNames
             fans = Math.Max(fans, known.Key.Parent == type ? known.Value : known.Value * Elsewhere);
         }
         fans = PartChoice.Clamp(fans);
-        // Who paid a raised price warns the others instead of recommending the maker
-        int angry = SupplyLedger.Instance.Choice.Habits.Angry(maker, type);
-        name = fans + (1.0 - fans) * Math.Min(MostCustomers, Math.Max(0, Customers(maker, type) - angry) * PerCustomer);
-        name *= 1.0 - Math.Min(MostCustomers, angry * PerCustomer);
+        name = fans + (1.0 - fans) * Math.Min(MostCustomers, Customers(maker, type) * PerCustomer);
         double thanks;
         if (Goodwill.TryGetValue(type.Name, out thanks) && CompanyPrices.InGroup(maker)) { name += (1.0 - name) * thanks; }
         _names[key] = name;
