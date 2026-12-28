@@ -56,6 +56,9 @@ public class ProductLinks
     private const string Makers = "Infrastructure Vendors";
     private static string[] Made = new string[] { "Groupware", "Developer Tools", "Software Testing", "Database Software" };
 
+    // Computers built from parts, put in and taken out at the same moments
+    public ComputerParts Parts = new ComputerParts();
+
     private bool _hooked = false;
     // What was placed in which pack, to take it out again
     private List<ModPackage> _packs = new List<ModPackage>();
@@ -79,25 +82,35 @@ public class ProductLinks
     // Every frame. The game has read its products by the first frame of a match.
     public void OnFrame()
     {
-        if (_packs.Count > 0 || _makersIn != null) { TakeOut(); }
+        if (_packs.Count > 0 || _makersIn != null || Parts.IsIn()) { TakeOut(); }
     }
 
     // Comes after the scene is there, and before the game starts working in it
     private void OnScene(Scene scene, LoadSceneMode mode)
     {
         TakeOut();
-        if (!On || scene.name != "MainScene" || GameData.LoadCompanyOnLoad || GameData.EditMode || GameData.MultiplayerMode) { return; }
+        if (scene.name != "MainScene" || GameData.LoadCompanyOnLoad || GameData.EditMode || GameData.MultiplayerMode) { return; }
+        List<ModPackage> packs = new List<ModPackage>();
+        for (int i = 0; i < GameData.ModPackages.Count; i++) { if (GameData.ModPackages[i].Enabled) { packs.Add(GameData.ModPackages[i]); } }
+        if (packs.Count == 0) { return; }
         // A mistake here must not keep the player from starting a game
-        try { PutIn(); }
+        try { if (On) { PutIn(packs); } }
         catch (Exception problem)
         {
             TakeOut();
             Debug.Log("Supply Chain Contracts: no links between products: " + problem);
         }
+        try { if (Parts.On) { Parts.PutIn(packs); } }
+        catch (Exception problem)
+        {
+            Parts.TakeOut();
+            Debug.Log("Supply Chain Contracts: no computer parts: " + problem);
+        }
     }
 
     private void TakeOut()
     {
+        Parts.TakeOut();
         for (int i = 0; i < _packs.Count; i++) { _packs[i].SoftwareTypeOverrides.Remove(_types[i]); }
         _packs.Clear();
         _types.Clear();
@@ -105,11 +118,8 @@ public class ProductLinks
         _makersIn = null;
     }
 
-    private void PutIn()
+    private void PutIn(List<ModPackage> packs)
     {
-        List<ModPackage> packs = new List<ModPackage>();
-        for (int i = 0; i < GameData.ModPackages.Count; i++) { if (GameData.ModPackages[i].Enabled) { packs.Add(GameData.ModPackages[i]); } }
-        if (packs.Count == 0) { return; }
         // Everything as this match would have it, with the changes of all packs. These are copies.
         Dictionary<string, SoftwareType> all = new Dictionary<string, SoftwareType>();
         foreach (SoftwareType type in GameData.AllSoftwareTypes()) { all[type.Name] = type; }
@@ -182,14 +192,14 @@ public class ProductLinks
     }
 
     // The last change to a product wins, and a pack can hold one change per product
-    private static ModPackage PlaceFor(List<ModPackage> packs, string type)
+    public static ModPackage PlaceFor(List<ModPackage> packs, string type)
     {
         ModPackage last = packs[packs.Count - 1];
         return last.SoftwareTypeOverrides.ContainsKey(type) ? null : last;
     }
 
     // The game only makes a list of changes from text. So it reads one with as many empty groups as needed, which are then replaced by the real ones.
-    private static SoftwareTypeOverride Changes(string type, List<FeatureBase> features)
+    public static SoftwareTypeOverride Changes(string type, List<FeatureBase> features)
     {
         StringBuilder text = new StringBuilder();
         text.Append("SoftwareType\n{\nName ").Append(Quote(type)).Append("\nOverride True\nFeatures\n[\n");
@@ -203,14 +213,14 @@ public class ProductLinks
     }
 
     // What a group needs cannot be changed either, so the same group is read again with the tools added
-    private static SpecFeature WithTools(SpecFeature group, string type, List<string> tools)
+    public static SpecFeature WithTools(SpecFeature group, string type, List<string> tools)
     {
         List<string> needs = new List<string>(group.Dependencies);
         for (int i = 0; i < tools.Count; i++) { if (!needs.Contains(tools[i])) { needs.Add(tools[i]); } }
         StringBuilder text = new StringBuilder();
         text.Append("Feature\n{\nName ").Append(Quote(group.Name)).Append("\nSpec ").Append(Quote(group.Spec)).Append('\n');
         if (group.Description != null) { text.Append("Description ").Append(Quote(group.Description)).Append('\n'); }
-        text.Append("Optional True\n");
+        text.Append(group.Forced ? "" : "Optional True\n");
         if (group.ForceCats != null && group.ForceCats.Length > 0) { text.Append("Forced ").Append(ListOf(new List<string>(group.ForceCats))).Append('\n'); }
         text.Append("Dependencies ").Append(ListOf(needs)).Append('\n');
         if (group.Unlock.HasValue) { text.Append("Unlock ").Append(group.Unlock.Value).Append('\n'); }
@@ -255,19 +265,19 @@ public class ProductLinks
         _makersIn = last;
     }
 
-    private static string ListOf(List<string> names)
+    public static string ListOf(List<string> names)
     {
         StringBuilder text = new StringBuilder("[ ");
         for (int i = 0; i < names.Count; i++) { text.Append(i == 0 ? "" : "; ").Append(Quote(names[i])); }
         return text.Append(" ]").ToString();
     }
 
-    private static string Quote(string text)
+    public static string Quote(string text)
     {
         return "\"" + text.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\r", "").Replace("\n", "\\n") + "\"";
     }
 
-    private static string Write(double value)
+    public static string Write(double value)
     {
         return value.ToString("0.########", CultureInfo.InvariantCulture);
     }

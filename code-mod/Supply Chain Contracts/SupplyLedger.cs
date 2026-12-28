@@ -146,6 +146,7 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
         Needs.On = Number("Links", 1.0) > 0.0;
+        Needs.Parts.On = Number("Hardware", 1.0) > 0.0;
         Needs.Start();
         Publishers.AddCondition();
         MonopolyCourt.AddTexts();

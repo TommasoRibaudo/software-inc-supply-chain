@@ -814,3 +814,15 @@ Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The lig
 - **Payments:** about 1 in 1,000 is slightly too low, with and without links. These products came out in the month the game starts, and their first sales are not counted.
 - **2.0 beta (2.0.8, base game):** compiles, loads and plays two years. The links themselves cannot be tested there, because the expansions do not load.
 - **Not tested on screen:** the design window with the built-in links. It was seen with the pack, which has the same rules.
+
+## The Hardware pack built into the code mod (28 December 2026)
+
+`ComputerParts.cs` does what the Supply Chain Hardware pack does, when a new game starts and without copied files: it takes "Computer Part" of Hardware Expansion apart into nine product types, and computers need six of them. Hidden matches on 1.8.42 with Hardware 2.0.2 (runs `hw*`), idle player.
+
+- **Same rules as the pack.** Every value of every product type and company type in a save was compared. Differences: the names of the mods, the name under which the translations of the features are stored (kept, so translated names stay), and a list on "Benchmark mode" that has no effect. The first version forgot that coolers only exist from 1990; fixed.
+- **Same market as with the pack:** 20 against 20 new games from 2000, ten years. Of 128 numbers 4 were outside chance, as many as luck gives. 15 computers in ten years, the same as before. The 20 games with the code mod were played before the fix for coolers, which only matters before 1990.
+- **It starts** with all three expansions, with Hardware Expansion alone, from 1980, and together with Strict and the Hardware pack (then it leaves the parts to the pack). `Hardware=0` switches it off.
+- **The player can build a computer** from the best parts on sale, also ordered from a subsidiary, and save and load it in beta.
+- **Part orders:** at Cheap 7 computers were supplied by order in 3 matches of five years, all paid exactly.
+- **At Normal nobody picks the processor of an unknown player:** 0 orders in 9 matches of five years, 7 of them with a new top processor every year. With the pack no company picked it either in 3 matches; 2 computers there already had the part when the player got it. 3 of the 9 had a famous name (`Name=0.95`) and still got none. Only about one computer a year comes out, so this is a small sample.
+- **Not tested:** anything on screen with the built-in parts, a real factory, and the 2.0 beta (it compiles there).

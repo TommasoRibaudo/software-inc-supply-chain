@@ -4,7 +4,7 @@ A data mod for Software Inc. that makes the products from **Hardware Expansion**
 
 ## The three packs
 
-The links of the first pack, **Supply Chain Links**, are also built into the code mod below (`ProductLinks.cs`). It adds them itself when a new game starts, so players need one mod and no copied files. The pack stays here as a fallback and for playing without the code mod.
+The links of the first pack, **Supply Chain Links**, are also built into the code mod below (`ProductLinks.cs`). So is the third pack, **Supply Chain Hardware** (`ComputerParts.cs`). The mod adds both itself when a new game starts, so players need one mod and no copied files. The packs stay here as a fallback and for playing without the code mod. Only the mandatory links of **Strict** are not in the code mod.
 
 | Pack | What it links | Needs |
 |---|---|---|
@@ -60,6 +60,7 @@ Test results are in [RESULTS.md](RESULTS.md); design notes in [PLAN.md](PLAN.md)
 - **You set the price for other companies.** Select a product in My Releases and click *Price for companies*: Cheap, Normal, Expensive, Extortion (well above Expensive) or Not for sale. The window shows what they would pay, how many projects started in the past year would choose your product, and what you could earn. It counts for new projects only.
 - **You also set it while designing.** The design screen has a *Price for companies* button for everything other companies can buy, with a forecast for the product you are designing.
 - **Products of the expansions need each other.** The same links as in the Supply Chain Links pack, added when a new game starts. Links whose products are missing are skipped, so Software Expansion alone also works. The game stores them in the save. `[Links]` with a 0 in the settings file switches them off.
+- **Computers are built from parts.** With Hardware Expansion every kind of part (processor, motherboard, memory, drive, case, power supply, graphics card, cooler, expansion card) is a product of its own, and a computer needs the first six. The same rules as the Supply Chain Hardware pack, made in memory from the installed expansion when a new game starts. `[Hardware]` with a 0 switches it off.
 - **Distribution platforms need software.** A platform needs a Database and a 2D Editor, yours or somebody else's, and each gets a share of its commission. AI platforms choose theirs too, so they can become your customers.
 - **Digital sales keep growing.** The game stops at 61% digital in 2021. With the mod it reaches 90% in 2026.
 - **Publishers share in everything.** With a new deal a publisher also gets its cut of what companies and businesses pay for your product. Let it use the product for free, and it asks a smaller cut.
@@ -78,7 +79,7 @@ To use it:
 1. Copy the folder into `DLLMods` in the game folder. The game asks you to accept its agreement about code mods, and asks again whenever the files change.
 2. Switch it on: main menu > Mods > Code mods, click the box in front of the name. It is off by default.
 
-It works in existing saves. Payments count from the first time you load the save with the mod on, with no back pay. Products that were already out make a deal at that moment. In a new game the mod also works in the years the game simulates before the start, so starting takes longer. Payments need computers built from parts, so they need the Hardware pack. Multiplayer is not supported: payments stop when another player is present.
+It works in existing saves. Payments count from the first time you load the save with the mod on, with no back pay. Products that were already out make a deal at that moment. In a new game the mod also works in the years the game simulates before the start, so starting takes longer. Payments for computer parts need Hardware Expansion and a game started with this version of the mod (or with the Hardware pack). Multiplayer is not supported: payments stop when another player is present.
 
 Check the code without starting the game: `bash tools/check-code-mod.sh`. It also repeats the game's rewriting step, which rejects some correct code. Still load the mod once and look for "load errors" in the log. Test results are in [RESULTS.md](RESULTS.md).
 

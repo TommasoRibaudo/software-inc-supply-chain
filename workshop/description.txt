@@ -34,6 +34,13 @@ With Software Expansion, the chain gets longer. Games are built with 2D editors,
 
 So you never have to make a game to live off games. Make the database that the 2D editors run on, and collect from every studio that makes one. All of these features are optional, so you can still build a plain 2D editor without a database.
 
+[h2]Computers are made of parts[/h2]
+With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816253951]Hardware Expansion[/url], nobody can sell a computer without a processor, a motherboard, memory, a drive, a case and a power supply, and somebody has to make each of them. Make the best processor around and it ends up inside your competitors' computers. You get paid for every one they sell.
+
+Computer makers also order in bulk. Say yes to a big order and you have to deliver it on time, or pay a penalty. So can your factory handle it, or do you let the order go to somebody else?
+
+Or build the computers yourself and choose who supplies you. Good parts make a better computer and leave you less of the price. Buy a parts maker, and your supplier works for you.
+
 [h2]Smaller changes[/h2]
 [list]
 [*]Distribution platforms are built on tools as well, and the makers of those tools get a share of the commission.
@@ -43,15 +50,15 @@ So you never have to make a game to live off games. Make the database that the 2
 [/list]
 
 [h2]Before you subscribe[/h2]
-Works on Software Inc. 1.8.42 and on the 2.0 beta (tested on 2.0.8 with only the base game). The normal versions of Software Expansion and Gaming Expansion don't load on the beta, so the new features that come with them aren't there either.
+Works on Software Inc. 1.8.42 and on the 2.0 beta (tested on 2.0.8 with only the base game). The normal versions of Software Expansion and Gaming Expansion don't load on the beta, so the new features that come with them aren't there either. The computer parts have only been tested on 1.8.42.
 
 [list]
 [*]Single player only. Payments stop when another player is in the game.
-[*]You can add it to a save you already have. Payments count from then on, with no back pay. Only the new features from "Even the tools need tools" need a new game.
+[*]You can add it to a save you already have. Payments count from then on, with no back pay. Only the new features from "Even the tools need tools" and the computer parts need a new game.
 [*]For those features you need Software Expansion, and Gaming Expansion for the ones in game engines and server hosting. Start in 2000 to have them from day one. In a 1980 start they arrive with the first networks, in the late 1990s.
 [*]To switch it on, go to Mods > Code mods in the main menu and tick the box in front of the name. The game asks whether you trust the mod, and asks again after each update.
 [*]After that, the chain button in the Market panel shows who builds on your products, what they pay you and what your own tools cost you. You set your prices there too.
-[*]It also runs with PapaGordon's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819013764]Gaming Expansion[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816253951]Hardware Expansion[/url]. Computer parts are not traded between companies yet, so the Part orders list stays empty.
+[*]You don't need all of PapaGordon's expansions. The mod uses the ones you switch on: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3818468341]Software Expansion[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819013764]Gaming Expansion[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816253951]Hardware Expansion[/url].
 [/list]
 
 [h2]Switching parts off[/h2]
@@ -67,10 +74,11 @@ If you don't like a feature, close the game and open "Supply Chain ContractsSett
 [*]Digital: the extra growth in digital sales
 [*]Publishers: the publisher's cut of what companies pay you, and free use
 [*]Links: the new features that need other products (new games only)
+[*]Hardware: computers built from parts (new games only)
 [/list]
 
 [h2]Please don't bother PapaGordon[/h2]
-Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, who kindly let me change some of their products for "Even the tools need tools". Thank you!
+Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, who kindly let me change some of their products for this mod. Thank you!
 
 Those changes are mine, and so are their bugs. If something breaks while you play with this mod, please tell me in the comments here and don't post it on PapaGordon's pages, even if the problem is in a product from one of the expansions. The same goes if something stops working after an expansion gets an update: that's for me to fix.
 
