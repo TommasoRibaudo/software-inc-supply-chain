@@ -8,7 +8,7 @@ The mod works with the base game alone, where the trade is in 2D editors, 3D edi
 
 [img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/screenshot-4-business-contracts.png[/img]
 
-In the normal game, the tools behind a product hardly matter. You pay a small licence fee while you develop, and that's the end of it. I always felt like this was a missed opportunity. Supply Chain Contracts turns your rivals into customers and suppliers. Companies build on each other's software, and whoever made the tool keeps earning for as long as the product sells. You can become the company half the industry depends on. You can also find out that your own biggest hit is making a competitor rich.
+In the normal game, the tools behind a product hardly matter. You pay a small licence fee while you develop, and that's the end of it. I always felt like this was a missed opportunity. Supply Chain Contracts turns your rivals into customers and suppliers. Companies build on each other's software, and whoever made the tool keeps earning for as long as the product sells. You can become the company half the industry depends on.
 
 [h2]Your best customers are your rivals[/h2]
 When a rival has a hit built on your tool, you have a hit too. You will catch yourself hoping a competitor's game does well.
@@ -22,7 +22,7 @@ Being a monopoly is allowed. Abusing the market is not. If most of the industry 
 
 High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one.
 
-Your rivals play by the same rules. When one of them corners a market, you're the one paying Extortion, and you can get money back if it goes too far.
+Your rivals play by the same rules. When one of them corners a market, you're the one paying Extortion rates, and you can get money back if it goes too far.
 
 [h2]Required software changes the quality[/h2]
 Your game needs a 2D editor, an audio tool and maybe a 3D editor. With this mod, the tools you choose make your product a little better or worse, and the really good ones want a bigger share of your sales. So do you pay a rival for the best editor there is? Take a cheaper one and live with it? Or spend the time to build your own, use it for free and sell it to everybody else?
@@ -69,8 +69,10 @@ If you don't like a feature, close the game and open "Supply Chain ContractsSett
 [*]Links: the new features that need other products (new games only)
 [/list]
 
-[h2]Credits[/h2]
-Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, who kindly said yes to linking their products. If something goes wrong with those links, please report it here and not to PapaGordon.
+[h2]Please don't bother PapaGordon[/h2]
+Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, who kindly let me change some of their products for "Even the tools need tools". Thank you!
+
+Those changes are mine, and so are their bugs. If something breaks while you play with this mod, please tell me in the comments here and don't post it on PapaGordon's pages, even if the problem is in a product from one of the expansions. The same goes if something stops working after an expansion gets an update: that's for me to fix.
 
 [h2]Source and feedback[/h2]
 The mod is free software (GPL-3.0-or-later), and the code is on [url=https://github.com/TommasoRibaudo/software-inc-supply-chain]GitHub[/url]. If something breaks, or a piece of software earns far too much, leave a comment with the name of the product and what you saw.

@@ -38,6 +38,7 @@ The matches played before 24 December 2026, 16:30 were imported from the tempora
 | File | What it does |
 |---|---|
 | `run.py` | Makes the copies, plays the matches, with and without the contracts mod |
+| `expansion-check.py` | Tests the links between products when the expansions were updated. Made to run every day: it stops at once if nothing is new |
 | `Match Runner/` | Code mod that loads, plays and saves inside the copy. Never install it in the real game |
 | `archive.py` | Lists, searches and unpacks the matches that were kept |
 | `health.py` | How healthy the market is and how easy it is to earn, with the mod against without. `--player` for matches played with `--own` |
