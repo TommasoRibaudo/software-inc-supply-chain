@@ -19,6 +19,8 @@ public class CopyPlan
     public string Usual;
     // A maker that brings out a new version because somebody copies it
     public bool Answer;
+    // A maker of systems that wants an app only its own system has
+    public bool Own;
 }
 
 // The game's companies start products where the fewest are planned and never look at who earns what.
@@ -51,6 +53,7 @@ public class Copycats
     private const double RushedQuality = 0.88;
     private const double SellsFor = 5.0;   // years that companies choose a product
     private const int MostWaiting = 24;    // months until a company without room for a project forgets about it
+    private const int MostWaitingOwn = 48; // makers of systems work on one for years
     private const int MostTries = 10;      // days
 
     // Nobody plans a copy unless it has room for a project within this many months. Some companies work on one product for five years.
@@ -66,7 +69,7 @@ public class Copycats
     private Dictionary<uint, double> _before = new Dictionary<uint, double>();
     private Dictionary<string, int> _looked = new Dictionary<string, int>();
     private List<CopyPlan> _plans = new List<CopyPlan>();
-    private int _planned, _started, _dropped, _answers, _rushed;
+    private int _planned, _started, _dropped, _answers, _rushed, _own;
     // When a company started its last copy of a type
     private Dictionary<string, int> _copied = new Dictionary<string, int>();
     private double _normal;
@@ -81,12 +84,12 @@ public class Copycats
         _plans.Clear();
         _copied.Clear();
         _normal = 0.0;
-        _planned = _started = _dropped = _answers = _rushed = 0;
+        _planned = _started = _dropped = _answers = _rushed = _own = 0;
     }
 
     public string Summary()
     {
-        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers + ", rushed " + _rushed;
+        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers + ", rushed " + _rushed + ", apps for an own system " + _own;
     }
 
     private static int MonthOf(SDateTime time)
@@ -269,6 +272,22 @@ public class Copycats
         _plans.Add(plan);
     }
 
+    // A maker of systems wants an app of its own for them. It needs the same money as for a copy, and makes it as soon as it has finished something else.
+    public bool Commission(MarketSimulation sim, SDateTime now, SimulatedCompany ai, string type, string category)
+    {
+        if (ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true) || ai.IsSubsidiary() || Busy(ai) || Working(ai, type) != null) { return false; }
+        double normal = _normal > 0.0 ? _normal : NormalProduct(sim, now);
+        if (normal <= 0.0 || ai.Money < Capital * normal) { return false; }
+        CopyPlan plan = new CopyPlan();
+        plan.CompanyID = plan.LeaderID = ai.ID;
+        plan.Type = type;
+        plan.Category = category;
+        plan.Decided = MonthOf(now);
+        plan.Own = true;
+        _plans.Add(plan);
+        return true;
+    }
+
     // The newest product behind a maker's income, to see what kind it is
     private static SoftwareProduct Newest(MarketSimulation sim, string key)
     {
@@ -402,14 +421,14 @@ public class Copycats
             CopyPlan plan = _plans[i];
             SimulatedCompany ai = Get(sim, plan.CompanyID);
             SimulatedCompany.ProductPrototype project = ai == null ? null : Working(ai, plan.Type);
-            bool over = !On || ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true);
-            if (!over && project == null && plan.Tries < MostTries && MonthOf(now) - plan.Decided < MostWaiting)
+            bool over = !On && !plan.Own || ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true);
+            if (!over && project == null && plan.Tries < MostTries && MonthOf(now) - plan.Decided < (plan.Own ? MostWaitingOwn : MostWaiting))
             {
                 // Once there is room for a project, the next one it starts is the copy
-                if (ai.FocusLeft > 0f)
+                if (ai.FocusLeft > 0f || plan.Own)
                 {
                     if (plan.Usual == null || !IsNarrow(ai, plan)) { Narrow(ai, plan); }
-                    plan.Tries++;
+                    if (ai.FocusLeft > 0f) { plan.Tries++; }
                 }
                 else { Restore(ai, plan); }
                 continue;
@@ -418,10 +437,16 @@ public class Copycats
             _plans.RemoveAt(i);
             if (over || project == null)
             {
-                if (plan.Answer) { continue; }
+                if (plan.Answer || plan.Own) { continue; }
                 _dropped++;
                 string why = ai == null || ai.Bankrupt ? "company gone" : (over ? "bought by the player" : (plan.Tries >= MostTries ? "could not start" : "no room"));
                 Debug.Log("Supply Chain Contracts: copy dropped, " + plan.Type + ", " + why + " after " + (MonthOf(now) - plan.Decided) + " months");
+                continue;
+            }
+            if (plan.Own)
+            {
+                _own++;
+                Debug.Log("Supply Chain Contracts: own app " + plan.Type + " by " + ai.ID + " out in " + project.ReleaseDate.RealYear);
                 continue;
             }
             if (plan.Answer)
@@ -540,7 +565,7 @@ public class Copycats
             CopyPlan p = _plans[i];
             text.Append("\nP|").Append(p.CompanyID).Append('|').Append(p.Type).Append('|').Append(p.Category).Append('|').Append(p.LeaderID);
             text.Append('|').Append(p.Decided).Append('|').Append(p.Tries).Append('|').Append(p.Usual == null ? "" : "=" + p.Usual);
-            text.Append('|').Append(p.Answer ? 1 : 0);
+            text.Append('|').Append(p.Own ? 2 : p.Answer ? 1 : 0);
         }
         foreach (KeyValuePair<string, int> m in _copied) { text.Append("\nM|").Append(m.Key).Append('|').Append(m.Value); }
         return text.ToString();
@@ -569,6 +594,7 @@ public class Copycats
             p.Tries = int.Parse(f[6], c);
             p.Usual = f[7].Length == 0 ? null : f[7].Substring(1);
             p.Answer = f.Length > 8 && f[8] == "1";
+            p.Own = f.Length > 8 && f[8] == "2";
             _plans.Add(p);
         }
     }

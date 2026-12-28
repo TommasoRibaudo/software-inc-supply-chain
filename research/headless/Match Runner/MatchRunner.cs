@@ -461,6 +461,126 @@ public class MatchRunner : ModBehaviour
         }
     }
 
+    // exclusive:small or big:strong or weak:good or poor:only or all:price
+    // The player takes over the biggest or smallest maker of computer systems and releases a new system and a new 2D editor of about the same quality in every match.
+    // The editor runs on all systems, or only on the player's. Nothing else differs. Price: of the system, 1 is the fair price. The usual advertising goes on every month.
+    // Instead of the 2D editor another type can be the last word, for example exclusive:small:strong:good:only:1:Office Software
+    private void Exclusive(string[] want, int days, int seed)
+    {
+        MarketSimulation sim = GameSettings.Instance.simulation;
+        Company player = GameSettings.Instance.MyCompany;
+        SDateTime now = SDateTime.Now();
+        if (seed != 0)
+        {
+            sim.Random = new System.Random(seed);
+            UnityEngine.Random.InitState(seed);
+        }
+        Dictionary<Company, double> users = new Dictionary<Company, double>();
+        foreach (SoftwareProduct p in sim.GetAllProducts(false))
+        {
+            SimulatedCompany c = p.DevCompany as SimulatedCompany;
+            if (c == null || c.Bankrupt || c == sim.PublicDomain || p.IsMock || p.InHouse || p.Type.Name != "Operating System" || p.Category.Name != "Computer" || p.Userbase <= 0) { continue; }
+            double sum;
+            users.TryGetValue(c, out sum);
+            users[c] = sum + p.Userbase;
+        }
+        SimulatedCompany maker = null;
+        foreach (KeyValuePair<Company, double> u in users)
+        {
+            if (u.Value < 200000.0) { continue; }
+            if (maker == null || (want[1].StartsWith("big") ? u.Value > users[maker] : u.Value < users[maker])) { maker = (SimulatedCompany)u.Key; }
+        }
+        SoftwareType systems = sim.SoftwareTypes["Operating System"];
+        SoftwareProduct system = Made(maker, systems, systems.Categories["Computer"], want[3] == "good" ? 0.9f : 0.45f, now);
+        SoftwareType kind = sim.SoftwareTypes[want.Length > 6 ? want[6] : "2D Editor"];
+        SoftwareCategory category = null;
+        foreach (SoftwareCategory c in kind.Categories.Values) { category = c; break; }
+        // A strong editor is the work of the most creative company there is: the game counts creativity as much as quality
+        SimulatedCompany author = maker;
+        if (want[2] == "strong") { foreach (SimulatedCompany c in sim.Companies.Values) { if (!c.Bankrupt && c.LeadDesigner != null && (author.LeadDesigner == null || c.LeadDesigner.Creativity > author.LeadDesigner.Creativity)) { author = c; } } }
+        SoftwareProduct app = Made(author, kind, category, want[2] == "strong" ? 0.95f : 0.45f, now);
+        if (system == null || app == null) { Debug.Log("RUNNER failed: no system or app"); }
+        List<SoftwareProduct> line = new List<SoftwareProduct>();
+        foreach (SoftwareProduct p in maker.Products) { if (!p.IsMock && p.Type == systems && p.Category.Name == "Computer") { line.Add(p); } }
+        for (int i = 0; i < line.Count; i++) { line[i].Trade(player, now); }
+        app.Trade(player, now);
+        if (!player.Products.Contains(system)) { system.Trade(player, now); }
+        // bigfamous or smallfamous: everybody knows the maker of the system too
+        player.AddFans(want[1].EndsWith("famous") ? 2000000000 : 3000000, system.Category);
+        // The industry standard: everybody knows who makes it
+        player.AddFans(want[2] == "strong" ? 2000000000 : 3000000, category);
+        double ask = want.Length > 5 ? double.Parse(want[5], CultureInfo.InvariantCulture) : 1.0;
+        if (ask != 1.0)
+        {
+            system.Price = (float)(system.Price * ask);
+            system.OriginalPrice = system.Price;
+            system.LowestPrice = system.Price;
+        }
+        List<SoftwareProduct> on = new List<SoftwareProduct>(app.GetOSs());
+        for (int i = 0; i < on.Count; i++) { app.RemoveOS(on[i]); }
+        app.AddOS(system);
+        // Everybody who can run it: the systems people use, of all makers
+        if (want[4] == "all") { foreach (SoftwareProduct p in sim.GetAllProducts(false)) { if (p != system && !p.IsMock && !p.InHouse && p.Type == systems && p.Category.Name == "Computer" && p.Userbase > 0) { app.AddOS(p); } } }
+        else { for (int i = 0; i < line.Count; i++) { if (line[i] != system && line[i].Userbase > 0) { app.AddOS(line[i]); } } }
+        // Where it runs decides who can wait for it, exactly as for the hits of other companies
+        app.Followers = want[2] == "strong" ? (uint)(sim.GetFollowerReach(kind, category, app.GetOSs()) * 0.1f * 0.95f) : 0u;
+        double before = player.Money;
+        double old = 0.0;
+        foreach (SoftwareProduct p in player.Products) { old += p.Sum; }
+        system.SetAwareness(1f, false);
+        app.SetAwareness(1f, false);
+        Debug.Log("RUNNER part exclusive start " + string.Join(":", want) + " system " + system.ID + " quality " + N(system.RealQuality) + " price " + N(system.Price) + " creativity " + N(system.CreativityScore) + ", app " + app.ID + " quality " + N(app.RealQuality) + " creativity " + N(app.CreativityScore) + " price " + N(app.Price) + ", followers " + app.Followers + ", reputation " + N(player.GetReputation(system.Category)) + " " + N(player.GetReputation(category)) + ", " + Market(player));
+        float began = Time.realtimeSinceStartup;
+        for (int i = 1; i <= days; i++)
+        {
+            Example.SkipDay(1);
+            system.AddToMarketing(0.1f);
+            app.AddToMarketing(0.1f);
+            if (i % 12 == 0 || i == 3) { Debug.Log("RUNNER part exclusive month " + i + " system " + system.UnitSum + " " + N(system.Sum) + ", app " + app.UnitSum + " " + N(app.Sum) + ", best rival editor " + Rival(app) + ", boost " + N(system.OSSalesBoost) + ", factor " + N(system.PriceChangeFact) + " " + N(app.PriceChangeFact) + ", " + Market(player)); }
+        }
+        double all = 0.0;
+        foreach (SoftwareProduct p in player.Products) { all += p.Sum; }
+        Debug.Log("RUNNER part exclusive end " + string.Join(":", want) + " system " + N(system.Sum) + " app " + N(app.Sum) + " all " + N(all - old) + " cash " + N(player.Money - before));
+        Debug.Log("RUNNER played " + _jobs[_next].Split('|')[3] + " to " + SDateTime.Now().ToString() + " in " + (Time.realtimeSinceStartup - began) + " s");
+        SaveGameManager.Instance.SaveMyGame(_jobs[_next].Split('|')[3], null, false, true, null);
+        _next++;
+        _state = 3;
+        _wait = Time.realtimeSinceStartup + 3f;
+    }
+
+    private static SoftwareProduct Made(SimulatedCompany maker, SoftwareType type, SoftwareCategory category, float quality, SDateTime now)
+    {
+        float usual = maker.AverageQuality;
+        maker.AverageQuality = quality;
+        SoftwareProduct made = null;
+        for (int i = 0; i < 20 && made == null; i++) { made = maker.ReleaseNow(type, category, now); }
+        maker.AverageQuality = usual;
+        if (made != null) { GameSettings.Instance.simulation.AddProduct(made, false); }
+        return made;
+    }
+
+    // Units of the best selling app of the same kind on the market for less than three years
+    private static string Rival(SoftwareProduct app)
+    {
+        uint best = 0u;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false)) { if (p != app && !p.IsMock && p.Category == app.Category && (SDateTime.Now() - p.Release).Year < 3 && p.UnitSum > best) { best = p.UnitSum; } }
+        return best.ToString();
+    }
+
+    // People who use a computer system of the player, and of everybody else
+    private static string Market(Company player)
+    {
+        double mine = 0.0;
+        double all = 0.0;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false))
+        {
+            if (p.IsMock || p.Type.Name != "Operating System" || p.Category.Name != "Computer") { continue; }
+            all += p.Userbase;
+            if (p.DevCompany == player) { mine += p.Userbase; }
+        }
+        return "users " + N(mine) + " of " + N(all);
+    }
+
     private PublisherDeal _deal = null;
     private SoftwareProduct _published = null;
 
@@ -816,6 +936,11 @@ public class MatchRunner : ModBehaviour
             Example.SkipDay(1);
             _state = 33;
             _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        if (job[5].StartsWith("exclusive:"))
+        {
+            Exclusive(job[5].Split(':'), int.Parse(job[1]), int.Parse(job[2]));
             return;
         }
         if (job[5].StartsWith("publish"))

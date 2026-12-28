@@ -315,6 +315,30 @@ Start with step 1. It fits the "Price for companies" window and is worth having 
 - A live product cannot be turned into a subscription. It has to be the next version, just like Creative Cloud.
 - The new company name rule (Unknown, Known, Famous) is already based on market recognition, so squeezing would lower your name too, without a new number.
 
+## Apps only on your own system (built, 28 December 2026)
+
+**The rule:** when an app runs only on its maker's own systems, some of the people it turns away buy that system to get it. The rest buy another app. No button and no lawsuit: you choose by picking the systems in the game's own design window, and porting the app ends it. It works the same for every company. Code: `ConsumerHold.cs`, off with `Exclusive` = 0.
+
+- **Who is turned away:** people on other systems who would have picked this app, by the game's own split between the apps on each system.
+- **Who follows:** at most 70% of them. Less if there is another good app on their system, if your system is worse, old or dear, or if the app costs less than half as much as the system.
+- **Who stays (the hold):** fewer people leave your system, at most 64% fewer. The hold is 2 x how much your users would miss your apps (what part of them would choose the app, how much better it is than the next one, how much it costs) x how big and well known you are (your share of the market, full at half of it, and the game's market recognition). It fades over five years or when a better app comes out, and faster if you overcharge for the system. Famous makers may overcharge up to twice as long.
+- **Who buys again:** of the people who are held although their old version has had its day, up to 5% buy your newest system instead of going on with the old one. Fewer if it is worse than theirs, old or dear.
+- **Rivals:** 30% of the makers of systems believe in it, always the same ones. They have one app at a time made for their own system, in the game's normal way, with their next free slot. After a year they look at the numbers and open it up if it does not pay. If you have a system too, you hear about it while they are making it. `ExclusiveOthers` = 0 switches this off.
+- **Left out on purpose:** apps that are exclusive to somebody else's system. That needs deals between companies, which the game does not have for this.
+
+### Is it fun?
+
+Yes. A hit on a good system earns 7 to 13% more in three years if only that system has it. A weak app, a cheap tool or a poor system makes no clear difference. So you have to judge your own app and system first, and bring out new versions to keep the hold.
+
+- **Being big and famous counts:** the hold keeps 38% more users for a big, famous maker after three years and 15% more for a small one.
+- **Charging more hardly works.** 1.75x the fair price is the best for everybody, with or without the hold, because the game cuts sales above it and stops them at 2x. At 1.85x the hold softens the fall for a famous maker (+18% income).
+- **Buying the next version pays for the big and famous only:** +9% income in three years, nothing measurable for a small maker.
+- **Rivals do it, but it hardly hurts:** 1 to 7 exclusive apps in ten years (2.6 on average). A small maker of systems earned the same with and without them (0% +- 4%). Ordinary products lose nothing either. There are 1.5 fewer new systems of 17 in ten years, because those makers also make apps.
+
+### Did the model get it right?
+
+`research/monopoly/exclusive.py` got the direction right (good systems gain, poor ones do not), but it is older than the hold by size and the upgrades, so its numbers are too low. The guesses before every round of matches are in `exclusive-predictions*.txt`, with the ones that were wrong: rivals who never chose it (twice), a hold that counted owners of the app (only 1 to 3% of the users own one), and upgrades that made big makers 70% richer (mostly a fault, see RESULTS.md). Numbers in RESULTS.md.
+
 ## Open points
 
 - The price table comes from the formulas. One hidden match with a single seller at 1x and 1.75x should confirm it before step 3.

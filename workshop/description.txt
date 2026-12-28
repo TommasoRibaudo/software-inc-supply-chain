@@ -1,6 +1,6 @@
 In Software Inc., most products are built with tools like 2D editors and audio tools. This mod turns those tools into a real supply chain: whoever made the tool earns a commission on every copy sold of the products built with it.
 
-Make a good 2D editor and your rivals will start using it for their games, office software, antivirus, even audio tools. Every time they sell a copy, you get a cut. It works the other way too: build on a competitor's tool and they get a cut of your sales.
+Make a good 2D editor and your rivals will start using it for their games, office software, antivirus, even audio tools. Every time they sell a copy, you get a cut. Build on a competitor's tool and they get a cut of your sales.
 
 [img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/screenshot-1-who-uses-my-products.png[/img]
 
@@ -8,38 +8,45 @@ The mod works with the base game alone, where the trade is in 2D editors, 3D edi
 
 [img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/screenshot-4-business-contracts.png[/img]
 
-In the normal game, the tools behind a product hardly matter. You pay a small licence fee while you develop, and that's the end of it. I always felt like this was a missed opportunity. Supply Chain Contracts turns your rivals into customers and suppliers. Companies build on each other's software, and whoever made the tool keeps earning for as long as the product sells. You can become the company half the industry depends on.
+In the normal game, you pay a small licence fee for a tool while you develop, and that's the end of it. I always felt like this was a missed opportunity. Here your rivals become customers and suppliers, and you can become the company half the industry depends on.
 
 [h2]Your best customers are your rivals[/h2]
 When a rival has a hit built on your tool, you have a hit too. You will catch yourself hoping a competitor's game does well.
 
-Competitors don't pick you out of kindness, though. Companies look at quality, price and whether they have heard of you, and each has its own taste. Some want the cheapest tool that works, some want the best one, and some stick with a supplier they know. As an unknown studio you will probably have to sell cheap at first. Once your fans and customers have made you a name, you can ask for more.
+Competitors don't pick you out of kindness, though. They look at quality, price and whether they have heard of you. Some want the cheapest tool that works, some want the best one, and some stick with a supplier they know. An unknown studio will probably have to sell cheap at first.
 
 [h2]Owning the market[/h2]
 The fewer rivals you have, the more you can ask. When nobody else makes a decent 2D editor, companies have to come to you, and you can charge them whatever you like. The highest price in the game is literally called Extortion. Try it while there are good rivals around, though, and most of your customers will leave.
 
 Being a monopoly is allowed. Abusing the market is not. If most of the industry depends on your tool and you keep overcharging, companies start to complain. Lower your price and it blows over. Carry on and a customer can take you to court for more than you overcharged them.
 
-High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one.
+High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one. Your rivals play by the same rules, so you can get money back from them too.
 
-Your rivals play by the same rules. When one of them corners a market, you're the one paying Extortion rates, and you can get money back if it goes too far.
+[h2]Only on your system[/h2]
+You make the editor every artist wants. Now imagine it only runs on your own operating system. Some people will buy your system just to get it. Everybody else shrugs and buys a rival's editor.
+
+So what is your hit worth? Sell it everywhere and you earn on every copy. Keep it to yourself and you give up sales to push your system. That only pays if people love the app and the system is worth switching to.
+
+An app like that also gives you a hold on the people you already have: they are slower to leave, and some buy your next version. The bigger and better known you are, the stronger it gets. But it fades as the app gets old, so one hit won't carry you forever.
+
+Your rivals do it too. Some system makers have an app made just for their own system. If you sell a system as well, you hear about it while they are still working on it. So you have time to come up with something better.
 
 [h2]Required software changes the quality[/h2]
-Your game needs a 2D editor, an audio tool and maybe a 3D editor. With this mod, the tools you choose make your product a little better or worse, and the really good ones want a bigger share of your sales. So do you pay a rival for the best editor there is? Take a cheaper one and live with it? Or spend the time to build your own, use it for free and sell it to everybody else?
+Your game needs a 2D editor, an audio tool and maybe a 3D editor. With this mod, the tools you choose make your product a little better or worse, and the really good ones want a bigger share of your sales. So do you pay a rival for the best editor there is, or build your own and sell it to everybody else?
 
 [h2]Even the tools need tools[/h2]
-With Software Expansion, the chain gets longer. Games are built with 2D editors, and now a 2D editor can be built on a database: that's what its new shared asset library runs on. Accounting software and server hosting want a database too, office software can use groupware, and a game engine made for whole teams needs developer tools, testing tools and project management.
+With Software Expansion, the chain gets longer. Games are built with 2D editors, and now a 2D editor can be built on a database: that's what its new shared asset library runs on. A game engine made for whole teams needs developer tools, testing tools and project management.
 
 [img]https://raw.githubusercontent.com/TommasoRibaudo/software-inc-supply-chain/main/workshop/links-1-game-engine.png[/img]
 
-So you never have to make a game to live off games. Make the database that the 2D editors run on, and collect from every studio that makes one. All of these features are optional, so you can still build a plain 2D editor without a database.
+So you never have to make a game to live off games. Make the database that the 2D editors run on, and collect from every studio. All of these features are optional.
 
 [h2]Smaller changes[/h2]
 [list]
 [*]Distribution platforms are built on tools as well, and the makers of those tools get a share of the commission.
 [*]In new deals, your publisher also gets a cut of what companies pay to use your product. Some publishers will take a smaller cut if you let them use it for free.
-[*]You can tell a subsidiary to prefer your tools, or even to use nothing else.
-[*]Digital sales keep growing to 90% in 2026. In the normal game they stop at 61%.
+[*]You can tell a subsidiary to prefer your tools, or use nothing else.
+[*]Digital sales grow to 90% by 2026 instead of stopping at 61%.
 [/list]
 
 [h2]Before you subscribe[/h2]
@@ -47,10 +54,10 @@ Works on Software Inc. 1.8.42 and on the 2.0 beta (tested on 2.0.8 with only the
 
 [list]
 [*]Single player only. Payments stop when another player is in the game.
-[*]You can add it to a save you already have. Payments count from then on, with no back pay. Only the new features from "Even the tools need tools" need a new game.
-[*]For those features you need Software Expansion, and Gaming Expansion for the ones in game engines and server hosting. Start in 2000 to have them from day one. In a 1980 start they arrive with the first networks, in the late 1990s.
+[*]You can add it to a save you already have. Payments count from then on. Only the new features from "Even the tools need tools" need a new game.
+[*]For those features you need Software Expansion, and Gaming Expansion for the ones in game engines and server hosting. Start in 2000 to have them from day one. In a 1980 start they arrive in the late 1990s.
 [*]To switch it on, go to Mods > Code mods in the main menu and tick the box in front of the name. The game asks whether you trust the mod, and asks again after each update.
-[*]After that, the chain button in the Market panel shows who builds on your products, what they pay you and what your own tools cost you. You set your prices there too.
+[*]After that, the chain button in the Market panel shows who builds on your products and what they pay you. You set your prices there too.
 [*]It also runs with PapaGordon's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3819013764]Gaming Expansion[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3816253951]Hardware Expansion[/url]. Computer parts are not traded between companies yet, so the Part orders list stays empty.
 [/list]
 
@@ -60,6 +67,8 @@ If you don't like a feature, close the game and open "Supply Chain ContractsSett
 0[/code]
 [list]
 [*]Court: complaints and lawsuits
+[*]Exclusive: people switching systems for an app, and staying for it
+[*]ExclusiveOthers: rivals keeping apps to their own systems
 [*]Copy: rich companies copying what earns well
 [*]Open: open source by volunteers
 [*]Business: three-year contracts with businesses
@@ -72,7 +81,7 @@ If you don't like a feature, close the game and open "Supply Chain ContractsSett
 [h2]Please don't bother PapaGordon[/h2]
 Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, who kindly let me change some of their products for "Even the tools need tools". Thank you!
 
-Those changes are mine, and so are their bugs. If something breaks while you play with this mod, please tell me in the comments here and don't post it on PapaGordon's pages, even if the problem is in a product from one of the expansions. The same goes if something stops working after an expansion gets an update: that's for me to fix.
+Those changes are mine, and so are their bugs. If something breaks while you play with this mod, or after an expansion gets an update, please tell me in the comments here and don't post it on PapaGordon's pages, even if the problem is in a product from one of the expansions.
 
 [h2]Source and feedback[/h2]
 The mod is free software (GPL-3.0-or-later), and the code is on [url=https://github.com/TommasoRibaudo/software-inc-supply-chain]GitHub[/url]. If something breaks, or a piece of software earns far too much, leave a comment with the name of the product and what you saw.

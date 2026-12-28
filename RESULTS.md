@@ -814,3 +814,50 @@ Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The lig
 - **Payments:** about 1 in 1,000 is slightly too low, with and without links. These products came out in the month the game starts, and their first sales are not counted.
 - **2.0 beta (2.0.8, base game):** compiles, loads and plays two years. The links themselves cannot be tested there, because the expansions do not load.
 - **Not tested on screen:** the design window with the built-in links. It was seen with the pack, which has the same rules.
+
+## Apps only on your own system (28 December 2026)
+
+The player takes over the smallest or biggest maker of computer systems and releases a new system and a new app. In half of the matches the app runs only on the player's systems, in the other half on all. World, seed, quality and price are the same in both, so each match has its own control. 36 months, four worlds, seeds 1 to 4, Software Inc. 1.8.42 (runs `*-1_Exclusive*` in the archive, code of the last ones: `main3`).
+
+**Exclusive minus everywhere, income of the player in $M** (16 pairs each):
+
+| System | App | Predicted | Found | Better in |
+|---|---|---|---|---|
+| small, good | strong editor | +3 | +5.7 (range 1.9 to 9.5) | 12 of 16 |
+| big, good | strong editor | +2 | +1.5 (-2.1 to 5.1) | 9 of 16 |
+| small, poor | strong editor | -4 | -1.8 (-4.2 to 0.6) | 3 of 16 |
+| big, poor | strong editor | -2 | -1.9 (-3.7 to -0.1) | 4 of 16 |
+| small, good | weak editor | -1 | +0.4 (-0.9 to 1.7) | 11 of 16 |
+| big, good | weak editor | 0 | -2.5 (-4.3 to -0.7) | 3 of 16 |
+| small, good | $26 utility | not predicted | -1.8 (-4.3 to 0.7) | 5 of 16 |
+| big, good | $26 utility | not predicted | -0.9 (-2.6 to 0.8) | 6 of 16 |
+
+- **It sells systems:** +7% for a good system with a strong editor. Without the rule (8 pairs) a small system gained nothing.
+- **Without the rule** the game sometimes rewards an exclusive app for no good reason: on a small system it meets fewer rivals, and the game does not count the people it cannot reach (+12.9, range 2.3 to 23.5). On a big system it lost 3.9 (1.7 to 6.1).
+- **Raising the price of the system** (8 matches each, before the last two fixes): 1.1x, 1.25x and 1.5x bring in more and 2x collapses, with and without the rule. System income at 1.5x: 133 with, 121 without.
+- **Ten years without a player** (12 pairs): no measurable change in the share of the biggest system, number of companies, products, income or cash. 0 to 11 exclusive apps at a time. Other companies had 5 chances to choose it and never did.
+
+**Three faults the controls found, all fixed before the table above:** a rival app counted twice, so it never paid; an exclusive app on a small system sold far too much, because the rule looked at its share of the whole market; and one month with two million people who did not exist, after a rival app appeared overnight. The $26 utility earned up to $59M extra before the last fix.
+
+### Second version: hold by size and fame, upgrades, and rivals who choose it (28 December 2026)
+
+The table above belongs to the first version. These are the numbers of the rule as it is now (`Grip` 2, `Keep` 0.8, `Renew` 0.05, `Believers` 0.3). Folders `fix-*`, `grip2` and `m36` in the output, predictions in `research/monopoly/exclusive-predictions-3.txt`. Ranges are two standard errors.
+
+**Exclusive minus everywhere, income of the player in $M** (12 pairs each, 36 months, seeds 5 to 7):
+
+| App | Small system | Big system |
+|---|---|---|
+| strong editor, good system | **+7.3 +- 2.8** (of 109) | **+12.2 +- 4.7** (of 92) |
+| strong editor, poor system | -1.1 +- 1.3 | +0.5 +- 1.7 |
+| weak editor, good system | +0.3 +- 2.5 | +3.9 +- 3.9 |
+| $26 utility, good system | -0.1 +- 1.8 | +2.3 +- 2.3 |
+
+- **The hold against `Grip` = 0** (12 pairs, no upgrades): users after three years +15% for a small maker, +38% for a big famous one. Income only changes for the famous one at 1.85x the fair price (+18%). 1.75x is the best price for everybody.
+- **Upgrades against `Renew` = 0:** big famous +9% income (+14.6 +- 5.5), small -1% (-0.7 +- 3.1). With 0.1 it is +19% and +3%.
+- **Rivals in ten-year markets** (36 pairs, seeds 3 to 8): 1 to 7 chosen in each, 2.6 on average, 15 of 95 opened up again. Against the rule off: biggest computer system -1.5 +- 6.8 points, phone +7.8 +- 8.5, console -3.0 +- 7.3, companies +0.4 +- 1.3, new systems -1.5 +- 0.8 of 17.3.
+- **Ordinary products in the same markets:** apps on several makers' systems +3.7% +- 8.6 copies each, systems of makers without an exclusive app +7.6% +- 9.4 income each. A loss of more than about 5% would have shown for the apps.
+- **What rivals' exclusives cost a small maker of systems in ten years** (12 pairs): -0.4 +- 4.8 of 119, so nothing measurable.
+
+**A fault the controls found:** a new system has no usual sales in its first month, and the rule multiplied its sales by four as soon as one held user wanted the next version. Any exclusive app, even a $26 utility, got 107,000 extra systems at launch. All runs with `Renew` above 0 before `fix-choice` are too high (`rivals4`, `renew`, `mild`, `mild-player`, `mild-hit`, `last`, `last-choice`, `last-weak`).
+
+**Not tested:** exclusive apps of the player on consoles and phones, several exclusive apps at once, the messages on screen, saving and loading in the middle, and play on the 2.0 beta (it compiles there).

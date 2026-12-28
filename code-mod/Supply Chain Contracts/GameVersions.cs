@@ -35,6 +35,15 @@ public static class GameVersions
 #endif
     }
 
+    public static void SetUsers(SoftwareProduct product, double users)
+    {
+#if SWINCBETA1
+        product.ChangeUserbase((int)users);
+#else
+        product.ChangeUserbase((uint)users);
+#endif
+    }
+
     // A finished product for the public domain, free and without bugs
     public static SoftwareProduct FreeProduct(MarketSimulation sim, string name, SoftwareType type, SoftwareCategory category, SoftwareProduct[] systems, double work, double quality, double[] focus,
         SDateTime began, SDateTime now, SoftwareProduct before, FeatureBase[] features, Dictionary<string, TechLevel> techs)

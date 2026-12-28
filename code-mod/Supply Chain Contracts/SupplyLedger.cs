@@ -25,6 +25,8 @@ public class SupplyLedger : ModBehaviour
     public Platforms Stores = new Platforms();
     // What the player agreed with publishers
     public Publishers Publishing = new Publishers();
+    // Apps that only run on their maker's own systems
+    public ConsumerHold Apps = new ConsumerHold();
 
     // Which products of the expansions need each other
     public ProductLinks Needs = new ProductLinks();
@@ -145,6 +147,18 @@ public class SupplyLedger : ModBehaviour
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Apps.On = Number("Exclusive", 1.0) > 0.0;
+        Apps.Others = Number("ExclusiveOthers", 1.0) > 0.0;
+        Apps.Follow = Number("Follow", Apps.Follow);
+        Apps.Keep = Number("Keep", Apps.Keep);
+        Apps.MostGain = Number("MostGain", Apps.MostGain);
+        Apps.Tired = Number("Tired", Apps.Tired);
+        Apps.Rest = Number("Rest", Apps.Rest);
+        Apps.Believers = Number("Believers", Apps.Believers);
+        Apps.Belief = Number("Belief", Apps.Belief);
+        Apps.Renew = Number("Renew", Apps.Renew);
+        Apps.Grip = Number("Grip", Apps.Grip);
+        Apps.Tell = Number("HoldLog", 0.0) > 0.0;
         Needs.On = Number("Links", 1.0) > 0.0;
         Needs.Start();
         Publishers.AddCondition();
@@ -203,6 +217,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Clear();
         Stores.Clear();
         Publishing.Clear();
+        Apps.Clear();
         Copies.Clear();
         Agreements.Clear();
         Community.Clear();
@@ -354,6 +369,7 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
         Publishing.Begin();
+        Apps.Begin(_sim);
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
         Running = true;
@@ -567,6 +583,7 @@ public class SupplyLedger : ModBehaviour
         Pay(now);
         Orders.OnDay(now, Links);
         Publishing.OnDay(now);
+        Apps.OnDay(_sim, now);
     }
 
     // What was sold since the last time
@@ -705,6 +722,7 @@ public class SupplyLedger : ModBehaviour
         data["Business"] = Businesses.Save();
         data["Platforms"] = Stores.Save();
         data["Publishers"] = Publishing.Save();
+        data["Apps"] = Apps.Save();
         data["UsualGap"] = Choice.UsualGap.ToString("R", c);
         if (SubsidiarySupply.Instance != null) { data["Supply"] = SubsidiarySupply.Instance.Save(); }
         if (Leaders.Instance != null) { data["Leaders"] = Leaders.Instance.Save(); }
@@ -714,7 +732,7 @@ public class SupplyLedger : ModBehaviour
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary()); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Apps.Summary()); }
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)
@@ -735,6 +753,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Load(data.Get<string>("Business", ""));
         Stores.Load(data.Get<string>("Platforms", ""));
         Publishing.Load(data.Get<string>("Publishers", ""));
+        Apps.Load(data.Get<string>("Apps", ""));
         Agreements.Load(data.Get<string>("Agreements", ""));
         Community.Load(data.Get<string>("Community", ""), Choice.Names);
         string own = data.Get<string>("OwnDone", "");
