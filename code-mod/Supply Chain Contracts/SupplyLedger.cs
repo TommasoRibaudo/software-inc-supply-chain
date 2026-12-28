@@ -146,6 +146,7 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
         Needs.On = Number("Links", 1.0) > 0.0;
+        Needs.Parts.On = Number("Hardware", 1.0) > 0.0;
         Needs.Start();
         Publishers.AddCondition();
         MonopolyCourt.AddTexts();
@@ -567,6 +568,7 @@ public class SupplyLedger : ModBehaviour
         Pay(now);
         Orders.OnDay(now, Links);
         Publishing.OnDay(now);
+        Costs.OnDay(Links);
     }
 
     // What was sold since the last time
@@ -714,7 +716,7 @@ public class SupplyLedger : ModBehaviour
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary()); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links)); }
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)

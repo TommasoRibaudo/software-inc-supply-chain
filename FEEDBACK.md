@@ -2,6 +2,41 @@
 
 Notes from playing with the mod.
 
+## Built and installed: say exactly why a piece of software does not fit your design (28 December 2026)
+
+- **Wanted (the player):** while choosing dependencies you do not see why a piece of software cannot be chosen. A tooltip on the "!" or "can't use" sign should say exactly why.
+- **Built (`WhyNot.cs`):** the tooltip on the sign names the technology, and says what happens when you choose the software anyway:
+  - Yellow "!": "Larchmotor 7 is too old: 2D from 1998, your design uses 2D from 2000. If you choose it, your design goes back to 2D from 1998 once all tools for it are chosen."
+  - Red stop: "Synergy Thing 6 has no 3D. Your design needs it. If you choose it, 3D is switched off in your design."
+- **Tested on screen** on a copy of the player's save, with game engines and operating systems. Both consequences were checked by choosing the software.
+- **Not tested:** the red sign on a tool, and moving a finished product to another system.
+
+## Built and installed: what a product pays in commission, in total (28 December 2026)
+
+- **Wanted (the player):** a place in the Supply chain window to clearly see what a product pays IN TOTAL for commission, including distribution and publishing deals. Also while it is still in development, and it should tell you when you lose on sales.
+- **Built (`ProductCosts.cs`, `UsedInWindow.cs`), in *What my products cost*:**
+  - A **Commission** column: everything that goes to others from each sale, as a percentage of the price.
+  - Select a product to see who gets it: makers of tools, publisher, shops and online stores, lead designer, patents, framework, partners. With the percentage, the amount per unit and the total paid.
+  - **Left per unit** and **Paid in total** now count all of that. **Kept so far** is what the product brought in without everything in this view.
+  - Products in development are at the top, with the deals agreed so far. Boxes and downloads are divided as in the whole market, because nothing is sold yet.
+  - A line says what you keep or lose on each sale. A message warns once when a product, or one in development, costs more than its price.
+- **What happened in the player's match (`Autosave 48.sav`, March 2002, BIG Db):** they did lose on every sale.
+
+| Of $4,920,191 in sales | Share | Paid |
+|---|---|---|
+| Publisher (Wirk Solutions) | 51.5% | $2,532,422 |
+| Shops and online stores | 28.8% | $1,416,924 |
+| 2D editor (PowerStop Studio 2) | 14.9% | $732,576 |
+| Lead designer | 5.0% | $246,010 |
+| **Together** | **100.2%** | **$4,927,932** |
+
+- **Why My Releases showed a profit of $1,669,581:** the game adds the publisher's cut to the cost chart but not to the product's loss (`SoftwareProduct.AddLoss`). It does count $820,911 that the publisher paid: $796,911 of marketing and copies, and $24,000 of press releases, which it books as development. The product really lost about $41,900.
+- **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading. The Expenses chart is still the game's own, with the publisher's spending in it.
+- **Limits of that fix:** press releases are worked out from what the publisher invested. If a deal had already ended before this version was installed, only the publisher's cut is known, not what it paid.
+- **Tested:** on a copy of that save on screen (all figures match the save, the message appears), and in hidden matches with a publisher deal and with a computer in development: $371.34 left per unit was forecast, and it was the same after the release. `costs.py`: 0 wrong.
+- **Limits:** for products of subsidiaries and bought ones the game keeps no books, so what they paid to stores and in royalties is worked out from all their sales. The view says so.
+- **Not tested:** a warning for a project in development, products with a framework or partners, subscriptions, and the corrected profit of an archived product. Patents were seen on a project (0.4% on Audio), not on a product that is sold.
+
 ## Installed, not seen in the game yet: "saw how much products like your Processor earn", while mine earns nothing (26 December 2026)
 
 - **Seen:** "NexusFeace Solutions saw how much products like your Processor earn and is making its own. It should be out in 2002." The player's processor hardly sells, so the message makes no sense to them.

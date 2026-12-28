@@ -87,7 +87,7 @@ public class UsedInWindow : ModBehaviour
             if (panel == null) { panel = p.Key; }
             if (HUD.Instance.BottomDealButton != null && HUD.Instance.BottomDealButton.transform.IsChildOf(p.Value)) { panel = p.Key; }
         }
-        _button = HUD.Instance.AddBottomButton(panel, Title, "Who uses your products, what your own products cost you in parts and licences, and orders for your computer parts", Icons.Chain);
+        _button = HUD.Instance.AddBottomButton(panel, Title, "Who uses your products, what your own products cost you in parts, licences and commission, and orders for your computer parts", Icons.Chain);
         GUIToolTipper tip = _button.GetComponent<GUIToolTipper>();
         // The texts are not in the game's language files
         if (tip != null) { tip.Localize = false; }
@@ -172,23 +172,27 @@ public class UsedInWindow : ModBehaviour
         WindowManager.AddElementToWindow(_costs.gameObject, _window, new Rect(8f, 32f, -16f, -66f), new Rect(0f, 0f, 1f, 0.5f));
         _costs.MultiSelect = false;
         Words(_costs, "Product", CostName, 150f);
-        Column(_costs, "Company", CostCompany, 120f);
-        Number(_costs, "Units sold", CostUnits, false, 105f);
+        Column(_costs, "Company", CostCompany, 110f);
+        _costs.AddFilterColumn("Units sold", delegate(object x) { return ((CostRow)x).Product == null ? "In development" : CostUnits(x).ToString("N0"); }, delegate(object a, object b) { return CostUnits(a).CompareTo(CostUnits(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return CostUnits(x); }, 115f, null);
+        PlainHeader(_costs, "Units sold");
         Number(_costs, "Price", CostPrice, true, 80f);
+        Percent(_costs, "Commission", CostRate, 115f);
         Number(_costs, "Cost per unit", CostPerUnit, true, 120f);
         Number(_costs, "Left per unit", CostLeft, true, 115f);
-        Number(_costs, "Licences", CostLicence, true, 120f);
+        Number(_costs, "Licences", CostLicence, true, 100f);
         Number(_costs, "Paid last month", CostLastMonth, true, 135f);
         Number(_costs, "Paid in total", CostTotal, true, 120f);
+        Number(_costs, "Kept so far", CostKept, true, 115f);
         _costs.OnSelectChange = OnSelect;
         _costs.OnDoubleClick = OpenCost;
 
         _lines = WindowManager.SpawnList();
         WindowManager.AddElementToWindow(_lines.gameObject, _window, new Rect(8f, 48f, -16f, -56f), new Rect(0f, 0.5f, 1f, 0.5f));
-        Words(_lines, "Part or tool", LineName, 170f);
+        Words(_lines, "Paid for", LineName, 185f);
         Column(_lines, "Type", LineType, 130f);
         Column(_lines, "Made by", LineMaker, 130f);
-        Column(_lines, "Terms", LineTerms, 205f);
+        Column(_lines, "Terms", LineTerms, 235f);
+        Percent(_lines, "Commission", LineRate, 115f);
         Number(_lines, "Cost per unit", LinePerUnit, true, 120f);
         Number(_lines, "Licence", LineLicence, true, 120f);
         Number(_lines, "Paid in total", LineTotal, true, 120f);
@@ -291,7 +295,7 @@ public class UsedInWindow : ModBehaviour
     private void OpenCost()
     {
         CostRow row = _costs.GetFirstSelected<CostRow>();
-        if (row != null) { ShowDetails(row.Product, null); }
+        if (row != null) { ShowDetails(row.Product, row.Maker); }
     }
 
     private void OpenLine()
@@ -344,16 +348,16 @@ public class UsedInWindow : ModBehaviour
         double month = 0.0;
         double total = 0.0;
         List<CostRow> rows = SupplyLedger.Instance.Costs.Rows(SupplyLedger.Instance.Links);
-        // What costs money now comes first
-        rows.Sort(delegate(CostRow a, CostRow b) { return a.LastMonth != b.LastMonth ? b.LastMonth.CompareTo(a.LastMonth) : b.Total.CompareTo(a.Total); });
+        // What loses money comes first, then what can still be changed, then what costs most now
+        rows.Sort(delegate(CostRow a, CostRow b) { return ProductCosts.Loses(a) != ProductCosts.Loses(b) ? (ProductCosts.Loses(a) ? -1 : 1) : (a.Product == null) != (b.Product == null) ? (a.Product == null ? -1 : 1) : a.LastMonth != b.LastMonth ? b.LastMonth.CompareTo(a.LastMonth) : b.Total.CompareTo(a.Total); });
         for (int i = 0; i < rows.Count; i++)
         {
             // The sum is about all products, so archived ones count there
             month += rows[i].LastMonth;
             total += rows[i].Total;
-            if (!_archived.isOn && IsArchived(rows[i].Product)) { continue; }
+            if (rows[i].Product != null && !_archived.isOn && IsArchived(rows[i].Product)) { continue; }
             items.Add(rows[i]);
-            if (old != null && old.Product == rows[i].Product) { again = rows[i]; }
+            if (old != null && old.Product == rows[i].Product && old.Project == rows[i].Project) { again = rows[i]; }
         }
         _sum.text = "All products: " + Utilities.Currency(month, true, false) + " last month, " + Utilities.Currency(total, true, false) + " in total";
         Fill(_costs, items);
@@ -366,13 +370,32 @@ public class UsedInWindow : ModBehaviour
     {
         CostRow selected = _costs.GetFirstSelected<CostRow>();
         List<object> items = new List<object>();
-        if (selected == null) { _hint.text = _costs.Items.Count > 0 ? "Select a product to see where the money goes" : "None of your products uses parts or licences yet"; }
+        if (selected == null) { _hint.text = _costs.Items.Count > 0 ? "Select a product to see where the money goes" : "None of your products uses parts or pays commission yet"; }
         else
         {
-            _hint.text = "Inside " + selected.Product.Name + ". Parts and licences only: assembly, shops and staff come on top";
+            _hint.text = Verdict(selected);
             for (int i = 0; i < selected.Lines.Count; i++) { items.Add(selected.Lines[i]); }
         }
         Fill(_lines, items);
+    }
+
+    // What is left of the price, in words
+    private static string Verdict(CostRow row)
+    {
+        string price = Utilities.Currency(row.Price, true, false);
+        string left = Utilities.Currency(Math.Abs(ProductCosts.Left(row)), true, false);
+        string rate = ProductCosts.Percent(row.Rate);
+        bool project = row.Product == null;
+        string text;
+        if (row.Price <= 0.0) { text = row.Name + " has no price"; }
+        else if (row.Product != null && row.Product.Archived) { text = row.Name + " is no longer sold"; }
+        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every sale of " + price + ". Commission takes " + rate; }
+        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every sale of " + price + ". Commission takes " + rate; }
+        text += project ? ", with the deals agreed so far. " : ". ";
+        text += "Printing, assembly, marketing and staff come on top.";
+        if (row.Estimated) { text += " The game keeps no books for this product, so what it paid to stores and in royalties is worked out from all its sales."; }
+        else if (row.Publisher >= 0.5) { text += " Your publisher took " + Utilities.Currency(row.Publisher, true, false) + " so far."; }
+        return text;
     }
 
     private void OpenPrice()
@@ -678,6 +701,13 @@ public class UsedInWindow : ModBehaviour
         PlainHeader(list, name);
     }
 
+    // value: 0.5 for 50%
+    private static void Percent(GUIListView list, string name, Func<object, double> value, float width)
+    {
+        list.AddFilterColumn(name, delegate(object x) { return ProductCosts.Percent(value(x)); }, delegate(object a, object b) { return value(a).CompareTo(value(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return value(x) * 100.0; }, width, null);
+        PlainHeader(list, name);
+    }
+
     // The game marks texts that are not in its language files
     private static void PlainHeader(GUIListView list, string name)
     {
@@ -738,19 +768,23 @@ public class UsedInWindow : ModBehaviour
     private static double BuyerLastMonth(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).LastMonth : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidLastMonth; }
     private static double BuyerTotal(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).Total : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidTotal; }
 
-    private static object CostName(object x) { return ((CostRow)x).Product.Name; }
-    private static object CostCompany(object x) { return CompanyName(((CostRow)x).Product); }
-    private static double CostUnits(object x) { return ((CostRow)x).Product.UnitSum; }
-    private static double CostPrice(object x) { return ((CostRow)x).Product.Price; }
+    private static object CostName(object x) { return ((CostRow)x).Name; }
+    private static object CostCompany(object x) { return ((CostRow)x).Maker == null ? "" : ((CostRow)x).Maker.Name; }
+    private static double CostUnits(object x) { return ((CostRow)x).Product == null ? 0.0 : ((CostRow)x).Product.UnitSum; }
+    private static double CostPrice(object x) { return ((CostRow)x).Price; }
+    private static double CostRate(object x) { return ((CostRow)x).Rate; }
     private static double CostPerUnit(object x) { return ((CostRow)x).PerUnit; }
-    private static double CostLeft(object x) { return ((CostRow)x).Product.Price - ((CostRow)x).PerUnit; }
+    private static double CostLeft(object x) { return ProductCosts.Left((CostRow)x); }
     private static double CostLicence(object x) { return ((CostRow)x).Licence; }
     private static double CostLastMonth(object x) { return ((CostRow)x).LastMonth; }
     private static double CostTotal(object x) { return ((CostRow)x).Total; }
+    // Everything it brought in, without everything in this list
+    private static double CostKept(object x) { return ((CostRow)x).Product == null ? 0.0 : ((CostRow)x).Product.Sum - ((CostRow)x).Total; }
 
     private static object LineName(object x)
     {
         CostLine line = (CostLine)x;
+        if (line.Name != null) { return line.Name; }
         if (line.Part != null) { return line.Part.Name; }
         return line.Link == null ? "Other standard parts" : "No longer known";
     }
@@ -758,6 +792,7 @@ public class UsedInWindow : ModBehaviour
     private static object LineType(object x)
     {
         CostLine line = (CostLine)x;
+        if (line.Name != null) { return "Commission"; }
         if (line.Part != null) { return Localization.LocTry(line.Part.Type.Name); }
         return line.Link == null ? "" : Localization.LocTry(line.Link.PartType);
     }
@@ -765,12 +800,14 @@ public class UsedInWindow : ModBehaviour
     private static object LineMaker(object x)
     {
         CostLine line = (CostLine)x;
+        if (line.Name != null) { return line.By; }
         return line.Part == null ? "" : CompanyName(line.Part);
     }
 
     private static object LineTerms(object x)
     {
         CostLine line = (CostLine)x;
+        if (line.Name != null) { return line.Terms; }
         if (line.Link == null) { return line.Part == null ? "Standard price" : "Only needed in development"; }
         if (line.MakerGone) { return line.PerUnit > 0.0 ? "Maker gone, standard price" : "Maker gone, free"; }
         if (SupplyLedger.IsFree(line.Part)) { return line.PerUnit > 0.0 ? "Public domain, making cost" : "Public domain, free"; }
@@ -779,6 +816,7 @@ public class UsedInWindow : ModBehaviour
         return line.Link.UnitPrice > 0f ? "Per unit" : "Free after release";
     }
 
+    private static double LineRate(object x) { return ((CostLine)x).Rate; }
     private static double LinePerUnit(object x) { return ((CostLine)x).PerUnit; }
     private static double LineLicence(object x) { return ((CostLine)x).Licence; }
     private static double LineTotal(object x) { return ((CostLine)x).Total; }

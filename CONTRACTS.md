@@ -155,7 +155,7 @@ Computer parts made by the player are supplied in batches, not paid per computer
 ## What you would see
 
 - **Used in** (per product): every product built on yours, its maker, units sold, contract, paid last month, paid in total. Plus one line: sold directly / sold inside other products.
-- **What my products cost** (built, same window): cost per unit = computer parts at their agreed price + other standard parts at the game's price + share of sales for tools. "Paid in total" adds the development licences. Assembly, ready-made copies, shops and staff are not in it.
+- **What my products cost** (built, same window): cost per unit = computer parts at their agreed price + other standard parts at the game's price + commission (tools, publisher, stores, lead designer, patents, framework, partners). "Paid in total" adds the development licences. Products in development are listed with the deals agreed so far. Assembly, ready-made copies, marketing and staff are not in it.
 - **Price for companies** (built): the price per product, with a forecast for each choice.
 - **Before you sign** (when you are the buyer): offers side by side, with the cost at low, expected and high sales.
 - Messages when a company signs, refuses (with the reason: too expensive, too old, reputation) or ships a hit.

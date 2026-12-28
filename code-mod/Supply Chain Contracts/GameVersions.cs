@@ -50,4 +50,14 @@ public static class GameVersions
             sim.PublicDomain, before, sim.GetID(), 0.0, features, techs, null, 0u, 0f, null, 0f, tools, null, null);
 #endif
     }
+
+    // The same category in another product type
+    public static SoftwareCategory CopyCategory(SoftwareType type, SoftwareCategory category)
+    {
+#if SWINCBETA1
+        return new SoftwareCategory(type, category, null, null, null, null);
+#else
+        return new SoftwareCategory(type, category, null, null, null, null, null);
+#endif
+    }
 }

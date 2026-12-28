@@ -13,8 +13,10 @@ import argparse, glob, json, os, re, shutil, subprocess, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDS = {'3818468341': 'Software Expansion', '3819013764': 'Gaming Expansion', '3816253951': 'Hardware Expansion'}
-# Packs, and how many links the mod then makes. The packs stand in another order on purpose: that must not matter
-GAMES = [('Gaming Expansion,Hardware Expansion,Software Expansion', 11), ('Software Expansion', 9)]
+# Packs, and how many links the mod then makes. The packs stand in another order on purpose: that must not matter.
+# With Hardware Expansion computers must be built from parts as well
+GAMES = [('Gaming Expansion,Hardware Expansion,Software Expansion', 11), ('Software Expansion', 9), ('Hardware Expansion', 0)]
+PARTS = {'Processor', 'Motherboard', 'Memory', 'Drive', 'Case', 'Power Supply'}; KINDS = 9
 NEW = {'Team Projects': 'Developer Tools', 'Asset Library': 'Database Software', 'Render Pipeline': 'Database Software', 'Sound Library': 'Database Software'}
 DAYS = 2 * 24 * 3600
 
@@ -78,16 +80,23 @@ def test(packs, links, copy):
     n = len(packs.split(','))
     if 'packs switched on: %d of %d' % (n, n) not in log: bad.append('not all expansions could be switched on, one may have a new name')
     made = re.findall(r'Supply Chain Contracts: (\d+) links between products(, and companies)?', log)
-    if not made: bad.append('the mod made no links')
+    if not links: pass
+    elif not made: bad.append('the mod made no links')
     elif int(made[-1][0]) != links: bad.append('%s links instead of %d' % (made[-1][0], links))
     elif not made[-1][1]: bad.append('no companies that make the tools')
-    bad += re.findall(r'Supply Chain Contracts: (no links between products.*|another mod changes.*)', log)
+    bad += re.findall(r'Supply Chain Contracts: (no links between products.*|no computer parts.*|another mod changes.*)', log)
+    parts = re.findall(r'Supply Chain Contracts: computers need parts, (\d+) kinds', log)
+    if 'Hardware' in packs and not parts: bad.append('computers are not built from parts')
+    elif parts and int(parts[-1]) != KINDS: bad.append('%s kinds of computer parts instead of %d' % (parts[-1], KINDS))
     d = json.load(open(results[0], encoding='utf8')); kind = {x['id']: x['type'] for x in d['products']}; used = 0
+    whole = 0
     for x in d['products']:
         tools = x['tools'] or []; tools = tools.values() if isinstance(tools, dict) else tools
         for g in x['groups'] or []: used += g in NEW and NEW[g] in [kind.get(t) for t in tools if isinstance(t, int)]
-    print('products %d, with a new feature and its tool %d' % (len(kind), used), flush=True)
-    if not used: bad.append('no company uses the new features')
+        whole += x['type'] == 'Personal Computer' and PARTS <= {kind.get(t) for t in tools if isinstance(t, int)}
+    print('products %d, with a new feature and its tool %d, computers with all six parts %d' % (len(kind), used, whole), flush=True)
+    if 'Hardware' in packs and not whole: bad.append('no computer is built from parts')
+    if links and not used: bad.append('no company uses the new features')
     return bad
 
 
@@ -118,8 +127,8 @@ def twice(job):
     return ['with %s: %s' % (packs.replace(',', ', '), b) for b in bad]
 
 
-# Game copies 6 and 7 play at the same time
-with ThreadPoolExecutor(len(GAMES)) as pool: problems = sum(pool.map(twice, enumerate(GAMES, 6)), [])
+# Game copies 6, 7 and 8, two at a time: each needs over 2 GB of memory
+with ThreadPoolExecutor(2) as pool: problems = sum(pool.map(twice, enumerate(GAMES, 6)), [])
 if problems: end('FAIL', 'Updated: %s. %s' % (changed, '; '.join(problems)), 'test %s' % sorted(have.items()))
 state['checked'] = have
 end('OK', 'the links work with the new versions. Updated: ' + changed)
