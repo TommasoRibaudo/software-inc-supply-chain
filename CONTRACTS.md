@@ -160,7 +160,7 @@ Computer parts made by the player are supplied in batches, not paid per computer
 - **Before you sign** (when you are the buyer): offers side by side, with the cost at low, expected and high sales.
 - Messages when a company signs, refuses (with the reason: too expensive, too old, reputation) or ships a hit.
 
-Active users stay as they are, since they also drive support work and server load.
+Active users stay as they are, since they also drive support work. Since 28 December 2026 the users of products built on yours add server load, see [FEEDBACK.md](FEEDBACK.md).
 
 ## How it can be built (checked unless noted)
 

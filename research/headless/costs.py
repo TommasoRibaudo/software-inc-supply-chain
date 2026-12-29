@@ -20,8 +20,8 @@ for folder in sys.argv[1:]:
                 if used is not None and P[part]["dev"] != me: continue     # the player sold the part since, so its owners cannot be told apart afterwards
                 if used is not None: low = high = used * price + (last - used) * std
                 if not low * (1 - 1e-4) - 2 <= spent <= high * (1 + 1e-4) + 2: bad.append((os.path.basename(f), i, part, round(low), round(high), round(spent)))
-        # Since SC2 the total also holds the commission of publishers, stores and royalties, in a field of its own. T: lists what the player was warned about, P: what publishers took and paid
-        costs = {int(v[0]): float(v[1]) - (float(v[3]) if len(v) > 3 else 0) for v in (x.split(':') for x in (d['costs'] or 'SC1').split('|')[1:]) if v[0] not in 'TP'}
+        # Since SC2 the total also holds the commission of publishers, stores and royalties, in a field of its own. T: lists what the player was warned about, P: what publishers took and paid, M: what tools took each month
+        costs = {int(v[0]): float(v[1]) - (float(v[3]) if len(v) > 3 else 0) for v in (x.split(':') for x in (d['costs'] or 'SC1').split('|')[1:]) if v[0] not in 'TPM'}
         for i, total in costs.items():
             if i not in P: continue
             p = P[i]; L = by.get(i, []); rest = max(0, p['hardware'] - sum(l[5] or l[1] for l in L)) if p['hardware'] else 0

@@ -62,6 +62,8 @@ The matches played before 24 December 2026, 16:30 were imported from the tempora
 
 Two more options: `--set Effect=0.3` tries another balance number (`Worth`, `Effect`, `Fame`, `TopShare`, `PriceRise`, `Focus`, `Loyal`, `Fit`, see `PartChoice.cs`) without a new approval, and `--own "Video Game Engine:best:1"` hands the player the best recent product of a type, with that business reputation. A fourth number hands over a new one every so many days: `Processor:best:1:36` is a new generation every three years.
 
+`--own "Groupware:online:1" --set NetBought=1` hands over the best product that needs servers, or gives the best one such a need, with a test server that is big enough. The log says what the servers carried before and after. Add `Network=0` to compare.
+
 `--make "make:best:Desktop Computer"` (or `worst`) lets the player and a new subsidiary each build that product from the best or worst parts on sale. It also saves in beta and loads that again, and books 1000 sales to show what the player pays for the parts. Add `--own` to include a part the player owns.
 
 `--make subs:best:4 --set Supply=2` gives the player four companies and a recent part of every type, with a supply setting of 0, 1 or 2 for all of them. End it with `:computers` for computer makers, or `:order` to also order a game. Compare the folders with `supply.py`. `options.py` counts what the player can choose from, `variety.py` how evenly parts are used.

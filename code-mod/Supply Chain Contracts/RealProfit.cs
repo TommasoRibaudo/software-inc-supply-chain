@@ -4,6 +4,7 @@ using UnityEngine;
 
 // My Releases shows sales minus expenses, but the game leaves the publisher's part of the sales out of the expenses
 // and counts the marketing and copies the publisher paid. Here both are put right, in that list and on the product's own page.
+// The income chart on that page does not know what tools take either.
 public class RealProfit : ModBehaviour
 {
     private class Changed
@@ -77,12 +78,65 @@ public class RealProfit : ModBehaviour
         {
             ProductDetailWindow page = pages[i];
             if (page == null || page.IsAddon || page.product == null || page.Window == null || !page.Window.Shown || page.RightSh == null || page.RightSh.ToolTips == null) { continue; }
+            Income(page);
             if (Math.Abs(Missing(page.product)) < 0.5) { continue; }
+            Costs(page);
             string right = Money(Expenses(page.product));
             // Expenses are the last line
             if (page.RightSh.ValueText.text.Contains(right)) { continue; }
             page.RightSh.UpdateValue(page.RightSh.ToolTips.Length - 1, right, true);
         }
+    }
+
+    // The page draws several things in the same chart, so only what is exactly the game's income is changed
+    private static void Income(ProductDetailWindow page)
+    {
+        List<double> tools = SupplyLedger.Instance.Costs.ToolsByMonth(page.product);
+        if (tools == null || page.barChart == null || page.barChart.Values.Count == 0) { return; }
+        List<float> bars = page.barChart.Values[0];
+        List<float> income = page.product.GetCashflow(false);
+        List<float> licences = page.product.GetCashflow(true);
+        if (bars.Count == 0 || bars.Count != income.Count) { return; }
+        bool wrong = false;
+        for (int i = 0; i < bars.Count; i++)
+        {
+            float games = income[i] - (i < licences.Count ? licences[i] : 0f);
+            float real = i < tools.Count ? (float)(games - tools[i]) : games;
+            bool changed = Math.Abs(bars[i] - real) < 1f;
+            if (!changed && Math.Abs(bars[i] - games) >= 1f) { return; }
+            if (!changed) { wrong = true; }
+        }
+        if (!wrong) { return; }
+        for (int i = 0; i < bars.Count; i++) { bars[i] = (float)(income[i] - (i < licences.Count ? licences[i] : 0f) - (i < tools.Count ? tools[i] : 0.0)); }
+        page.barChart.UpdateCachedBars();
+    }
+
+    private static void Costs(ProductDetailWindow page)
+    {
+        double[] books = page.product.LossBreakdown;
+        if (books == null || page.ExtraChart == null) { return; }
+        // Is it the cost chart, as the game drew it?
+        List<float> pie = page.ExtraChart.Values;
+        int at = 0;
+        for (int i = 0; i < books.Length; i++)
+        {
+            if (books[i] <= 0.0) { continue; }
+            if (at >= pie.Count || pie[at] != (float)books[i]) { return; }
+            at++;
+        }
+        if (at == 0 || at != pie.Count) { return; }
+        double[] own = ProductCosts.Books(page.product);
+        if (own == null) { return; }
+        List<string> labels = new List<string>();
+        pie.Clear();
+        for (int i = 0; i < own.Length; i++)
+        {
+            if (own[i] < 0.5) { continue; }
+            pie.Add((float)own[i]);
+            labels.Add(((SoftwareProduct.LossType)i).ToString().Loc() + "\n(" + Money(own[i]) + ")");
+        }
+        page.ExtraChart.SetLabels(labels);
+        page.ExtraChart.UpdateCachedPie();
     }
 
     private static string Money(double x)

@@ -26,6 +26,9 @@ public class SupplyLedger : ModBehaviour
     // What the player agreed with publishers
     public Publishers Publishing = new Publishers();
 
+    // What customers and buyers of the player's products ask of its servers
+    public NetworkLoad Network = new NetworkLoad();
+
     // Which products of the expansions need each other
     public ProductLinks Needs = new ProductLinks();
 
@@ -85,6 +88,7 @@ public class SupplyLedger : ModBehaviour
         Choice.Prices.ExtortionExtra = Number("ExtortionExtra", Choice.Prices.ExtortionExtra);
         Choice.Prices.ExtortionUnit = Number("ExtortionUnit", Choice.Prices.ExtortionUnit);
         Choice.Raises = Number("Raises", 1.0) > 0.0;
+        ProductCosts.Limit = Number("MostCommission", ProductCosts.Limit);
         Court.On = Number("Court", 1.0) > 0.0;
         Court.Auto = (int)Number("CourtPay", 0.0);
         Court.Share = Number("CourtShare", Court.Share);
@@ -145,6 +149,10 @@ public class SupplyLedger : ModBehaviour
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Network.On = Number("Network", 1.0) > 0.0;
+        Network.Bought = Number("NetBought", 0.0) > 0.0;
+        Network.Inside = Number("NetInside", Network.Inside);
+        Network.Business = Number("NetBusiness", Network.Business);
         Needs.On = Number("Links", 1.0) > 0.0;
         Needs.Parts.On = Number("Hardware", 1.0) > 0.0;
         Needs.Start();
@@ -184,6 +192,7 @@ public class SupplyLedger : ModBehaviour
     private void StopRunning()
     {
         StopWaiting();
+        Network.Restore();
         Stores.Stop();
         DigitalShift.Stop();
         if (_sim != null) { _sim.OnProductReleased -= OnReleased; }
@@ -202,6 +211,7 @@ public class SupplyLedger : ModBehaviour
         Court.Clear();
         Orders.Clear();
         Businesses.Clear();
+        Network.Clear();
         Stores.Clear();
         Publishing.Clear();
         Copies.Clear();
@@ -273,6 +283,7 @@ public class SupplyLedger : ModBehaviour
         {
             Stores.OnFrame();
             Publishing.OnFrame();
+            Network.OnFrame(this, _sim);
         }
         if (!_waiting)
         {
@@ -357,11 +368,13 @@ public class SupplyLedger : ModBehaviour
         Publishing.Begin();
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
+        Costs.Begin(Links);
         Running = true;
         _played = 0;
         Choice.Prices.Usual = Choice.Prices.LaterMonths > 0 ? (int)Number("Price", 0.0) : Choice.Prices.Usual;
         int late = AgreeLate();
         Agreements.OnDay(Choice, SDateTime.Now(), false);
+        if (!OtherPlayers()) { Network.OnDay(this, _sim); }
         Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late");
     }
 
@@ -569,11 +582,13 @@ public class SupplyLedger : ModBehaviour
         Orders.OnDay(now, Links);
         Publishing.OnDay(now);
         Costs.OnDay(Links);
+        Network.OnDay(this, _sim);
     }
 
     // What was sold since the last time
     private void Pay(SDateTime now)
     {
+        Dictionary<uint, double> take = new Dictionary<uint, double>();
         for (int i = 0; i < Links.Count; i++)
         {
             SupplyLink link = Links[i];
@@ -618,16 +633,28 @@ public class SupplyLedger : ModBehaviour
                 continue;
             }
             // A payment must not bankrupt anyone before a new game: the simulation may be going through its companies right now
-            double charge = sold * Math.Max(0.0, (double)link.UnitPrice - link.BasePrice) + earned * link.Share;
+            double share = link.Share;
+            if (share > 0.0 && earned > 0.0)
+            {
+                double kept;
+                if (!take.TryGetValue(buyer.ID, out kept))
+                {
+                    kept = Costs.ToolsTake(buyer, Links);
+                    take[buyer.ID] = kept;
+                }
+                share *= kept;
+            }
+            double charge = sold * Math.Max(0.0, (double)link.UnitPrice - link.BasePrice) + earned * share;
             if (_waiting && !buyer.DevCompany.CanMakeTransaction(-charge)) { continue; }
             double amount = (double)sold * link.UnitPrice;
             // The game charged the standard price, so only the difference is new to the buyer
             if (link.BasePrice > 0f) { ChangePartsBill(buyer, part, sold * ((double)link.UnitPrice - link.BasePrice)); }
             if (link.Share > 0.0 && earned > 0.0)
             {
-                double royalty = earned * link.Share;
+                double royalty = earned * share;
                 buyer.DevCompany.MakeTransaction(-royalty, Company.TransactionCategory.Licenses, true, part.Name, true);
                 buyer.AddLoss((float)royalty, SoftwareProduct.LossType.Licenses, true, false);
+                if (Running) { Costs.Took(buyer, royalty, Links); }
                 amount += royalty;
             }
             if (amount <= 0.0) { continue; }
@@ -643,6 +670,7 @@ public class SupplyLedger : ModBehaviour
     public static void ChangePartsBill(SoftwareProduct buyer, SoftwareProduct part, double extra)
     {
         if (extra == 0.0) { return; }
+        if (Instance != null && Instance.Running) { Instance.Costs.Took(buyer, extra, Instance.Links); }
         buyer.DevCompany.MakeTransaction(-extra, Company.TransactionCategory.Distribution, true, part.Name, true);
         int copies = (int)SoftwareProduct.LossType.Copies;
         // The cost chart cannot show less than nothing
@@ -716,7 +744,9 @@ public class SupplyLedger : ModBehaviour
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links)); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Network.Summary()); }
+        // After the summary, which shows the figures of the running game
+        Network.Pause();
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)

@@ -2,6 +2,40 @@
 
 Notes from playing with the mod.
 
+## Built and installed: customers use your servers (28 December 2026)
+
+- **Wanted (the player):** a product with network usage should use more when a big business gets it, or when another company builds on it. And it should be visible where you look for it.
+- **Built (`NetworkLoad.cs`):** the game multiplies active users by what one user needs. Active users also decide sales and support, so what one user needs goes up instead. Servers, server windows and costs of the game follow by themselves.
+  - Products built on yours: each of their active users counts for 25% of one of your own (`NetInside`). Distribution platforms too. What you build on it yourself does not count.
+  - Large businesses: half the copies they would have bought during their contract (`NetBusiness`). It follows the size of the customer, not the price it pays. Small businesses are the active users that were already there.
+  - `Network=0` switches it off.
+- **Where you see it:** Supply chain, *Who uses my products*: a **Network load** column per company and customer, and a line with the total, split into own users, large businesses and products built on it.
+- **Only your own products.** Products you bought never use your servers in the game, and other companies' products that you host in a deal keep the game's load.
+- **Only products with an online feature** have network usage at all. In business software these are Hosted mailboxes (Groupware) and Customer portal (CRM), both from 2005. Databases have none.
+- **Old products:** one that others still use keeps at least 100 users, or the game would switch its servers off.
+- **Saves** hold the game's own figures, so nothing stays behind without the mod.
+- **Tested** in hidden matches, with a need for servers given to the product by hand: Groupware with one large customer 167.1 on the servers against 4.5 with the feature off; a 2D Editor used in three games 132.3, of which 4 for its own users. Saved and loaded: the same load with the mod, the original figure without it. Both windows on screen.
+- **Not tested:** a product that the player developed with such a feature, distribution platforms, servers that are too small, and the balance over many matches.
+- **Installed** together with exclusive apps (`ConsumerHold.cs`, branch `consumer-hold`), which the real game already had and this branch does not. Copying this branch alone would remove them. Backup from before: `backups/real-mod-2026-12-28-before-network`.
+- **Found on the way:** `Company.LocalPlayer` is true for every company; `IsLocalPlayer` is the right one. `BusinessCustomers.Settle` still uses the first, so for other companies the store's cut is not taken off. Not changed: the business prices were balanced with it.
+
+## Built and installed: income without what tools take (28 December 2026)
+
+- **Wanted (the player):** Past month in My Releases showed $408,830 for a month in which BIG Db kept $2,775. The mod charges the share of tools apart from the sale, so the game's list of income never saw it.
+- **Corrected everywhere the player sees it:** Past month in My Releases and the balance of a marketing task (`LastDayLoss`), the income chart on the product's page (`RealProfit.Income`), and the Expenses chart there, which no longer holds what the publisher paid (`RealProfit.Costs`). Profit, Expenses and Finances were right already.
+- **Left alone on purpose:** the game's own list of income (`GetCashflow`). Other companies value a product with it when they buy it, and look at it before they make an offer. So the price for a product does not know the share of tools yet.
+- **Older saves:** this month and the last one are known. The months before are worked out from their income.
+- **Tested** on copies of the player's save: March -$303 (Finances: -$297), April $2,775 (the same), then May played and loaded again. On screen: Past month, both charts, and Units unchanged. A new game from 2000 ran two years without errors.
+- **Not tested:** the balance of a marketing task on screen, months of several days, and hardware.
+
+## Built and installed: never more than 99.9% commission (28 December 2026)
+
+- **Wanted (the player):** pay at most 99.9% commission instead of losing money on every sale.
+- **Built (`ProductCosts.Lower`):** when all commission of a product of the player or a subsidiary passes 99.9%, the makers of its tools take less, each by the same proportion, until the total is 99.9%. The game takes the publisher's, stores' and other cuts itself, so those stay as they are. *What my products cost* shows the lower share next to the share asked for, and the payments use the same figure. `MostCommission` in the mod's settings changes the limit, 0 switches it off.
+- **Tested:** three hidden months of the player's save, with and without the limit. BIG Db: 99.9% and $0.10 left per copy instead of 100.2% and a loss of $0.15; profit -$40,892 instead of -$44,307.
+- **Limits:** parts paid per unit, printing and staff are not commission, so a product can still lose money through those. If the other cuts alone pass 99.9%, tools become free and the total stays above it. Stores are counted with the last month's mix of boxes and downloads, so a single day can end slightly above or below.
+- **Not tested:** a project in development or a subsidiary's product above the limit.
+
 ## Built and installed: say exactly why a piece of software does not fit your design (28 December 2026)
 
 - **Wanted (the player):** while choosing dependencies you do not see why a piece of software cannot be chosen. A tooltip on the "!" or "can't use" sign should say exactly why.
@@ -31,7 +65,7 @@ Notes from playing with the mod.
 | **Together** | **100.2%** | **$4,927,932** |
 
 - **Why My Releases showed a profit of $1,669,581:** the game adds the publisher's cut to the cost chart but not to the product's loss (`SoftwareProduct.AddLoss`). It does count $820,911 that the publisher paid: $796,911 of marketing and copies, and $24,000 of press releases, which it books as development. The product really lost about $41,900.
-- **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading. The Expenses chart is still the game's own, with the publisher's spending in it.
+- **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading.
 - **Limits of that fix:** press releases are worked out from what the publisher invested. If a deal had already ended before this version was installed, only the publisher's cut is known, not what it paid.
 - **Tested:** on a copy of that save on screen (all figures match the save, the message appears), and in hidden matches with a publisher deal and with a computer in development: $371.34 left per unit was forecast, and it was the same after the release. `costs.py`: 0 wrong.
 - **Limits:** for products of subsidiaries and bought ones the game keeps no books, so what they paid to stores and in royalties is worked out from all their sales. The view says so.

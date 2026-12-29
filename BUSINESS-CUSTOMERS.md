@@ -156,4 +156,4 @@ Step 2 needs many hidden matches: 13 of the 49 AI companies earn more than half 
 - **The forecast needs a finished product today** (`Choice.Ask`). For a design it uses the chosen features and technology and a typical team quality of 0.8, like the parts forecast already on that screen.
 - **Price for companies is limited to types that others build with** (`CompanyPrices.CanSet`, checked). It has to include business categories.
 - **The design screen has pages.** The button must sit on the page with the shop price.
-- **Solved:** the shops keep running unseen, so AI companies stay interested in these categories. Each day the mod takes what the shops sold and pays the contracts instead. Users, support work and server load stay as they were.
+- **Solved:** the shops keep running unseen, so AI companies stay interested in these categories. Each day the mod takes what the shops sold and pays the contracts instead. Users and support work stay as they were. Since 28 December 2026 large customers add server load, see [FEEDBACK.md](FEEDBACK.md).

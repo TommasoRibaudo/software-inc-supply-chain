@@ -214,7 +214,13 @@ public class MatchRunner : ModBehaviour
         foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false))
         {
             if (p.Type.Name != want[0] || p.InHouse || p.IsMock || (now - p.Release).Year >= 1 || !p.FairPrice(now)) { continue; }
-            if (pick == null || (want[1] == "best" ? p.RealQuality > pick.RealQuality : p.RealQuality < pick.RealQuality)) { pick = p; }
+            // "online": the best one that needs servers, if there is one
+            if (want[1] == "online" && pick != null && (p.ServerReq > 0f) != (pick.ServerReq > 0f))
+            {
+                if (p.ServerReq > 0f) { pick = p; }
+                continue;
+            }
+            if (pick == null || (want[1] != "worst" ? p.RealQuality > pick.RealQuality : p.RealQuality < pick.RealQuality)) { pick = p; }
         }
         SimulatedCompany maker = pick == null ? null : pick.DevCompany as SimulatedCompany;
         SoftwareCategory kind = pick == null ? null : pick.Category;
@@ -252,8 +258,38 @@ public class MatchRunner : ModBehaviour
             Debug.Log("RUNNER part rival " + (rival == null ? "none" : rival.ID + " quality " + N(rival.RealQuality)) + " against " + N(pick.RealQuality));
         }
         pick.Trade(player, now);
+        if (want[1] == "online")
+        {
+            // Online features are optional and come late, so without one it gets the need of a typical one
+            bool own = pick.ServerReq > 0f;
+            if (!own) { pick.ServerReq = 0.0005f; }
+            Debug.Log("RUNNER online " + pick.ID + " need " + pick.ServerReq.ToString("R", CultureInfo.InvariantCulture) + (own ? "" : " made up"));
+            // More than enough servers, so that what they carry can be read
+            TestServer host = new TestServer();
+            host.ServerName = "Test servers";
+            host.Power = 1e9f;
+            GameSettings.Instance.AddServer(host);
+            GameSettings.Instance.GetServerGroup(host.ServerName).RefreshPower();
+            GameSettings.Instance.RegisterWithServer(host.ServerName, pick, true);
+            _online = pick;
+        }
         Example.SetBusinessRep(float.Parse(want[2], CultureInfo.InvariantCulture));
         Debug.Log("RUNNER " + word + " product " + pick.ID + " to the player, owned: " + (pick.DevCompany == player) + ", reputation " + player.BusinessReputation);
+    }
+
+    private SoftwareProduct _online = null;
+
+    // What the game asks for and what the servers really carried in the last hour
+    private void ShowServers(string when)
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(true))
+        {
+            if (p.DevCompany != GameSettings.Instance.MyCompany || p.ServerReq <= 0f) { continue; }
+            Debug.Log("RUNNER " + when + " server need " + p.ID + " " + p.Type.Name + ": per user " + p.ServerReq.ToString("R", c) + ", users " + p.Userbase + ", load " + Utilities.BandwidthFactor(p.GetLoadRequirement(), SDateTime.Now()).ToString("0.0", c));
+        }
+        ServerGroup group = _online == null ? null : GameSettings.Instance.GetServerGroup("Test servers");
+        if (group != null) { Debug.Log("RUNNER " + when + " servers carried " + group.LastUsed.ToString("0.0", c) + " for " + group.Items.Count + " items"); }
     }
 
     private static SoftwareProduct Release(SimulatedCompany maker, SoftwareCategory kind, SDateTime now)
@@ -1272,6 +1308,7 @@ public class MatchRunner : ModBehaviour
             UnityEngine.Random.InitState(seed);
         }
         if (job.Length > 4 && job[4] != "" && _own == null && !job[5].StartsWith("auto:")) { GiveToPlayer(job[4].Split(':'), "gave"); }
+        ShowServers("before");
         float began = Time.realtimeSinceStartup;
         Debug.Log("RUNNER playing " + job[3] + " from " + SDateTime.Now().ToString() + " at " + began);
         string[] again = job.Length > 4 ? job[4].Split(':') : new string[0];
@@ -1283,8 +1320,10 @@ public class MatchRunner : ModBehaviour
             else { Example.SkipDay(Math.Min(every, left)); }
         }
         Debug.Log("RUNNER played " + job[3] + " to " + SDateTime.Now().ToString() + " in " + (Time.realtimeSinceStartup - began) + " s");
+        ShowServers("after");
         SaveGameManager.Instance.SaveMyGame(job[3], null, false, true, null);
         Debug.Log("RUNNER saved " + job[3]);
+        _online = null;
         _next++;
         _state = 3;
         _wait = Time.realtimeSinceStartup + 3f;
