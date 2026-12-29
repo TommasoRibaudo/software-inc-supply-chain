@@ -56,6 +56,7 @@ public class BusinessCustomers
     private bool _loaded = false;
     private double _taken, _paid;
     private int _signed, _stayed, _without, _skipped, _ended;
+    private const double DesignerShare = 0.05;   // the game's own
     private int[] _modes = new int[CompanyPrices.Count];
 
     // One text each: the game's compiler stumbles over long lists in braces
@@ -260,6 +261,31 @@ public class BusinessCustomers
         return SupplyLedger.NoMaker(product) || SupplyLedger.IsFree(product) || product.Archived;
     }
 
+    // What the publisher got of these shop sales, by the game's own rule: a smaller part once it earned enough
+    private static double PublisherPart(SoftwareProduct product, double sold)
+    {
+        PublisherDeal deal = product.Publishing;
+        if (deal == null || deal.Publisher == null) { return 0.0; }
+        double part = sold * deal.Royalty;
+        if (deal.Recoup > 0f && (deal.Cut - part) / deal.Invested >= deal.Recoup) { part = sold * deal.PostRoyalty; }
+        return Math.Max(0.0, Math.Min(part, deal.Cut));
+    }
+
+    private static double DesignerPart(SoftwareProduct product, double sold)
+    {
+        return product.DesignerRoyalties && product.LeadDesigner != null ? sold * DesignerShare : 0.0;
+    }
+
+    // A royalty of the player that was paid for nothing. Negative: one that is due.
+    private static void GiveBack(SoftwareProduct product, double amount, SoftwareProduct.LossType kind, SDateTime now)
+    {
+        if (amount == 0.0) { return; }
+        product.DevCompany.MakeTransaction(amount, Company.TransactionCategory.Royalties, true, product.Name, false);
+        product.AddLoss((float)-amount, kind, true, false);
+        // More profit, the same sales
+        product.AddToCashflow(0, 0, 0, 0f, (float)amount, 0f, now);
+    }
+
     // part: which part of a month has passed. careful: before a new game, when nobody may go bankrupt.
     public void Settle(MarketSimulation sim, SDateTime now, double part)
     {
@@ -294,7 +320,8 @@ public class BusinessCustomers
                 if (fee > 0.0)
                 {
                     product.AddLoss((float)-fee, SoftwareProduct.LossType.Distribution, true, false);
-                    product.AddToCashflow(0, 0, 0, (float)-fee, 0f, now);
+                    // Only from the sales: the game took the shop's part out of the profit already
+                    product.AddToCashflow(0, 0, 0, (float)-fee, 0f, 0f, now);
                 }
                 _cut[product.ID] = Loss(product, SoftwareProduct.LossType.Distribution);
                 _seen[product.ID] = Sales(product);
@@ -325,20 +352,39 @@ public class BusinessCustomers
             double contracts;
             taken.TryGetValue(s.Key, out shop);
             paid.TryGetValue(s.Key, out contracts);
-            double change = contracts - shop;
+            bool mine = s.Value.DevCompany.IsLocalPlayer;
+            // The publisher and the lead designer got their part of the shop sales, so the player does not have that money
+            double publisher = 0.0;
+            double designer = 0.0;
+            if (mine && shop > 0.0)
+            {
+                double sold;
+                gross.TryGetValue(s.Key, out sold);
+                publisher = PublisherPart(s.Value, sold);
+                designer = DesignerPart(s.Value, sold);
+            }
             // The shop money may be spent already. Nobody goes bankrupt over it.
-            if (change < 0.0 && !s.Value.DevCompany.CanMakeTransaction(change))
+            double total = contracts - shop + publisher + designer;
+            if (total < 0.0 && !s.Value.DevCompany.CanMakeTransaction(total))
             {
                 _skipped++;
-                shop = 0.0;
-                change = contracts;
+                shop = publisher = designer = 0.0;
             }
-            // The publisher already got its part of the shop sales that are taken away
-            if (s.Value.DevCompany.LocalPlayer && s.Value.Publishing != null)
+            double change = contracts - shop;
+            if (mine)
             {
-                double old;
-                gross.TryGetValue(s.Key, out old);
-                SupplyLedger.Instance.Publishing.FromBusinesses[s.Key] = contracts - (shop > 0.0 ? old : 0.0);
+                if (publisher > 0.0)
+                {
+                    PublisherDeal deal = s.Value.Publishing;
+                    deal.Publisher.MakeTransaction(-publisher, Company.TransactionCategory.Royalties, true, s.Value.Name, false);
+                    // Not with AddCut: that would cost the player its good name with the publisher
+                    deal.Cut -= publisher;
+                    GiveBack(s.Value, publisher, SoftwareProduct.LossType.Publisher, now);
+                }
+                // The designer gets the same part of the contracts instead
+                GiveBack(s.Value, designer - DesignerPart(s.Value, contracts), SoftwareProduct.LossType.LeadDesigner, now);
+                // The publisher's part of the contracts follows in Publishers.OnDay
+                if (s.Value.Publishing != null) { SupplyLedger.Instance.Publishing.FromBusinesses[s.Key] = contracts; }
             }
             _taken += shop;
             _paid += contracts;

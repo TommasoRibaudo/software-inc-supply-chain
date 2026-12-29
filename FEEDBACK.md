@@ -2,6 +2,19 @@
 
 Notes from playing with the mod.
 
+## Built and installed: shop sales of business software (28 December 2026)
+
+- **Noticed (the player):** Baby DB, a database with a publisher, showed $1,945,800 profit but -$870,554 for the past month.
+- **Past month and the income chart** took the shops' cut off twice. The game's profit already leaves it out; the mod took it off again when it corrected the sales. Only the display was wrong. Months from before the fix keep their wrong bars.
+- **The take-back of shop sales was skipped.** Business software earns from contracts only, but the mod asked for the full shop sales back, also the part the publisher had. The player never had that much, so it kept the shop sales and got the contracts too.
+- **Now** the publisher and the lead designer give back their part of the shop sales first, and the player gives back only what it received. Both get their part of the contracts instead. What was kept before stays with the player.
+- **The publisher keeps liking you:** the game's own function for the cut lowers the relationship when a cut goes back, about 0.24 a month here, so the refund is booked without it.
+- **Deals without a share of licences** get the shop part back too, because those sales do not exist.
+- **Not undone:** patents and frameworks of other companies on the shop sales that are taken back.
+- **Tested** on copies of the player's save. Past month is the same as the cash of the product in every month: $180,312, $168,855, $246,688, up to $671,880 after a year. Before: about $1.1M a month, most of it from shops.
+- **Backup** of the mod and save from before: `backups/real-mod-2026-12-28-before-shop-sales`.
+- **Boxed copies:** the shop sales still use them up, so they stand for what the customers get. Without boxes the product gets fewer active users, and businesses choose partly by those (`Fame`). So Printing in a publisher deal helps to win contracts. Nothing was changed there.
+
 ## Built and installed: customers use your servers (28 December 2026)
 
 - **Wanted (the player):** a product with network usage should use more when a big business gets it, or when another company builds on it. And it should be visible where you look for it.

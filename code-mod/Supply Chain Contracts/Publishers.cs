@@ -24,7 +24,7 @@ public class Publishers
     private HashSet<PublisherDeal> _old = new HashSet<PublisherDeal>();
     // What other companies had paid in all, the last time each product was looked at
     private Dictionary<uint, double> _seen = new Dictionary<uint, double>();
-    // Businesses paid this much more than the shop sales the publisher already got its part of
+    // What businesses paid today. The publisher's part of the shop sales they replace is given back before.
     public Dictionary<uint, double> FromBusinesses = new Dictionary<uint, double>();
     private double _paid = 0.0;
     private double _givenBack = 0.0;
