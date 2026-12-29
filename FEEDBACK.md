@@ -16,7 +16,7 @@ Notes from playing with the mod.
 - **Saves** hold the game's own figures, so nothing stays behind without the mod.
 - **Tested** in hidden matches, with a need for servers given to the product by hand: Groupware with one large customer 167.1 on the servers against 4.5 with the feature off; a 2D Editor used in three games 132.3, of which 4 for its own users. Saved and loaded: the same load with the mod, the original figure without it. Both windows on screen.
 - **Not tested:** a product that the player developed with such a feature, distribution platforms, servers that are too small, and the balance over many matches.
-- **Installed** together with exclusive apps (`ConsumerHold.cs`, branch `consumer-hold`), which the real game already had and this branch does not. Copying this branch alone would remove them. Backup from before: `backups/real-mod-2026-12-28-before-network`.
+- **Installed** together with exclusive apps (`ConsumerHold.cs`, branch `consumer-hold`), which the real game already had. Both are merged now. Backup from before: `backups/real-mod-2026-12-28-before-network`.
 - **Found on the way:** `Company.LocalPlayer` is true for every company; `IsLocalPlayer` is the right one. `BusinessCustomers.Settle` still uses the first, so for other companies the store's cut is not taken off. Not changed: the business prices were balanced with it.
 
 ## Built and installed: income without what tools take (28 December 2026)

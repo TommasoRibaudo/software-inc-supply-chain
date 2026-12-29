@@ -49,7 +49,7 @@ public static class ReadSave {
       if (!first) o.Write(",\n"); first = false;
       var dev = G(p, "DevCompany"); var cat = G(p, "Category"); var tools = G(p, "_tools") as IDictionary; var q = G(p, "_quality") as double[];
       o.Write("{\"id\":" + G(p, "ID") + ",\"name\":" + Q(G(p, "Name")) + ",\"type\":" + Q(G(G(p, "Type"), "Name")) + ",\"cat\":" + Q(G(cat, "Name")) + ",\"release\":" + D(G(p, "Release")) + ",\"dev\":" + (dev == null ? "null" : G(dev, "ID").ToString()));
-      o.Write(",\"price\":" + N(G(p, "Price")) + ",\"hardware\":" + N(G(p, "_hardwarePrice")) + ",\"toolPaid\":" + N(tools == null ? 0.0 : tools.Values.Cast<object>().Sum(x => Convert.ToDouble(x))));
+      o.Write(",\"price\":" + N(G(p, "Price")) + ",\"hardware\":" + N(G(p, "_hardwarePrice")) + ",\"oss\":[" + string.Join(",", ((IEnumerable)G(p, "_oss") ?? new object[0]).Cast<object>().Select(x => x.ToString()).ToArray()) + "]" + ",\"toolPaid\":" + N(tools == null ? 0.0 : tools.Values.Cast<object>().Sum(x => Convert.ToDouble(x))));
       o.Write(",\"inHouse\":" + ((bool)G(p, "InHouse") ? "true" : "false") + ",\"quality\":" + N(G(p, "RealQuality")) + ",\"users\":" + G(p, "Userbase") + ",\"units\":" + G(p, "UnitSum") + ",\"income\":" + N(G(p, "Sum")) + ",\"licence\":" + N(G(p, "LicenseCost")) + ",\"licenceIncome\":" + N(G(p, "LicenseSum")) + ",\"price\":" + N(G(p, "Price")));
       o.Write(",\"groups\":[" + string.Join(",", ((IEnumerable)G(p, "Features") ?? new object[0]).Cast<object>().Where(x => x != null && x.GetType().Name == "SpecFeature").Select(x => Q(G(x, "Name"))).ToArray()) + "]");
       o.Write(",\"tools\":[" + (tools == null ? "" : string.Join(",", tools.Keys.Cast<object>().Select(k => k.ToString()).ToArray())) + "]");
@@ -58,7 +58,7 @@ public static class ReadSave {
     var stores = G(sim, "DistributionPlatforms");
     o.Write("],\"platforms\":[" + string.Join(",", ((IEnumerable)stores).Cast<object>().Select(x => { var s = G(x, "Software"); var t = G(s, "_tools") as IDictionary; return "{\"owner\":" + G(G(x, "Owner"), "ID") + ",\"software\":" + G(s, "ID") + ",\"founded\":" + D(G(x, "Founded")) + ",\"release\":" + D(G(s, "Release")) + ",\"users\":" + G(x, "ActualUsers") + ",\"cut\":" + N(G(x, "_cut")) + ",\"share\":" + N(G(x, "MarketShare")) + ",\"tools\":[" + (t == null ? "" : string.Join(",", t.Keys.Cast<object>().Select(k => k.ToString()).ToArray())) + "]}"; }).ToArray()));
     o.Write("],\"stores\":" + Q(Value(r, "Platforms")));
-    o.Write(",\"costs\":" + Q(Value(r, "Costs")) + ",\"orders\":" + Q(Value(r, "Orders")) + ",\"community\":" + Q(Value(r, "Community")) + ",\"court\":" + Q(Value(r, "Court")) + ",\"business\":" + Q(Value(r, "Business")) + ",\"ledger\":" + Q(Ledger(r)) + "}\n");
+    o.Write(",\"costs\":" + Q(Value(r, "Costs")) + ",\"orders\":" + Q(Value(r, "Orders")) + ",\"community\":" + Q(Value(r, "Community")) + ",\"court\":" + Q(Value(r, "Court")) + ",\"business\":" + Q(Value(r, "Business")) + ",\"apps\":" + Q(Value(r, "Apps")) + ",\"ledger\":" + Q(Ledger(r)) + "}\n");
   }
   // A text the mod saved under this name
   static string Value(object o, string key, int d = 0) {

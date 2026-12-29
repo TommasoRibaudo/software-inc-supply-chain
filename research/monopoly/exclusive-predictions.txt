@@ -1,0 +1,22 @@
+Exclusive against everywhere, 48 months. Rule off = the game as it is
+system  app     fit      rule on: system / app / $M  rule off: system / app / $M
+small   strong  good          +16% /  -49% /    +11         +0% /  -33% /    -15
+small   strong  poor           +6% /  -73% /    -22         +0% /  -33% /    -15
+small   weak    good           +1% /  -76% /     -7         +0% /  -33% /     -4
+small   weak    poor           +0% /  -83% /    -10         +0% /  -33% /     -4
+big     strong  good           +1% /  -18% /     +4         +0% /  -33% /    -15
+big     strong  poor           +0% /  -28% /     -8         +0% /  -33% /    -15
+big     weak    good           +0% /  -29% /     -3         +0% /  -33% /     -4
+big     weak    poor           +0% /  -31% /     -4         +0% /  -33% /     -4
+
+Squeeze: strong app, small good system, price of the system against fair price (income in $M)
+  1 exclusive app(s): 1.00x 266  1.10x 240  1.25x 196  1.50x 149  1.75x 118   most users held 33%
+  3 exclusive app(s): 1.00x 381  1.10x 357  1.25x 310  1.50x 256  1.75x 217   most users held 49%
+  dearer system, one strong app, system $400: exclusive +68
+Each guess halved and doubled, small good system, strong app: exclusive minus everywhere, $M
+  Follow   0.5x -15  1.0x +11  2.0x +61
+  Keep     0.5x +11  1.0x +11  2.0x +11
+  MostGain 0.5x +11  1.0x +11  2.0x +11
+  Tired    0.5x +11  1.0x +11  2.0x +11
+  Rest     0.5x +11  1.0x +11  2.0x +11
+Mon Dec 28 10:48:21 CAST 2026

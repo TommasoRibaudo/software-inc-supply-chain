@@ -25,7 +25,8 @@ public class SupplyLedger : ModBehaviour
     public Platforms Stores = new Platforms();
     // What the player agreed with publishers
     public Publishers Publishing = new Publishers();
-
+    // Apps that only run on their maker's own systems
+    public ConsumerHold Apps = new ConsumerHold();
     // What customers and buyers of the player's products ask of its servers
     public NetworkLoad Network = new NetworkLoad();
 
@@ -149,6 +150,18 @@ public class SupplyLedger : ModBehaviour
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Apps.On = Number("Exclusive", 1.0) > 0.0;
+        Apps.Others = Number("ExclusiveOthers", 1.0) > 0.0;
+        Apps.Follow = Number("Follow", Apps.Follow);
+        Apps.Keep = Number("Keep", Apps.Keep);
+        Apps.MostGain = Number("MostGain", Apps.MostGain);
+        Apps.Tired = Number("Tired", Apps.Tired);
+        Apps.Rest = Number("Rest", Apps.Rest);
+        Apps.Believers = Number("Believers", Apps.Believers);
+        Apps.Belief = Number("Belief", Apps.Belief);
+        Apps.Renew = Number("Renew", Apps.Renew);
+        Apps.Grip = Number("Grip", Apps.Grip);
+        Apps.Tell = Number("HoldLog", 0.0) > 0.0;
         Network.On = Number("Network", 1.0) > 0.0;
         Network.Bought = Number("NetBought", 0.0) > 0.0;
         Network.Inside = Number("NetInside", Network.Inside);
@@ -214,6 +227,7 @@ public class SupplyLedger : ModBehaviour
         Network.Clear();
         Stores.Clear();
         Publishing.Clear();
+        Apps.Clear();
         Copies.Clear();
         Agreements.Clear();
         Community.Clear();
@@ -366,6 +380,7 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
         Publishing.Begin();
+        Apps.Begin(_sim);
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
         Costs.Begin(Links);
@@ -582,6 +597,7 @@ public class SupplyLedger : ModBehaviour
         Orders.OnDay(now, Links);
         Publishing.OnDay(now);
         Costs.OnDay(Links);
+        Apps.OnDay(_sim, now);
         Network.OnDay(this, _sim);
     }
 
@@ -735,6 +751,7 @@ public class SupplyLedger : ModBehaviour
         data["Business"] = Businesses.Save();
         data["Platforms"] = Stores.Save();
         data["Publishers"] = Publishing.Save();
+        data["Apps"] = Apps.Save();
         data["UsualGap"] = Choice.UsualGap.ToString("R", c);
         if (SubsidiarySupply.Instance != null) { data["Supply"] = SubsidiarySupply.Instance.Save(); }
         if (Leaders.Instance != null) { data["Leaders"] = Leaders.Instance.Save(); }
@@ -744,7 +761,7 @@ public class SupplyLedger : ModBehaviour
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Network.Summary()); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Apps.Summary() + ", " + Network.Summary()); }
         // After the summary, which shows the figures of the running game
         Network.Pause();
     }
@@ -767,6 +784,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Load(data.Get<string>("Business", ""));
         Stores.Load(data.Get<string>("Platforms", ""));
         Publishing.Load(data.Get<string>("Publishers", ""));
+        Apps.Load(data.Get<string>("Apps", ""));
         Agreements.Load(data.Get<string>("Agreements", ""));
         Community.Load(data.Get<string>("Community", ""), Choice.Names);
         string own = data.Get<string>("OwnDone", "");
