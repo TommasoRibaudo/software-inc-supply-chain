@@ -388,12 +388,14 @@ public class UsedInWindow : ModBehaviour
         string left = Utilities.Currency(Math.Abs(ProductCosts.Left(row)), true, false);
         string rate = ProductCosts.Percent(row.Rate);
         bool project = row.Product == null;
+        string sale = row.Subscription ? "monthly payment" : "sale";
         string text;
         if (row.Price <= 0.0) { text = row.Name + " has no price"; }
         else if (row.Product != null && row.Product.Archived) { text = row.Name + " is no longer sold"; }
-        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every sale of " + price + ". Commission takes " + rate; }
-        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every sale of " + price + ". Commission takes " + rate; }
+        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every " + sale + " of " + price + ". Commission takes " + rate; }
+        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every " + sale + " of " + price + ". Commission takes " + rate; }
         text += project ? ", with the deals agreed so far. " : ". ";
+        if (row.Subscription) { text += "Shops take " + (ProductCosts.Shops(true) * 100.0).ToString("0.#") + "% of the first payment, because it is a subscription. "; }
         if (row.ToolsTake < 1.0) { text += "The makers of its tools take less than they asked for, because you cannot pay more than " + ProductCosts.Percent(ProductCosts.Limit) + ". "; }
         text += "Printing, assembly, marketing and staff come on top.";
         if (row.Estimated) { text += " The game keeps no books for this product, so what it paid to stores and in royalties is worked out from all its sales."; }

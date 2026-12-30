@@ -113,6 +113,10 @@ public class SupplyLedger : ModBehaviour
         Choice.Prices.Later = (int)Number("Later", 0.0);
         Orders.Auto = (int)Number("Orders", 0.0);
         Copies.On = Number("Copy", 1.0) > 0.0;
+        Copies.Defence = Number("Defence", Copies.Defence);
+        Copies.DefendAfter = Number("DefendAfter", Copies.DefendAfter);
+        Copies.DefendFirst = Number("DefendFirst", 1.0) > 0.0;
+        Copies.Comeback = Number("Comeback", Copies.Comeback);
         Copies.Nerve = Number("Nerve", Copies.Nerve);
         Copies.Years = Number("CopyYears", Copies.Years);
         Copies.Richest = (int)Number("Richest", Copies.Richest);
@@ -130,6 +134,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.On = Number("Business", 1.0) > 0.0;
         Businesses.Months = (int)Number("BusMonths", Businesses.Months);
         Businesses.LargeShare = Number("BusLarge", Businesses.LargeShare);
+        Businesses.Vary = Number("BusVary", Businesses.Vary);
         Businesses.CheapPrice = Number("BusCheap", Businesses.CheapPrice);
         Businesses.ExpensivePrice = Number("BusExpensive", Businesses.ExpensivePrice);
         Businesses.Alone = Number("BusAlone", Businesses.Alone);
@@ -141,6 +146,17 @@ public class SupplyLedger : ModBehaviour
         Businesses.SmallCost = Number("BusSmallCost", Businesses.SmallCost);
         Businesses.Spread = Number("BusSpread", Businesses.Spread);
         Businesses.YearOlder = Number("BusOlder", Businesses.YearOlder);
+        Businesses.Promise = Number("BusPromise", Businesses.Promise);
+        Businesses.HopeUnknown = Number("BusHopeUnknown", Businesses.HopeUnknown);
+        Businesses.HopeFamous = Number("BusHopeFamous", Businesses.HopeFamous);
+        Businesses.Regret = Number("BusRegret", Businesses.Regret);
+        Businesses.Harm = Number("BusHarm", Businesses.Harm);
+        Businesses.Praise = Number("BusPraise", Businesses.Praise);
+        Businesses.MostPraise = Number("BusMostPraise", Businesses.MostPraise);
+        Businesses.MostHarm = Number("BusMostHarm", Businesses.MostHarm);
+        Businesses.Slack = Number("BusSlack", Businesses.Slack);
+        Businesses.Talk = Number("BusTalk", Businesses.Talk);
+        Businesses.Trial = (int)Number("BusTrial", Businesses.Trial);
         Businesses.Least = Number("BusLeast", Businesses.Least);
         Businesses.NameHelps = Number("BusName", Businesses.NameHelps);
         Businesses.UsualPrice = Number("BusUsual", Businesses.UsualPrice);
@@ -232,6 +248,7 @@ public class SupplyLedger : ModBehaviour
         Agreements.Clear();
         Community.Clear();
         Choice.Names.Goodwill.Clear();
+        Choice.Names.Doubts.Clear();
         Choice.UsualGap = PartChoice.StartGap;
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Clear(); }
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Clear(); }
@@ -372,6 +389,7 @@ public class SupplyLedger : ModBehaviour
         // Products released before the mod was watching. Counting starts now: no back pay.
         List<SoftwareProduct> all = new List<SoftwareProduct>(_sim.GetAllProducts(true));
         for (int i = 0; i < all.Count; i++) { AddFromTools(all[i], true); }
+        int freed = FreeUpdateTools();
         if (simulated > 0 && _failed) { StartCounting(); }
         _sim.OnProductReleased += OnReleased;
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Usual = (int)Number("Supply", 0.0); }
@@ -390,7 +408,38 @@ public class SupplyLedger : ModBehaviour
         int late = AgreeLate();
         Agreements.OnDay(Choice, SDateTime.Now(), false);
         if (!OtherPlayers()) { Network.OnDay(this, _sim); }
-        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late");
+        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late, " + freed + " from updates made free");
+    }
+
+    // An update only costs the licence of its tools: the parts agreed at the release stay the only ones that are paid.
+    // Older versions took a tool from an update for one of a product from before the mod, and let it ask its price as well.
+    // The part from the release always comes first in the list. What was paid stays paid.
+    private int FreeUpdateTools()
+    {
+        HashSet<string> first = new HashSet<string>();
+        int done = 0;
+        for (int i = 0; i < Links.Count; i++)
+        {
+            SupplyLink link = Links[i];
+            if (first.Add(link.BuyerID + ":" + link.PartType)) { continue; }
+            if (link.Agreed && link.UnitPrice <= 0f && link.Share <= 0.0) { continue; }
+            // The game's own companies do not choose tools for an update
+            SoftwareProduct buyer = Find(link.BuyerID);
+            Company maker = buyer == null ? null : buyer.DevCompany;
+            if (maker == null || !(maker.IsLocalPlayer || maker.IsPlayerOwned(true))) { continue; }
+            link.Agreed = true;
+            link.BasePrice = 0f;
+            link.UnitPrice = 0f;
+            link.Share = 0.0;
+            done++;
+        }
+        return done;
+    }
+
+    private bool HasLink(uint buyer, string partType)
+    {
+        for (int i = 0; i < Links.Count; i++) { if (Links[i].BuyerID == buyer && Links[i].PartType == partType) { return true; } }
+        return false;
     }
 
     // What was sold while the mod was not looking stays unpaid
@@ -481,7 +530,10 @@ public class SupplyLedger : ModBehaviour
     {
         if (part != null && part.IsMock && part.MockSucceeded != null) { part = part.MockSucceeded; }
         if (part == null || part.Type == null || !Requires(buyer.Features, part.Type.Name)) { return; }
-        if (!_known.Add(buyer.ID + ":" + part.ID)) { return; }
+        if (_known.Contains(buyer.ID + ":" + part.ID)) { return; }
+        // The game keeps the tools of updates in the same list. A product from before the mod keeps the first of each kind, the one from its release.
+        if (!agree && HasLink(buyer.ID, part.Type.Name)) { return; }
+        _known.Add(buyer.ID + ":" + part.ID);
         SupplyLink link = new SupplyLink();
         link.BuyerID = buyer.ID;
         link.PartID = part.ID;

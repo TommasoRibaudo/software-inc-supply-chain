@@ -2,6 +2,43 @@
 
 Notes from playing with the mod.
 
+## Built and installed: the shop cut of subscriptions, and no more message about losing money (29 December 2026)
+
+- **Noticed (the player):** with a subscription, the store cut is many times over 100%, and the message about losing on every sale always comes.
+- **Why:** the game lets shops take 30% x 12 = 360% of a subscriber's first payment for a box, once. All later payments are made online. The mod counted the 360% as if it came off every payment. Worse, for a subscription the game keeps the number of subscribers in the list where it keeps boxes for other products (`GetUnitSales(false)`), so once a product was out, the mod treated all its subscribers as boxes.
+- **It also changed payments:** the total went over the limit of 99.9%, so the makers of tools got less than agreed, or nothing.
+- **Wanted (the player):** no message, and no text about how long somebody has to stay. Just the 360%, in the development screen and in *What my products cost*.
+- **Built (`ProductCosts.cs`, `DesignCosts.cs`, `UsedInWindow.cs`):**
+  - The message is gone, for every product.
+  - *What my products cost*: Commission and Left per unit of a subscription are for each monthly payment. The stores' line says "360% once in shops, 19.2% online". Paid in total still holds all that shops really took.
+  - Design window: the row Royalties also shows the total with tools and stores, in red from 99.5%, and its tooltip says who gets what and what you keep. For a subscription, Physical store cut shows "360%, once". Left alone for in-house software, platforms, subsidiaries and software that only businesses buy.
+  - The 99.9% limit uses the monthly total.
+- **Tested:** hidden matches with a rented game from 1990 and 2000. In all 16 months the stores took exactly 3.6 x the first payments for boxes plus 19% to 20% of the rest, and tools got their full 4.0% and 5.0%, also while shops took more than came in. The design window was read out for a game that is sold and one that is rented. The player's latest save loads and plays six months. `costs.py`: 0 wrong.
+- **Not tested:** how the new texts look on screen, the design window with a publisher or lead designer, and the estimate for a subscription that was bought from another company.
+- **Found on the way:** the mod does not compile for Beta 2 (2.0) at the moment, also because of older lines (`PressOptionCost`, `GetUnitSales`). Not changed.
+
+## Built and installed: every large business goes its own way (28 December 2026)
+
+- **Noticed (the player):** all contracts with large businesses went up by the same amount to the same amount. The market should count, but it must not be the same for everyone.
+- **Cause:** each of the ten large businesses had exactly 5% of its market. The player's three Cheap database contracts all went from about $3.2M to $4.4M a year.
+- **Now:** each large business has its own size (0.45 to 2.2 times the usual one), grows or shrinks over years, and has good and bad years on top. Together they still spend half of the market, so the market decides the total and a business that grows takes a bigger part of it. Different in every match, and kept in the save.
+- **Older saves:** nothing jumps. Everybody starts at the size of today, their ups and downs begin at once, and the difference in size comes in over 36 months.
+- **Also follows it:** the load on your servers and the forecast in *Price for companies*. "They pay" there is the average large business.
+- **Off:** `BusVary=0` in the mod's settings; higher than 1 makes them differ more.
+- **Tested** outside the game, with the contracts of the player's save and 40 made-up matches: with the market held still, half of the customers change by more than about 17% during a three-year contract, one in ten by more than -34% or +52%. A month moves them 0.9% as a rule, 5.9% at most. The total stays the same to the cent, and saving and loading gives the same amounts.
+- **Not tested:** in the game itself, and the balance over many matches.
+- **Backup** of the mod and save from before this and the next change: `backups/real-mod-2026-12-28-before-business-sizes`.
+
+## Built and installed: a tool in an update only costs its licence (28 December 2026)
+
+- **Noticed (the player's question):** does a 2D editor used for an update cost commission? It should not, but it did after saving and loading.
+- **Cause:** the game adds the tool of an update to the product's list of tools. When a save was loaded, the mod took it for a tool of a product from before the mod, and made it a late deal. With another editor than at the release, both were paid.
+- **Now (the player's choice):** an update costs the development licence only. The deals made at the release stay as they are, also when the update uses another tool. The same goes for computer parts.
+- **Damaged saves:** when loading, the second tool of a kind in a product of the player or a subsidiary becomes free. What it was paid stays paid and stays in the books. The log says how many (`from updates made free`).
+- **Tested** outside the game, on the game's own classes: the old code adds the second editor when loading, the new code does not, and it frees one that was already there, once. Products of other companies are left alone.
+- **Not tested:** in the game itself.
+- **Limit:** for a product that was updated before the mod was first switched on, the first tool of each kind in the game's list counts as the one from the release.
+
 ## Built and installed: shop sales of business software (28 December 2026)
 
 - **Noticed (the player):** Baby DB, a database with a publisher, showed $1,945,800 profit but -$870,554 for the past month.

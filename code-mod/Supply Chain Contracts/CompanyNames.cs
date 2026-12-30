@@ -22,6 +22,10 @@ public class CompanyNames
     // What the player's name gains by paying for open source projects, by type of product, from 0 to 1
     public Dictionary<string, double> Goodwill = new Dictionary<string, double>();
 
+    // How far customers who were disappointed hurt a maker's name, by maker and type of product, from 0 to 1. Fades slowly.
+    public Dictionary<string, double> Doubts = new Dictionary<string, double>();
+    private const double DoubtFades = 0.02;   // a month
+
     private const int Years = 5;
     private Dictionary<string, int> _customers = null;
     private Dictionary<string, double> _names = new Dictionary<string, double>();
@@ -61,8 +65,68 @@ public class CompanyNames
         name = fans + (1.0 - fans) * Math.Min(MostCustomers, Customers(maker, type) * PerCustomer);
         double thanks;
         if (Goodwill.TryGetValue(type.Name, out thanks) && CompanyPrices.InGroup(maker)) { name += (1.0 - name) * thanks; }
+        double doubt;
+        if (Doubts.TryGetValue(key, out doubt)) { name *= 1.0 - doubt; }
         _names[key] = name;
         return name;
+    }
+
+    // Customers got less than they expected: this part of the fans goes, and this part of the name
+    public void Fall(Company maker, SoftwareType type, double part)
+    {
+        if (part <= 0.0 || (Fixed >= 0.0 && CompanyPrices.InGroup(maker))) { return; }
+        double wanted = Of(maker, type) * (1.0 - part);
+        string key = maker.ID + ":" + type.Name;
+        ChangeFans(maker, type, null, -part);
+        _names.Remove(key);
+        Doubts.Remove(key);
+        double name = Of(maker, type);
+        if (name > wanted && name > 0.0) { Doubts[key] = 1.0 - wanted / name; }
+        _names.Remove(key);
+    }
+
+    // They got more than they expected, and tell others: this part of everybody who is not a fan yet becomes one
+    public void Rise(Company maker, SoftwareCategory category, double part)
+    {
+        if (part <= 0.0 || (Fixed >= 0.0 && CompanyPrices.InGroup(maker))) { return; }
+        string key = maker.ID + ":" + category.Parent.Name;
+        ChangeFans(maker, category.Parent, category, part);
+        double doubt;
+        if (Doubts.TryGetValue(key, out doubt)) { Doubts[key] = doubt * (1.0 - Math.Min(1.0, 4.0 * part)); }
+        _names.Remove(key);
+    }
+
+    // A name recovers with time, but slowly
+    public void Fade()
+    {
+        List<string> keys = new List<string>(Doubts.Keys);
+        for (int i = 0; i < keys.Count; i++)
+        {
+            double left = Doubts[keys[i]] * (1.0 - DoubtFades);
+            if (left < 0.01) { Doubts.Remove(keys[i]); }
+            else { Doubts[keys[i]] = left; }
+        }
+    }
+
+    // Below 0: a part of the fans of every category of this type. Above 0: a part of those who could still become a fan of one category.
+    private static void ChangeFans(Company maker, SoftwareType type, SoftwareCategory only, double part)
+    {
+        if (part > 0.0)
+        {
+            uint now;
+            maker.GetSoftwarePop().TryGetValue(only, out now);
+            double most = only.Popularity * (double)MarketSimulation.FanPopulation;
+            int more = (int)Math.Max(0.0, part * (most - now));
+            if (more > 0) { maker.AddFans(more, only); }
+            return;
+        }
+        List<KeyValuePair<SoftwareCategory, uint>> fans = new List<KeyValuePair<SoftwareCategory, uint>>(maker.GetSoftwarePop());
+        for (int i = 0; i < fans.Count; i++)
+        {
+            if (fans[i].Key == null || fans[i].Key.Parent != type) { continue; }
+            int gone = (int)(-part * fans[i].Value);
+            if (gone > 0) { maker.AddFans(-gone, fans[i].Key); }
+        }
     }
 
     // Products of other companies from the last years with a part of this maker inside

@@ -173,8 +173,8 @@ public class PriceWindow : ModBehaviour
         _window.ShowCentered = true;
         _window.InitialTitle = Label;
         _window.NonLocTitle = Label;
-        _window.MinSize = new Vector2(1060f, 468f);
-        _window.WindowSizeID = "SupplyChainPrice5";
+        _window.MinSize = new Vector2(1060f, 502f);
+        _window.WindowSizeID = "SupplyChainPrice6";
 
         _question = Line(6f, 24f);
         _list = WindowManager.SpawnList();
@@ -190,7 +190,7 @@ public class PriceWindow : ModBehaviour
         _meaning = Line(228f, 40f);
         _name = Line(272f, 40f);
         _market = Line(316f, 40f);
-        _note = Line(360f, 44f);
+        _note = Line(360f, 78f);
 
         Button ok = WindowManager.SpawnButton();
         ok.GetComponentInChildren<Text>().text = Localization.Loc("OK");
@@ -244,7 +244,12 @@ public class PriceWindow : ModBehaviour
     {
         int years = (int)Math.Round(SupplyLedger.Instance.Businesses.Months / 12.0);
         double heard = _forecast.Business == null ? 0.0 : _forecast.Business.Heard;
-        return "Businesses sign for " + years + " years at the price of that day. The amount is for one large customer. A known name makes a high price easier."
+        BusinessCustomers all = SupplyLedger.Instance.Businesses;
+        double over = all.Overrated(product);
+        string promise = over > 0.0 ? "\nYour name promises more than this product delivers: it sells well at first, but customers leave when their first contract ends, and your name suffers."
+            : (over < 0.0 ? "\nThis product is better than your name suggests: happy customers stay and make you better known." : "");
+        string first = all.Promise > 0.0 && all.Trial > 0 ? "A business first signs for up to " + all.Trial + " months, then for " + years + " years, at the price of that day." : "Businesses sign for " + years + " years at the price of that day.";
+        return first + " The amount is for one large customer. A known name makes a high price easier." + promise
             + "\nAbout " + Math.Round(heard * 100.0) + "% of businesses " + (product == PartChoice.Draft ? "will hear of it by themselves" : "have heard of it") + "." + (heard < 0.95 ? " Marketing and a known name bring more." : "");
     }
 

@@ -69,7 +69,7 @@ public class NetworkLoad
     {
         double price = product.Price > 0f ? product.Price : product.Category.IdealPrice;
         if (price <= 0.0) { return 0.0; }
-        double copies = market.Yearly() * all.Weight(customer) / price;
+        double copies = market.Yearly() * all.Weight(market, customer) / price;
         // A copy is used for as long as the contract lasts. A subscription is paid again every month.
         return copies * (product.SubscriptionBased ? 1.0 : all.Months) / 12.0;
     }

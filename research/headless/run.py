@@ -131,7 +131,7 @@ def play(a, i, mod, jobs):
     for x in re.findall(r'RUNNER played.*', text): print('  copy %d, mod %s: %s' % (i, mod, x[14:]), flush=True)
     for x in re.findall(r'RUNNER (new game .*|packs .*|moving .*)|Supply Chain Contracts: ((?:before|stopped|watching|open source|tools) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     if a.make:
-        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
+        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto|price).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     given = re.findall(r'RUNNER gave (?:product (\d+)|nothing)', text)
     for x in re.findall(r'Supply Chain Contracts: (projects .*)', text): print('  copy %d: %s' % (i, x), flush=True)
     watching = len(re.findall('Supply Chain Contracts: watching', text))

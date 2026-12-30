@@ -27,6 +27,7 @@ public class OwnProjects : ModBehaviour
     private string _termsFor = "";
     private int _parts = 1;
     private ProductWindow _picker = null;
+    private DesignCosts _costs = new DesignCosts();
 
     public override void OnActivate()
     {
@@ -281,6 +282,7 @@ public class OwnProjects : ModBehaviour
             else { parts[need.Value.Key] = part; }
             now.Append(need.Value.Key).Append(part.ID).Append(' ');
         }
+        _costs.Show(window, category, ofSales);
         Text heading = window.NeedsLabel == null ? null : window.NeedsLabel.GetComponentInChildren<Text>();
         // The game writes the heading when the page opens, so wait for that
         if (heading == null || !heading.gameObject.activeInHierarchy) { return; }

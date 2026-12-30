@@ -21,6 +21,19 @@ public class CopyPlan
     public bool Answer;
     // A maker of systems that wants an app only its own system has
     public bool Own;
+    // The leader of a business market that replaces its ageing product in time
+    public bool Keep;
+    // A company that once led a business market and wants it back
+    public bool Back;
+}
+
+// What a company once had of a business market
+public class FormerLead
+{
+    public double Most;
+    // Months in which it last tried to win the market back, and how often it did
+    public int Tried;
+    public int Times;
 }
 
 // The game's companies start products where the fewest are planned and never look at who earns what.
@@ -45,6 +58,24 @@ public class Copycats
     public bool Quick = true;
     // Months in which a copy is after customers more than after money
     public int NewFor = 24;
+
+    // How likely a leader with perfect business sense starts a new version in a month, once its product is this old. 0: never.
+    public double Defence = 0.25;
+    // In months. Making the new version takes years as well, so a leader that waits until the old one is outdated is too late.
+    public double DefendAfter = 18.0;
+    // Whether a leader keeps its next free project for the new version. Otherwise it only starts one when it happens to have room.
+    public bool DefendFirst = true;
+    // The same for a company that lost the lead
+    public double Comeback = 0.08;
+    private const double Leads = 0.4;      // share of a business market
+    private const double Led = 0.5;        // who had this much remembers it
+    private const double Lost = 0.3;       // and has lost it below this
+    private const int TryAgain = 48;       // months between two attempts
+    private const int MostReturns = 3;
+    private Dictionary<string, FormerLead> _led = new Dictionary<string, FormerLead>();
+    private int _defended, _returned;
+    // For the log, in months: leaders with an ageing product, and what kept them from replacing it
+    private int _ageing, _poor, _busy, _making, _full;
 
     private const int LookEvery = 12;      // months between two looks at the same type
     private const int LookAgain = 3;       // or this many, when somebody suddenly earns much more
@@ -83,13 +114,16 @@ public class Copycats
         _looked.Clear();
         _plans.Clear();
         _copied.Clear();
+        _led.Clear();
+        _defended = _returned = _ageing = _poor = _busy = _making = _full = 0;
         _normal = 0.0;
         _planned = _started = _dropped = _answers = _rushed = _own = 0;
     }
 
     public string Summary()
     {
-        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers + ", rushed " + _rushed + ", apps for an own system " + _own;
+        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers + ", rushed " + _rushed + ", apps for an own system " + _own + ", leads defended " + _defended + ", comebacks started " + _returned
+            + ", months of ageing leaders " + _ageing + " (making one " + _making + ", other plan " + _busy + ", poor " + _poor + ", no room " + _full + ")";
     }
 
     private static int MonthOf(SDateTime time)
@@ -160,6 +194,7 @@ public class Copycats
         _normal = normal;
         if (normal <= 0.0) { return; }
         int month = MonthOf(now);
+        WatchBusinesses(sim, now, month);
         foreach (KeyValuePair<string, List<string>> type in earners)
         {
             int last;
@@ -270,6 +305,110 @@ public class Copycats
         plan.Decided = MonthOf(now);
         plan.Answer = true;
         _plans.Add(plan);
+    }
+
+    // Share of a business market by maker
+    private static Dictionary<uint, double> Shares(BusinessMarket market)
+    {
+        Dictionary<uint, double> shares = new Dictionary<uint, double>();
+        for (int i = 0; i < market.Customers.Count; i++)
+        {
+            BusinessCustomer customer = market.Customers[i];
+            if (customer.Product == 0u) { continue; }
+            double sum;
+            shares.TryGetValue(customer.Maker, out sum);
+            shares[customer.Maker] = sum + SupplyLedger.Instance.Businesses.Weight(market, customer);
+        }
+        return shares;
+    }
+
+    // Leaders bring out a new version before the old one is outdated, and who lost a market may try to win it back. Both only with the money, the room and the sense for it.
+    private void WatchBusinesses(MarketSimulation sim, SDateTime now, int month)
+    {
+        BusinessCustomers businesses = SupplyLedger.Instance.Businesses;
+        if (!businesses.On) { return; }
+        for (int i = 0; i < businesses.Markets.Count; i++)
+        {
+            BusinessMarket market = businesses.Markets[i];
+            Dictionary<uint, double> shares = Shares(market);
+            foreach (KeyValuePair<uint, double> s in shares)
+            {
+                string key = s.Key + "|" + market.Type + "|" + market.Category;
+                FormerLead lead;
+                if (!_led.TryGetValue(key, out lead))
+                {
+                    if (s.Value < Led) { continue; }
+                    _led[key] = lead = new FormerLead();
+                }
+                lead.Most = Math.Max(lead.Most, s.Value);
+                // Back on top: the next fall counts anew
+                if (s.Value >= Led) { lead.Times = 0; }
+                if (s.Value >= Leads && Defence > 0.0) { Start(sim, now, market, s.Key, DefendAfter, Defence, false); }
+            }
+            if (Comeback <= 0.0) { continue; }
+            foreach (KeyValuePair<string, FormerLead> l in _led)
+            {
+                string[] f = l.Key.Split('|');
+                if (f[1] != market.Type || f[2] != market.Category || l.Value.Times >= MostReturns) { continue; }
+                uint maker = uint.Parse(f[0], CultureInfo.InvariantCulture);
+                double share;
+                shares.TryGetValue(maker, out share);
+                if (share >= Lost || (l.Value.Times > 0 && month - l.Value.Tried < TryAgain)) { continue; }
+                if (!Start(sim, now, market, maker, 12.0, Comeback, true)) { continue; }
+                l.Value.Times++;
+                l.Value.Tried = month;
+            }
+        }
+    }
+
+    // months: how old its newest product must be
+    private bool Start(MarketSimulation sim, SDateTime now, BusinessMarket market, uint maker, double months, double chance, bool back)
+    {
+        SimulatedCompany ai = Get(sim, maker);
+        if (ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true) || ai.IsSubsidiary()) { return false; }
+        for (int i = 0; i < ai.Products.Count; i++)
+        {
+            SoftwareProduct own = ai.Products[i];
+            if (own.Type.Name == market.Type && own.Category.Name == market.Category && SDateTime.GetMonths(own.Release, now) < months) { return false; }
+        }
+        bool making = Working(ai, market.Type) != null;
+        bool busy = Busy(ai);
+        bool poor = ai.Money < Capital * _normal;
+        bool full = (back || !DefendFirst) && !HasRoom(ai, now);
+        if (!back)
+        {
+            _ageing++;
+            if (making) { _making++; }
+            else if (busy) { _busy++; }
+            else if (poor) { _poor++; }
+            else if (full) { _full++; }
+        }
+        if (making || busy || poor || full) { return false; }
+        if (sim.Random.NextDouble() > chance * GameVersions.BusinessSense(ai)) { return false; }
+        CopyPlan plan = new CopyPlan();
+        plan.CompanyID = plan.LeaderID = ai.ID;
+        plan.Type = market.Type;
+        plan.Category = market.Category;
+        plan.Decided = MonthOf(now);
+        plan.Answer = true;
+        plan.Keep = !back;
+        plan.Back = back;
+        _plans.Add(plan);
+        return true;
+    }
+
+    // Only when the player sells to the same businesses
+    private static void TellPlayer(SimulatedCompany ai, CopyPlan plan, int year)
+    {
+        Company player = GameSettings.Instance.MyCompany;
+        if (player == null || !SupplyLedger.Instance.Running) { return; }
+        List<BusinessMarket> markets = SupplyLedger.Instance.Businesses.Markets;
+        for (int i = 0; i < markets.Count; i++)
+        {
+            if (markets[i].Type != plan.Type || markets[i].Category != plan.Category || !Shares(markets[i]).ContainsKey(player.ID)) { continue; }
+            string what = plan.Back ? " once led the market for " + plan.Category + " and wants it back. Its new product" : " defends its lead in " + plan.Category + ". Its next product";
+            NotificationManager.AddNotification(ai.Name + what + " should be out in " + year + ".", Icons.Name, NotificationManager.NotificationType.Warning);
+        }
     }
 
     // A maker of systems wants an app of its own for them. It needs the same money as for a copy, and makes it as soon as it has finished something else.
@@ -421,11 +560,13 @@ public class Copycats
             CopyPlan plan = _plans[i];
             SimulatedCompany ai = Get(sim, plan.CompanyID);
             SimulatedCompany.ProductPrototype project = ai == null ? null : Working(ai, plan.Type);
+            // Their next project is promised to this
+            bool first = plan.Own || plan.Keep && DefendFirst;
             bool over = !On && !plan.Own || ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true);
-            if (!over && project == null && plan.Tries < MostTries && MonthOf(now) - plan.Decided < (plan.Own ? MostWaitingOwn : MostWaiting))
+            if (!over && project == null && plan.Tries < MostTries && MonthOf(now) - plan.Decided < (first ? MostWaitingOwn : MostWaiting))
             {
                 // Once there is room for a project, the next one it starts is the copy
-                if (ai.FocusLeft > 0f || plan.Own)
+                if (ai.FocusLeft > 0f || first)
                 {
                     if (plan.Usual == null || !IsNarrow(ai, plan)) { Narrow(ai, plan); }
                     if (ai.FocusLeft > 0f) { plan.Tries++; }
@@ -447,6 +588,14 @@ public class Copycats
             {
                 _own++;
                 Debug.Log("Supply Chain Contracts: own app " + plan.Type + " by " + ai.ID + " out in " + project.ReleaseDate.RealYear);
+                continue;
+            }
+            if (plan.Keep || plan.Back)
+            {
+                if (plan.Back) { _returned++; }
+                else { _defended++; }
+                Debug.Log("Supply Chain Contracts: " + (plan.Back ? "comeback " : "defence ") + plan.Category + " by " + ai.ID + " out in " + project.ReleaseDate.RealYear);
+                TellPlayer(ai, plan, project.ReleaseDate.RealYear);
                 continue;
             }
             if (plan.Answer)
@@ -565,8 +714,9 @@ public class Copycats
             CopyPlan p = _plans[i];
             text.Append("\nP|").Append(p.CompanyID).Append('|').Append(p.Type).Append('|').Append(p.Category).Append('|').Append(p.LeaderID);
             text.Append('|').Append(p.Decided).Append('|').Append(p.Tries).Append('|').Append(p.Usual == null ? "" : "=" + p.Usual);
-            text.Append('|').Append(p.Own ? 2 : p.Answer ? 1 : 0);
+            text.Append('|').Append(p.Own ? 2 : p.Keep ? 3 : p.Back ? 4 : p.Answer ? 1 : 0);
         }
+        foreach (KeyValuePair<string, FormerLead> l in _led) { text.Append("\nF|").Append(l.Key).Append('|').Append(l.Value.Most.ToString("R", c)).Append('|').Append(l.Value.Tried).Append('|').Append(l.Value.Times); }
         foreach (KeyValuePair<string, int> m in _copied) { text.Append("\nM|").Append(m.Key).Append('|').Append(m.Value); }
         return text.ToString();
     }
@@ -584,6 +734,14 @@ public class Copycats
             if (f[0] == "K" && f.Length == 4) { _known[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
             if (f[0] == "L" && f.Length == 3) { _looked[f[1]] = int.Parse(f[2], c); }
             if (f[0] == "M" && f.Length == 4) { _copied[f[1] + "|" + f[2]] = int.Parse(f[3], c); }
+            if (f[0] == "F" && f.Length == 7)
+            {
+                FormerLead lead = new FormerLead();
+                lead.Most = double.Parse(f[4], c);
+                lead.Tried = int.Parse(f[5], c);
+                lead.Times = int.Parse(f[6], c);
+                _led[f[1] + "|" + f[2] + "|" + f[3]] = lead;
+            }
             if (f[0] != "P" || f.Length < 8) { continue; }
             CopyPlan p = new CopyPlan();
             p.CompanyID = uint.Parse(f[1], c);
@@ -593,7 +751,9 @@ public class Copycats
             p.Decided = int.Parse(f[5], c);
             p.Tries = int.Parse(f[6], c);
             p.Usual = f[7].Length == 0 ? null : f[7].Substring(1);
-            p.Answer = f.Length > 8 && f[8] == "1";
+            p.Keep = f.Length > 8 && f[8] == "3";
+            p.Back = f.Length > 8 && f[8] == "4";
+            p.Answer = p.Keep || p.Back || f.Length > 8 && f[8] == "1";
             p.Own = f.Length > 8 && f[8] == "2";
             _plans.Add(p);
         }

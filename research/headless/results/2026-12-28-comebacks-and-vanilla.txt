@@ -1,0 +1,74 @@
+Comebacks, defending leaders, and vanilla. 28 December 2026
+
+norule: mod without "famous but weak". rule1: with it. comeback: rule1 + fallen giants try again. both: comeback + leaders defend.
+8 worlds of 20 years each (5 new from 2000, 3 from the player's match), 72 business markets, player does nothing, looked at every 2 years.
+vanilla: 24 archived matches from 2000 (24 December), expansions, no code mod and no Supply Chain data packs, slightly older expansions.
+The vanilla comparison uses only the 5 new worlds of each mod version, so small differences there mean nothing.
+"led 50%": companies that once had half of a market; "back": after falling below 30%.
+
+norule {'led 50%': 204, 'fell': 145, 'back to 50%': 16, 'back to 30%': 28, 'company gone later': 61} | in debt 0 alive 70.625
+rule1 {'led 50%': 207, 'fell': 141, 'back to 50%': 5, 'back to 30%': 12, 'company gone later': 67} | in debt 0 alive 71.0
+comeback {'led 50%': 196, 'fell': 138, 'back to 50%': 14, 'back to 30%': 30, 'company gone later': 70} | in debt 0 alive 68.875
+both {'led 50%': 189, 'fell': 126, 'back to 50%': 13, 'back to 30%': 23, 'company gone later': 69} | in debt 0 alive 72.25
+
+== rule1 steps 10 markets 72
+ leader changed between two looks (2 years): 208 of 648 = 32%
+ markets watched 16+ years with one leader all the time: 0 of 72
+ giants (60%+): 162, fell below 30% later: 111, of those back at 60%: 1, still giant at the end: 42
+ leader share by year: 2:65% 4:64% 6:68% 8:69% 10:67% 12:65% 14:65% 16:66% 18:66% 20:66%
+== comeback steps 10 markets 72
+ leader changed between two looks (2 years): 206 of 648 = 32%
+ markets watched 16+ years with one leader all the time: 0 of 72
+ giants (60%+): 150, fell below 30% later: 102, of those back at 60%: 4, still giant at the end: 37
+ leader share by year: 2:61% 4:64% 6:62% 8:63% 10:66% 12:63% 14:67% 16:65% 18:65% 20:65%
+== both steps 10 markets 72
+ leader changed between two looks (2 years): 187 of 648 = 29%
+ markets watched 16+ years with one leader all the time: 1 of 72
+ giants (60%+): 151, fell below 30% later: 97, of those back at 60%: 4, still giant at the end: 40
+ leader share by year: 2:67% 4:68% 6:69% 8:66% 10:66% 12:64% 14:64% 16:66% 18:66% 20:65%
+
+== norule looks 719 : top product is the newest 7%, the best 47%, by pure chance 18%, its age 3.6 years
+ releases per market in about 18 years 15.0 by 5.4 makers
+  leader did not, rival released                444 times, leader kept the top  59%
+  leader released, rival released                81 times, leader kept the top  78%
+  leader released, no rival released             77 times, leader kept the top  88%
+  leader did not, no rival released              46 times, leader kept the top  67%
+== rule1 looks 720 : top product is the newest 6%, the best 51%, by pure chance 18%, its age 4.2 years
+ releases per market in about 18 years 14.9 by 5.5 makers
+  leader did not, rival released                471 times, leader kept the top  61%
+  leader released, rival released                62 times, leader kept the top  89%
+  leader released, no rival released             62 times, leader kept the top  95%
+  leader did not, no rival released              53 times, leader kept the top  72%
+== comeback looks 720 : top product is the newest 6%, the best 50%, by pure chance 17%, its age 4.1 years
+ releases per market in about 18 years 15.7 by 5.9 makers
+  leader released, rival released                74 times, leader kept the top  86%
+  leader did not, rival released                488 times, leader kept the top  63%
+  leader released, no rival released             50 times, leader kept the top  86%
+  leader did not, no rival released              36 times, leader kept the top  72%
+== both looks 720 : top product is the newest 6%, the best 48%, by pure chance 16%, its age 4.1 years
+ releases per market in about 18 years 16.0 by 5.6 makers
+  leader did not, rival released                447 times, leader kept the top  68%
+  leader released, rival released               111 times, leader kept the top  80%
+  leader released, no rival released             55 times, leader kept the top  85%
+  leader did not, no rival released              35 times, leader kept the top  54%
+
+== vanilla    24 matches | companies alive 69, median cash $138M, five richest hold 32%, products since 2002 870
+   per market: 12.3 products by 4.1 makers, earned $2142M (median), biggest maker took 54%, quality 0.68
+   best seller of a 4-year period: same maker as before 39%, an earlier winner came back 6% (of 645)
+   median product earned, by quality: <0.55 $74M (n420), 0.55-0.70 $122M (n554), 0.70-0.85 $172M (n561), >0.85 $211M (n374)
+== norule     5 matches | companies alive 70, median cash $155M, five richest hold 38%, products since 2002 945
+   per market: 14.5 products by 5.2 makers, earned $2159M (median), biggest maker took 60%, quality 0.72
+   best seller of a 4-year period: same maker as before 39%, an earlier winner came back 9% (of 135)
+   median product earned, by quality: <0.55 $6M (n74), 0.55-0.70 $36M (n134), 0.70-0.85 $122M (n162), >0.85 $282M (n112)
+== rule1      5 matches | companies alive 71, median cash $137M, five richest hold 34%, products since 2002 947
+   per market: 14.4 products by 5.4 makers, earned $2673M (median), biggest maker took 66%, quality 0.74
+   best seller of a 4-year period: same maker as before 30%, an earlier winner came back 11% (of 135)
+   median product earned, by quality: <0.55 $0M (n59), 0.55-0.70 $12M (n127), 0.70-0.85 $80M (n172), >0.85 $334M (n124)
+== comeback   5 matches | companies alive 68, median cash $123M, five richest hold 41%, products since 2002 905
+   per market: 14.9 products by 6.2 makers, earned $2277M (median), biggest maker took 59%, quality 0.75
+   best seller of a 4-year period: same maker as before 29%, an earlier winner came back 10% (of 135)
+   median product earned, by quality: <0.55 $1M (n43), 0.55-0.70 $9M (n126), 0.70-0.85 $81M (n181), >0.85 $351M (n124)
+== both       5 matches | companies alive 72, median cash $134M, five richest hold 38%, products since 2002 936
+   per market: 15.8 products by 5.8 makers, earned $2443M (median), biggest maker took 67%, quality 0.74
+   best seller of a 4-year period: same maker as before 37%, an earlier winner came back 10% (of 135)
+   median product earned, by quality: <0.55 $0M (n56), 0.55-0.70 $6M (n135), 0.70-0.85 $62M (n192), >0.85 $278M (n136)

@@ -62,9 +62,13 @@ The matches played before 24 December 2026, 16:30 were imported from the tempora
 
 Two more options: `--set Effect=0.3` tries another balance number (`Worth`, `Effect`, `Fame`, `TopShare`, `PriceRise`, `Focus`, `Loyal`, `Fit`, see `PartChoice.cs`) without a new approval, and `--own "Video Game Engine:best:1"` hands the player the best recent product of a type, with that business reputation. A fourth number hands over a new one every so many days: `Processor:best:1:36` is a new generation every three years.
 
+`--own "Database Software/Database Server:q0.75:0.56"` makes a new product of about that quality for the player instead of handing over an existing one. The real quality is in the log. `q0.75n0.8` also gives the player a name of 80%. Results: `results/2026-12-28-database-too-easy.txt`.
+
 `--own "Groupware:online:1" --set NetBought=1` hands over the best product that needs servers, or gives the best one such a need, with a test server that is big enough. The log says what the servers carried before and after. Add `Network=0` to compare.
 
 `--make "make:best:Desktop Computer"` (or `worst`) lets the player and a new subsidiary each build that product from the best or worst parts on sale. It also saves in beta and loads that again, and books 1000 sales to show what the player pays for the parts. Add `--own` to include a part the player owns.
+
+`--make "make:best:Game:rent"` sells that product as a subscription instead, and logs for eight months what stores and tools took. `--make "design:Game"` opens the design window for a type and logs its table with costs, first sold and then as a subscription.
 
 `--make subs:best:4 --set Supply=2` gives the player four companies and a recent part of every type, with a supply setting of 0, 1 or 2 for all of them. End it with `:computers` for computer makers, or `:order` to also order a game. Compare the folders with `supply.py`. `options.py` counts what the player can choose from, `variety.py` how evenly parts are used.
 
@@ -94,3 +98,5 @@ New games and moving:
 - `--make court` lets the player take every monopoly lawsuit to court, `--make court:settle` settles, both with the real buttons. In all other matches where the player sells at Expensive or Raised, add `--set CourtPay=1` (pays at once) or `Court=0`: the lawsuit window stops the clock and nobody is there to click. `court.py FOLDER NAME ...` compares what the player keeps after the claims.
 - `--set Survey=1` logs every January how many makers each kind of tool has and what they ask.
 - `python linkuse.py 20 BEFORE AFTER` compares two sets of new games per product: how many are made, what they earn, what other companies pay for them, and which products are built with which. Use it after changing `rules/links.json`.
+
+`--own "Database Software/Database Server:q0.4n0.8:0.56" --make price` opens "Price for companies" for that product with the real button and logs whether each text fits. With `--window` and `price:show` it stays open for 40 seconds.

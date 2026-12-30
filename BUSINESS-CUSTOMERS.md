@@ -49,7 +49,7 @@ Everything else stays as it is: games, operating systems, office, creative tools
 
 ## How the money works
 
-Each business category has a yearly budget: **what its shop sales would have been**, measured over the last twelve months. Every customer has a fixed part of it, times the price it signed for. So the *price* is fixed by the contract, while the amount follows the size of the market. Normal is 85% of what shops would have taken, because many contracts are Expensive; together they come to about the same money. Contracts that a save starts with pay exactly what the shops brought in. Businesses choose a product by the rule companies already use to pick a part:
+Each business category has a yearly budget: **what its shop sales would have been**, measured over the last twelve months. Every customer has a part of it, times the price it signed for. Small businesses all have the same part. Since 28 December 2026 each large one has its own size and its own good and bad years; together they keep their half. So the *price* is fixed by the contract, while the amount follows the size of the market. Normal is 85% of what shops would have taken, because many contracts are Expensive; together they come to about the same money. Contracts that a save starts with pay exactly what the shops brought in. Businesses choose a product by the rule companies already use to pick a part:
 
 - quality, price, your name, business reputation, and not too old;
 - Cheap wins more businesses that each pay less, Expensive the other way round;
