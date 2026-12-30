@@ -631,11 +631,23 @@ public class MatchRunner : ModBehaviour
 
     private static SoftwareProduct Made(SimulatedCompany maker, SoftwareType type, SoftwareCategory category, float quality, SDateTime now)
     {
+#if SWINCBETA1
         float usual = maker.AverageQuality;
         maker.AverageQuality = quality;
+#else
+        // In 2.0 the quality is a skill of the CEO, so another one makes this product
+        CEO usual = maker.CurrentCEO;
+        SDateTime hired = usual.Hired;
+        maker.SetCEO(new CEO(usual.ID, usual.Name, usual.Business, usual.Marketing, quality, usual.ExpectedSalary, usual.Birthday, usual.Hired, usual.Experience, usual.StyleGen, usual.CompanyType), now);
+#endif
         SoftwareProduct made = null;
         for (int i = 0; i < 20 && made == null; i++) { made = maker.ReleaseNow(type, category, now); }
+#if SWINCBETA1
         maker.AverageQuality = usual;
+#else
+        maker.SetCEO(usual, now);
+        usual.Hired = hired;
+#endif
         if (made != null) { GameSettings.Instance.simulation.AddProduct(made, false); }
         return made;
     }
@@ -1167,12 +1179,12 @@ public class MatchRunner : ModBehaviour
         double tools = 0.0;
         for (int i = 0; i < 8; i++)
         {
-            int users = _product.Userbase;
+            double users = _product.Userbase;
             uint boxed = _product.TotalPhysical;
             _product.SetAwareness(1f, false);
             Example.SkipDay(1);
             // For a subscription the game's list of online sales holds all new subscribers
-            List<int> fresh = _product.GetUnitSales(true);
+            var fresh = _product.GetUnitSales(true);
             Debug.Log("RUNNER own rent " + (i + 1) + ": price " + N(_product.Price) + ", boxes " + (_product.TotalPhysical - boxed) + ", new subscribers " + (fresh.Count == 0 ? 0 : fresh[fresh.Count - 1]) + ", subscribers before " + users
                 + ", income " + N(_product.Sum - made) + ", stores took " + N(Lost(SoftwareProduct.LossType.Distribution) - cut) + ", tools " + N(Lost(SoftwareProduct.LossType.Licenses) - tools));
             cut = Lost(SoftwareProduct.LossType.Distribution);

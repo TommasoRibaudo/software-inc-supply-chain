@@ -60,6 +60,19 @@ public static class GameVersions
 #endif
     }
 
+    // What a publisher paid for a press release that the game did not book on the product. 1.8 makes one at the end of the design and loses it. 2.0 does not make that one.
+    public static double LostPressRelease()
+    {
+#if SWINCBETA1
+        double cost = 0.0;
+        float[] press = HUD.Instance.marketingWindow.PressOptionCost;
+        for (int i = 0; i < press.Length; i++) { cost += press[i]; }
+        return cost;
+#else
+        return 0.0;
+#endif
+    }
+
     // The same category in another product type
     public static SoftwareCategory CopyCategory(SoftwareType type, SoftwareCategory category)
     {

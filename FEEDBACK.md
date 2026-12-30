@@ -15,7 +15,10 @@ Notes from playing with the mod.
   - The 99.9% limit uses the monthly total.
 - **Tested:** hidden matches with a rented game from 1990 and 2000. In all 16 months the stores took exactly 3.6 x the first payments for boxes plus 19% to 20% of the rest, and tools got their full 4.0% and 5.0%, also while shops took more than came in. The design window was read out for a game that is sold and one that is rented. The player's latest save loads and plays six months. `costs.py`: 0 wrong.
 - **Not tested:** how the new texts look on screen, the design window with a publisher or lead designer, and the estimate for a subscription that was bought from another company.
-- **Found on the way:** the mod does not compile for Beta 2 (2.0) at the moment, also because of older lines (`PressOptionCost`, `GetUnitSales`). Not changed.
+- **Found on the way:** the mod did not compile for Beta 2 (2.0) any more, also because of older lines. Fixed on 30 December 2026: it compiles for 1.8.42 and 2.0.8 again. Hidden matches on 2.0.8 (base game): a rented game for eight months, the design window, and two years of play, all without errors. On 1.8.42 the same matches give the same numbers as before. Not tested on 2.0: the costs of a product with a publisher.
+  - 2.0 counts units without a sign (`GetUnitSales`).
+  - The publisher's press release at the end of the design, which 1.8 pays but does not book on the product, is not made in 2.0. So nothing is subtracted for it there (`GameVersions.LostPressRelease`).
+  - Shops take the same 30% x 12 of a first payment in 2.0.
 
 ## Built and installed: every large business goes its own way (28 December 2026)
 

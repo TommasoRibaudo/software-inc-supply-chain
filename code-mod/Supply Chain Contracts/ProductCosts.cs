@@ -210,9 +210,7 @@ public class ProductCosts
         double[] split = new double[] { copies * part, marketing * part, 0.0 };
         if (!promotes || HUD.Instance == null || HUD.Instance.marketingWindow == null) { return split; }
         // The rest went into add-ons and press releases. The game books a press release as development, but loses the one at the end of the design.
-        double rest = deal.Invested - paid;
-        float[] press = HUD.Instance.marketingWindow.PressOptionCost;
-        for (int i = 0; i < press.Length; i++) { rest -= press[i]; }
+        double rest = deal.Invested - paid - GameVersions.LostPressRelease();
         HashSet<AddOnProduct> done = new HashSet<AddOnProduct>();
         if (product.ForcedAddons != null) { for (int i = 0; i < product.ForcedAddons.Length; i++) { rest -= AddonPaid(product.ForcedAddons[i], prints, done); } }
         foreach (List<AddOnProduct> some in product.Addons.Values) { for (int i = 0; i < some.Count; i++) { rest -= AddonPaid(some[i], prints, done); } }
@@ -435,8 +433,9 @@ public class ProductCosts
     private static double Boxed(SoftwareProduct product)
     {
         if (product.Category != null && product.Category.Hardware) { return 1.0; }
-        List<int> boxes = product.GetUnitSales(false);
-        List<int> downloads = product.GetUnitSales(true);
+        // Whole numbers with a sign in 1.8, without one in 2.0
+        var boxes = product.GetUnitSales(false);
+        var downloads = product.GetUnitSales(true);
         for (int i = Math.Min(boxes.Count, downloads.Count) - 1; i >= 0; i--)
         {
             double sold = (double)boxes[i] + downloads[i];
