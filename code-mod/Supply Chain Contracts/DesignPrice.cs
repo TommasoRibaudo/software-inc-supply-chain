@@ -81,7 +81,8 @@ public class DesignPrice : ModBehaviour
             if (task != null)
             {
                 mode = Leaders.Instance.NewProject(choice, task, design, mode);
-                Leaders.Tell(choice, task, design, mode, sold);
+                string problem = LeaderSystems.Choose(task, design, Leaders.Instance.Rule(task).Systems);
+                Leaders.Tell(choice, task, design, mode, sold, problem);
             }
             if (!sold) { continue; }
             choice.Prices.SetProject(design.ForceID(), mode);

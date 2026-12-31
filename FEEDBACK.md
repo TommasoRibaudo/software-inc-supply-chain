@@ -250,6 +250,20 @@ Not tested: whether rules chosen for a new project management task stay after it
 - **Keep it a choice:** a leader should pick well, not perfectly. A better Automation skill could mean better picks, so choosing yourself stays worth something.
 - **To check:** whether the mod can change the software right after the leader makes the design, before the licences are paid; and room for two settings in the game's window.
 
+### 5b. Project management: on which operating systems products come out (30 December 2026)
+
+- **Raised:** "Only ours" under *Parts and tools* also decided the operating systems. Those are two different things: what a product is built with, and where it is sold.
+- **Built, not installed yet:** *Release on* in "Software and prices". Code: `LeaderSystems.cs`.
+  - *Everywhere it matters* (default): the three biggest systems, as the game picks them.
+  - *Our systems first*: ours always, the biggest others in the places that are left.
+  - *Only our systems*: nobody else's. The leader does not port to others either.
+- **The trade-off:** every system costs a month of work. Only ours is quicker to make and helps our system, but has fewer customers.
+- Systems of subsidiaries count as ours. If none of ours can run the product, it goes to others and the player is told.
+- Tasks from before with "Only ours" start with *Our systems first*, which is what they did.
+- **Also fixed:** the first time the window opened after loading a game, it set the price and *Parts and tools* of that task back to the first line.
+- **Tested in hidden matches:** all three choices for a database and a game, an own console that cannot run a database, parts and systems chosen the other way around, and loading a save.
+- **Not tested:** that "Only our systems" stops automatic ports (the game started none in the test, reason unknown), how the window looks on screen, and version 2.0 beyond compiling.
+
 ### 6. Project management should run on project management software
 
 - **Wanted:** to use project management in the development panel, your company uses a Project Management product.

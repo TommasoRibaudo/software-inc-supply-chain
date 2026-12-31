@@ -71,7 +71,7 @@ Test results are in [RESULTS.md](RESULTS.md); design notes in [PLAN.md](PLAN.md)
 - Leaders fight for their markets. A company that dominates a business market works on the next version before the old one is outdated, and one that lost its market may come back for it. But it can only defend one market at a time.
 - **Your name decides what you can ask.** Nobody pays a high price to a company they have never heard of. Start Cheap, win customers and fans, then raise your price. Other companies set their own prices by the same rules.
 - **Licence** column in the product lists: Paid, Free, Open source or In-house.
-- **Project management:** *Software and prices* sets the price for companies, whose tools the leader takes, and the software the leader works with. Without software it is slower (75%).
+- **Project management:** *Software and prices* sets the price for companies, whose tools the leader takes, on which operating systems products come out (everywhere it matters, our systems first, or only our systems), and the software the leader works with. Without software it is slower (75%).
 - **Open source by volunteers:** when companies have had little choice of a tool for a year or more, or pay a lot for it, volunteers may start a free one. Anyone can build on it, you too, and it competes with yours. You can pay for it every month, from the actions of the product: it gets better sooner, for your rivals as well, and companies that need that type get to know your name.
 - **Your subsidiaries can use your parts.** In a subsidiary's window, below Specialization: *free choice*, *prefer ours* or *only ours*. It counts for projects they start themselves. Products you order keep the parts you picked. The price is fixed when a project starts.
 

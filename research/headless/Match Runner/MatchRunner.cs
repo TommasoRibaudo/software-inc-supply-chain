@@ -1398,6 +1398,24 @@ public class MatchRunner : ModBehaviour
         return text + ", all licences " + total + ", number " + (design.SWID.HasValue ? design.SWID.Value.ToString() : "none");
     }
 
+    private static string Ports(AutoDevWorkItem task)
+    {
+        string text = ", items " + task.PortingItems.Count;
+        foreach (SoftwarePort port in task.PortingItems) { foreach (SoftwarePort.PortProgress p in port.OSs) { text += ", " + port.Product.Name + " to " + p.Product.Name + (p.Product.DevCompany == GameSettings.Instance.MyCompany ? " own" : ""); } }
+        return text;
+    }
+
+    private static string Systems(DesignDocument design, AutoDevWorkItem task)
+    {
+        string text = "";
+        double work = 0.0;
+        for (int i = 0; i < design.Features.Length; i++) { work += design.Features[i].DevTime; }
+        if (design.OSs != null) { foreach (SoftwareProduct s in design.OSs) { text += ", " + s.Name + (s.DevCompany == GameSettings.Instance.MyCompany ? " own" : "") + " users " + s.Userbase; } }
+        double months = 0.0;
+        foreach (AutoDevWorkItem.AutoDevItem item in task.Items) { if (item.Document == design) { months = item.MonthsToSpend; } }
+        return text + ", work " + N(work) + ", months " + N(months);
+    }
+
     // One thing at a time, with a second between them, as if somebody clicked
     private void AutoStep()
     {
@@ -1425,10 +1443,12 @@ public class MatchRunner : ModBehaviour
                 GUIWindow w = FindWindow("Software and prices");
                 if (w == null) { Picture("missing"); Debug.Log("RUNNER auto NO window for the leader"); return; }
                 GUICombobox[] boxes = w.GetComponentsInChildren<GUICombobox>();
-                Debug.Log("RUNNER auto boxes " + boxes.Length + ", tools " + boxes[2].Items.Count + Lines(w));
+                Debug.Log("RUNNER auto boxes " + boxes.Length + ", tools " + boxes[3].Items.Count + Lines(w));
                 boxes[0].Selected = i + 1;
-                boxes[1].Selected = i;
-                boxes[2].Selected = i > 0 && boxes[2].Items.Count > 1 ? 1 : 0;
+                // The other way around, so that parts and systems are seen to be separate choices
+                boxes[1].Selected = 2 - i;
+                boxes[2].Selected = i;
+                boxes[3].Selected = i > 0 && boxes[3].Items.Count > 1 ? 1 : 0;
                 Debug.Log("RUNNER auto set " + i + Lines(w));
                 if (i == 1) { Picture("settings"); }
             }
@@ -1447,11 +1467,12 @@ public class MatchRunner : ModBehaviour
                 _tasks[i].Items.Add(new AutoDevWorkItem.AutoDevItem(design, addons, _tasks[i]));
                 _designs.Add(design);
                 Debug.Log("RUNNER auto " + i + " before" + Names(design));
+                Debug.Log("RUNNER auto systems " + i + " before" + Systems(design, _tasks[i]));
             }
         }
         else if (step == 10)
         {
-            for (int i = 0; i < _designs.Count; i++) { Debug.Log("RUNNER auto " + i + " after" + Names(_designs[i])); }
+            for (int i = 0; i < _designs.Count; i++) { Debug.Log("RUNNER auto " + i + " after" + Names(_designs[i])); Debug.Log("RUNNER auto systems " + i + " after" + Systems(_designs[i], _tasks[i])); }
             int ours = 0;
             foreach (NotificationHeader h in NotificationManager.Instance.Headers)
             {
@@ -1471,7 +1492,13 @@ public class MatchRunner : ModBehaviour
         else if (step == 12)
         {
             double before = GameSettings.Instance.MyCompany.Money;
-            Example.SkipDay(1);
+            // First the one that may only use our systems: ports of the same product are not started twice
+            for (int i = _tasks.Count - 1; i >= 0; i -= 2)
+            {
+                _tasks[i].Porting = true;
+                Example.SkipDay(1);
+                Debug.Log("RUNNER auto ports asked " + i + Ports(_tasks[i]));
+            }
             Debug.Log("RUNNER auto month, money " + N(GameSettings.Instance.MyCompany.Money - before));
             HUD.Instance.AutoDevWindow.Show(_tasks[1]);
         }
@@ -1479,6 +1506,10 @@ public class MatchRunner : ModBehaviour
         else if (step == 14)
         {
             GUIWindow w = FindWindow("Software and prices");
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                Debug.Log("RUNNER auto ports " + i + Ports(_tasks[i]));
+            }
             Debug.Log("RUNNER auto after a month" + (w == null ? " no window" : Lines(w)));
             Picture("paid");
         }
