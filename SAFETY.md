@@ -6,7 +6,7 @@ You are right to ask. Software Inc. runs code mods with the same rights as the g
 
 - It changes the running game: the market, companies, products and a few windows.
 - It stores its own data inside your saved game, as text.
-- It reads its settings through the game, from `Supply Chain ContractsSetting.txt`.
+- It reads its settings through the game, from `3866963830Setting.txt` in the `DLLMods` folder (`Supply Chain ContractsSetting.txt` if you installed it by hand).
 - It writes lines that start with "Supply Chain Contracts:" to the game's log.
 
 ## What the code does not contain
