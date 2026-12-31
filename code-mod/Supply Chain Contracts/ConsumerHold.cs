@@ -73,6 +73,8 @@ public class ConsumerHold
     public Dictionary<uint, double> Drawn = new Dictionary<uint, double>();
     // Projects that were looked at already
     private HashSet<SimulatedCompany.ProductPrototype> _seen = new HashSet<SimulatedCompany.ProductPrototype>();
+    // The same from a save, by maker and name
+    private HashSet<string> _decided = new HashSet<string>();
     // The part of its users each maker held yesterday, by maker and kind of system
     private Dictionary<string, double> _held = new Dictionary<string, double>();
     private int _yes, _no, _most, _looked, _opened, _asked;
@@ -94,6 +96,7 @@ public class ConsumerHold
         _told.Clear();
         Drawn.Clear();
         _seen.Clear();
+        _decided.Clear();
         _held.Clear();
         _yes = _no = _most = _looked = _opened = _asked = 0;
         _moved = _stayed = _renewed = 0.0;
@@ -729,6 +732,7 @@ public class ConsumerHold
         foreach (KeyValuePair<string, double> p in _patience) { if (p.Value < 1.0) { text.Append("\nP|").Append(p.Key).Append('|').Append(p.Value.ToString("R", c)); } }
         foreach (KeyValuePair<string, double> h in _held) { if (h.Value > 0.0) { text.Append("\nH|").Append(h.Key).Append('|').Append(h.Value.ToString("R", c)); } }
         foreach (string name in _chosen) { text.Append("\nC|").Append(name); }
+        foreach (SimulatedCompany.ProductPrototype project in _seen) { if (project.DevCompany != null) { text.Append("\nS|").Append(project.DevCompany.ID).Append(':').Append(project.Name); } }
         foreach (uint id in _told) { text.Append("\nT|").Append(id); }
         foreach (KeyValuePair<uint, double> d in Drawn) { text.Append("\nM|").Append(d.Key).Append('|').Append(d.Value.ToString("R", c)); }
         return text.ToString();
@@ -759,6 +763,7 @@ public class ConsumerHold
             if (f[0] == "P" && f.Length == 3) { _patience[f[1]] = double.Parse(f[2], c); }
             if (f[0] == "H" && f.Length == 3) { _held[f[1]] = double.Parse(f[2], c); }
             if (f[0] == "C") { _chosen.Add(lines[i].Substring(2)); }
+            if (f[0] == "S") { _decided.Add(lines[i].Substring(2)); }
             if (f[0] == "T" && f.Length == 2) { _told.Add(uint.Parse(f[1], c)); }
             if (f[0] == "M" && f.Length == 3) { Drawn[uint.Parse(f[1], c)] = double.Parse(f[2], c); }
         }
@@ -775,5 +780,12 @@ public class ConsumerHold
             _units[p.ID] = p.UnitSum;
             if (IsSystem(p)) { _users[p.ID] = p.Userbase; }
         }
+        if (_decided.Count == 0) { return; }
+        foreach (SimulatedCompany ai in sim.Companies.Values)
+        {
+            foreach (SimulatedCompany.ProductPrototype project in ai.ProjectQueue) { if (_decided.Contains(ai.ID + ":" + project.Name)) { _seen.Add(project); } }
+            foreach (SimulatedCompany.ProductPrototype project in ai.Releases) { if (_decided.Contains(ai.ID + ":" + project.Name)) { _seen.Add(project); } }
+        }
+        _decided.Clear();
     }
 }

@@ -104,6 +104,8 @@ public class Copycats
     // When a company started its last copy of a type
     private Dictionary<string, int> _copied = new Dictionary<string, int>();
     private double _normal;
+    // The usual lists are back for a moment, because the game is saving
+    private bool _paused = false;
 
     public void Clear()
     {
@@ -114,6 +116,7 @@ public class Copycats
         _looked.Clear();
         _plans.Clear();
         _copied.Clear();
+        _paused = false;
         _led.Clear();
         _defended = _returned = _ageing = _poor = _busy = _making = _full = 0;
         _normal = 0.0;
@@ -677,6 +680,40 @@ public class Copycats
         plan.Usual = null;
     }
 
+    // Right before the game saves, so that nobody is stuck with one kind of product when this mod is gone. Our save still knows who was waiting.
+    public void Pause(MarketSimulation sim)
+    {
+        if (sim == null) { return; }
+        for (int i = 0; i < _plans.Count; i++)
+        {
+            CopyPlan plan = _plans[i];
+            SimulatedCompany ai = plan.Usual == null ? null : Get(sim, plan.CompanyID);
+            if (ai == null || !IsNarrow(ai, plan)) { continue; }
+            string usual = plan.Usual;
+            Restore(ai, plan);
+            plan.Usual = usual;
+            _paused = true;
+        }
+    }
+
+    // After saving and after loading
+    public void OnFrame(MarketSimulation sim)
+    {
+        if (!_paused) { return; }
+        _paused = false;
+        for (int i = 0; i < _plans.Count; i++)
+        {
+            SimulatedCompany ai = _plans[i].Usual == null ? null : Get(sim, _plans[i].CompanyID);
+            if (ai != null && !IsNarrow(ai, _plans[i])) { Narrow(ai, _plans[i]); }
+        }
+    }
+
+    // After a time without the mod nobody knows what was earned in the last month
+    public void StartCounting()
+    {
+        _before.Clear();
+    }
+
     // When the mod is switched off during a game
     public void Stop(MarketSimulation sim)
     {
@@ -696,6 +733,7 @@ public class Copycats
         foreach (KeyValuePair<string, double> y in _yearly) { text.Append("\nY|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
         foreach (KeyValuePair<string, double> y in _lately) { text.Append("\nR|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
         foreach (KeyValuePair<string, double> y in _known) { text.Append("\nK|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
+        foreach (KeyValuePair<uint, double> b in _before) { text.Append("\nB|").Append(b.Key).Append('|').Append(b.Value.ToString("R", c)); }
         foreach (KeyValuePair<string, int> l in _looked) { text.Append("\nL|").Append(l.Key).Append('|').Append(l.Value); }
         for (int i = 0; i < _plans.Count; i++)
         {
@@ -720,6 +758,7 @@ public class Copycats
             if (f[0] == "Y" && f.Length == 4) { _yearly[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
             if (f[0] == "R" && f.Length == 4) { _lately[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
             if (f[0] == "K" && f.Length == 4) { _known[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
+            if (f[0] == "B" && f.Length == 3) { _before[uint.Parse(f[1], c)] = double.Parse(f[2], c); }
             if (f[0] == "L" && f.Length == 3) { _looked[f[1]] = int.Parse(f[2], c); }
             if (f[0] == "M" && f.Length == 4) { _copied[f[1] + "|" + f[2]] = int.Parse(f[3], c); }
             if (f[0] == "F" && f.Length == 7)
@@ -744,6 +783,7 @@ public class Copycats
             p.Answer = p.Keep || p.Back || f.Length > 8 && f[8] == "1";
             p.Own = f.Length > 8 && f[8] == "2";
             _plans.Add(p);
+            _paused = _paused || p.Usual != null;
         }
     }
 }
