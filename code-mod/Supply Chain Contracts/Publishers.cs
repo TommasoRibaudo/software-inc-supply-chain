@@ -81,6 +81,13 @@ public class Publishers
         }
     }
 
+    // What came in while the mod was not looking is not shared
+    public void StartCounting()
+    {
+        List<SoftwareProduct> own = GameSettings.Instance.MyCompany.Products;
+        for (int i = 0; i < own.Count; i++) { if (own[i].Publishing != null) { _seen[own[i].ID] = own[i].LicenseSum; } }
+    }
+
     private void Mark(PublisherDeal deal, SoftwareProduct product)
     {
         if (deal == null || deal.Deals == null || deal.Deals.Contains(Licences) || _old.Contains(deal)) { return; }

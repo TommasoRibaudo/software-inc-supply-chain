@@ -341,6 +341,18 @@ public class BusinessCustomers
         }
     }
 
+    // What was sold while the mod was not looking stays with whoever sold it
+    public void StartCounting(MarketSimulation sim)
+    {
+        if (!On) { return; }
+        foreach (SoftwareProduct product in sim.GetAllProducts(false))
+        {
+            if (!Buys(product)) { continue; }
+            _seen[product.ID] = Sales(product);
+            _cut[product.ID] = Loss(product, SoftwareProduct.LossType.Distribution);
+        }
+    }
+
     // Nobody is left to pay
     private static bool Gone(SoftwareProduct product)
     {
@@ -395,7 +407,8 @@ public class BusinessCustomers
             _seen[product.ID] = sales;
             if (sold <= 0.0) { continue; }
             double net = sold * (1.0 - usualCut);
-            if (product.DevCompany.LocalPlayer)
+            // LocalPlayer alone is true for the other companies too
+            if (product.DevCompany.IsLocalPlayer)
             {
                 // The player sees every figure, so the shop's part has to disappear as well
                 double cut = Loss(product, SoftwareProduct.LossType.Distribution);

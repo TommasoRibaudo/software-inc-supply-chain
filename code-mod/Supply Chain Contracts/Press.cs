@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using UnityEngine;
 
 // Something that happened in the industry and may get into the newspaper
@@ -26,6 +28,42 @@ public class Press
     {
         _heard.Clear();
         _printed = _dropped = 0;
+    }
+
+    private static string Plain(string text)
+    {
+        return text.Replace('|', '/').Replace('\n', ' ');
+    }
+
+    // What was heard this month and is not printed yet
+    public string Save()
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        StringBuilder text = new StringBuilder("SCNEWS1");
+        for (int i = 0; i < _heard.Count; i++)
+        {
+            PressStory s = _heard[i];
+            text.Append('\n').Append(s.Kind).Append('|').Append((int)s.Section).Append('|').Append(s.Weight.ToString("R", c)).Append('|').Append(Plain(s.Title)).Append('|').Append(Plain(s.Text));
+        }
+        return text.ToString();
+    }
+
+    public void Load(string text)
+    {
+        string[] lines = text.Split('\n');
+        if (lines[0] != "SCNEWS1") { return; }
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string[] f = lines[i].Split('|');
+            if (f.Length != 5) { continue; }
+            PressStory story = new PressStory();
+            story.Kind = f[0];
+            story.Section = (Newspaper.Section)int.Parse(f[1], CultureInfo.InvariantCulture);
+            story.Weight = double.Parse(f[2], CultureInfo.InvariantCulture);
+            story.Title = f[3];
+            story.Text = f[4];
+            _heard.Add(story);
+        }
     }
 
     public string Summary()

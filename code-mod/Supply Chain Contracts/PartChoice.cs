@@ -138,6 +138,36 @@ public class PartChoice
         }
     }
 
+    public void ForgetThoughts()
+    {
+        _thought.Clear();
+    }
+
+    // When each product's price was last thought about. After a year that does not matter any more.
+    public string SaveThoughts()
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        SDateTime now = SDateTime.Now();
+        string text = "SCTHINK1";
+        foreach (KeyValuePair<uint, SDateTime> t in _thought)
+        {
+            if (SDateTime.GetMonths(t.Value, now) < 12f) { text += "|" + t.Key.ToString(c) + ":" + t.Value.Day.ToString(c) + ":" + t.Value.Month.ToString(c) + ":" + t.Value.Year.ToString(c); }
+        }
+        return text;
+    }
+
+    public void LoadThoughts(string text)
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        string[] all = text.Split('|');
+        if (all[0] != "SCTHINK1") { return; }
+        for (int i = 1; i < all.Length; i++)
+        {
+            string[] f = all[i].Split(':');
+            if (f.Length == 4) { _thought[uint.Parse(f[0], c)] = new SDateTime(0, 0, int.Parse(f[1], c), int.Parse(f[2], c), int.Parse(f[3], c)); }
+        }
+    }
+
     // Projects that already run keep their parts and quality
     public void Start(MarketSimulation sim)
     {
@@ -147,7 +177,6 @@ public class PartChoice
         _seen.Clear();
         _before.Clear();
         _needed.Clear();
-        _thought.Clear();
         _aiModes = new int[CompanyPrices.Count];
         _crowdModes = new int[Crowds, CompanyPrices.Count];
         _crowdIncome = new double[Crowds, CompanyPrices.Count];

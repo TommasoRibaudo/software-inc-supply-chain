@@ -38,6 +38,10 @@ public class SupplyLedger : ModBehaviour
 
     private HashSet<string> _known = new HashSet<string>();
     private MarketSimulation _sim;
+    // The match that all this belongs to, also while the mod is switched off
+    private MarketSimulation _owner;
+    // The last day that was counted, or -1 when that is not known
+    private int _until = -1;
     private bool _hooked = false;
     // What projects in development agreed to pay
     public PartAgreements Agreements = new PartAgreements();
@@ -194,7 +198,16 @@ public class SupplyLedger : ModBehaviour
         GameSettings.OnQuit += OnGameQuit;
         TimeOfDay.OnDayPassed += OnDay;
         TimeOfDay.OnMonthPassed += OnMonth;
-        if (GameSettings.Instance != null && GameSettings.Instance.simulation != null) { OnGameReady(null, null); }
+        GameSettings game = GameSettings.Instance;
+        MarketSimulation sim = game == null ? null : game.simulation;
+        // Another match than when the mod was switched off. The game did not hand over what is in its save.
+        if (sim != _owner)
+        {
+            Deserialize(sim == null || game.ModData == null ? null : game.ModData.Get<WriteDictionary>(ParentMod.Meta.Name, null), GameReader.LoadMode.Full);
+            // Nobody knows since when the mod was off
+            if (sim != null && _until < 0) { _until = 0; }
+        }
+        if (sim != null) { OnGameReady(null, null); }
     }
 
     private double Number(string name, double usual)
@@ -234,11 +247,14 @@ public class SupplyLedger : ModBehaviour
 
     private void Clear()
     {
+        _owner = null;
+        _until = -1;
         Links.Clear();
         _known.Clear();
         Costs.Clear();
         Choice.Names.Forget();
         Choice.Prices.Clear();
+        Choice.ForgetThoughts();
         Choice.Habits.Clear();
         Court.Clear();
         Orders.Clear();
@@ -288,6 +304,7 @@ public class SupplyLedger : ModBehaviour
         _waiting = true;
         _patience = 10f;
         _sim = GameSettings.Instance.simulation;
+        _owner = _sim;
         _month = -1;
         _startMonth = -1;
         _gameThread = true;
@@ -319,6 +336,7 @@ public class SupplyLedger : ModBehaviour
             Stores.OnFrame();
             Publishing.OnFrame();
             Network.OnFrame(this, _sim);
+            Copies.OnFrame(_sim);
         }
         if (!_waiting)
         {
@@ -389,12 +407,16 @@ public class SupplyLedger : ModBehaviour
         if (simulated > 0) { Debug.Log("Supply Chain Contracts: before the start " + simulated + " months, " + Links.Count + " links, " + _spent.ToString("0.0", CultureInfo.InvariantCulture) + " s" + (_failed ? ", stopped early" : "") + ", " + Choice.Summary()); }
         _months = 0;
         _sim = GameSettings.Instance.simulation;
+        _owner = _sim;
+        // The match went on without the mod: switched off, stopped for other players, or saved in between
+        bool gap = _until >= 0 && _until != Today();
         Orders.Begin();
         // Products released before the mod was watching. Counting starts now: no back pay.
         List<SoftwareProduct> all = new List<SoftwareProduct>(_sim.GetAllProducts(true));
         for (int i = 0; i < all.Count; i++) { AddFromTools(all[i], true); }
         int freed = FreeUpdateTools();
-        if (simulated > 0 && _failed) { StartCounting(); }
+        if (gap || simulated > 0 && _failed) { StartCounting(); }
+        if (simulated > 0) { Choice.ForgetThoughts(); }
         _sim.OnProductReleased += OnReleased;
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Usual = (int)Number("Supply", 0.0); }
         Choice.Start(_sim);
@@ -402,6 +424,13 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
         Publishing.Begin();
+        if (gap)
+        {
+            Businesses.StartCounting(_sim);
+            Publishing.StartCounting();
+            Copies.StartCounting();
+        }
+        _until = Today();
         Apps.Begin(_sim);
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
@@ -412,7 +441,7 @@ public class SupplyLedger : ModBehaviour
         int late = AgreeLate();
         Agreements.OnDay(Choice, SDateTime.Now(), false);
         if (!OtherPlayers()) { Network.OnDay(this, _sim); }
-        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late, " + freed + " from updates made free");
+        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late, " + freed + " from updates made free" + (gap ? ", counting again after a time without the mod" : ""));
     }
 
     // An update only costs the licence of its tools: the parts agreed at the release stay the only ones that are paid.
@@ -444,6 +473,12 @@ public class SupplyLedger : ModBehaviour
     {
         for (int i = 0; i < Links.Count; i++) { if (Links[i].BuyerID == buyer && Links[i].PartType == partType) { return true; } }
         return false;
+    }
+
+    private static int Today()
+    {
+        SDateTime now = SDateTime.Now();
+        return (now.Year * 12 + now.Month) * 100 + now.Day;
     }
 
     // What was sold while the mod was not looking stays unpaid
@@ -641,6 +676,7 @@ public class SupplyLedger : ModBehaviour
             StopRunning();
             return;
         }
+        _until = Today();
         SDateTime now = SDateTime.Now();
         Choice.OnDay(now);
         Copies.OnDay(_sim, now);
@@ -746,7 +782,7 @@ public class SupplyLedger : ModBehaviour
         buyer.DevCompany.MakeTransaction(-extra, Company.TransactionCategory.Distribution, true, part.Name, true);
         int copies = (int)SoftwareProduct.LossType.Copies;
         // The cost chart cannot show less than nothing
-        if (extra < 0.0 && buyer.DevCompany.LocalPlayer && (buyer.LossBreakdown == null || buyer.LossBreakdown.Length <= copies || buyer.LossBreakdown[copies] < -extra)) { return; }
+        if (extra < 0.0 && buyer.DevCompany.IsLocalPlayer && (buyer.LossBreakdown == null || buyer.LossBreakdown.Length <= copies || buyer.LossBreakdown[copies] < -extra)) { return; }
         buyer.AddLoss((float)extra, SoftwareProduct.LossType.Copies, true, false);
     }
 
@@ -809,6 +845,9 @@ public class SupplyLedger : ModBehaviour
         data["Platforms"] = Stores.Save();
         data["Publishers"] = Publishing.Save();
         data["Apps"] = Apps.Save();
+        data["Thoughts"] = Choice.SaveThoughts();
+        data["News"] = News.Save();
+        data["Until"] = (Running ? Today() : _until).ToString(c);
         data["UsualGap"] = Choice.UsualGap.ToString("R", c);
         if (SubsidiarySupply.Instance != null) { data["Supply"] = SubsidiarySupply.Instance.Save(); }
         if (Leaders.Instance != null) { data["Leaders"] = Leaders.Instance.Save(); }
@@ -822,6 +861,7 @@ public class SupplyLedger : ModBehaviour
         if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Apps.Summary() + ", " + Network.Summary() + ", " + News.Summary()); }
         // After the summary, which shows the figures of the running game
         Network.Pause();
+        Copies.Pause(_sim);
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)
@@ -831,6 +871,10 @@ public class SupplyLedger : ModBehaviour
         if (data == null) { return; }
         double gap;
         if (double.TryParse(data.Get<string>("UsualGap", ""), NumberStyles.Float, CultureInfo.InvariantCulture, out gap)) { Choice.UsualGap = gap; }
+        int until;
+        if (int.TryParse(data.Get<string>("Until", ""), NumberStyles.Integer, CultureInfo.InvariantCulture, out until)) { _until = until; }
+        Choice.LoadThoughts(data.Get<string>("Thoughts", ""));
+        News.Load(data.Get<string>("News", ""));
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Load(data.Get<string>("Supply", "")); }
         if (Leaders.Instance != null) { Leaders.Instance.Load(data.Get<string>("Leaders", "")); }
         Costs.Load(data.Get<string>("Costs", ""));

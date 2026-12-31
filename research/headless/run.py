@@ -131,12 +131,13 @@ def play(a, i, mod, jobs):
     for x in re.findall(r'RUNNER played.*', text): print('  copy %d, mod %s: %s' % (i, mod, x[14:]), flush=True)
     for x in re.findall(r'RUNNER (new game .*|packs .*|moving .*)|Supply Chain Contracts: ((?:before|stopped|watching|open source|tools) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     if a.make:
-        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto|price|look).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
+        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto|price|look|toggle).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     given = re.findall(r'RUNNER gave (?:product (\d+)|nothing)', text)
     for x in re.findall(r'Supply Chain Contracts: (projects .*)', text): print('  copy %d: %s' % (i, x), flush=True)
     watching = len(re.findall('Supply Chain Contracts: watching', text))
     fresh = sum(s.startswith('NEW:') for s, _ in jobs)      # a new game can be read twice: when it is made and when the mod starts
     want = len(jobs) * (2 if a.make.startswith('make') or a.make == 'move' else 1) if mod == 'on' else 0
+    if a.make == 'toggle': want = watching                  # the match itself switches the mod off and on
     if not want <= watching <= want + (fresh if want else 0): problem = 'mod was not %s' % mod
     if 'Steamworks successfully initialized' not in text: problem = 'no connection to Steam, so no Workshop mods'
     a.run.log('=== copy %d, mod %s, matches %s\n' % (i, mod, ' '.join('%s/%d' % (clean(s), r) for s, r in jobs)) + '\n'.join(l for l in text.split('\n') if re.search(r'RUNNER|Supply Chain Contracts|Exception|PROBLEM', l)) + '\n')
