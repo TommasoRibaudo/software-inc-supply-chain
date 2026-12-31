@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // The game's project management, where a leader develops products for the player.
-// The player sets the policy: the price for companies, whose parts and tools to use, and the project management software the leader works with.
+// The player sets the policy: the price for companies, whose parts and tools to use, on which operating systems to release, and the project management software the leader works with.
 public class Leaders : ModBehaviour
 {
     public static Leaders Instance;
@@ -32,6 +32,8 @@ public class Leaders : ModBehaviour
     private GUIWindow _window;
     private GUICombobox _price;
     private GUICombobox _supply;
+    private GUICombobox _systems;
+    private Text _where;
     private GUICombobox _tool;
     private Text _about;
     private Text _effect;
@@ -69,7 +71,12 @@ public class Leaders : ModBehaviour
         LeaderRule rule;
         if (_rules.TryGetValue(task.ID, out rule)) { return rule; }
         rule = new LeaderRule();
-        if (task.UseOwnLicenses) { rule.Supply = SubsidiarySupply.Only; }
+        if (task.UseOwnLicenses)
+        {
+            rule.Supply = SubsidiarySupply.Only;
+            // The game's switch did both
+            rule.Systems = LeaderSystems.OursFirst;
+        }
         _rules[task.ID] = rule;
         return rule;
     }
@@ -123,21 +130,11 @@ public class Leaders : ModBehaviour
         return price;
     }
 
-    // What the player would otherwise only find out afterwards
-    public static void Tell(PartChoice choice, AutoDevWorkItem task, DesignDocument design, int price, bool sold)
+    // Only when it goes differently than the player chose. What a project is built on is in the details of the product.
+    public static void Tell(AutoDevWorkItem task, DesignDocument design, string problem)
     {
-        StringBuilder parts = new StringBuilder();
-        double share = 0.0;
-        foreach (KeyValuePair<string, SoftwareProduct> need in design.Needs)
-        {
-            if (need.Value == null) { continue; }
-            parts.Append(parts.Length == 0 ? "" : ", ").Append(need.Value.Name);
-            float standard = SupplyLedger.PartPrice(design.SWCategory, need.Key);
-            if (standard <= 0f && need.Value.HasToPay(GameSettings.Instance.MyCompany)) { share += choice.Terms(need.Value, need.Key, GameSettings.Instance.MyCompany, SDateTime.Now(), standard, design.Needs.Count).Share; }
-        }
-        if (parts.Length == 0 && !sold) { return; }
-        NotificationManager.AddNotification(task.Name + " starts " + design.SoftwareName + (parts.Length == 0 ? "" : ", built on " + parts + ". Tools take " + (share * 100.0).ToString("0.0") + "% of sales")
-            + (sold ? ". Price for companies: " + CompanyPrices.Name(price) : ""), Icons.Name, NotificationManager.NotificationType.Neutral);
+        if (problem == "") { return; }
+        NotificationManager.AddNotification(problem + ", so " + task.Name + " brings " + design.SoftwareName + " out on " + LeaderSystems.List(design), Icons.Name, NotificationManager.NotificationType.Neutral);
     }
 
     private static bool Exists()
@@ -233,6 +230,7 @@ public class Leaders : ModBehaviour
                 _new = new LeaderRule();
             }
             Help(tasks[i]);
+            if (tasks[i].PortingItems.Count > 0 && Rule(tasks[i]).Systems == LeaderSystems.OnlyOurs) { LeaderSystems.KeepPorts(tasks[i]); }
         }
         _wait -= Time.unscaledDeltaTime;
         if (_wait > 0f) { return; }
@@ -306,7 +304,13 @@ public class Leaders : ModBehaviour
     private void Open()
     {
         _task = HUD.Instance.AutoDevWindow.Work;
-        if (_window == null) { Build(); }
+        if (_window == null)
+        {
+            // Filling a box counts as choosing its first line, which would throw away what the player chose before
+            _showing = true;
+            Build();
+            _showing = false;
+        }
         _listed = "";
         _window.Show();
         ShowRule();
@@ -319,7 +323,7 @@ public class Leaders : ModBehaviour
         _window.StartHidden = false;
         _window.InitialTitle = "Software and prices";
         _window.NonLocTitle = "Software and prices";
-        _window.MinSize = new Vector2(620f, 330f);
+        _window.MinSize = new Vector2(620f, 400f);
         _window.WindowSizeID = "SupplyChainLeader";
         _about = WindowManager.SpawnLabel();
         _about.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -331,10 +335,15 @@ public class Leaders : ModBehaviour
         _price.UpdateContent<string>(prices);
         _supply = Choice("Parts and tools", 100f, OnSupply);
         _supply.UpdateContent<string>(Supplies);
-        _tool = Choice("Project management software", 148f, OnTool);
+        _systems = Choice("Release on", 136f, OnSystems);
+        _systems.UpdateContent<string>(LeaderSystems.Names);
+        _where = WindowManager.SpawnLabel();
+        _where.horizontalOverflow = HorizontalWrapMode.Wrap;
+        WindowManager.AddElementToWindow(_where.gameObject, _window, new Rect(212f, 166f, -220f, 40f), new Rect(0f, 0f, 1f, 0f));
+        _tool = Choice("Project management software", 214f, OnTool);
         _effect = WindowManager.SpawnLabel();
         _effect.horizontalOverflow = HorizontalWrapMode.Wrap;
-        WindowManager.AddElementToWindow(_effect.gameObject, _window, new Rect(8f, 184f, -16f, 80f), new Rect(0f, 0f, 1f, 0f));
+        WindowManager.AddElementToWindow(_effect.gameObject, _window, new Rect(8f, 250f, -16f, 80f), new Rect(0f, 0f, 1f, 0f));
     }
 
     private GUICombobox Choice(string name, float top, UnityEngine.Events.UnityAction changed)
@@ -359,10 +368,17 @@ public class Leaders : ModBehaviour
     {
         if (_showing) { return; }
         Shown().Supply = _supply.Selected;
-        // The game uses this one for operating systems too
+        // The game uses this one for operating systems too. LeaderSystems puts that right.
         bool only = _supply.Selected == SubsidiarySupply.Only;
         if (_task != null) { _task.UseOwnLicenses = only; }
         HUD.Instance.AutoDevWindow.LicenseToggle.isOn = only;
+    }
+
+    private void OnSystems()
+    {
+        if (_showing) { return; }
+        Shown().Systems = _systems.Selected;
+        ShowRule();
     }
 
     private void OnTool()
@@ -379,6 +395,8 @@ public class Leaders : ModBehaviour
         int price = Math.Max(0, Array.IndexOf(Prices, rule.Price));
         if (_price.Selected != price) { _price.Selected = price; }
         if (_supply.Selected != rule.Supply) { _supply.Selected = rule.Supply; }
+        if (_systems.Selected != rule.Systems) { _systems.Selected = rule.Systems; }
+        _where.text = LeaderSystems.Explain(rule.Systems);
         ListTools(rule);
         int tool = Math.Max(0, _tools.IndexOf(rule.Tool));
         if (_tool.Selected != tool) { _tool.Selected = tool; }
@@ -427,7 +445,7 @@ public class Leaders : ModBehaviour
     {
         CultureInfo c = CultureInfo.InvariantCulture;
         StringBuilder text = new StringBuilder("SCLEAD1");
-        foreach (KeyValuePair<uint, LeaderRule> r in _rules) { text.Append('|').Append(r.Key).Append(':').Append(r.Value.Price).Append(':').Append(r.Value.Supply).Append(':').Append(r.Value.Tool).Append(':').Append(r.Value.Paid.ToString("R", c)); }
+        foreach (KeyValuePair<uint, LeaderRule> r in _rules) { text.Append('|').Append(r.Key).Append(':').Append(r.Value.Price).Append(':').Append(r.Value.Supply).Append(':').Append(r.Value.Tool).Append(':').Append(r.Value.Paid.ToString("R", c)).Append(':').Append(r.Value.Systems); }
         return text.ToString();
     }
 
@@ -440,12 +458,14 @@ public class Leaders : ModBehaviour
         for (int i = 1; i < all.Length; i++)
         {
             string[] f = all[i].Split(':');
-            if (f.Length != 5) { continue; }
+            if (f.Length != 5 && f.Length != 6) { continue; }
             LeaderRule rule = new LeaderRule();
             rule.Price = int.Parse(f[1], c);
             rule.Supply = int.Parse(f[2], c);
             rule.Tool = uint.Parse(f[3], c);
             rule.Paid = double.Parse(f[4], c);
+            // Saved before this was a choice of its own: "only ours" then also put our systems first
+            rule.Systems = f.Length == 6 ? Math.Max(LeaderSystems.Everywhere, Math.Min(LeaderSystems.OnlyOurs, int.Parse(f[5], c))) : rule.Supply == SubsidiarySupply.Only ? LeaderSystems.OursFirst : LeaderSystems.Everywhere;
             _rules[uint.Parse(f[0], c)] = rule;
         }
         if (_rules.Count > 0) { Debug.Log("Supply Chain Contracts: own leaders " + text); }

@@ -25,6 +25,13 @@ public class SupplyLedger : ModBehaviour
     public Platforms Stores = new Platforms();
     // What the player agreed with publishers
     public Publishers Publishing = new Publishers();
+    // Apps that only run on their maker's own systems
+    public ConsumerHold Apps = new ConsumerHold();
+    // What customers and buyers of the player's products ask of its servers
+    public NetworkLoad Network = new NetworkLoad();
+
+    // What gets into the newspaper
+    public Press News = new Press();
 
     // Which products of the expansions need each other
     public ProductLinks Needs = new ProductLinks();
@@ -85,6 +92,7 @@ public class SupplyLedger : ModBehaviour
         Choice.Prices.ExtortionExtra = Number("ExtortionExtra", Choice.Prices.ExtortionExtra);
         Choice.Prices.ExtortionUnit = Number("ExtortionUnit", Choice.Prices.ExtortionUnit);
         Choice.Raises = Number("Raises", 1.0) > 0.0;
+        ProductCosts.Limit = Number("MostCommission", ProductCosts.Limit);
         Court.On = Number("Court", 1.0) > 0.0;
         Court.Auto = (int)Number("CourtPay", 0.0);
         Court.Share = Number("CourtShare", Court.Share);
@@ -108,6 +116,10 @@ public class SupplyLedger : ModBehaviour
         Choice.Prices.Later = (int)Number("Later", 0.0);
         Orders.Auto = (int)Number("Orders", 0.0);
         Copies.On = Number("Copy", 1.0) > 0.0;
+        Copies.Defence = Number("Defence", Copies.Defence);
+        Copies.DefendAfter = Number("DefendAfter", Copies.DefendAfter);
+        Copies.DefendFirst = Number("DefendFirst", 1.0) > 0.0;
+        Copies.Comeback = Number("Comeback", Copies.Comeback);
         Copies.Nerve = Number("Nerve", Copies.Nerve);
         Copies.Years = Number("CopyYears", Copies.Years);
         Copies.Richest = (int)Number("Richest", Copies.Richest);
@@ -125,6 +137,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.On = Number("Business", 1.0) > 0.0;
         Businesses.Months = (int)Number("BusMonths", Businesses.Months);
         Businesses.LargeShare = Number("BusLarge", Businesses.LargeShare);
+        Businesses.Vary = Number("BusVary", Businesses.Vary);
         Businesses.CheapPrice = Number("BusCheap", Businesses.CheapPrice);
         Businesses.ExpensivePrice = Number("BusExpensive", Businesses.ExpensivePrice);
         Businesses.Alone = Number("BusAlone", Businesses.Alone);
@@ -136,6 +149,17 @@ public class SupplyLedger : ModBehaviour
         Businesses.SmallCost = Number("BusSmallCost", Businesses.SmallCost);
         Businesses.Spread = Number("BusSpread", Businesses.Spread);
         Businesses.YearOlder = Number("BusOlder", Businesses.YearOlder);
+        Businesses.Promise = Number("BusPromise", Businesses.Promise);
+        Businesses.HopeUnknown = Number("BusHopeUnknown", Businesses.HopeUnknown);
+        Businesses.HopeFamous = Number("BusHopeFamous", Businesses.HopeFamous);
+        Businesses.Regret = Number("BusRegret", Businesses.Regret);
+        Businesses.Harm = Number("BusHarm", Businesses.Harm);
+        Businesses.Praise = Number("BusPraise", Businesses.Praise);
+        Businesses.MostPraise = Number("BusMostPraise", Businesses.MostPraise);
+        Businesses.MostHarm = Number("BusMostHarm", Businesses.MostHarm);
+        Businesses.Slack = Number("BusSlack", Businesses.Slack);
+        Businesses.Talk = Number("BusTalk", Businesses.Talk);
+        Businesses.Trial = (int)Number("BusTrial", Businesses.Trial);
         Businesses.Least = Number("BusLeast", Businesses.Least);
         Businesses.NameHelps = Number("BusName", Businesses.NameHelps);
         Businesses.UsualPrice = Number("BusUsual", Businesses.UsualPrice);
@@ -145,6 +169,22 @@ public class SupplyLedger : ModBehaviour
         Stores.On = Number("Platforms", 1.0) > 0.0;
         DigitalShift.On = Number("Digital", 1.0) > 0.0;
         Publishers.On = Number("Publishers", 1.0) > 0.0;
+        Apps.On = Number("Exclusive", 1.0) > 0.0;
+        Apps.Others = Number("ExclusiveOthers", 1.0) > 0.0;
+        Apps.Follow = Number("Follow", Apps.Follow);
+        Apps.Keep = Number("Keep", Apps.Keep);
+        Apps.MostGain = Number("MostGain", Apps.MostGain);
+        Apps.Tired = Number("Tired", Apps.Tired);
+        Apps.Rest = Number("Rest", Apps.Rest);
+        Apps.Believers = Number("Believers", Apps.Believers);
+        Apps.Belief = Number("Belief", Apps.Belief);
+        Apps.Renew = Number("Renew", Apps.Renew);
+        Apps.Grip = Number("Grip", Apps.Grip);
+        Apps.Tell = Number("HoldLog", 0.0) > 0.0;
+        Network.On = Number("Network", 1.0) > 0.0;
+        Network.Bought = Number("NetBought", 0.0) > 0.0;
+        Network.Inside = Number("NetInside", Network.Inside);
+        Network.Business = Number("NetBusiness", Network.Business);
         Needs.On = Number("Links", 1.0) > 0.0;
         Needs.Parts.On = Number("Hardware", 1.0) > 0.0;
         Needs.Start();
@@ -184,6 +224,7 @@ public class SupplyLedger : ModBehaviour
     private void StopRunning()
     {
         StopWaiting();
+        Network.Restore();
         Stores.Stop();
         DigitalShift.Stop();
         if (_sim != null) { _sim.OnProductReleased -= OnReleased; }
@@ -202,12 +243,16 @@ public class SupplyLedger : ModBehaviour
         Court.Clear();
         Orders.Clear();
         Businesses.Clear();
+        Network.Clear();
         Stores.Clear();
         Publishing.Clear();
+        Apps.Clear();
         Copies.Clear();
         Agreements.Clear();
         Community.Clear();
+        News.Clear();
         Choice.Names.Goodwill.Clear();
+        Choice.Names.Doubts.Clear();
         Choice.UsualGap = PartChoice.StartGap;
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Clear(); }
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Clear(); }
@@ -273,6 +318,7 @@ public class SupplyLedger : ModBehaviour
         {
             Stores.OnFrame();
             Publishing.OnFrame();
+            Network.OnFrame(this, _sim);
         }
         if (!_waiting)
         {
@@ -347,6 +393,7 @@ public class SupplyLedger : ModBehaviour
         // Products released before the mod was watching. Counting starts now: no back pay.
         List<SoftwareProduct> all = new List<SoftwareProduct>(_sim.GetAllProducts(true));
         for (int i = 0; i < all.Count; i++) { AddFromTools(all[i], true); }
+        int freed = FreeUpdateTools();
         if (simulated > 0 && _failed) { StartCounting(); }
         _sim.OnProductReleased += OnReleased;
         if (SubsidiarySupply.Instance != null) { SubsidiarySupply.Instance.Usual = (int)Number("Supply", 0.0); }
@@ -355,14 +402,48 @@ public class SupplyLedger : ModBehaviour
         DigitalShift.Begin();
         Stores.Begin(_sim, SDateTime.Now(), Choice);
         Publishing.Begin();
+        Apps.Begin(_sim);
         if (OwnProjects.Instance != null) { OwnProjects.Instance.Begin(GameSettings.Instance.MyCompany); }
         MonopolyCourt.AddTexts();
+        Costs.Begin(Links);
         Running = true;
         _played = 0;
         Choice.Prices.Usual = Choice.Prices.LaterMonths > 0 ? (int)Number("Price", 0.0) : Choice.Prices.Usual;
         int late = AgreeLate();
         Agreements.OnDay(Choice, SDateTime.Now(), false);
-        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late");
+        if (!OtherPlayers()) { Network.OnDay(this, _sim); }
+        Debug.Log("Supply Chain Contracts: watching " + Links.Count + " links, " + late + " agreed late, " + freed + " from updates made free");
+    }
+
+    // An update only costs the licence of its tools: the parts agreed at the release stay the only ones that are paid.
+    // Older versions took a tool from an update for one of a product from before the mod, and let it ask its price as well.
+    // The part from the release always comes first in the list. What was paid stays paid.
+    private int FreeUpdateTools()
+    {
+        HashSet<string> first = new HashSet<string>();
+        int done = 0;
+        for (int i = 0; i < Links.Count; i++)
+        {
+            SupplyLink link = Links[i];
+            if (first.Add(link.BuyerID + ":" + link.PartType)) { continue; }
+            if (link.Agreed && link.UnitPrice <= 0f && link.Share <= 0.0) { continue; }
+            // The game's own companies do not choose tools for an update
+            SoftwareProduct buyer = Find(link.BuyerID);
+            Company maker = buyer == null ? null : buyer.DevCompany;
+            if (maker == null || !(maker.IsLocalPlayer || maker.IsPlayerOwned(true))) { continue; }
+            link.Agreed = true;
+            link.BasePrice = 0f;
+            link.UnitPrice = 0f;
+            link.Share = 0.0;
+            done++;
+        }
+        return done;
+    }
+
+    private bool HasLink(uint buyer, string partType)
+    {
+        for (int i = 0; i < Links.Count; i++) { if (Links[i].BuyerID == buyer && Links[i].PartType == partType) { return true; } }
+        return false;
     }
 
     // What was sold while the mod was not looking stays unpaid
@@ -453,7 +534,10 @@ public class SupplyLedger : ModBehaviour
     {
         if (part != null && part.IsMock && part.MockSucceeded != null) { part = part.MockSucceeded; }
         if (part == null || part.Type == null || !Requires(buyer.Features, part.Type.Name)) { return; }
-        if (!_known.Add(buyer.ID + ":" + part.ID)) { return; }
+        if (_known.Contains(buyer.ID + ":" + part.ID)) { return; }
+        // The game keeps the tools of updates in the same list. A product from before the mod keeps the first of each kind, the one from its release.
+        if (!agree && HasLink(buyer.ID, part.Type.Name)) { return; }
+        _known.Add(buyer.ID + ":" + part.ID);
         SupplyLink link = new SupplyLink();
         link.BuyerID = buyer.ID;
         link.PartID = part.ID;
@@ -569,11 +653,14 @@ public class SupplyLedger : ModBehaviour
         Orders.OnDay(now, Links);
         Publishing.OnDay(now);
         Costs.OnDay(Links);
+        Apps.OnDay(_sim, now);
+        Network.OnDay(this, _sim);
     }
 
     // What was sold since the last time
     private void Pay(SDateTime now)
     {
+        Dictionary<uint, double> take = new Dictionary<uint, double>();
         for (int i = 0; i < Links.Count; i++)
         {
             SupplyLink link = Links[i];
@@ -618,16 +705,28 @@ public class SupplyLedger : ModBehaviour
                 continue;
             }
             // A payment must not bankrupt anyone before a new game: the simulation may be going through its companies right now
-            double charge = sold * Math.Max(0.0, (double)link.UnitPrice - link.BasePrice) + earned * link.Share;
+            double share = link.Share;
+            if (share > 0.0 && earned > 0.0)
+            {
+                double kept;
+                if (!take.TryGetValue(buyer.ID, out kept))
+                {
+                    kept = Costs.ToolsTake(buyer, Links);
+                    take[buyer.ID] = kept;
+                }
+                share *= kept;
+            }
+            double charge = sold * Math.Max(0.0, (double)link.UnitPrice - link.BasePrice) + earned * share;
             if (_waiting && !buyer.DevCompany.CanMakeTransaction(-charge)) { continue; }
             double amount = (double)sold * link.UnitPrice;
             // The game charged the standard price, so only the difference is new to the buyer
             if (link.BasePrice > 0f) { ChangePartsBill(buyer, part, sold * ((double)link.UnitPrice - link.BasePrice)); }
             if (link.Share > 0.0 && earned > 0.0)
             {
-                double royalty = earned * link.Share;
+                double royalty = earned * share;
                 buyer.DevCompany.MakeTransaction(-royalty, Company.TransactionCategory.Licenses, true, part.Name, true);
                 buyer.AddLoss((float)royalty, SoftwareProduct.LossType.Licenses, true, false);
+                if (Running) { Costs.Took(buyer, royalty, Links); }
                 amount += royalty;
             }
             if (amount <= 0.0) { continue; }
@@ -643,6 +742,7 @@ public class SupplyLedger : ModBehaviour
     public static void ChangePartsBill(SoftwareProduct buyer, SoftwareProduct part, double extra)
     {
         if (extra == 0.0) { return; }
+        if (Instance != null && Instance.Running) { Instance.Costs.Took(buyer, extra, Instance.Links); }
         buyer.DevCompany.MakeTransaction(-extra, Company.TransactionCategory.Distribution, true, part.Name, true);
         int copies = (int)SoftwareProduct.LossType.Copies;
         // The cost chart cannot show less than nothing
@@ -676,6 +776,7 @@ public class SupplyLedger : ModBehaviour
             Court.OnMonth(_sim, SDateTime.Now(), Links, Choice);
             Community.OnMonth(_sim, SDateTime.Now(), Choice);
             if (Leaders.Instance != null) { Leaders.Instance.OnMonth(SDateTime.Now()); }
+            News.OnMonth(SDateTime.Now());
         }
     }
 
@@ -707,6 +808,7 @@ public class SupplyLedger : ModBehaviour
         data["Business"] = Businesses.Save();
         data["Platforms"] = Stores.Save();
         data["Publishers"] = Publishing.Save();
+        data["Apps"] = Apps.Save();
         data["UsualGap"] = Choice.UsualGap.ToString("R", c);
         if (SubsidiarySupply.Instance != null) { data["Supply"] = SubsidiarySupply.Instance.Save(); }
         if (Leaders.Instance != null) { data["Leaders"] = Leaders.Instance.Save(); }
@@ -715,8 +817,11 @@ public class SupplyLedger : ModBehaviour
             StringBuilder done = new StringBuilder();
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
+            data["OwnParts"] = OwnProjects.Instance.SaveQuality();
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links)); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Apps.Summary() + ", " + Network.Summary() + ", " + News.Summary()); }
+        // After the summary, which shows the figures of the running game
+        Network.Pause();
     }
 
     public override void Deserialize(WriteDictionary data, GameReader.LoadMode mode)
@@ -737,6 +842,7 @@ public class SupplyLedger : ModBehaviour
         Businesses.Load(data.Get<string>("Business", ""));
         Stores.Load(data.Get<string>("Platforms", ""));
         Publishing.Load(data.Get<string>("Publishers", ""));
+        Apps.Load(data.Get<string>("Apps", ""));
         Agreements.Load(data.Get<string>("Agreements", ""));
         Community.Load(data.Get<string>("Community", ""), Choice.Names);
         string own = data.Get<string>("OwnDone", "");
@@ -747,6 +853,7 @@ public class SupplyLedger : ModBehaviour
             for (int i = 1; i < ids.Length; i++) { if (uint.TryParse(ids[i], out id)) { OwnProjects.Instance.Done.Add(id); } }
             OwnProjects.Instance.Loaded = true;
         }
+        if (OwnProjects.Instance != null) { OwnProjects.Instance.LoadQuality(data.Get<string>("OwnParts", "")); }
         string text = data.Get<string>("Links", "");
         if (string.IsNullOrEmpty(text)) { return; }
         CultureInfo c = CultureInfo.InvariantCulture;

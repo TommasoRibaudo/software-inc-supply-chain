@@ -2,6 +2,107 @@
 
 Notes from playing with the mod.
 
+## Built and installed: news instead of notifications (30 December 2026)
+
+- **Noticed (the player):** notifications about things that need no answer, for example that a system sells more because of an app that only runs on it.
+- **Wanted (the player):** these belong in the news or in the details of a company.
+- **Built:**
+  - `Press.cs`: the game's own newspaper writes about exclusive apps and what they bring, copies, defended leads, free products of volunteers, large customers who change, stores and big new products with the tool they are built on, and companies that have to pay customers back. About everybody, not only the player. At most three stories a month, one of each kind, the biggest first and the player's own a bit earlier. No reminder.
+  - `DetailsWindow.cs`: the button *Supply chain* in the window of a company shows what it builds on, what it pays, and the apps it keeps to its own systems with the people they win. The same for a product of the player, from the actions on its page, with what its parts did to its quality.
+  - *Part orders* keeps orders that were delivered in full for a year.
+- **Still a notification:** an order offer, a penalty, a cancelled order, a large customer who leaves you, complaints about your prices, money you get back, a company that copies you, a free rival of your product, the end of a project you paid for, and tools or support you can no longer pay.
+- **Lead designers:** a message only comes when no system of ours can run the product, with the systems it goes to instead. What a project is built on is in its details.
+- **Tested:** compiles for 1.8.42 and 2.0.8. Hidden matches on 1.8.42 from saves of 2000: 56 stories in 36 months (before big products had to be bigger to be news) and 27 in 18 months. The windows and the paper were opened and read out. Eight orders were delivered and listed as done. The quality of an own product and an exclusive app of the player were shown, also after saving and loading.
+- **Tested after merging with "Release on":** three leader projects on 1.8.42 gave two messages, for the two that our system could not run. 180 months of news without errors.
+- **Not tested:** how it looks on screen, and playing it on 2.0.
+
+## Built and installed: the shop cut of subscriptions, and no more message about losing money (29 December 2026)
+
+- **Noticed (the player):** with a subscription, the store cut is many times over 100%, and the message about losing on every sale always comes.
+- **Why:** the game lets shops take 30% x 12 = 360% of a subscriber's first payment for a box, once. All later payments are made online. The mod counted the 360% as if it came off every payment. Worse, for a subscription the game keeps the number of subscribers in the list where it keeps boxes for other products (`GetUnitSales(false)`), so once a product was out, the mod treated all its subscribers as boxes.
+- **It also changed payments:** the total went over the limit of 99.9%, so the makers of tools got less than agreed, or nothing.
+- **Wanted (the player):** no message, and no text about how long somebody has to stay. Just the 360%, in the development screen and in *What my products cost*.
+- **Built (`ProductCosts.cs`, `DesignCosts.cs`, `UsedInWindow.cs`):**
+  - The message is gone, for every product.
+  - *What my products cost*: Commission and Left per unit of a subscription are for each monthly payment. The stores' line says "360% once in shops, 19.2% online". Paid in total still holds all that shops really took.
+  - Design window: the row Royalties also shows the total with tools and stores, in red from 99.5%, and its tooltip says who gets what and what you keep. For a subscription, Physical store cut shows "360%, once". Left alone for in-house software, platforms, subsidiaries and software that only businesses buy.
+  - The 99.9% limit uses the monthly total.
+- **Tested:** hidden matches with a rented game from 1990 and 2000. In all 16 months the stores took exactly 3.6 x the first payments for boxes plus 19% to 20% of the rest, and tools got their full 4.0% and 5.0%, also while shops took more than came in. The design window was read out for a game that is sold and one that is rented. The player's latest save loads and plays six months. `costs.py`: 0 wrong.
+- **Not tested:** how the new texts look on screen, the design window with a publisher or lead designer, and the estimate for a subscription that was bought from another company.
+- **Found on the way:** the mod did not compile for Beta 2 (2.0) any more, also because of older lines. Fixed on 30 December 2026: it compiles for 1.8.42 and 2.0.8 again. Hidden matches on 2.0.8 (base game): a rented game for eight months, the design window, and two years of play, all without errors. On 1.8.42 the same matches give the same numbers as before. Not tested on 2.0: the costs of a product with a publisher.
+  - 2.0 counts units without a sign (`GetUnitSales`).
+  - The publisher's press release at the end of the design, which 1.8 pays but does not book on the product, is not made in 2.0. So nothing is subtracted for it there (`GameVersions.LostPressRelease`).
+  - Shops take the same 30% x 12 of a first payment in 2.0.
+
+## Built and installed: every large business goes its own way (28 December 2026)
+
+- **Noticed (the player):** all contracts with large businesses went up by the same amount to the same amount. The market should count, but it must not be the same for everyone.
+- **Cause:** each of the ten large businesses had exactly 5% of its market. The player's three Cheap database contracts all went from about $3.2M to $4.4M a year.
+- **Now:** each large business has its own size (0.45 to 2.2 times the usual one), grows or shrinks over years, and has good and bad years on top. Together they still spend half of the market, so the market decides the total and a business that grows takes a bigger part of it. Different in every match, and kept in the save.
+- **Older saves:** nothing jumps. Everybody starts at the size of today, their ups and downs begin at once, and the difference in size comes in over 36 months.
+- **Also follows it:** the load on your servers and the forecast in *Price for companies*. "They pay" there is the average large business.
+- **Off:** `BusVary=0` in the mod's settings; higher than 1 makes them differ more.
+- **Tested** outside the game, with the contracts of the player's save and 40 made-up matches: with the market held still, half of the customers change by more than about 17% during a three-year contract, one in ten by more than -34% or +52%. A month moves them 0.9% as a rule, 5.9% at most. The total stays the same to the cent, and saving and loading gives the same amounts.
+- **Not tested:** in the game itself, and the balance over many matches.
+- **Backup** of the mod and save from before this and the next change: `backups/real-mod-2026-12-28-before-business-sizes`.
+
+## Built and installed: a tool in an update only costs its licence (28 December 2026)
+
+- **Noticed (the player's question):** does a 2D editor used for an update cost commission? It should not, but it did after saving and loading.
+- **Cause:** the game adds the tool of an update to the product's list of tools. When a save was loaded, the mod took it for a tool of a product from before the mod, and made it a late deal. With another editor than at the release, both were paid.
+- **Now (the player's choice):** an update costs the development licence only. The deals made at the release stay as they are, also when the update uses another tool. The same goes for computer parts.
+- **Damaged saves:** when loading, the second tool of a kind in a product of the player or a subsidiary becomes free. What it was paid stays paid and stays in the books. The log says how many (`from updates made free`).
+- **Tested** outside the game, on the game's own classes: the old code adds the second editor when loading, the new code does not, and it frees one that was already there, once. Products of other companies are left alone.
+- **Not tested:** in the game itself.
+- **Limit:** for a product that was updated before the mod was first switched on, the first tool of each kind in the game's list counts as the one from the release.
+
+## Built and installed: shop sales of business software (28 December 2026)
+
+- **Noticed (the player):** Baby DB, a database with a publisher, showed $1,945,800 profit but -$870,554 for the past month.
+- **Past month and the income chart** took the shops' cut off twice. The game's profit already leaves it out; the mod took it off again when it corrected the sales. Only the display was wrong. Months from before the fix keep their wrong bars.
+- **The take-back of shop sales was skipped.** Business software earns from contracts only, but the mod asked for the full shop sales back, also the part the publisher had. The player never had that much, so it kept the shop sales and got the contracts too.
+- **Now** the publisher and the lead designer give back their part of the shop sales first, and the player gives back only what it received. Both get their part of the contracts instead. What was kept before stays with the player.
+- **The publisher keeps liking you:** the game's own function for the cut lowers the relationship when a cut goes back, about 0.24 a month here, so the refund is booked without it.
+- **Deals without a share of licences** get the shop part back too, because those sales do not exist.
+- **Not undone:** patents and frameworks of other companies on the shop sales that are taken back.
+- **Tested** on copies of the player's save. Past month is the same as the cash of the product in every month: $180,312, $168,855, $246,688, up to $671,880 after a year. Before: about $1.1M a month, most of it from shops.
+- **Backup** of the mod and save from before: `backups/real-mod-2026-12-28-before-shop-sales`.
+- **Boxed copies:** the shop sales still use them up, so they stand for what the customers get. Without boxes the product gets fewer active users, and businesses choose partly by those (`Fame`). So Printing in a publisher deal helps to win contracts. Nothing was changed there.
+
+## Built and installed: customers use your servers (28 December 2026)
+
+- **Wanted (the player):** a product with network usage should use more when a big business gets it, or when another company builds on it. And it should be visible where you look for it.
+- **Built (`NetworkLoad.cs`):** the game multiplies active users by what one user needs. Active users also decide sales and support, so what one user needs goes up instead. Servers, server windows and costs of the game follow by themselves.
+  - Products built on yours: each of their active users counts for 25% of one of your own (`NetInside`). Distribution platforms too. What you build on it yourself does not count.
+  - Large businesses: half the copies they would have bought during their contract (`NetBusiness`). It follows the size of the customer, not the price it pays. Small businesses are the active users that were already there.
+  - `Network=0` switches it off.
+- **Where you see it:** Supply chain, *Who uses my products*: a **Network load** column per company and customer, and a line with the total, split into own users, large businesses and products built on it.
+- **Only your own products.** Products you bought never use your servers in the game, and other companies' products that you host in a deal keep the game's load.
+- **Only products with an online feature** have network usage at all. In business software these are Hosted mailboxes (Groupware) and Customer portal (CRM), both from 2005. Databases have none.
+- **Old products:** one that others still use keeps at least 100 users, or the game would switch its servers off.
+- **Saves** hold the game's own figures, so nothing stays behind without the mod.
+- **Tested** in hidden matches, with a need for servers given to the product by hand: Groupware with one large customer 167.1 on the servers against 4.5 with the feature off; a 2D Editor used in three games 132.3, of which 4 for its own users. Saved and loaded: the same load with the mod, the original figure without it. Both windows on screen.
+- **Not tested:** a product that the player developed with such a feature, distribution platforms, servers that are too small, and the balance over many matches.
+- **Installed** together with exclusive apps (`ConsumerHold.cs`, branch `consumer-hold`), which the real game already had. Both are merged now. Backup from before: `backups/real-mod-2026-12-28-before-network`.
+- **Found on the way:** `Company.LocalPlayer` is true for every company; `IsLocalPlayer` is the right one. `BusinessCustomers.Settle` still uses the first, so for other companies the store's cut is not taken off. Not changed: the business prices were balanced with it.
+
+## Built and installed: income without what tools take (28 December 2026)
+
+- **Wanted (the player):** Past month in My Releases showed $408,830 for a month in which BIG Db kept $2,775. The mod charges the share of tools apart from the sale, so the game's list of income never saw it.
+- **Corrected everywhere the player sees it:** Past month in My Releases and the balance of a marketing task (`LastDayLoss`), the income chart on the product's page (`RealProfit.Income`), and the Expenses chart there, which no longer holds what the publisher paid (`RealProfit.Costs`). Profit, Expenses and Finances were right already.
+- **Left alone on purpose:** the game's own list of income (`GetCashflow`). Other companies value a product with it when they buy it, and look at it before they make an offer. So the price for a product does not know the share of tools yet.
+- **Older saves:** this month and the last one are known. The months before are worked out from their income.
+- **Tested** on copies of the player's save: March -$303 (Finances: -$297), April $2,775 (the same), then May played and loaded again. On screen: Past month, both charts, and Units unchanged. A new game from 2000 ran two years without errors.
+- **Not tested:** the balance of a marketing task on screen, months of several days, and hardware.
+
+## Built and installed: never more than 99.9% commission (28 December 2026)
+
+- **Wanted (the player):** pay at most 99.9% commission instead of losing money on every sale.
+- **Built (`ProductCosts.Lower`):** when all commission of a product of the player or a subsidiary passes 99.9%, the makers of its tools take less, each by the same proportion, until the total is 99.9%. The game takes the publisher's, stores' and other cuts itself, so those stay as they are. *What my products cost* shows the lower share next to the share asked for, and the payments use the same figure. `MostCommission` in the mod's settings changes the limit, 0 switches it off.
+- **Tested:** three hidden months of the player's save, with and without the limit. BIG Db: 99.9% and $0.10 left per copy instead of 100.2% and a loss of $0.15; profit -$40,892 instead of -$44,307.
+- **Limits:** parts paid per unit, printing and staff are not commission, so a product can still lose money through those. If the other cuts alone pass 99.9%, tools become free and the total stays above it. Stores are counted with the last month's mix of boxes and downloads, so a single day can end slightly above or below.
+- **Not tested:** a project in development or a subsidiary's product above the limit.
+
 ## Built and installed: say exactly why a piece of software does not fit your design (28 December 2026)
 
 - **Wanted (the player):** while choosing dependencies you do not see why a piece of software cannot be chosen. A tooltip on the "!" or "can't use" sign should say exactly why.
@@ -31,7 +132,7 @@ Notes from playing with the mod.
 | **Together** | **100.2%** | **$4,927,932** |
 
 - **Why My Releases showed a profit of $1,669,581:** the game adds the publisher's cut to the cost chart but not to the product's loss (`SoftwareProduct.AddLoss`). It does count $820,911 that the publisher paid: $796,911 of marketing and copies, and $24,000 of press releases, which it books as development. The product really lost about $41,900.
-- **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading. The Expenses chart is still the game's own, with the publisher's spending in it.
+- **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading.
 - **Limits of that fix:** press releases are worked out from what the publisher invested. If a deal had already ended before this version was installed, only the publisher's cut is known, not what it paid.
 - **Tested:** on a copy of that save on screen (all figures match the save, the message appears), and in hidden matches with a publisher deal and with a computer in development: $371.34 left per unit was forecast, and it was the same after the release. `costs.py`: 0 wrong.
 - **Limits:** for products of subsidiaries and bought ones the game keeps no books, so what they paid to stores and in royalties is worked out from all their sales. The view says so.
@@ -68,7 +169,7 @@ Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden m
 | 2. Open source panel | Gone. A Licence column (Paid, Free, Open source, In-house) in the game's product lists; support is an action of the product |
 | 3. Own open source | **Removed.** Built and tested, but the player did not like it (26 December 2026). Do not build it again without asking. Volunteers still make free tools |
 | 4. Icons | One button, "Supply chain", with its own picture of a chain. Used in, costs and Part orders are views of that window. Notifications use the same picture |
-| 5. Project management | "Software and prices" in the project management window: price for companies, and Free choice / Prefer ours / Only ours. A message says what the leader built on |
+| 5. Project management | "Software and prices" in the project management window: price for companies, and Free choice / Prefer ours / Only ours. The details of a product say what the leader built on |
 | 6. Its software | 75% speed on paper, up to 125% with good software, less when it is older than 3 years. One licence per 10 people a month; your own is free. Without the Software Expansion nothing changes |
 
 Not tested: whether rules chosen for a new project management task stay after its OK button.
@@ -162,6 +263,20 @@ Not tested: whether rules chosen for a new project management task stay after it
   4. **Show it:** a notification when a project starts, with the software, the total share and the price for companies, and a button to open it.
 - **Keep it a choice:** a leader should pick well, not perfectly. A better Automation skill could mean better picks, so choosing yourself stays worth something.
 - **To check:** whether the mod can change the software right after the leader makes the design, before the licences are paid; and room for two settings in the game's window.
+
+### 5b. Project management: on which operating systems products come out (30 December 2026)
+
+- **Raised:** "Only ours" under *Parts and tools* also decided the operating systems. Those are two different things: what a product is built with, and where it is sold.
+- **Built and installed:** *Release on* in "Software and prices". Code: `LeaderSystems.cs`.
+  - *Everywhere it matters* (default): the three biggest systems, as the game picks them.
+  - *Our systems first*: ours always, the biggest others in the places that are left.
+  - *Only our systems*: nobody else's. The leader does not port to others either.
+- **The trade-off:** every system costs a month of work. Only ours is quicker to make and helps our system, but has fewer customers.
+- Systems of subsidiaries count as ours. If none of ours can run the product, it goes to others and the player is told.
+- Tasks from before with "Only ours" start with *Our systems first*, which is what they did.
+- **Also fixed:** the first time the window opened after loading a game, it set the price and *Parts and tools* of that task back to the first line.
+- **Tested in hidden matches:** all three choices for a database and a game, an own console that cannot run a database, parts and systems chosen the other way around, and loading a save.
+- **Not tested:** that "Only our systems" stops automatic ports (the game started none in the test, reason unknown), how the window looks on screen, and version 2.0 beyond compiling.
 
 ### 6. Project management should run on project management software
 

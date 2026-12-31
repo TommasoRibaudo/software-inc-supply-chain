@@ -76,7 +76,8 @@ public class PartOrdersWindow : ModBehaviour
         if (_list == null) { return; }
         PartOrder old = _list.GetFirstSelected<PartOrder>();
         List<PartOrder> orders = new List<PartOrder>(SupplyLedger.Instance.Orders.Orders);
-        // What needs an answer comes first
+        orders.AddRange(SupplyLedger.Instance.Orders.Finished);
+        // What needs an answer comes first, what is done last
         orders.Sort(delegate(PartOrder a, PartOrder b) { return a.State != b.State ? a.State.CompareTo(b.State) : a.Deadline.CompareTo(b.Deadline); });
         _list.Items.Clear();
         for (int i = 0; i < orders.Count; i++) { _list.Items.Add(orders[i]); }
@@ -100,6 +101,11 @@ public class PartOrdersWindow : ModBehaviour
         if (part == null)
         {
             _hint.text = _list.Items.Count > 0 ? "Select an order" : "No orders now. Companies order when they build a computer with one of your parts";
+            return;
+        }
+        if (order.State == PartOrder.Finished)
+        {
+            _hint.text = "You delivered all " + order.Amount.ToString("N0") + " " + part.Name + " and got " + Utilities.Currency(RowTotal(order), true, false) + " for them";
             return;
         }
         double promised = 0.0;
@@ -163,6 +169,7 @@ public class PartOrdersWindow : ModBehaviour
     {
         PartOrder order = (PartOrder)x;
         if (order.State == PartOrder.Offered) { return "Answer before " + order.AnswerBy.ToVeryCompactString(); }
+        if (order.State == PartOrder.Finished) { return "Done " + order.AnswerBy.ToVeryCompactString(); }
         return order.Delivered.ToString("N0") + " delivered";
     }
 

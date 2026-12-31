@@ -100,7 +100,6 @@ public class PartChoice
     private List<SoftwareProduct> _market = new List<SoftwareProduct>();   // all parts of one type on sale
 
     private int _projects, _parts, _withChoice, _swapped, _best, _ours, _refused, _noOther, _chosen;
-    private Dictionary<SoftwareProduct, List<string>> _news = new Dictionary<SoftwareProduct, List<string>>();
     private double _shift;
 
     public string Summary()
@@ -185,13 +184,6 @@ public class PartChoice
         _before = _seen;
         _seen = current;
         _all = null;
-        foreach (KeyValuePair<SoftwareProduct, List<string>> n in _news)
-        {
-            string who = n.Value.Count == 1 ? n.Value[0] + " is" : n.Value[0] + (n.Value.Count == 2 ? " and " + n.Value[1] : " and " + (n.Value.Count - 1) + " other companies") + " are";
-            // The game's own kind of message with a button that opens the product
-            NotificationManager.AddNotification(new ProductDetailNotification(n.Key, who + " building a new product with your " + n.Key.Name, Icons.Name, NotificationManager.NotificationType.Good, null));
-        }
-        _news.Clear();
         List<SimulatedCompany.ProductPrototype> held = new List<SimulatedCompany.ProductPrototype>(_needed.Keys);
         for (int i = 0; i < held.Count; i++) { if (held[i].Final != null) { _needed.Remove(held[i]); } }
     }
@@ -475,12 +467,11 @@ public class PartChoice
                     if (project.Techs != needed) { _unitOlder++; }
                     _unitWorth += sales / project.Price * (Terms(part, _market, ai, standard, types.Count, Prices.Mode(part)).Price * standard - PartOrders.MakingCost(part)) / 1000000.0;
                 }
-                if (!_news.ContainsKey(part)) { _news[part] = new List<string>(); }
-                if (!_news[part].Contains(ai.Name)) { _news[part].Add(ai.Name); }
             }
         }
         if (project.Techs != needed) { _needed[project] = needed; }
         gap /= types.Count;
+        if (sales >= OwnNews) { TellPress(ai, project, sales); }
         double change = Effect * (gap - UsualGap);
         UsualGap += (gap - UsualGap) * 0.02;
         _projects++;
@@ -489,6 +480,26 @@ public class PartChoice
         {
             project.SetQuality(project.CodeProgress, project.ArtProgress, Clamp(project.CodeQuality + change), Clamp(project.ArtQuality + change), false);
         }
+    }
+
+    // Only about products that are expected to sell this much. Those with a part of the player are news earlier.
+    private const double BigNews = 100000000.0;
+    private const double OwnNews = 30000000.0;
+
+    // A big product, and the best product of another company in it. One of the player's always counts as the best.
+    private static void TellPress(SimulatedCompany ai, SimulatedCompany.ProductPrototype project, double sales)
+    {
+        SoftwareProduct best = null;
+        foreach (KeyValuePair<string, SoftwareProduct> need in project.Needs)
+        {
+            SoftwareProduct part = need.Value;
+            if (part == null || part.IsMock || SupplyLedger.NoMaker(part) || SupplyLedger.IsFree(part) || part.DevCompany == ai || !SupplyLedger.Requires(project.Features, need.Key)) { continue; }
+            bool ours = InGroup(part.DevCompany);
+            if (best == null || (ours && !InGroup(best.DevCompany)) || (ours == InGroup(best.DevCompany) && part.RealQuality > best.RealQuality)) { best = part; }
+        }
+        if (best == null || (sales < BigNews && !InGroup(best.DevCompany))) { return; }
+        SupplyLedger.Instance.News.Hear("builds", Newspaper.Section.Industry, 0.1 + 0.6 * Press.Size(sales), ai, best.DevCompany, Press.Either(project.SWID.HasValue ? project.SWID.Value : ai.ID, ai.Name + " builds on " + best.Name, best.Name + " will be inside " + project.Name),
+            ai.Name + " has begun work on " + project.Name + " (" + Press.Type(project.Type.Name) + "). It is built on " + best.Name + " by " + best.DevCompany.Name + ". Products like this sell for about " + BusinessCustomers.Money(sales) + " in their life.");
     }
 
     // The part they wanted is not for sale. A modern one from somebody else, or else an older one that holds the product back.

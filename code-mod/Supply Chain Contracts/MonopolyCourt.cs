@@ -272,19 +272,22 @@ public class MonopolyCourt
         }
         _settled++;
         _watched[c.Maker + ":" + c.Type] = MonthOf(now) + WatchedMonths;
-        bool selling = false;
         foreach (SoftwareProduct product in sim.GetAllProducts(false))
         {
             if (product.Type == null || product.Type.Name != c.Type || product.DevCompany == null || product.IsMock) { continue; }
-            if (CompanyPrices.InGroup(product.DevCompany)) { selling = true; }
             int mode = choice.Prices.Mode(product);
             if (product.DevCompany == maker && (mode == CompanyPrices.Extortion || mode == CompanyPrices.Expensive)) { choice.Prices.Set(product, CompanyPrices.Normal, choice.Names.ForPrice(product, CompanyPrices.Normal)); }
         }
         Debug.Log("Supply Chain Contracts: court " + c.Type + ", " + maker.ID + " gave back " + all.ToString("0", CultureInfo.InvariantCulture) + " after " + c.Months + " months");
-        if (ours > 0.0 || selling)
+        string type = Localization.LocTry(c.Type);
+        if (ours > 0.0)
         {
-            NotificationManager.AddNotification(maker.Name + " asked too much for its " + Localization.LocTry(c.Type) + " and had to give money back" + (ours > 0.0 ? ". You get " + Utilities.Currency(ours, true, false) : " to its customers") + ". It asks normal prices for the next five years",
-                Icons.Name, ours > 0.0 ? NotificationManager.NotificationType.Good : NotificationManager.NotificationType.Neutral);
+            NotificationManager.AddNotification(maker.Name + " asked too much for its " + type + " and had to give money back. You get " + Utilities.Currency(ours, true, false) + ". It asks normal prices for the next five years", Icons.Name, NotificationManager.NotificationType.Good);
+        }
+        else
+        {
+            SupplyLedger.Instance.News.Hear("refund", Newspaper.Section.Business, 0.7 + 0.5 * Press.Size(all), maker, null, maker.Name + " has to pay its customers back",
+                maker.Name + " asked too much for its " + type + " and had to return " + BusinessCustomers.Money(all) + " to its customers. It has to ask normal prices for the next five years.");
         }
         return true;
     }

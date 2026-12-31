@@ -16,6 +16,10 @@ public class BusinessCustomer
     public double Held = 0.0;
     // How often it has chosen. It judges products anew each time.
     public int Choices = 0;
+    // How good it thought the product would be when it signed. 0 once it has made up its mind, and for contracts from before.
+    public double Expected = 0.0;
+    // The product it used before this one, whose real quality it knows
+    public uint Left = 0u;
     public double PaidTotal = 0.0;
     public double PaidThisMonth = 0.0;
     public double PaidLastMonth = 0.0;

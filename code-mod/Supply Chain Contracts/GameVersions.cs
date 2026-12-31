@@ -35,6 +35,15 @@ public static class GameVersions
 #endif
     }
 
+    public static void SetUsers(SoftwareProduct product, double users)
+    {
+#if SWINCBETA1
+        product.ChangeUserbase((int)users);
+#else
+        product.ChangeUserbase((uint)users);
+#endif
+    }
+
     // A finished product for the public domain, free and without bugs
     public static SoftwareProduct FreeProduct(MarketSimulation sim, string name, SoftwareType type, SoftwareCategory category, SoftwareProduct[] systems, double work, double quality, double[] focus,
         SDateTime began, SDateTime now, SoftwareProduct before, FeatureBase[] features, Dictionary<string, TechLevel> techs)
@@ -48,6 +57,19 @@ public static class GameVersions
         // Volunteers do not advertise, so there is no hype
         return new SoftwareProduct(name, type, category, systems, 1.0, 1.0, work, work, reviews, 0.5, category.GetInitialAudience(focus), 0f, false, focus, began, now, 0, false,
             sim.PublicDomain, before, sim.GetID(), 0.0, features, techs, null, 0u, 0f, null, 0f, tools, null, null);
+#endif
+    }
+
+    // What a publisher paid for a press release that the game did not book on the product. 1.8 makes one at the end of the design and loses it. 2.0 does not make that one.
+    public static double LostPressRelease()
+    {
+#if SWINCBETA1
+        double cost = 0.0;
+        float[] press = HUD.Instance.marketingWindow.PressOptionCost;
+        for (int i = 0; i < press.Length; i++) { cost += press[i]; }
+        return cost;
+#else
+        return 0.0;
 #endif
     }
 

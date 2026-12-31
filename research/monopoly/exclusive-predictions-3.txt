@@ -1,0 +1,65 @@
+Written 28 December 2026, before the matches, for two additions to the rule.
+
+1. Rivals that keep apps to themselves (a third of system makers believe in it, their customers count three times)
+   - control matches: system makers release about 47 apps in ten years
+   - expected: 5 to 20 deliberate choices in ten years, some of them opened up after a year
+   - expected: the market stays healthy: biggest system, companies and income within the noise of the controls
+   - would be a failure: hardly any choice, the biggest system clearly bigger, or believers going broke
+
+2. Hold = 2 x standing x root of (owners of exclusive apps / users), standing = average of size (half the market is full) and recognition
+   Control: the same rule with Grip=0
+   - small and little known: about 13% held, users of the system after 3 years about +5%
+   - big and famous: about 45% held, users of the system after 3 years +15% to +35%
+   - price 1.9x: the hold softens the fall for the big and famous (+20% income over 3 years against Grip=0), hardly for the small one
+   - 1.9x still earns less than 1.5x: the game stops all sales at 2x, and patience runs out in about a year
+Mon Dec 28 12:32:30 CAST 2026
+
+RESULT OF THE FIRST TRY: both failed. Rivals chose it 3 times in 12 matches (each project was looked at once, mostly before the maker's own system was out).
+Users of the big famous maker +0.39M of 3.7M (+10%), small +2%: the hold counted owners of the app, and only 1-3% of a system's users own one.
+
+SECOND TRY, written before the matches:
+ - rivals look again when their own system comes out. Expected 3 to 12 deliberate choices in ten years, market within the noise
+ - the hold counts how much the users would miss the app (its share of what they choose x how much better it is than the next), x standing.
+   Expected users after 3 years at the normal price: big famous +15% to +35%, small +3% to +10%
+ - price: the game itself lets anybody ask 1.75x, and stops all sales at 2x. Expected: at 1.85x the big famous maker earns 10-30% more than without
+   the hold, the small one under 10%. 1.75x stays about the best price for everybody
+Mon Dec 28 12:55:46 CAST 2026
+
+THIRD TRY for the rivals, written before the matches. System makers hardly make apps, most under their name were bought from bankrupt companies.
+So a believer now has an app made for its own system, one at a time. Expected: 3 to 10 in ten years, a third of them opened up after a year,
+market within the noise of the controls, and a player with a small system loses under 10% of its income to them.
+Mon Dec 28 13:10:02 CAST 2026
+
+BUYING THE NEXT VERSION, written before the matches. Seen in the matches before: held users stay on old versions and never pay again
+(big famous, normal price: old versions 3.42M -> 4.80M users, new system sold 0.95M -> 0.96M).
+New: of those who stay past the time of their old version, Renew (0.25, control 0, also tried 0.1) x how good, new and fairly priced the newest one is buy it.
+Expected after 3 years at the normal price, against Renew=0: big famous +15% to +40% income with 0.25 and +5% to +15% with 0.1, small under +8%.
+At 1.85x less than at the normal price, because fewer upgrade. A failure: the biggest system in ten-year markets clearly bigger than without it.
+
+THIRD TRY RESULT: 8 apps commissioned and 5 exclusives in 12 ten-year markets, expected 3 to 10 in each. Failed.
+FOURTH TRY, before the matches: app may cost a tenth of the system (was a quarter, which ruled out games), the plan holds the next free slot for up to
+four years, half of the makers believe in it (one of six worlds had none). Expected: 2 to 8 exclusives in each market.
+
+RESULTS: rivals chose it 1-8 times in each ten-year market (4.0 on average), as expected. Two surprises.
+ Renew too strong: big famous +70% income with 0.25 and +37% with 0.1 (expected 15-40% and 5-15%), small +21% and +17%.
+ Phone systems: the biggest +24 +- 12 points of the market against the rule off, 2.2 +- 1.3 fewer new systems of 17: makers who make apps make fewer systems.
+MILDER, fresh seeds, before the matches: Renew=0.05, Believers=0.5 or 0.3.
+ Expected: big famous +15% to +25%, small +5% to +12%; phones within the noise with Believers=0.3; 2 to 3 exclusives in each market.
+
+MILDER RESULTS (18 fresh pairs): ordinary products no longer differ from the rule off. Renew=0.05: big famous +28%, small +14% (a little above expected).
+Rivals 1-6 exclusives in each market with Believers=0.3. The biggest phone system +10.6 +- 9.1 points, the biggest computer system +8.7 +- 7.9: just outside the noise.
+LAST ROUND, fresh seeds 6 7 8, before the matches: Believers=0.3, Renew=0.05. Expected: both within +-6 points or not clear.
+ Exclusive against everywhere, 36 months, seeds 5 6 7: small good +10% to +25%, big good +5% to +20%, poor systems still lose or gain nothing. If poor ones gain, the choice is gone.
+
+LAST ROUND RESULTS: exclusive minus everywhere, good system +24.7 +- 7.3 (small) and +28.6 +- 8.7 (big), poor system -0.9 +- 1.7 and +1.3 +- 2.4.
+Biggest phone system +4.3 +- 12.7, over all 36 pairs +7.4 +- 7.8. Chosen: Believers=0.3, Renew=0.05.
+WEAK AND CHEAP APPS under the final rule, before the matches: both lose or gain nothing (under +-4). If they gain clearly, any app is worth keeping exclusive.
+
+WEAK AND CHEAP APPS, result: expected nothing, found +15 to +21. Reason: a fault. A new system has no usual sales in its first month, and the rule then
+multiplied its sales by the most it allows (4) as soon as one held user wanted the next version: +107,000 systems in the first 3 months for any app, nothing after.
+All results with Renew above 0 before this line are too high. Those with Renew=0 stand.
+AFTER THE FIX, before the matches (Renew 0.05, 0.1 and 0): exclusive minus everywhere: strong app on a good system +8 to +20, weak app and utility within +-5,
+ poor system 0 or less. Upgrades against Renew=0: big famous +8% to +20% with 0.05, small under +5%.
+
+RESULT AFTER THE FIX: as expected. Strong app on a good system +7.3 and +12.2, everything else unclear or nothing. Upgrades: big famous +9%, small -1%.
+Wrong: rivals' exclusives were expected to cost a small maker something (up to 10%), found 0% +- 4%.

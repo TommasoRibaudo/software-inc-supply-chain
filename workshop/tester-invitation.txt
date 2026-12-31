@@ -1,0 +1,17 @@
+Looking for a few testers: Supply Chain, a mod where your rivals pay you to build on your software
+
+In Software Inc. you pay once for a 2D editor and that's it. In my mod, whoever made the tool gets a share of every copy sold. Make a good editor and your rivals' hits earn you money. Build on theirs and they earn from yours. You can own a market and squeeze it, until your customers take you to court.
+
+I've played it a lot myself, but I know how everything works, so I'm the wrong person to say whether it makes sense. I'm looking for 5 to 10 people to play it for about two hours before I release it.
+
+It's one mod, for Software Inc. 1.8.42, single player. It works with just the base game. If you also use PapaGordon's Software, Gaming or Hardware Expansion it does more, so tell me which ones you have. Please start a new game, or use a copy of your save.
+
+Afterwards I'd like to know:
+- When did you first earn money from a rival, and did you understand why?
+- Which choice was hard, and which was obvious?
+- What was confusing or annoying?
+- Did anything earn far too much, or break? If so, please send me the save and output_log.txt from the game folder.
+
+It's a code mod, so the game will ask whether you trust it. All of the code is here if you want to look first: https://github.com/TommasoRibaudo/software-inc-supply-chain
+
+Reply here and I'll send you the link.

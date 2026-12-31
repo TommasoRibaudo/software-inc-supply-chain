@@ -17,6 +17,8 @@ public class CostLine
     public bool MakerGone;
     // Commission: the part of the price that goes to somebody else, from 0 to 1
     public double Rate;
+    // What the maker of a tool asked for, when it takes less because of the limit. Otherwise 0.
+    public double Asked;
     // Only for commission that no part or tool stands behind, such as the publisher's
     public string Name;
     public string By;
@@ -40,35 +42,121 @@ public class CostRow
     public double LastMonth;
     // All commission together, as a part of the price
     public double Rate;
+    // How much of their share the makers of tools still take, from 0 to 1. Less than 1 when all commission together went over the limit.
+    public double ToolsTake;
     // Commission without the shares of tools, paid so far
     public double Commission;
     public double Publisher;
     // The game keeps no books for it, so what it paid is worked out from its sales
     public bool Estimated;
+    // The price is paid every month, so Rate and PerUnit are for each payment
+    public bool Subscription;
 }
 
 // What the products of the player and the player's subsidiaries cost in parts, licences and commission
 public class ProductCosts
 {
+    // Above this the makers of tools take less, so a sale does not cost more than it brings in. 0 switches it off.
+    public static double Limit = 0.999;
+
     private Dictionary<uint, double> _monthStart = new Dictionary<uint, double>();
     private Dictionary<uint, double> _lastMonth = new Dictionary<uint, double>();
     // The game forgets what a product paid when it archives it
     private Dictionary<uint, double> _commission = new Dictionary<uint, double>();
-    // The player was told that these lose money on every sale
-    private HashSet<uint> _told = new HashSet<uint>();
     // From a save where the start of the month did not count commission yet
     private HashSet<uint> _old = new HashSet<uint>();
     // What the publisher of a product took, and what it paid for copies and marketing. The game forgets both.
     private Dictionary<uint, double[]> _published = new Dictionary<uint, double[]>();
+    // What tools took in each month with sales, in the same order as the game's own list of income. The game does not count it there.
+    private Dictionary<uint, List<double>> _tools = new Dictionary<uint, List<double>>();
 
     public void Clear()
     {
         _monthStart.Clear();
         _lastMonth.Clear();
         _commission.Clear();
-        _told.Clear();
         _old.Clear();
         _published.Clear();
+        _tools.Clear();
+    }
+
+    // null when tools took nothing
+    public List<double> ToolsByMonth(SoftwareProduct product)
+    {
+        List<double> months;
+        return _tools.TryGetValue(product.ID, out months) ? months : null;
+    }
+
+    // The game's income of the last day and the marketing balance only know the costs in LastDayLoss
+    public void Took(SoftwareProduct product, double amount, List<SupplyLink> links)
+    {
+        if (amount == 0.0 || !Ours(product)) { return; }
+        int count = product.GetCashflow(false).Count;
+        if (count == 0) { return; }
+        List<double> months;
+        if (!_tools.TryGetValue(product.ID, out months))
+        {
+            months = History(product, links, true);
+            _tools[product.ID] = months;
+        }
+        while (months.Count < count) { months.Add(0.0); }
+        months[count - 1] += amount;
+        product.LastDayLoss += (float)amount;
+    }
+
+    // For saves from before this was counted
+    public void Begin(List<SupplyLink> links)
+    {
+        for (int i = 0; i < links.Count; i++)
+        {
+            if (links[i].PaidTotal < 0.5 || _tools.ContainsKey(links[i].BuyerID)) { continue; }
+            SoftwareProduct product = SupplyLedger.Find(links[i].BuyerID);
+            if (product == null || !Ours(product) || product.GetCashflow(false).Count == 0) { continue; }
+            List<double> months = History(product, links, false);
+            _tools[product.ID] = months;
+            // Only the part of the last day, when a month has several days
+            double day = product.LastMonthGross > 0f ? Math.Min(1.0, (double)product.LastDayGross / product.LastMonthGross) : 0.0;
+            if (Recent(product, links) >= 0.5) { product.LastDayLoss += (float)(months[months.Count - 1] * day); }
+        }
+    }
+
+    // What the game does not know about: the share of sales, or what a part costs more than the standard price
+    private static double Unknown(SupplyLink link, double paid)
+    {
+        if (link.Share > 0.0) { return paid; }
+        return link.BasePrice > 0f && link.UnitPrice > 0f ? paid * (link.UnitPrice - link.BasePrice) / link.UnitPrice : 0.0;
+    }
+
+    private static double Recent(SoftwareProduct product, List<SupplyLink> links)
+    {
+        double sum = 0.0;
+        for (int i = 0; i < links.Count; i++) { if (links[i].BuyerID == product.ID) { sum += links[i].PaidThisMonth + links[i].PaidLastMonth; } }
+        return sum;
+    }
+
+    // This month and the last one are known. The months before share the rest by their income, because the share of tools hardly changes.
+    private static List<double> History(SoftwareProduct product, List<SupplyLink> links, bool paying)
+    {
+        List<float> income = product.GetCashflow(false);
+        List<double> months = new List<double>();
+        for (int i = 0; i < income.Count; i++) { months.Add(0.0); }
+        double now = 0.0;
+        double last = 0.0;
+        double rest = 0.0;
+        for (int i = 0; i < links.Count; i++)
+        {
+            if (links[i].BuyerID != product.ID) { continue; }
+            now += Unknown(links[i], links[i].PaidThisMonth);
+            last += Unknown(links[i], links[i].PaidLastMonth);
+            rest += Unknown(links[i], links[i].PaidTotal - links[i].PaidThisMonth - links[i].PaidLastMonth);
+        }
+        int at = months.Count - 1;
+        if (paying || Math.Abs(now) >= 0.5) { months[at] = now; at--; }
+        if (at >= 0 && Math.Abs(last) >= 0.5) { months[at] = last; at--; }
+        double sum = 0.0;
+        for (int i = 0; i <= at; i++) { sum += Math.Max(0f, income[i]); }
+        if (sum > 0.0) { for (int i = 0; i <= at; i++) { months[i] = rest * Math.Max(0f, income[i]) / sum; } }
+        return months;
     }
 
     // The game leaves the publisher's part of the sales out of a product's expenses, but counts the copies and marketing the publisher paid.
@@ -89,13 +177,28 @@ public class ProductCosts
         double cut = open ? books[(int)SoftwareProduct.LossType.Publisher] : (deal != null ? deal.Cut : 0.0);
         // Once the product is archived or the deal is over, the last known figures stay
         if (known != null) { cut = Math.Max(cut, known[0]); }
-        double paid = open && deal != null ? PublisherPaid(product, deal, books) : (known == null ? 0.0 : known[1]);
+        double[] split = open && deal != null ? PublisherPaid(product, deal, books) : null;
+        double paid = split != null ? split[0] + split[1] + split[2] : (known == null ? 0.0 : known[1]);
         if (cut < 0.5 && paid < 0.5) { return null; }
         return new double[] { cut, paid };
     }
 
-    // The part of the booked expenses that was the publisher's money
-    private static double PublisherPaid(SoftwareProduct product, PublisherDeal deal, double[] books)
+    // The game's cost chart without what the publisher paid. null when the game's own is right.
+    public static double[] Books(SoftwareProduct product)
+    {
+        double[] books = product.LossBreakdown;
+        if (product.Publishing == null || books == null || books.Length <= (int)SoftwareProduct.LossType.Publisher) { return null; }
+        double[] paid = PublisherPaid(product, product.Publishing, books);
+        if (paid[0] + paid[1] + paid[2] < 0.5) { return null; }
+        double[] own = (double[])books.Clone();
+        own[(int)SoftwareProduct.LossType.Copies] -= paid[0];
+        own[(int)SoftwareProduct.LossType.Marketing] -= paid[1];
+        own[(int)SoftwareProduct.LossType.Development] -= paid[2];
+        return own;
+    }
+
+    // The part of the booked expenses that was the publisher's money: copies, marketing and press releases
+    private static double[] PublisherPaid(SoftwareProduct product, PublisherDeal deal, double[] books)
     {
         bool prints = deal.Deals.Contains("Printing");
         bool promotes = deal.Deals.Contains("Marketing");
@@ -103,15 +206,16 @@ public class ProductCosts
         double copies = prints ? books[(int)SoftwareProduct.LossType.Copies] : 0.0;
         double marketing = promotes ? books[(int)SoftwareProduct.LossType.Marketing] : 0.0;
         double paid = Math.Min(deal.Invested, copies + marketing);
-        if (!promotes || HUD.Instance == null || HUD.Instance.marketingWindow == null) { return paid; }
+        double part = copies + marketing > 0.0 ? paid / (copies + marketing) : 0.0;
+        double[] split = new double[] { copies * part, marketing * part, 0.0 };
+        if (!promotes || HUD.Instance == null || HUD.Instance.marketingWindow == null) { return split; }
         // The rest went into add-ons and press releases. The game books a press release as development, but loses the one at the end of the design.
-        double rest = deal.Invested - paid;
-        float[] press = HUD.Instance.marketingWindow.PressOptionCost;
-        for (int i = 0; i < press.Length; i++) { rest -= press[i]; }
+        double rest = deal.Invested - paid - GameVersions.LostPressRelease();
         HashSet<AddOnProduct> done = new HashSet<AddOnProduct>();
         if (product.ForcedAddons != null) { for (int i = 0; i < product.ForcedAddons.Length; i++) { rest -= AddonPaid(product.ForcedAddons[i], prints, done); } }
         foreach (List<AddOnProduct> some in product.Addons.Values) { for (int i = 0; i < some.Count; i++) { rest -= AddonPaid(some[i], prints, done); } }
-        return paid + Math.Max(0.0, Math.Min(rest, books[(int)SoftwareProduct.LossType.Development]));
+        split[2] = Math.Max(0.0, Math.Min(rest, books[(int)SoftwareProduct.LossType.Development]));
+        return split;
     }
 
     private static double AddonPaid(AddOnProduct addon, bool prints, HashSet<AddOnProduct> done)
@@ -259,8 +363,41 @@ public class ProductCosts
         row.Lines.Add(line);
     }
 
+    // Only the makers of tools give way. The game takes the other commission itself.
+    private static void Lower(CostRow row)
+    {
+        row.ToolsTake = 1.0;
+        double tools = 0.0;
+        double others = 0.0;
+        for (int i = 0; i < row.Lines.Count; i++)
+        {
+            if (row.Lines[i].Name == null) { tools += row.Lines[i].Rate; }
+            else { others += row.Lines[i].Rate; }
+        }
+        if (Limit <= 0.0 || tools <= 0.0 || tools + others <= Limit) { return; }
+        row.ToolsTake = Math.Max(0.0, Limit - others) / tools;
+        for (int i = 0; i < row.Lines.Count; i++)
+        {
+            CostLine line = row.Lines[i];
+            if (line.Name != null || line.Rate <= 0.0) { continue; }
+            line.Asked = line.Rate;
+            line.Rate *= row.ToolsTake;
+            line.PerUnit -= (line.Asked - line.Rate) * row.Price;
+        }
+    }
+
+    // For the payments: how much of their share the makers of this product's tools still take
+    public double ToolsTake(SoftwareProduct product, List<SupplyLink> links)
+    {
+        if (Limit <= 0.0 || !Ours(product)) { return 1.0; }
+        List<SupplyLink> used = new List<SupplyLink>();
+        for (int i = 0; i < links.Count; i++) { if (links[i].BuyerID == product.ID) { used.Add(links[i]); } }
+        return Row(product, used).ToolsTake;
+    }
+
     private static void Sum(CostRow row)
     {
+        Lower(row);
         for (int i = 0; i < row.Lines.Count; i++)
         {
             row.PerUnit += row.Lines[i].PerUnit;
@@ -296,20 +433,47 @@ public class ProductCosts
     private static double Boxed(SoftwareProduct product)
     {
         if (product.Category != null && product.Category.Hardware) { return 1.0; }
-        List<int> boxes = product.GetUnitSales(false);
-        List<int> downloads = product.GetUnitSales(true);
+        // Whole numbers with a sign in 1.8, without one in 2.0
+        var boxes = product.GetUnitSales(false);
+        var downloads = product.GetUnitSales(true);
         for (int i = Math.Min(boxes.Count, downloads.Count) - 1; i >= 0; i--)
         {
-            // Subscribers pay online every month, also when they once bought a box
-            double online = downloads[i] + (product.SubscriptionBased ? product.Userbase : 0);
-            if (boxes[i] + online > 0.0) { return boxes[i] / (boxes[i] + online); }
+            double sold = (double)boxes[i] + downloads[i];
+            if (sold > 0.0) { return boxes[i] / sold; }
         }
         return MarketSimulation.GetPhysicalVsDigital(SDateTime.Now());
+    }
+
+    // What shops take of a subscriber's first payment, and only of that one. They take it from every sale of other products.
+    public static double Shops(bool subscription)
+    {
+        return MarketSimulation.DistributionStandardCut * (subscription ? MarketSimulation.PhysicalSubscriptionCutFactor : 1.0);
+    }
+
+    // What shops and online stores take from each sale, or from each monthly payment of a subscriber: those are all made online
+    public static double Stores(Company seller, DistributionPlatform only, double boxed, bool subscription)
+    {
+        double online = Online(seller, only);
+        return subscription ? online : boxed * Shops(false) + (1.0 - boxed) * online;
+    }
+
+    // What stores took from a subscription since its release. Only the first payment for a box went through a shop.
+    private static double StoresTook(SoftwareProduct product, double sales, double online)
+    {
+        // Not GetUnitSales: for a subscription the game keeps the number of subscribers there instead of boxes.
+        // With several days in a month it books a part of each payment.
+        double first = Math.Min(Math.Max(0.0, sales), (double)product.TotalPhysical * product.Price / Math.Max(1, GameSettings.DaysPerMonth));
+        return first * Shops(true) + (sales - first) * online;
     }
 
     private static void Add(CostRow row, string name, string by, string terms, double rate, double total)
     {
         if (rate < 0.00005 && total < 0.5) { return; }
+        AddAlways(row, name, by, terms, rate, total);
+    }
+
+    private static void AddAlways(CostRow row, string name, string by, string terms, double rate, double total)
+    {
         CostLine line = new CostLine();
         line.Buyer = row.Product;
         line.Name = name;
@@ -338,12 +502,21 @@ public class ProductCosts
         row.Publisher = paid != null ? Paid(paid, SoftwareProduct.LossType.Publisher, rate, sales) : (deal == null ? 0.0 : deal.Cut);
         Add(row, "Publisher", deal == null || deal.Publisher == null ? "" : deal.Publisher.Name, rate <= 0.0 ? "No deal any more" : null, rate, row.Publisher);
 
-        double shops = MarketSimulation.DistributionStandardCut * (subscription ? MarketSimulation.PhysicalSubscriptionCutFactor : 1.0);
         double online = Online(row.Maker, only);
-        rate = boxed * shops + (1.0 - boxed) * online;
+        rate = Stores(row.Maker, only, boxed, subscription);
         all += rate;
-        string where = boxed >= 1.0 ? Percent(shops) + " in shops" : Percent(shops) + " in shops, " + Percent(online) + " online";
-        Add(row, "Shops and online stores", "", where, rate, Paid(paid, SoftwareProduct.LossType.Distribution, rate, sales));
+        row.Subscription = subscription;
+        if (subscription)
+        {
+            // Not in the rate: it is paid once. It is in what was paid.
+            string first = (Shops(true) * 100.0).ToString("0.#") + "% once in shops, " + Percent(online) + " online";
+            AddAlways(row, "Shops and online stores", "", first, rate, paid != null || row.Product == null ? Paid(paid, SoftwareProduct.LossType.Distribution, rate, sales) : StoresTook(row.Product, sales, online));
+        }
+        else
+        {
+            string where = boxed >= 1.0 ? Percent(Shops(false)) + " in shops" : Percent(Shops(false)) + " in shops, " + Percent(online) + " online";
+            Add(row, "Shops and online stores", "", where, rate, Paid(paid, SoftwareProduct.LossType.Distribution, rate, sales));
+        }
 
         rate = lead != null ? 0.05 : 0.0;
         all += rate;
@@ -383,30 +556,17 @@ public class ProductCosts
         AddCommission(row, product.Publishing, product.DesignerRoyalties ? product.LeadDesigner : null, product.Framework, product.FrameworkRoyalty, product.TechLevels, product.GetWorkRoyalties(), product.ExclusiveStore, Boxed(product), product.SubscriptionBased, paid);
     }
 
-    // Tells the player once about each product or project that costs more than it brings in
+    // Kept for when the game archives a product. What a product loses is shown in the windows, never as a message.
     public void OnDay(List<SupplyLink> links)
     {
         List<CostRow> rows = Rows(links);
         for (int i = 0; i < rows.Count; i++)
         {
             CostRow row = rows[i];
-            if (row.Product != null && !row.Product.Archived) { _commission[row.Product.ID] = row.Commission; }
-            double[] published = row.Product == null ? null : Published(row.Product);
+            if (row.Product == null) { continue; }
+            if (!row.Product.Archived) { _commission[row.Product.ID] = row.Commission; }
+            double[] published = Published(row.Product);
             if (published != null) { _published[row.Product.ID] = published; }
-            uint id = row.Product != null ? row.Product.ID : (row.Project.SWID.HasValue ? row.Project.SWID.Value : 0u);
-            if (id == 0u || row.Maker != GameSettings.Instance.MyCompany) { continue; }
-            if (row.Product != null && row.Product.PlayerArchived) { continue; }
-            if (!Loses(row))
-            {
-                // The price or a deal changed, so it is news when it happens again
-                _told.Remove(id);
-                continue;
-            }
-            if (!_told.Add(id)) { continue; }
-            string lost = Utilities.Currency(-Left(row), true, false);
-            string why = row.Rate > 0.0 ? ": " + Percent(row.Rate) + " of the price is commission. See Supply chain, What my products cost" : ". See Supply chain, What my products cost";
-            if (row.Product != null) { NotificationManager.AddNotification(new ProductDetailNotification(row.Product, row.Name + " loses " + lost + " on every sale" + why, Icons.Name, NotificationManager.NotificationType.Warning, null)); }
-            else { NotificationManager.AddNotification(new WorkItemNotification(row.Project, row.Name + " will lose " + lost + " on every sale" + why, Icons.Name, NotificationManager.NotificationType.Warning)); }
         }
     }
 
@@ -422,6 +582,11 @@ public class ProductCosts
             text.Append(i == 0 ? " " : "; ").Append(row.Product != null ? row.Product.ID.ToString() : "project " + row.Name).Append(' ').Append(row.Rate.ToString("0.0000", c)).Append(" left ").Append(Left(row).ToString("0.00", c));
             text.Append(" paid ").Append(row.Commission.ToString("0", c)).Append(" total ").Append(row.Total.ToString("0", c));
             if (row.Product != null && row.Publisher >= 0.5) { text.Append(" profit ").Append((row.Product.Sum - row.Product.Loss - MissingExpenses(row.Product)).ToString("0", c)); }
+            List<double> tools = row.Product == null ? null : ToolsByMonth(row.Product);
+            if (tools == null) { continue; }
+            List<float> income = row.Product.GetCashflow(false);
+            text.Append(" last ").Append(row.Product.GetLastDayIncome(false).ToString("0", c)).Append(" months");
+            for (int j = 0; j < income.Count; j++) { text.Append(' ').Append((income[j] - (j < tools.Count ? tools[j] : 0.0)).ToString("0", c)); }
         }
         return text.ToString();
     }
@@ -501,8 +666,12 @@ public class ProductCosts
             _commission.TryGetValue(m.Key, out commission);
             text.Append(':').Append(commission.ToString("R", c));
         }
-        foreach (uint id in _told) { text.Append("|T:").Append(id); }
         foreach (KeyValuePair<uint, double[]> p in _published) { text.Append("|P:").Append(p.Key).Append(':').Append(p.Value[0].ToString("R", c)).Append(':').Append(p.Value[1].ToString("R", c)); }
+        foreach (KeyValuePair<uint, List<double>> t in _tools)
+        {
+            text.Append("|M:").Append(t.Key).Append(':');
+            for (int i = 0; i < t.Value.Count; i++) { text.Append(i == 0 ? "" : ";").Append(t.Value[i].ToString("0.##", c)); }
+        }
         return text.ToString();
     }
 
@@ -515,13 +684,23 @@ public class ProductCosts
         {
             string[] m = all[i].Split(':');
             uint id;
-            if (m[0] == "T")
-            {
-                if (m.Length == 2 && uint.TryParse(m[1], NumberStyles.Integer, c, out id)) { _told.Add(id); }
-                continue;
-            }
+            // Older versions kept here which products they had sent a message about
+            if (m[0] == "T") { continue; }
             double start;
             double last;
+            if (m[0] == "M")
+            {
+                if (m.Length != 3 || !uint.TryParse(m[1], NumberStyles.Integer, c, out id)) { continue; }
+                List<double> months = new List<double>();
+                string[] values = m[2].Split(';');
+                for (int j = 0; j < values.Length; j++)
+                {
+                    double value;
+                    months.Add(double.TryParse(values[j], NumberStyles.Float, c, out value) ? value : 0.0);
+                }
+                _tools[id] = months;
+                continue;
+            }
             if (m[0] == "P")
             {
                 if (m.Length == 4 && uint.TryParse(m[1], NumberStyles.Integer, c, out id) && double.TryParse(m[2], NumberStyles.Float, c, out start) && double.TryParse(m[3], NumberStyles.Float, c, out last)) { _published[id] = new double[] { start, last }; }

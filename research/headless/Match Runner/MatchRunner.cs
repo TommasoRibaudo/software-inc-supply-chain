@@ -8,6 +8,7 @@ using UnityEngine.SceneManagement;
 // Plays the matches listed in its settings file, saves each one, then writes "RUNNER all done" to the log. run.py stops the game then.
 // [Jobs]  start save|days to skip|random seed (0 = keep the one in the save)|name for the result|product for the player ; next job ; ...
 // Product for the player is optional: type:best or worst:business reputation, for example Processor:best:1
+// Or a new product of about that quality, in the category named: Database Software/Database Server:q0.75:0.56. Nobody else loses one for it.
 // With a fourth number they get a new one every so many days, as if they released a new generation: Processor:best:1:36
 // Then, also optional: make:best or worst:type. The player and a new subsidiary of theirs each build that type from the best or worst parts on sale
 // (a part the player owns comes first). Saved once in beta as name_B. "look" only reports the player's projects in beta.
@@ -19,6 +20,7 @@ using UnityEngine.SceneManagement;
 // Or: auto:type, for example auto:Game. Three leaders each design a product of that type for the player, with the parts rule Free choice, Prefer ours and Only ours,
 // the first one on paper and the others with the best project management software. The mod's windows are opened and clicked too. auto:Game:show also stops at each window for a picture, which needs a window (run.py --window).
 // Or: store. The player opens the design window of a distribution platform, and builds one from the best tools on sale (their own first). store:show also stops for a picture.
+// Or: news. After the days the newspaper and "Supply chain" of some companies and products are opened, see NewsLook.
 public class MatchRunner : ModBehaviour
 {
     private string[] _jobs = new string[0];
@@ -91,6 +93,9 @@ public class MatchRunner : ModBehaviour
                 else if (_state == 31) { StoreBuild(); }
                 else if (_state == 32) { StorePlay(); }
                 else if (_state >= 33 && _state <= 38) { DealWindow(); }
+                else if (_state >= 40 && _state <= 42) { PriceStep(); }
+                else if (_state >= 50 && _state <= 52) { DesignStep(); }
+                else if (_state == 60) { LookAtNews(); }
             }
             catch (Exception e)
             {
@@ -210,11 +215,22 @@ public class MatchRunner : ModBehaviour
     {
         Company player = GameSettings.Instance.MyCompany;
         SDateTime now = SDateTime.Now();
+        if (want[1].StartsWith("q"))
+        {
+            GiveMade(want, word, player, now);
+            return;
+        }
         SoftwareProduct pick = null;
         foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false))
         {
             if (p.Type.Name != want[0] || p.InHouse || p.IsMock || (now - p.Release).Year >= 1 || !p.FairPrice(now)) { continue; }
-            if (pick == null || (want[1] == "best" ? p.RealQuality > pick.RealQuality : p.RealQuality < pick.RealQuality)) { pick = p; }
+            // "online": the best one that needs servers, if there is one
+            if (want[1] == "online" && pick != null && (p.ServerReq > 0f) != (pick.ServerReq > 0f))
+            {
+                if (p.ServerReq > 0f) { pick = p; }
+                continue;
+            }
+            if (pick == null || (want[1] != "worst" ? p.RealQuality > pick.RealQuality : p.RealQuality < pick.RealQuality)) { pick = p; }
         }
         SimulatedCompany maker = pick == null ? null : pick.DevCompany as SimulatedCompany;
         SoftwareCategory kind = pick == null ? null : pick.Category;
@@ -252,8 +268,75 @@ public class MatchRunner : ModBehaviour
             Debug.Log("RUNNER part rival " + (rival == null ? "none" : rival.ID + " quality " + N(rival.RealQuality)) + " against " + N(pick.RealQuality));
         }
         pick.Trade(player, now);
+        if (want[1] == "online")
+        {
+            // Online features are optional and come late, so without one it gets the need of a typical one
+            bool own = pick.ServerReq > 0f;
+            if (!own) { pick.ServerReq = 0.0005f; }
+            Debug.Log("RUNNER online " + pick.ID + " need " + pick.ServerReq.ToString("R", CultureInfo.InvariantCulture) + (own ? "" : " made up"));
+            // More than enough servers, so that what they carry can be read
+            TestServer host = new TestServer();
+            host.ServerName = "Test servers";
+            host.Power = 1e9f;
+            GameSettings.Instance.AddServer(host);
+            GameSettings.Instance.GetServerGroup(host.ServerName).RefreshPower();
+            GameSettings.Instance.RegisterWithServer(host.ServerName, pick, true);
+            _online = pick;
+        }
         Example.SetBusinessRep(float.Parse(want[2], CultureInfo.InvariantCulture));
         Debug.Log("RUNNER " + word + " product " + pick.ID + " to the player, owned: " + (pick.DevCompany == player) + ", reputation " + player.BusinessReputation);
+    }
+
+    // Made by the company that released most of this category, or else the one with the most products
+    private static void GiveMade(string[] want, string word, Company player, SDateTime now)
+    {
+        string[] kind = want[0].Split('/');
+        SoftwareType type = GameSettings.Instance.simulation.SoftwareTypes[kind[0]];
+        SoftwareCategory category = type.Categories[kind[1]];
+        SimulatedCompany maker = null;
+        int most = -1;
+        foreach (Company company in GameSettings.Instance.simulation.GetAllCompanies())
+        {
+            SimulatedCompany ai = company as SimulatedCompany;
+            if (ai == null || ai.Bankrupt || ai.IsPlayerOwned(true)) { continue; }
+            int has = ai.Products.Count;
+            for (int i = 0; i < ai.Products.Count; i++) { if (ai.Products[i].Category == category) { has += 1000; } }
+            if (has <= most) { continue; }
+            most = has;
+            maker = ai;
+        }
+        SoftwareProduct made = maker == null ? null : Made(maker, type, category, float.Parse(want[1].Substring(1).Split('n')[0], CultureInfo.InvariantCulture), now);
+        if (made == null)
+        {
+            Debug.Log("RUNNER " + word + " nothing: " + want[0] + " cannot be made yet");
+            return;
+        }
+        made.Trade(player, now);
+        // "q0.75n0.8": the player is also known for this category, from 0 to 1
+        if (want[1].IndexOf('n') > 0 && word == "gave")
+        {
+            float name = float.Parse(want[1].Split('n')[1], CultureInfo.InvariantCulture);
+            int step = Math.Max(1, (int)(category.Popularity * MarketSimulation.FanPopulation / 200f));
+            for (int i = 0; i < 200 && player.GetReputation(category) < name; i++) { player.AddFans(step, category); }
+            Debug.Log("RUNNER name " + N(player.GetReputation(category)) + " with " + player.Fans + " fans");
+        }
+        Example.SetBusinessRep(float.Parse(want[2], CultureInfo.InvariantCulture));
+        Debug.Log("RUNNER " + word + " product " + made.ID + " to the player, owned: " + (made.DevCompany == player) + ", quality " + N(made.RealQuality) + ", price " + made.Price.ToString("0.00", CultureInfo.InvariantCulture) + ", cash " + player.Money.ToString("0", CultureInfo.InvariantCulture) + ", " + now.ToString());
+    }
+
+    private SoftwareProduct _online = null;
+
+    // What the game asks for and what the servers really carried in the last hour
+    private void ShowServers(string when)
+    {
+        CultureInfo c = CultureInfo.InvariantCulture;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(true))
+        {
+            if (p.DevCompany != GameSettings.Instance.MyCompany || p.ServerReq <= 0f) { continue; }
+            Debug.Log("RUNNER " + when + " server need " + p.ID + " " + p.Type.Name + ": per user " + p.ServerReq.ToString("R", c) + ", users " + p.Userbase + ", load " + Utilities.BandwidthFactor(p.GetLoadRequirement(), SDateTime.Now()).ToString("0.0", c));
+        }
+        ServerGroup group = _online == null ? null : GameSettings.Instance.GetServerGroup("Test servers");
+        if (group != null) { Debug.Log("RUNNER " + when + " servers carried " + group.LastUsed.ToString("0.0", c) + " for " + group.Items.Count + " items"); }
     }
 
     private static SoftwareProduct Release(SimulatedCompany maker, SoftwareCategory kind, SDateTime now)
@@ -461,6 +544,138 @@ public class MatchRunner : ModBehaviour
         }
     }
 
+    // exclusive:small or big:strong or weak:good or poor:only or all:price
+    // The player takes over the biggest or smallest maker of computer systems and releases a new system and a new 2D editor of about the same quality in every match.
+    // The editor runs on all systems, or only on the player's. Nothing else differs. Price: of the system, 1 is the fair price. The usual advertising goes on every month.
+    // Instead of the 2D editor another type can be the last word, for example exclusive:small:strong:good:only:1:Office Software
+    private void Exclusive(string[] want, int days, int seed)
+    {
+        MarketSimulation sim = GameSettings.Instance.simulation;
+        Company player = GameSettings.Instance.MyCompany;
+        SDateTime now = SDateTime.Now();
+        if (seed != 0)
+        {
+            sim.Random = new System.Random(seed);
+            UnityEngine.Random.InitState(seed);
+        }
+        Dictionary<Company, double> users = new Dictionary<Company, double>();
+        foreach (SoftwareProduct p in sim.GetAllProducts(false))
+        {
+            SimulatedCompany c = p.DevCompany as SimulatedCompany;
+            if (c == null || c.Bankrupt || c == sim.PublicDomain || p.IsMock || p.InHouse || p.Type.Name != "Operating System" || p.Category.Name != "Computer" || p.Userbase <= 0) { continue; }
+            double sum;
+            users.TryGetValue(c, out sum);
+            users[c] = sum + p.Userbase;
+        }
+        SimulatedCompany maker = null;
+        foreach (KeyValuePair<Company, double> u in users)
+        {
+            if (u.Value < 200000.0) { continue; }
+            if (maker == null || (want[1].StartsWith("big") ? u.Value > users[maker] : u.Value < users[maker])) { maker = (SimulatedCompany)u.Key; }
+        }
+        SoftwareType systems = sim.SoftwareTypes["Operating System"];
+        SoftwareProduct system = Made(maker, systems, systems.Categories["Computer"], want[3] == "good" ? 0.9f : 0.45f, now);
+        SoftwareType kind = sim.SoftwareTypes[want.Length > 6 ? want[6] : "2D Editor"];
+        SoftwareCategory category = null;
+        foreach (SoftwareCategory c in kind.Categories.Values) { category = c; break; }
+        // A strong editor is the work of the most creative company there is: the game counts creativity as much as quality
+        SimulatedCompany author = maker;
+        if (want[2] == "strong") { foreach (SimulatedCompany c in sim.Companies.Values) { if (!c.Bankrupt && c.LeadDesigner != null && (author.LeadDesigner == null || c.LeadDesigner.Creativity > author.LeadDesigner.Creativity)) { author = c; } } }
+        SoftwareProduct app = Made(author, kind, category, want[2] == "strong" ? 0.95f : 0.45f, now);
+        if (system == null || app == null) { Debug.Log("RUNNER failed: no system or app"); }
+        List<SoftwareProduct> line = new List<SoftwareProduct>();
+        foreach (SoftwareProduct p in maker.Products) { if (!p.IsMock && p.Type == systems && p.Category.Name == "Computer") { line.Add(p); } }
+        for (int i = 0; i < line.Count; i++) { line[i].Trade(player, now); }
+        app.Trade(player, now);
+        if (!player.Products.Contains(system)) { system.Trade(player, now); }
+        // bigfamous or smallfamous: everybody knows the maker of the system too
+        player.AddFans(want[1].EndsWith("famous") ? 2000000000 : 3000000, system.Category);
+        // The industry standard: everybody knows who makes it
+        player.AddFans(want[2] == "strong" ? 2000000000 : 3000000, category);
+        double ask = want.Length > 5 ? double.Parse(want[5], CultureInfo.InvariantCulture) : 1.0;
+        if (ask != 1.0)
+        {
+            system.Price = (float)(system.Price * ask);
+            system.OriginalPrice = system.Price;
+            system.LowestPrice = system.Price;
+        }
+        List<SoftwareProduct> on = new List<SoftwareProduct>(app.GetOSs());
+        for (int i = 0; i < on.Count; i++) { app.RemoveOS(on[i]); }
+        app.AddOS(system);
+        // Everybody who can run it: the systems people use, of all makers
+        if (want[4] == "all") { foreach (SoftwareProduct p in sim.GetAllProducts(false)) { if (p != system && !p.IsMock && !p.InHouse && p.Type == systems && p.Category.Name == "Computer" && p.Userbase > 0) { app.AddOS(p); } } }
+        else { for (int i = 0; i < line.Count; i++) { if (line[i] != system && line[i].Userbase > 0) { app.AddOS(line[i]); } } }
+        // Where it runs decides who can wait for it, exactly as for the hits of other companies
+        app.Followers = want[2] == "strong" ? (uint)(sim.GetFollowerReach(kind, category, app.GetOSs()) * 0.1f * 0.95f) : 0u;
+        double before = player.Money;
+        double old = 0.0;
+        foreach (SoftwareProduct p in player.Products) { old += p.Sum; }
+        system.SetAwareness(1f, false);
+        app.SetAwareness(1f, false);
+        Debug.Log("RUNNER part exclusive start " + string.Join(":", want) + " system " + system.ID + " quality " + N(system.RealQuality) + " price " + N(system.Price) + " creativity " + N(system.CreativityScore) + ", app " + app.ID + " quality " + N(app.RealQuality) + " creativity " + N(app.CreativityScore) + " price " + N(app.Price) + ", followers " + app.Followers + ", reputation " + N(player.GetReputation(system.Category)) + " " + N(player.GetReputation(category)) + ", " + Market(player));
+        float began = Time.realtimeSinceStartup;
+        for (int i = 1; i <= days; i++)
+        {
+            Example.SkipDay(1);
+            system.AddToMarketing(0.1f);
+            app.AddToMarketing(0.1f);
+            if (i % 12 == 0 || i == 3) { Debug.Log("RUNNER part exclusive month " + i + " system " + system.UnitSum + " " + N(system.Sum) + ", app " + app.UnitSum + " " + N(app.Sum) + ", best rival editor " + Rival(app) + ", boost " + N(system.OSSalesBoost) + ", factor " + N(system.PriceChangeFact) + " " + N(app.PriceChangeFact) + ", " + Market(player)); }
+        }
+        double all = 0.0;
+        foreach (SoftwareProduct p in player.Products) { all += p.Sum; }
+        Debug.Log("RUNNER part exclusive end " + string.Join(":", want) + " system " + N(system.Sum) + " app " + N(app.Sum) + " all " + N(all - old) + " cash " + N(player.Money - before));
+        Debug.Log("RUNNER played " + _jobs[_next].Split('|')[3] + " to " + SDateTime.Now().ToString() + " in " + (Time.realtimeSinceStartup - began) + " s");
+        SaveGameManager.Instance.SaveMyGame(_jobs[_next].Split('|')[3], null, false, true, null);
+        _next++;
+        _state = 3;
+        _wait = Time.realtimeSinceStartup + 3f;
+    }
+
+    private static SoftwareProduct Made(SimulatedCompany maker, SoftwareType type, SoftwareCategory category, float quality, SDateTime now)
+    {
+#if SWINCBETA1
+        float usual = maker.AverageQuality;
+        maker.AverageQuality = quality;
+#else
+        // In 2.0 the quality is a skill of the CEO, so another one makes this product
+        CEO usual = maker.CurrentCEO;
+        SDateTime hired = usual.Hired;
+        maker.SetCEO(new CEO(usual.ID, usual.Name, usual.Business, usual.Marketing, quality, usual.ExpectedSalary, usual.Birthday, usual.Hired, usual.Experience, usual.StyleGen, usual.CompanyType), now);
+#endif
+        SoftwareProduct made = null;
+        for (int i = 0; i < 20 && made == null; i++) { made = maker.ReleaseNow(type, category, now); }
+#if SWINCBETA1
+        maker.AverageQuality = usual;
+#else
+        maker.SetCEO(usual, now);
+        usual.Hired = hired;
+#endif
+        if (made != null) { GameSettings.Instance.simulation.AddProduct(made, false); }
+        return made;
+    }
+
+    // Units of the best selling app of the same kind on the market for less than three years
+    private static string Rival(SoftwareProduct app)
+    {
+        uint best = 0u;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false)) { if (p != app && !p.IsMock && p.Category == app.Category && (SDateTime.Now() - p.Release).Year < 3 && p.UnitSum > best) { best = p.UnitSum; } }
+        return best.ToString();
+    }
+
+    // People who use a computer system of the player, and of everybody else
+    private static string Market(Company player)
+    {
+        double mine = 0.0;
+        double all = 0.0;
+        foreach (SoftwareProduct p in GameSettings.Instance.simulation.GetAllProducts(false))
+        {
+            if (p.IsMock || p.Type.Name != "Operating System" || p.Category.Name != "Computer") { continue; }
+            all += p.Userbase;
+            if (p.DevCompany == player) { mine += p.Userbase; }
+        }
+        return "users " + N(mine) + " of " + N(all);
+    }
+
     private PublisherDeal _deal = null;
     private SoftwareProduct _published = null;
 
@@ -542,6 +757,66 @@ public class MatchRunner : ModBehaviour
             Tick(window, "Marketing", true);
         }
         if (step != 38) { return; }
+        _next++;
+        _state = 3;
+    }
+
+    private NewsLook _news = null;
+
+    // See NewsLook. The match is saved afterwards.
+    private void LookAtNews()
+    {
+        float wait = _news.Step();
+        _wait = Time.realtimeSinceStartup + wait;
+        if (wait > 0f) { return; }
+        string name = _jobs[_next].Split('|')[3];
+        SaveGameManager.Instance.SaveMyGame(name, null, false, true, null);
+        Debug.Log("RUNNER saved " + name);
+        _next++;
+        _state = 3;
+        _wait = Time.realtimeSinceStartup + 3f;
+    }
+
+    // Opens "Price for companies" for the product in --own the way a player does, and measures whether each text fits. price:show waits 40 seconds for a picture.
+    private void PriceStep()
+    {
+        int step = _state;
+        _state++;
+        _wait = Time.realtimeSinceStartup + 2f;
+        if (step == 40)
+        {
+            SoftwareProduct own = null;
+            foreach (SoftwareProduct p in GameSettings.Instance.MyCompany.Products) { if (own == null || p.Release > own.Release) { own = p; } }
+            HUD.Instance.GetProductWindow(null).ShowProductDetails(own);
+            return;
+        }
+        if (step == 41)
+        {
+            ProductDetailWindow[] all = UnityEngine.Object.FindObjectsOfType<ProductDetailWindow>();
+            for (int i = 0; i < all.Length; i++)
+            {
+                List<object> items = all[i].ActionCombo.Items;
+                for (int j = 0; j < items.Count; j++)
+                {
+                    if (items[j].ToString() == "Price for companies") { ((GUICombobox.ComboAction)items[j]).DoAction(); break; }
+                }
+                all[i].Window.Close();
+            }
+            return;
+        }
+        GUIWindow[] windows = UnityEngine.Object.FindObjectsOfType<GUIWindow>();
+        for (int i = 0; i < windows.Length; i++)
+        {
+            if (!windows[i].Shown || windows[i].NonLocTitle == null || !windows[i].NonLocTitle.StartsWith("Price for companies")) { continue; }
+            UnityEngine.UI.Text[] texts = windows[i].GetComponentsInChildren<UnityEngine.UI.Text>();
+            for (int j = 0; j < texts.Length; j++)
+            {
+                if (texts[j].text.Length < 25) { continue; }
+                float room = texts[j].rectTransform.rect.height;
+                Debug.Log("RUNNER price " + (texts[j].preferredHeight > room + 1f ? "TOO LONG" : "fits") + ", needs " + N(texts[j].preferredHeight) + " of " + N(room) + ": " + texts[j].text.Replace("\n", " // "));
+            }
+        }
+        if (_jobs[_next].Split('|')[5].EndsWith(":show")) { _wait = Time.realtimeSinceStartup + 40f; }
         _next++;
         _state = 3;
     }
@@ -664,7 +939,10 @@ public class MatchRunner : ModBehaviour
         }
         Dictionary<string, SoftwareProduct> parts = Parts(model, want[1] == "best");
         List<SoftwareProduct> tools = new List<SoftwareProduct>();
-        DesignDocument design = new DesignDocument("SC Own", model.Type, model.Category, parts, new SoftwareProduct[0], model.Price, false, (double[])model.Submarkets.Clone(), now, player, null, false, 0.0,
+        // "make:best:2D Editor:rent": sold as a subscription, at the usual price for one
+        bool rent = want.Length > 3 && want[3] == "rent";
+        float price = rent ? (float)(GameSettings.Instance.simulation.GetIdealMarketPrice(model.Category, true) * model.PerceivedValue(now, true)) : model.Price;
+        DesignDocument design = new DesignDocument("SC Own", model.Type, model.Category, parts, rent ? new List<SoftwareProduct>(model.GetOSs()).ToArray() : new SoftwareProduct[0], price, rent, (double[])model.Submarkets.Clone(), now, player, null, false, 0.0,
             model.Features, new Dictionary<string, TechLevel>(model.TechLevels), null, null, null, null, null, tools, false, 0u, null);
         // Without any design work the game does not go on to development
         design.LeadWork = new Dictionary<Employee, float>();
@@ -683,6 +961,7 @@ public class MatchRunner : ModBehaviour
             f.Qual = 0.8;
             f.Qual2 = 0.8;
         }
+        if (rent) { Debug.Log("RUNNER own project rents " + alpha.SubscriptionBased + " at " + N(alpha.Price)); }
         Debug.Log("RUNNER own project quality before beta " + N(alpha.GetQuality()));
         alpha.PromoteAction();
         Debug.Log("RUNNER own project in beta: " + alpha.InBeta + ", number " + alpha.SWID);
@@ -795,6 +1074,20 @@ public class MatchRunner : ModBehaviour
             else { Move(int.Parse(job[1])); }
             return;
         }
+        if (job[5].StartsWith("news"))
+        {
+            _news = new NewsLook(job[5].EndsWith(":show"));
+            if (job[2] != "0")
+            {
+                GameSettings.Instance.simulation.Random = new System.Random(int.Parse(job[2]));
+                UnityEngine.Random.InitState(int.Parse(job[2]));
+            }
+            if (job[4] != "") { GiveToPlayer(job[4].Split(':'), "gave"); }
+            Example.SkipDay(int.Parse(job[1]));
+            _state = 60;
+            _wait = Time.realtimeSinceStartup + 2f;
+            return;
+        }
         if (job[5].StartsWith("court"))
         {
             Play();
@@ -816,6 +1109,27 @@ public class MatchRunner : ModBehaviour
             Example.SkipDay(1);
             _state = 33;
             _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        if (job[5].StartsWith("price"))
+        {
+            GiveToPlayer(job[4].Split(':'), "gave");
+            // Two days, so the mod has seen the product
+            Example.SkipDay(2);
+            _state = 40;
+            _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        if (job[5].StartsWith("design:"))
+        {
+            Example.SkipDay(1);
+            _state = 50;
+            _wait = Time.realtimeSinceStartup + 1f;
+            return;
+        }
+        if (job[5].StartsWith("exclusive:"))
+        {
+            Exclusive(job[5].Split(':'), int.Parse(job[1]), int.Parse(job[2]));
             return;
         }
         if (job[5].StartsWith("publish"))
@@ -875,6 +1189,8 @@ public class MatchRunner : ModBehaviour
         else
         {
             _product.PhysicalCopies = 200000u;
+            // Somebody has to buy it
+            if (_product.SubscriptionBased) { _product.PhysicalCopies = 20000000u; _product.Followers = 100000u; }
             Debug.Log("RUNNER own product " + _ownID + " released, quality " + N(_product.RealQuality));
         }
         _state = 6;
@@ -885,6 +1201,59 @@ public class MatchRunner : ModBehaviour
     {
         int i = (int)kind;
         return _product.LossBreakdown == null || _product.LossBreakdown.Length <= i ? 0.0 : _product.LossBreakdown[i];
+    }
+
+    // Month by month: what the game itself took for stores, against first payments for boxes and all payments online
+    private void Rent()
+    {
+        double cut = 0.0;
+        double made = 0.0;
+        double tools = 0.0;
+        for (int i = 0; i < 8; i++)
+        {
+            double users = _product.Userbase;
+            uint boxed = _product.TotalPhysical;
+            _product.SetAwareness(1f, false);
+            Example.SkipDay(1);
+            // For a subscription the game's list of online sales holds all new subscribers
+            var fresh = _product.GetUnitSales(true);
+            Debug.Log("RUNNER own rent " + (i + 1) + ": price " + N(_product.Price) + ", boxes " + (_product.TotalPhysical - boxed) + ", new subscribers " + (fresh.Count == 0 ? 0 : fresh[fresh.Count - 1]) + ", subscribers before " + users
+                + ", income " + N(_product.Sum - made) + ", stores took " + N(Lost(SoftwareProduct.LossType.Distribution) - cut) + ", tools " + N(Lost(SoftwareProduct.LossType.Licenses) - tools));
+            cut = Lost(SoftwareProduct.LossType.Distribution);
+            made = _product.Sum;
+            tools = Lost(SoftwareProduct.LossType.Licenses);
+        }
+    }
+
+    // Opens the design window for a type, also as a subscription, and logs the table with costs: design:2D Editor
+    private void DesignStep()
+    {
+        DesignDocumentWindow window = HUD.Instance.docWindow;
+        string type = _jobs[_next].Split('|')[5].Split(':')[1];
+        int step = _state;
+        _state++;
+        _wait = Time.realtimeSinceStartup + 2f;
+        if (step == 50)
+        {
+            foreach (SoftwareCategory c in GameSettings.Instance.simulation.SoftwareTypes[type].Categories.Values)
+            {
+                if (!c.IsUnlocked(SDateTime.Now().Year)) { continue; }
+                window.ShowWith(type, c.Name);
+                break;
+            }
+            return;
+        }
+        VarValueSheet sheet = window.DescriptionSh;
+        string[] names = sheet.VarText.text.Split('\n');
+        string[] values = sheet.ValueText.text.Split('\n');
+        for (int i = 0; i < names.Length; i++) { Debug.Log("RUNNER own design " + (step == 51 ? "sold" : "rented") + ": " + names[i].Trim() + " = " + (i < values.Length ? values[i].Trim() : "")); }
+        for (int i = 0; i < sheet.ToolTips.Length; i++) { if (sheet.ToolTips[i] != null && sheet.ToolTips[i].StartsWith("*")) { Debug.Log("RUNNER own design tip " + sheet.ToolTips[i].Replace("\n", " // ")); } }
+        if (_jobs[_next].Split('|')[5].EndsWith(":show")) { _wait = Time.realtimeSinceStartup + 6f; }
+        if (step == 51) { window.SubscriptionToggle.isOn = true; window.SelectDefaultPrice(); return; }
+        window.Window.Close();
+        SaveGameManager.Instance.SaveMyGame(_jobs[_next].Split('|')[3], null, false, true, null);
+        _next++;
+        _state = 3;
     }
 
     // Books 1000 sales and shows what the player pays for the parts. The day before is the comparison.
@@ -909,7 +1278,8 @@ public class MatchRunner : ModBehaviour
     {
         if (GameSettings.ForcePause) { Debug.Log("RUNNER own project: the game was paused"); }
         GameSettings.ForcePause = false;
-        if (_product != null) { Bill(); }
+        if (_product != null && _product.SubscriptionBased) { Rent(); }
+        else if (_product != null) { Bill(); }
         Play();
         if (_product != null) { Debug.Log("RUNNER own product sold " + _product.UnitSum + ", made " + N(_product.Sum)); }
         if (_ordered != null)
@@ -1060,6 +1430,24 @@ public class MatchRunner : ModBehaviour
         return text + ", all licences " + total + ", number " + (design.SWID.HasValue ? design.SWID.Value.ToString() : "none");
     }
 
+    private static string Ports(AutoDevWorkItem task)
+    {
+        string text = ", items " + task.PortingItems.Count;
+        foreach (SoftwarePort port in task.PortingItems) { foreach (SoftwarePort.PortProgress p in port.OSs) { text += ", " + port.Product.Name + " to " + p.Product.Name + (p.Product.DevCompany == GameSettings.Instance.MyCompany ? " own" : ""); } }
+        return text;
+    }
+
+    private static string Systems(DesignDocument design, AutoDevWorkItem task)
+    {
+        string text = "";
+        double work = 0.0;
+        for (int i = 0; i < design.Features.Length; i++) { work += design.Features[i].DevTime; }
+        if (design.OSs != null) { foreach (SoftwareProduct s in design.OSs) { text += ", " + s.Name + (s.DevCompany == GameSettings.Instance.MyCompany ? " own" : "") + " users " + s.Userbase; } }
+        double months = 0.0;
+        foreach (AutoDevWorkItem.AutoDevItem item in task.Items) { if (item.Document == design) { months = item.MonthsToSpend; } }
+        return text + ", work " + N(work) + ", months " + N(months);
+    }
+
     // One thing at a time, with a second between them, as if somebody clicked
     private void AutoStep()
     {
@@ -1087,10 +1475,12 @@ public class MatchRunner : ModBehaviour
                 GUIWindow w = FindWindow("Software and prices");
                 if (w == null) { Picture("missing"); Debug.Log("RUNNER auto NO window for the leader"); return; }
                 GUICombobox[] boxes = w.GetComponentsInChildren<GUICombobox>();
-                Debug.Log("RUNNER auto boxes " + boxes.Length + ", tools " + boxes[2].Items.Count + Lines(w));
+                Debug.Log("RUNNER auto boxes " + boxes.Length + ", tools " + boxes[3].Items.Count + Lines(w));
                 boxes[0].Selected = i + 1;
-                boxes[1].Selected = i;
-                boxes[2].Selected = i > 0 && boxes[2].Items.Count > 1 ? 1 : 0;
+                // The other way around, so that parts and systems are seen to be separate choices
+                boxes[1].Selected = 2 - i;
+                boxes[2].Selected = i;
+                boxes[3].Selected = i > 0 && boxes[3].Items.Count > 1 ? 1 : 0;
                 Debug.Log("RUNNER auto set " + i + Lines(w));
                 if (i == 1) { Picture("settings"); }
             }
@@ -1109,11 +1499,12 @@ public class MatchRunner : ModBehaviour
                 _tasks[i].Items.Add(new AutoDevWorkItem.AutoDevItem(design, addons, _tasks[i]));
                 _designs.Add(design);
                 Debug.Log("RUNNER auto " + i + " before" + Names(design));
+                Debug.Log("RUNNER auto systems " + i + " before" + Systems(design, _tasks[i]));
             }
         }
         else if (step == 10)
         {
-            for (int i = 0; i < _designs.Count; i++) { Debug.Log("RUNNER auto " + i + " after" + Names(_designs[i])); }
+            for (int i = 0; i < _designs.Count; i++) { Debug.Log("RUNNER auto " + i + " after" + Names(_designs[i])); Debug.Log("RUNNER auto systems " + i + " after" + Systems(_designs[i], _tasks[i])); }
             int ours = 0;
             foreach (NotificationHeader h in NotificationManager.Instance.Headers)
             {
@@ -1133,7 +1524,13 @@ public class MatchRunner : ModBehaviour
         else if (step == 12)
         {
             double before = GameSettings.Instance.MyCompany.Money;
-            Example.SkipDay(1);
+            // First the one that may only use our systems: ports of the same product are not started twice
+            for (int i = _tasks.Count - 1; i >= 0; i -= 2)
+            {
+                _tasks[i].Porting = true;
+                Example.SkipDay(1);
+                Debug.Log("RUNNER auto ports asked " + i + Ports(_tasks[i]));
+            }
             Debug.Log("RUNNER auto month, money " + N(GameSettings.Instance.MyCompany.Money - before));
             HUD.Instance.AutoDevWindow.Show(_tasks[1]);
         }
@@ -1141,6 +1538,10 @@ public class MatchRunner : ModBehaviour
         else if (step == 14)
         {
             GUIWindow w = FindWindow("Software and prices");
+            for (int i = 0; i < _tasks.Count; i++)
+            {
+                Debug.Log("RUNNER auto ports " + i + Ports(_tasks[i]));
+            }
             Debug.Log("RUNNER auto after a month" + (w == null ? " no window" : Lines(w)));
             Picture("paid");
         }
@@ -1272,6 +1673,7 @@ public class MatchRunner : ModBehaviour
             UnityEngine.Random.InitState(seed);
         }
         if (job.Length > 4 && job[4] != "" && _own == null && !job[5].StartsWith("auto:")) { GiveToPlayer(job[4].Split(':'), "gave"); }
+        ShowServers("before");
         float began = Time.realtimeSinceStartup;
         Debug.Log("RUNNER playing " + job[3] + " from " + SDateTime.Now().ToString() + " at " + began);
         string[] again = job.Length > 4 ? job[4].Split(':') : new string[0];
@@ -1283,8 +1685,10 @@ public class MatchRunner : ModBehaviour
             else { Example.SkipDay(Math.Min(every, left)); }
         }
         Debug.Log("RUNNER played " + job[3] + " to " + SDateTime.Now().ToString() + " in " + (Time.realtimeSinceStartup - began) + " s");
+        ShowServers("after");
         SaveGameManager.Instance.SaveMyGame(job[3], null, false, true, null);
         Debug.Log("RUNNER saved " + job[3]);
+        _online = null;
         _next++;
         _state = 3;
         _wait = Time.realtimeSinceStartup + 3f;

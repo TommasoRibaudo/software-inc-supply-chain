@@ -143,7 +143,12 @@ public class OpenSource
             Projects.RemoveAt(i);
             _gaps.Remove(project.Type);
             _ended++;
-            if (project.Paid > 0.0 || Sells(player, project.Type)) { Tell(project, (stuck ? "They cannot get " + project.Name + " to work with what is on the market." : "Nobody uses " + project.Name + " any more.") + " The volunteers have stopped working on it.", NotificationManager.NotificationType.Neutral); }
+            if (project.Paid > 0.0) { Tell(project, (stuck ? "They cannot get " + project.Name + " to work with what is on the market." : "Nobody uses " + project.Name + " any more.") + " The volunteers have stopped working on it.", NotificationManager.NotificationType.Neutral); }
+            else
+            {
+                SupplyLedger.Instance.News.Hear("ended", Newspaper.Section.Industry, 0.4, null, null, "Volunteers give up on " + project.Name,
+                    (stuck ? "They could not get their free " + Localization.LocTry(project.Type) + " to work with what is on the market." : "Nobody uses their free " + Localization.LocTry(project.Type) + " any more.") + " Companies that need one have to buy it again.");
+            }
         }
         // Without support the thanks fade
         List<string> thanked = new List<string>(choice.Names.Goodwill.Keys);
@@ -213,7 +218,11 @@ public class OpenSource
         Debug.Log("Supply Chain Contracts: open source " + type.Name + " starts in " + now.RealYear + ", " + why);
         Company player = GameSettings.Instance.MyCompany;
         if (Sells(player, type.Name)) { Tell(project, "Volunteers are starting " + project.Name + ", a free " + Localization.LocTry(type.Name) + ", because " + why + ". It competes with yours", NotificationManager.NotificationType.Warning); }
-        else { Tell(project, "Volunteers are starting " + project.Name + ", a free " + Localization.LocTry(type.Name) + ", because " + why + ". Once it is out you can support them, from the actions of the product", NotificationManager.NotificationType.Neutral); }
+        else
+        {
+            SupplyLedger.Instance.News.Hear("volunteers", Newspaper.Section.Industry, 0.7, null, null, "Volunteers start a free " + Localization.LocTry(type.Name),
+                "A group of volunteers is building " + project.Name + ", because " + why + ". Everybody will be able to use it for nothing. Once it is out, companies can support them with money.");
+        }
     }
 
     private static int Count(Dictionary<SoftwareCategory, int> kinds, SoftwareCategory kind)
@@ -261,9 +270,14 @@ public class OpenSource
         Debug.Log("Supply Chain Contracts: open source " + project.Type + " version " + project.Version + ", quality " + product.RealQuality.ToString("0.00", CultureInfo.InvariantCulture) + ", level " + project.Level.ToString("0.00", CultureInfo.InvariantCulture));
         Company player = GameSettings.Instance.MyCompany;
         bool rival = Sells(player, project.Type);
-        if (project.Version > 1 && !rival && project.Monthly <= 0.0) { return; }
-        string text = product.Name + " is out: a free " + Localization.LocTry(project.Type) + ", quality " + SoftwareType.GetQualityLabel(product.RealQuality) + ". " + (rival ? "Companies can use it instead of yours." : "You can build on it for nothing.");
-        NotificationManager.AddNotification(new ProductDetailNotification(product, text, Icons.Name, rival ? NotificationManager.NotificationType.Warning : NotificationManager.NotificationType.Good, null));
+        if (!rival)
+        {
+            SupplyLedger.Instance.News.Hear("free", Newspaper.Section.Industry, project.Version > 1 ? 0.35 : 0.65, project.Monthly > 0.0 ? player : null, null, product.Name + " is out, and it is free",
+                "Volunteers have released " + product.Name + " (" + Localization.LocTry(project.Type) + "). Every company can build on it for nothing. Its quality: " + SoftwareType.GetQualityLabel(product.RealQuality) + ".");
+            return;
+        }
+        string text = product.Name + " is out: a free " + Localization.LocTry(project.Type) + ", quality " + SoftwareType.GetQualityLabel(product.RealQuality) + ". Companies can use it instead of yours.";
+        NotificationManager.AddNotification(new ProductDetailNotification(product, text, Icons.Name, NotificationManager.NotificationType.Warning, null));
     }
 
     // Built the way the game builds the products of its own companies, but for the public domain

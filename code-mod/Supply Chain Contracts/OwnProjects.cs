@@ -5,6 +5,14 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
+public class PartsQuality
+{
+    // 0.08 for 8% better
+    public double Shift;
+    public uint Best;
+    public uint Weakest;
+}
+
 // The same rule for the player's own products: good parts make them better, poor parts make them worse.
 // The design window shows it, and what the parts cost, while choosing. It is applied once, when a project goes into beta and its quality is final.
 public class OwnProjects : ModBehaviour
@@ -13,6 +21,8 @@ public class OwnProjects : ModBehaviour
 
     // Projects that already got their change, by product number
     public HashSet<uint> Done = new HashSet<uint>();
+    // What the parts did to the quality of each product, and the best and the weakest of them
+    private Dictionary<uint, PartsQuality> _quality = new Dictionary<uint, PartsQuality>();
     // False for a save from before this rule: projects already in beta are then left alone
     public bool Loaded = false;
 
@@ -27,6 +37,7 @@ public class OwnProjects : ModBehaviour
     private string _termsFor = "";
     private int _parts = 1;
     private ProductWindow _picker = null;
+    private DesignCosts _costs = new DesignCosts();
 
     public override void OnActivate()
     {
@@ -42,6 +53,7 @@ public class OwnProjects : ModBehaviour
     public void Clear()
     {
         Done.Clear();
+        _quality.Clear();
         Loaded = false;
         _shownFor = "";
         _terms.Clear();
@@ -107,8 +119,46 @@ public class OwnProjects : ModBehaviour
         CultureInfo c = CultureInfo.InvariantCulture;
         Debug.Log("Supply Chain Contracts: own project " + project.SWID.Value + " change " + change.ToString("0.0000", c) + ", quality " + before.ToString("0.0000", c) + " to " + after.ToString("0.0000", c));
         if (Math.Abs(shift) < 0.005) { return; }
-        NotificationManager.AddNotification(project.SoftwareName + ": " + Percent(shift) + " quality from its parts. " + Extremes(parts), Icons.Name,
-            shift > 0.0 ? NotificationManager.NotificationType.Good : NotificationManager.NotificationType.Warning);
+        PartsQuality quality = Extremes(parts);
+        quality.Shift = shift;
+        _quality[project.SWID.Value] = quality;
+    }
+
+    // Empty when the parts made no difference, or when the product is from before this was kept
+    public string QualityText(uint product)
+    {
+        PartsQuality quality;
+        if (!_quality.TryGetValue(product, out quality)) { return ""; }
+        string text = "Its parts changed its quality by " + Percent(quality.Shift);
+        SoftwareProduct best = SupplyLedger.Find(quality.Best);
+        SoftwareProduct weakest = SupplyLedger.Find(quality.Weakest);
+        if (best == null || weakest == null || best == weakest) { return text; }
+        return text + ". Best: " + Named(best) + ". Weakest: " + Named(weakest);
+    }
+
+    public string SaveQuality()
+    {
+        StringBuilder text = new StringBuilder("SC1");
+        foreach (KeyValuePair<uint, PartsQuality> q in _quality) { text.Append('|').Append(q.Key).Append(':').Append(q.Value.Shift.ToString("R", CultureInfo.InvariantCulture)).Append(':').Append(q.Value.Best).Append(':').Append(q.Value.Weakest); }
+        return text.ToString();
+    }
+
+    public void LoadQuality(string text)
+    {
+        _quality.Clear();
+        if (!text.StartsWith("SC1")) { return; }
+        CultureInfo c = CultureInfo.InvariantCulture;
+        string[] all = text.Split('|');
+        for (int i = 1; i < all.Length; i++)
+        {
+            string[] f = all[i].Split(':');
+            if (f.Length != 4) { continue; }
+            PartsQuality quality = new PartsQuality();
+            quality.Shift = double.Parse(f[1], c);
+            quality.Best = uint.Parse(f[2], c);
+            quality.Weakest = uint.Parse(f[3], c);
+            _quality[uint.Parse(f[0], c)] = quality;
+        }
     }
 
     private static string Percent(double x)
@@ -117,7 +167,7 @@ public class OwnProjects : ModBehaviour
         return (whole > 0 ? "+" : "") + whole + "%";
     }
 
-    private static string Extremes(Dictionary<string, SoftwareProduct> parts)
+    private static PartsQuality Extremes(Dictionary<string, SoftwareProduct> parts)
     {
         SoftwareProduct best = null;
         SoftwareProduct worst = null;
@@ -126,8 +176,10 @@ public class OwnProjects : ModBehaviour
             if (best == null || part.RealQuality > best.RealQuality) { best = part; }
             if (worst == null || part.RealQuality < worst.RealQuality) { worst = part; }
         }
-        if (best == worst) { return "Built on " + Named(best) + "."; }
-        return "Best: " + Named(best) + ". Weakest: " + Named(worst) + ".";
+        PartsQuality quality = new PartsQuality();
+        quality.Best = best.ID;
+        quality.Weakest = worst.ID;
+        return quality;
     }
 
     private static string Named(SoftwareProduct part)
@@ -281,6 +333,7 @@ public class OwnProjects : ModBehaviour
             else { parts[need.Value.Key] = part; }
             now.Append(need.Value.Key).Append(part.ID).Append(' ');
         }
+        _costs.Show(window, category, ofSales);
         Text heading = window.NeedsLabel == null ? null : window.NeedsLabel.GetComponentInChildren<Text>();
         // The game writes the heading when the page opens, so wait for that
         if (heading == null || !heading.gameObject.activeInHierarchy) { return; }

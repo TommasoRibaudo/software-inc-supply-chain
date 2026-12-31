@@ -161,6 +161,8 @@ public class UsedInWindow : ModBehaviour
         _buyers.AddFilterColumn("Units sold", BuyerUnitsText, delegate(object a, object b) { return BuyerUnits(a).CompareTo(BuyerUnits(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return Math.Max(0.0, BuyerUnits(x)); }, 110f, null);
         PlainHeader(_buyers, "Units sold");
         Words(_buyers, "Terms", BuyerTerms, 265f);
+        _buyers.AddFilterColumn("Network load", BuyerLoadText, delegate(object a, object b) { return BuyerLoad(a).CompareTo(BuyerLoad(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return BuyerLoad(x); }, 125f, null);
+        PlainHeader(_buyers, "Network load");
         Number(_buyers, "Paid last month", BuyerLastMonth, true, 135f);
         Number(_buyers, "Paid in total", BuyerTotal, true, 120f);
         _buyers.OnDoubleClick = OpenBuyer;
@@ -386,12 +388,15 @@ public class UsedInWindow : ModBehaviour
         string left = Utilities.Currency(Math.Abs(ProductCosts.Left(row)), true, false);
         string rate = ProductCosts.Percent(row.Rate);
         bool project = row.Product == null;
+        string sale = row.Subscription ? "monthly payment" : "sale";
         string text;
         if (row.Price <= 0.0) { text = row.Name + " has no price"; }
         else if (row.Product != null && row.Product.Archived) { text = row.Name + " is no longer sold"; }
-        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every sale of " + price + ". Commission takes " + rate; }
-        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every sale of " + price + ". Commission takes " + rate; }
+        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every " + sale + " of " + price + ". Commission takes " + rate; }
+        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every " + sale + " of " + price + ". Commission takes " + rate; }
         text += project ? ", with the deals agreed so far. " : ". ";
+        if (row.Subscription) { text += "Shops take " + (ProductCosts.Shops(true) * 100.0).ToString("0.#") + "% of the first payment, because it is a subscription. "; }
+        if (row.ToolsTake < 1.0) { text += "The makers of its tools take less than they asked for, because you cannot pay more than " + ProductCosts.Percent(ProductCosts.Limit) + ". "; }
         text += "Printing, assembly, marketing and staff come on top.";
         if (row.Estimated) { text += " The game keeps no books for this product, so what it paid to stores and in royalties is worked out from all its sales."; }
         else if (row.Publisher >= 0.5) { text += " Your publisher took " + Utilities.Currency(row.Publisher, true, false) + " so far."; }
@@ -595,6 +600,8 @@ public class UsedInWindow : ModBehaviour
             }
             if (hidden > 0) { _hint.text += ". " + hidden + (hidden == 1 ? " archived product is" : " archived products are") + " hidden"; }
             else if (items.Count == 0) { _hint.text = (BusinessCustomers.Buys(selected.Part) ? "Nobody uses " : "Nobody builds on ") + selected.Part.Name + ". " + Why(selected.Part); }
+            string network = SupplyLedger.Instance.Network.Text(selected.Part);
+            if (network != "") { _hint.text += ". " + network; }
         }
         Fill(_buyers, items);
     }
@@ -765,6 +772,18 @@ public class UsedInWindow : ModBehaviour
 
     private static double BuyerUnits(object x) { return ((BuyerRow)x).Market != null ? 0.0 : ((BuyerRow)x).Buyer == null ? -1.0 : ((BuyerRow)x).Buyer.UnitSum; }
     private static object BuyerUnitsText(object x) { return ((BuyerRow)x).Market != null || ((BuyerRow)x).Store ? "-" : ((BuyerRow)x).Buyer == null ? "In development" : BuyerUnits(x).ToString("N0"); }
+    // What it asks of the servers of the product's maker, when that is the player
+    private static double BuyerLoad(object x)
+    {
+        BuyerRow row = (BuyerRow)x;
+        if (row.Market != null) { return SupplyLedger.Instance.Network.LoadOf(row.Part, row.Market, row.Customer); }
+        return row.Buyer == null ? 0.0 : SupplyLedger.Instance.Network.LoadOf(row.Part, row.Buyer);
+    }
+    private static object BuyerLoadText(object x)
+    {
+        double load = BuyerLoad(x);
+        return load > 0.0 ? Utilities.Bandwidth((float)load) : "-";
+    }
     private static double BuyerLastMonth(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).LastMonth : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidLastMonth; }
     private static double BuyerTotal(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).Total : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidTotal; }
 
@@ -812,6 +831,7 @@ public class UsedInWindow : ModBehaviour
         if (line.MakerGone) { return line.PerUnit > 0.0 ? "Maker gone, standard price" : "Maker gone, free"; }
         if (SupplyLedger.IsFree(line.Part)) { return line.PerUnit > 0.0 ? "Public domain, making cost" : "Public domain, free"; }
         if (line.Own) { return line.PerUnit > 0.0 ? (line.Link.BasePrice > 0f ? "Own group, making cost" : "Own group, standard price") : "Own group, free"; }
+        if (line.Asked > 0.0) { return ProductCosts.Percent(line.Rate) + " of sales, asked for " + ProductCosts.Percent(line.Asked); }
         if (line.Link.Share > 0.0) { return (line.Link.Share * 100.0).ToString("0.0") + "% of sales"; }
         return line.Link.UnitPrice > 0f ? "Per unit" : "Free after release";
     }

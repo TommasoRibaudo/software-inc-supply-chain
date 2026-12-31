@@ -312,9 +312,10 @@ public class Platforms
                 if (part == null) { continue; }
                 if (!software.HasTool(part)) { software.AddTool(part, 0f); }
                 Add(software, part, choice.LateTerms(part, ai, now, 0.0, Tools.Length).Share);
-                if (news && part.DevCompany == GameSettings.Instance.MyCompany && Publishers.Pays(part, ai))
+                if (news && !SupplyLedger.NoMaker(part) && part.DevCompany != ai && !SupplyLedger.IsFree(part))
                 {
-                    NotificationManager.AddNotification(new ProductDetailNotification(part, ai.Name + " runs its store " + software.Name + " on your " + part.Name, Icons.Name, NotificationManager.NotificationType.Good, null));
+                    SupplyLedger.Instance.News.Hear("store", Newspaper.Section.Business, 0.4 + 0.5 * Press.Size(ai.Money), ai, part.DevCompany, software.Name + " now runs on " + part.Name,
+                        ai.Name + " has picked " + part.Name + " (" + Press.Type(part.Type.Name) + ") by " + part.DevCompany.Name + " for its store " + software.Name + ". " + part.DevCompany.Name + " gets a part of what the store earns.");
                 }
             }
         }
