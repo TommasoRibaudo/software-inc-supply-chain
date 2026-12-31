@@ -1,0 +1,17 @@
+If you don't like a feature, close the game and open "Supply Chain ContractsSetting.txt" in the DLLMods folder of the game. Add its name between brackets and a 0 on the next line:
+[code][Court]
+0[/code]
+[list]
+[*]Court: complaints and lawsuits
+[*]Exclusive: people switching systems for an app, and staying for it
+[*]ExclusiveOthers: rivals keeping apps to their own systems
+[*]Copy: rich companies copying what earns well
+[*]Open: open source by volunteers
+[*]Business: three-year contracts with businesses
+[*]Platforms: tools for distribution platforms
+[*]Digital: the extra growth in digital sales
+[*]Publishers: the publisher's cut of what companies pay you, and free use
+[*]Network: customers and products built on yours using your servers
+[*]Links: the new features that need other products (new games only)
+[*]Hardware: computers built from parts (new games only)
+[/list]
