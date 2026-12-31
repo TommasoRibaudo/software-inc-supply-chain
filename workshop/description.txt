@@ -20,7 +20,7 @@ The fewer rivals you have, the more you can ask. When nobody else makes a decent
 
 Being a monopoly is allowed. Abusing the market is not. If most of the industry depends on your tool and you keep overcharging, companies start to complain. Lower your price and it blows over. Carry on and a customer can take you to court for more than you overcharged them. Your rivals play by the same rules, so you can get money back from them too.
 
-High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one. 
+High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one.
 
 [h2]Only on your system[/h2]
 You make the editor every artist wants. Now imagine it only runs on your own operating system. Some people will buy your system just to get it. Everybody else shrugs and buys a rival's editor.
@@ -76,7 +76,7 @@ Software Expansion, Gaming Expansion and Hardware Expansion are by PapaGordon, w
 Those changes are mine, and so are their bugs. If something breaks while you play with this mod, please tell me here and not on PapaGordon's pages, even if it's in one of the expansions.
 
 [h2]Is it safe? See for yourself[/h2]
-The mod comes as readable code, which the game compiles on your computer. It doesn't go online, start other programs or touch your files. All of the code is on [url=https://github.com/TommasoRibaudo/software-inc-supply-chain/tree/main/code-mod/Supply%20Chain%20Contracts]GitHub[/url], and [url=https://github.com/TommasoRibaudo/software-inc-supply-chain/blob/main/SAFETY.md]this page[/url] shows how to check it yourself. Free software, GPL-3.0-or-later.
+The mod comes as readable code, which the game compiles on your computer. It doesn't go online, start other programs or touch your files. All of the code is on [url=https://github.com/TommasoRibaudo/software-inc-supply-chain]GitHub[/url], and [url=https://github.com/TommasoRibaudo/software-inc-supply-chain/blob/main/SAFETY.md]this page[/url] shows how to check it yourself. Free software, GPL-3.0-or-later.
 
 [h2]Feedback[/h2]
 If something breaks or earns far too much, leave a comment with the name of the product and what you saw.

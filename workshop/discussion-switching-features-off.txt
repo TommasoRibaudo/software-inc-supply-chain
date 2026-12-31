@@ -1,4 +1,4 @@
-If you don't like a feature, close the game and open "Supply Chain ContractsSetting.txt" in the DLLMods folder of the game. Add its name between brackets and a 0 on the next line:
+If you don't like a feature, close the game and open "3866963830Setting.txt" in the DLLMods folder of the game (in Steam: right-click Software Inc., Manage, Browse local files). The file appears once you have switched the mod on. Add the name of the feature between brackets and a 0 on the next line:
 [code][Court]
 0[/code]
 [list]
