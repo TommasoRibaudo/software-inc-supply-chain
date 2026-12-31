@@ -130,23 +130,11 @@ public class Leaders : ModBehaviour
         return price;
     }
 
-    // What the player would otherwise only find out afterwards
-    public static void Tell(PartChoice choice, AutoDevWorkItem task, DesignDocument design, int price, bool sold, string problem)
+    // Only when it goes differently than the player chose. What a project is built on is in the details of the product.
+    public static void Tell(AutoDevWorkItem task, DesignDocument design, string problem)
     {
-        string systems = LeaderSystems.List(design);
-        StringBuilder parts = new StringBuilder();
-        double share = 0.0;
-        foreach (KeyValuePair<string, SoftwareProduct> need in design.Needs)
-        {
-            if (need.Value == null) { continue; }
-            parts.Append(parts.Length == 0 ? "" : ", ").Append(need.Value.Name);
-            float standard = SupplyLedger.PartPrice(design.SWCategory, need.Key);
-            if (standard <= 0f && need.Value.HasToPay(GameSettings.Instance.MyCompany)) { share += choice.Terms(need.Value, need.Key, GameSettings.Instance.MyCompany, SDateTime.Now(), standard, design.Needs.Count).Share; }
-        }
-        if (parts.Length == 0 && !sold && systems == "") { return; }
-        NotificationManager.AddNotification(task.Name + " starts " + design.SoftwareName + (parts.Length == 0 ? "" : ", built on " + parts + ". Tools take " + (share * 100.0).ToString("0.0") + "% of sales")
-            + (systems == "" ? "" : ". Comes out on " + systems + problem)
-            + (sold ? ". Price for companies: " + CompanyPrices.Name(price) : ""), Icons.Name, NotificationManager.NotificationType.Neutral);
+        if (problem == "") { return; }
+        NotificationManager.AddNotification(problem + ", so " + task.Name + " brings " + design.SoftwareName + " out on " + LeaderSystems.List(design), Icons.Name, NotificationManager.NotificationType.Neutral);
     }
 
     private static bool Exists()

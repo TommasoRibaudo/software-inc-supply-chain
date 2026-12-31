@@ -94,7 +94,7 @@ public static class LeaderSystems
         {
             // Nothing of ours can run it, so the leader keeps what the game picked
             if (mode == Everywhere) { return ""; }
-            return unfit == null ? ". You have no system it can run on, so it goes to others" : ". " + unfit.Name + " lacks what it needs, so it goes to other systems";
+            return unfit == null ? "You have no system that can run " + design.SoftwareName : unfit.Name + " lacks what " + design.SoftwareName + " needs";
         }
         if (on.Count > Most) { on.RemoveRange(Most, on.Count - Most); }
         Set(task, design, on.ToArray());

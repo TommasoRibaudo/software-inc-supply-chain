@@ -2,7 +2,7 @@
 
 Notes from playing with the mod.
 
-## Built, not installed: news instead of notifications (30 December 2026)
+## Built and installed: news instead of notifications (30 December 2026)
 
 - **Noticed (the player):** notifications about things that need no answer, for example that a system sells more because of an app that only runs on it.
 - **Wanted (the player):** these belong in the news or in the details of a company.
@@ -11,8 +11,9 @@ Notes from playing with the mod.
   - `DetailsWindow.cs`: the button *Supply chain* in the window of a company shows what it builds on, what it pays, and the apps it keeps to its own systems with the people they win. The same for a product of the player, from the actions on its page, with what its parts did to its quality.
   - *Part orders* keeps orders that were delivered in full for a year.
 - **Still a notification:** an order offer, a penalty, a cancelled order, a large customer who leaves you, complaints about your prices, money you get back, a company that copies you, a free rival of your product, the end of a project you paid for, and tools or support you can no longer pay.
-- **Open:** the message when a lead designer starts a project is still there. That code is being changed for the choice of operating systems. It should only come when a system lacks what the product needs.
+- **Lead designers:** a message only comes when no system of ours can run the product, with the systems it goes to instead. What a project is built on is in its details.
 - **Tested:** compiles for 1.8.42 and 2.0.8. Hidden matches on 1.8.42 from saves of 2000: 56 stories in 36 months (before big products had to be bigger to be news) and 27 in 18 months. The windows and the paper were opened and read out. Eight orders were delivered and listed as done. The quality of an own product and an exclusive app of the player were shown, also after saving and loading.
+- **Tested after merging with "Release on":** three leader projects on 1.8.42 gave two messages, for the two that our system could not run. 180 months of news without errors.
 - **Not tested:** how it looks on screen, and playing it on 2.0.
 
 ## Built and installed: the shop cut of subscriptions, and no more message about losing money (29 December 2026)
@@ -168,7 +169,7 @@ Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden m
 | 2. Open source panel | Gone. A Licence column (Paid, Free, Open source, In-house) in the game's product lists; support is an action of the product |
 | 3. Own open source | **Removed.** Built and tested, but the player did not like it (26 December 2026). Do not build it again without asking. Volunteers still make free tools |
 | 4. Icons | One button, "Supply chain", with its own picture of a chain. Used in, costs and Part orders are views of that window. Notifications use the same picture |
-| 5. Project management | "Software and prices" in the project management window: price for companies, and Free choice / Prefer ours / Only ours. A message says what the leader built on |
+| 5. Project management | "Software and prices" in the project management window: price for companies, and Free choice / Prefer ours / Only ours. The details of a product say what the leader built on |
 | 6. Its software | 75% speed on paper, up to 125% with good software, less when it is older than 3 years. One licence per 10 people a month; your own is free. Without the Software Expansion nothing changes |
 
 Not tested: whether rules chosen for a new project management task stay after its OK button.
@@ -266,7 +267,7 @@ Not tested: whether rules chosen for a new project management task stay after it
 ### 5b. Project management: on which operating systems products come out (30 December 2026)
 
 - **Raised:** "Only ours" under *Parts and tools* also decided the operating systems. Those are two different things: what a product is built with, and where it is sold.
-- **Built, not installed yet:** *Release on* in "Software and prices". Code: `LeaderSystems.cs`.
+- **Built and installed:** *Release on* in "Software and prices". Code: `LeaderSystems.cs`.
   - *Everywhere it matters* (default): the three biggest systems, as the game picks them.
   - *Our systems first*: ours always, the biggest others in the places that are left.
   - *Only our systems*: nobody else's. The leader does not port to others either.
