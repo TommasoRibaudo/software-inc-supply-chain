@@ -8,6 +8,7 @@ for g in sorted(glob.glob(os.path.join(sys.argv[1], '*_on.json'))):
     L = {(int(v[0]), int(v[1])): v for v in (l.split('|') for l in (d['ledger'] or '').split('\n')[1:])}
     for v in (l.split('|') for l in (d.get('orders') or '').split('\n')[1:]):
         if v[0] == 'O': open_ += 1; continue
+        if v[0] == 'F': continue                            # delivered in full, only kept to look at
         k = int(v[1]), int(v[2]); price, stock, got, early = float(v[3]), float(v[5]), float(v[6]), float(v[7])
         deals += 1; units += got; booked = early + (float(L[k][5]) if k in L else 0); paid += booked
         if k in L and k[0] in P: sold += P[k[0]]['units']

@@ -9,6 +9,8 @@ using UnityEngine;
 public class PartOrders
 {
     public List<PartOrder> Orders = new List<PartOrder>();
+    // Delivered in full in the last year, only to look at
+    public List<PartOrder> Finished = new List<PartOrder>();
 
     // Only for testing. 1: accept everything and make the parts at factory cost. 2: accept everything and make nothing.
     public int Auto = 0;
@@ -36,6 +38,7 @@ public class PartOrders
     public void Clear()
     {
         Orders.Clear();
+        Finished.Clear();
         _deals.Clear();
         _nextID = 1u;
         _hasSince = false;
@@ -197,7 +200,9 @@ public class PartOrders
             deal.Refused = 0;
             _done++;
             part.DevCompany.ChangeBusinessRep(order.Amount / 100000000f, "Printing", 1f);
-            Tell("You delivered all " + order.Amount.ToString("N0") + " " + part.Name + " to " + buyer.Name, NotificationManager.NotificationType.Good);
+            order.State = PartOrder.Finished;
+            order.AnswerBy = now;
+            Finished.Add(order);
         }
         else if (now > order.Deadline)
         {
@@ -295,6 +300,7 @@ public class PartOrders
     // Computers that sell keep needing parts
     public void OnMonth(SDateTime now, List<SupplyLink> links)
     {
+        for (int i = Finished.Count - 1; i >= 0; i--) { if (SDateTime.GetMonths(Finished[i].AnswerBy, now) > 12f) { Finished.RemoveAt(i); } }
         for (int i = 0; i < links.Count; i++)
         {
             PartDeal deal = Find(links[i].BuyerID, links[i].PartID);
@@ -364,10 +370,11 @@ public class PartOrders
             text.Append('|').Append(d.Stock.ToString("R", c)).Append('|').Append(d.Delivered.ToString("R", c)).Append('|').Append(d.Early.ToString("R", c));
             text.Append('|').Append(d.SoldThisMonth.ToString("R", c)).Append('|').Append(d.Refused).Append('|').Append(Date(d.NextAsk));
         }
-        for (int i = 0; i < Orders.Count; i++)
+        for (int i = 0; i < Orders.Count + Finished.Count; i++)
         {
-            PartOrder o = Orders[i];
-            text.Append("\nO|").Append(o.ID).Append('|').Append(o.BuyerID).Append('|').Append(o.PartID).Append('|').Append(o.Amount).Append('|').Append(o.Delivered);
+            PartOrder o = i < Orders.Count ? Orders[i] : Finished[i - Orders.Count];
+            // Older versions of the mod skip the lines they do not know
+            text.Append(o.State == PartOrder.Finished ? "\nF|" : "\nO|").Append(o.ID).Append('|').Append(o.BuyerID).Append('|').Append(o.PartID).Append('|').Append(o.Amount).Append('|').Append(o.Delivered);
             text.Append('|').Append(o.UnitPrice.ToString("R", c)).Append('|').Append(o.State).Append('|').Append(Date(o.AnswerBy)).Append('|').Append(Date(o.Deadline));
         }
         return text.ToString();
@@ -401,7 +408,7 @@ public class PartOrders
                 d.NextAsk = Date(f[10]);
                 _deals[Key(d.BuyerID, d.PartID)] = d;
             }
-            else if (f[0] == "O" && f.Length == 10)
+            else if ((f[0] == "O" || f[0] == "F") && f.Length == 10)
             {
                 PartOrder o = new PartOrder();
                 o.ID = uint.Parse(f[1], c);
@@ -413,7 +420,8 @@ public class PartOrders
                 o.State = int.Parse(f[7], c);
                 o.AnswerBy = Date(f[8]);
                 o.Deadline = Date(f[9]);
-                Orders.Add(o);
+                if (o.State == PartOrder.Finished) { Finished.Add(o); }
+                else { Orders.Add(o); }
             }
         }
     }

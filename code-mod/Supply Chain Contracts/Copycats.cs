@@ -397,18 +397,17 @@ public class Copycats
         return true;
     }
 
-    // Only when the player sells to the same businesses
-    private static void TellPlayer(SimulatedCompany ai, CopyPlan plan, int year)
+    private static void Tell(SimulatedCompany ai, CopyPlan plan, int year)
     {
-        Company player = GameSettings.Instance.MyCompany;
-        if (player == null || !SupplyLedger.Instance.Running) { return; }
-        List<BusinessMarket> markets = SupplyLedger.Instance.Businesses.Markets;
-        for (int i = 0; i < markets.Count; i++)
+        string market = Press.Market(plan.Type, plan.Category);
+        if (plan.Back)
         {
-            if (markets[i].Type != plan.Type || markets[i].Category != plan.Category || !Shares(markets[i]).ContainsKey(player.ID)) { continue; }
-            string what = plan.Back ? " once led the market for " + plan.Category + " and wants it back. Its new product" : " defends its lead in " + plan.Category + ". Its next product";
-            NotificationManager.AddNotification(ai.Name + what + " should be out in " + year + ".", Icons.Name, NotificationManager.NotificationType.Warning);
+            SupplyLedger.Instance.News.Hear("back", Newspaper.Section.Industry, 0.4 + 0.5 * Press.Size(ai.Money), ai, null, ai.Name + " wants its old customers back",
+                ai.Name + " once led the market for " + market + ". It is working on a new product to win it back, due in " + year + ".");
+            return;
         }
+        SupplyLedger.Instance.News.Hear("lead", Newspaper.Section.Industry, 0.4 + 0.5 * Press.Size(ai.Money), ai, null, ai.Name + " defends its lead in " + market,
+            ai.Name + " sells more " + market + " to businesses than anybody else and wants to keep it that way. Its next product should be out in " + year + ".");
     }
 
     // A maker of systems wants an app of its own for them. It needs the same money as for a copy, and makes it as soon as it has finished something else.
@@ -595,7 +594,7 @@ public class Copycats
                 if (plan.Back) { _returned++; }
                 else { _defended++; }
                 Debug.Log("Supply Chain Contracts: " + (plan.Back ? "comeback " : "defence ") + plan.Category + " by " + ai.ID + " out in " + project.ReleaseDate.RealYear);
-                TellPlayer(ai, plan, project.ReleaseDate.RealYear);
+                Tell(ai, plan, project.ReleaseDate.RealYear);
                 continue;
             }
             if (plan.Answer)
@@ -609,35 +608,24 @@ public class Copycats
             _copied[Key(ai.ID, plan.Type)] = MonthOf(now);
             Defend(sim, now, plan);
             Debug.Log("Supply Chain Contracts: copy " + plan.Type + " by " + ai.ID + " of " + plan.LeaderID + " out in " + project.ReleaseDate.RealYear);
-            string message = Message(sim, now, ai, plan);
-            if (message != null)
-            {
-                NotificationManager.AddNotification(message + " It should be out in " + project.ReleaseDate.RealYear + ".",
-                    Icons.Name, NotificationManager.NotificationType.Warning);
-            }
+            Tell(sim, ai, plan, project.ReleaseDate.RealYear);
         }
     }
 
-    // What the player hears about a copy, or null when it is none of their business
-    private string Message(MarketSimulation sim, SDateTime now, SimulatedCompany copier, CopyPlan plan)
+    // Who is copied has to know. Everybody else reads it in the newspaper.
+    private static void Tell(MarketSimulation sim, SimulatedCompany copier, CopyPlan plan, int year)
     {
         Company player = GameSettings.Instance.MyCompany;
-        if (player == null) { return null; }
-        if (plan.LeaderID == player.ID) { return copier.Name + " saw how much you earn with your " + plan.Type + " and is making its own."; }
-        if (!EarnsWell(sim, now, Key(player.ID, plan.Type))) { return null; }
-        Company leader = null;
-        foreach (Company company in sim.GetAllCompanies()) { if (company.ID == plan.LeaderID) { leader = company; } }
-        string whose = leader == null ? "others earn with their " : leader.Name + " earns with its ";
-        return copier.Name + " saw how much " + whose + plan.Type + " and is making its own. It will compete with yours too.";
-    }
-
-    // The same measure that makes a copy tempting: more in a few years than a normal product earns in its life
-    private bool EarnsWell(MarketSimulation sim, SDateTime now, string key)
-    {
-        if (!_yearly.ContainsKey(key)) { return false; }
-        // Not known yet in the first month after loading a game
-        double normal = _normal > 0.0 ? _normal : NormalProduct(sim, now);
-        return normal > 0.0 && Pace(key) * Years > normal;
+        string type = Press.Type(plan.Type);
+        if (player != null && plan.LeaderID == player.ID)
+        {
+            NotificationManager.AddNotification(copier.Name + " saw how much you earn with your " + type + " and is making its own. It should be out in " + year + ".", Icons.Name, NotificationManager.NotificationType.Warning);
+            return;
+        }
+        Company leader = sim.GetCompany(plan.LeaderID);
+        if (leader == null) { return; }
+        SupplyLedger.Instance.News.Hear("copy", Newspaper.Section.Industry, 0.5 + 0.5 * Press.Size(leader.Money), copier, leader, copier.Name + " goes after " + leader.Name,
+            leader.Name + " earns well with its " + type + ", and " + copier.Name + " has noticed. It is making one of its own, due in " + year + ".");
     }
 
     private static SimulatedCompany Get(MarketSimulation sim, uint id)

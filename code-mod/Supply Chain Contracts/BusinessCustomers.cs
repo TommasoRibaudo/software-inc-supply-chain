@@ -731,18 +731,21 @@ public class BusinessCustomers
         }
     }
 
-    // Only about large customers of the player
+    // Only about large customers. The player has to know who leaves; the rest is news.
     private static void Tell(BusinessMarket market, BusinessCustomer customer, SoftwareProduct old, SoftwareProduct best, bool sad)
     {
-        if (!customer.Large || !SupplyLedger.Instance.Running) { return; }
+        if (!customer.Large || !SupplyLedger.Instance.Running || old == best) { return; }
         Company player = GameSettings.Instance.MyCompany;
         bool had = old != null && old.DevCompany == player;
         bool has = best != null && best.DevCompany == player;
-        if (had == has) { return; }
         string name = NameOf(market, customer);
-        if (has)
+        if (!had || has)
         {
-            NotificationManager.AddNotification(new ProductDetailNotification(best, name + " signed up for your " + best.Name, Icons.Name, NotificationManager.NotificationType.Good, null));
+            // Staying with the same maker is no news
+            if (best == null || (old != null && old.DevCompany == best.DevCompany)) { return; }
+            double yearly = SupplyLedger.Instance.Businesses.YearlyOf(market, customer);
+            SupplyLedger.Instance.News.Hear("customer", Newspaper.Section.Business, 0.3 + 0.5 * Press.Size(yearly * 10.0), best.DevCompany, old == null ? null : old.DevCompany, old == null ? name + " signs with " + best.DevCompany.Name : Press.Either(best.ID + (uint)name.Length, name + " signs with " + best.DevCompany.Name, best.DevCompany.Name + " wins " + name + " from " + old.DevCompany.Name),
+                name + " will use " + best.Name + " from now on" + (old == null ? "" : " and leaves " + old.Name + " by " + old.DevCompany.Name) + ". Customers of this size spend about " + Money(yearly) + " a year on " + Press.Market(market.Type, market.Category) + ".");
             return;
         }
         string why = "";
