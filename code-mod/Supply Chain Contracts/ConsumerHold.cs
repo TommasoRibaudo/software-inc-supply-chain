@@ -69,6 +69,8 @@ public class ConsumerHold
     // Apps of other companies that are meant to stay exclusive, by maker and name
     private HashSet<string> _chosen = new HashSet<string>();
     private HashSet<uint> _told = new HashSet<uint>();
+    // People a month who buy a system because of an app that only runs there, by app
+    public Dictionary<uint, double> Drawn = new Dictionary<uint, double>();
     // Projects that were looked at already
     private HashSet<SimulatedCompany.ProductPrototype> _seen = new HashSet<SimulatedCompany.ProductPrototype>();
     // The part of its users each maker held yesterday, by maker and kind of system
@@ -90,6 +92,7 @@ public class ConsumerHold
         _patience.Clear();
         _chosen.Clear();
         _told.Clear();
+        Drawn.Clear();
         _seen.Clear();
         _held.Clear();
         _yes = _no = _most = _looked = _opened = _asked = 0;
@@ -211,6 +214,7 @@ public class ConsumerHold
         if (Others) { Choose(sim, now, lines, runs, kinds); }
 
         _part.Clear();
+        Drawn.Clear();
         Dictionary<uint, double> next = new Dictionary<uint, double>();
         Dictionary<uint, double> change = new Dictionary<uint, double>();
         int days = Math.Max(1, GameSettings.DaysPerMonth);
@@ -310,7 +314,8 @@ public class ConsumerHold
             }
             next[p.ID] = expected > 0.0 ? Math.Min(MostGain, (kept + moved) / expected) : 1.0;
             _moved += moved;
-            Announce(p, lines, maker, wanted * days, kept * days, moved * days, now);
+            Drawn[p.ID] = moved * days;
+            Announce(p, wanted * days, kept * days, moved * days, now);
             if (Tell && CompanyPrices.InGroup(p.DevCompany)) { Debug.Log("Supply Chain Contracts: hold app " + p.ID + " usual " + N(usual) + ", wanted " + N(wanted) + ", kept " + N(kept) + ", moved " + N(moved) + ", missed " + N(missed) + ", target " + N(next[p.ID])); }
         }
         _most = Math.Max(_most, exclusive);
@@ -573,11 +578,9 @@ public class ConsumerHold
                     project.OSs = own.ToArray();
                     _chosen.Add(ai.ID + ":" + project.Name);
                     _yes++;
-                    Company player = GameSettings.Instance.MyCompany;
-                    if (player != null && Find(lines, player.ID, null) != null)
-                    {
-                        NotificationManager.AddNotification(ai.Name + " is making " + project.Name + " only for its own systems. It should be out in " + project.ReleaseDate.RealYear, Icons.Name, NotificationManager.NotificationType.Warning);
-                    }
+                    SupplyLedger.Instance.News.Hear("exclusive", Newspaper.Section.Industry, 0.4 + 0.5 * Press.Size(ai.Money), ai, null,
+                        Press.Either(ai.ID, ai.Name + " keeps " + project.Name + " to itself", "Want " + project.Name + "? Buy a system from " + ai.Name),
+                        ai.Name + " is working on " + project.Name + " (" + Press.Type(project.Type.Name) + "), which will only run on its own systems. Everybody else has to switch or find something else. It should be out in " + project.ReleaseDate.RealYear + ".");
                 }
                 else { _no++; }
             }
@@ -699,23 +702,16 @@ public class ConsumerHold
     }
 
     // Two months after the release the numbers mean something
-    private void Announce(SoftwareProduct p, List<Line> lines, uint maker, double wanted, double kept, double moved, SDateTime now)
+    private void Announce(SoftwareProduct p, double wanted, double kept, double moved, SDateTime now)
     {
         if (_told.Contains(p.ID) || Months(p.Release, now) < 2.0) { return; }
         _told.Add(p.ID);
-        Company player = GameSettings.Instance.MyCompany;
-        if (player == null) { return; }
+        if (moved < 1000.0) { return; }
         CultureInfo c = CultureInfo.InvariantCulture;
-        string away = Math.Max(0.0, wanted - kept).ToString("N0", c);
-        string came = moved.ToString("N0", c);
-        if (maker == Hold.Who(player))
-        {
-            NotificationManager.AddNotification("Only your systems run " + p.Name + ". " + away + " people a month want it but have another system. " + came + " of them buy yours, the rest buy another app", Icons.Name, NotificationManager.NotificationType.Neutral);
-        }
-        else if (Find(lines, player.ID, null) != null && moved >= 1000.0)
-        {
-            NotificationManager.AddNotification(p.DevCompany.Name + " keeps " + p.Name + " to its own systems. " + came + " people a month choose them because of it, some of them your customers", Icons.Name, NotificationManager.NotificationType.Warning);
-        }
+        string maker = p.DevCompany.Name;
+        SupplyLedger.Instance.News.Hear("draws", Newspaper.Section.Industry, 0.4 + 0.5 * PartChoice.Clamp(moved / 20000.0), p.DevCompany, null,
+            Press.Either(p.ID, p.Name + " brings people to " + maker, "People change systems for " + p.Name),
+            p.Name + " only runs on the systems of " + maker + ". About " + moved.ToString("N0", c) + " people a month buy one because of it. Another " + Math.Max(0.0, wanted - kept - moved).ToString("N0", c) + " would like the app, but keep the system they have.");
     }
 
     public string Summary()
@@ -734,6 +730,7 @@ public class ConsumerHold
         foreach (KeyValuePair<string, double> h in _held) { if (h.Value > 0.0) { text.Append("\nH|").Append(h.Key).Append('|').Append(h.Value.ToString("R", c)); } }
         foreach (string name in _chosen) { text.Append("\nC|").Append(name); }
         foreach (uint id in _told) { text.Append("\nT|").Append(id); }
+        foreach (KeyValuePair<uint, double> d in Drawn) { text.Append("\nM|").Append(d.Key).Append('|').Append(d.Value.ToString("R", c)); }
         return text.ToString();
     }
 
@@ -763,6 +760,7 @@ public class ConsumerHold
             if (f[0] == "H" && f.Length == 3) { _held[f[1]] = double.Parse(f[2], c); }
             if (f[0] == "C") { _chosen.Add(lines[i].Substring(2)); }
             if (f[0] == "T" && f.Length == 2) { _told.Add(uint.Parse(f[1], c)); }
+            if (f[0] == "M" && f.Length == 3) { Drawn[uint.Parse(f[1], c)] = double.Parse(f[2], c); }
         }
     }
 

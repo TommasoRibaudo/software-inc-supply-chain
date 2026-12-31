@@ -2,6 +2,19 @@
 
 Notes from playing with the mod.
 
+## Built, not installed: news instead of notifications (30 December 2026)
+
+- **Noticed (the player):** notifications about things that need no answer, for example that a system sells more because of an app that only runs on it.
+- **Wanted (the player):** these belong in the news or in the details of a company.
+- **Built:**
+  - `Press.cs`: the game's own newspaper writes about exclusive apps and what they bring, copies, defended leads, free products of volunteers, large customers who change, stores and big new products with the tool they are built on, and companies that have to pay customers back. About everybody, not only the player. At most three stories a month, one of each kind, the biggest first and the player's own a bit earlier. No reminder.
+  - `DetailsWindow.cs`: the button *Supply chain* in the window of a company shows what it builds on, what it pays, and the apps it keeps to its own systems with the people they win. The same for a product of the player, from the actions on its page, with what its parts did to its quality.
+  - *Part orders* keeps orders that were delivered in full for a year.
+- **Still a notification:** an order offer, a penalty, a cancelled order, a large customer who leaves you, complaints about your prices, money you get back, a company that copies you, a free rival of your product, the end of a project you paid for, and tools or support you can no longer pay.
+- **Open:** the message when a lead designer starts a project is still there. That code is being changed for the choice of operating systems. It should only come when a system lacks what the product needs.
+- **Tested:** compiles for 1.8.42 and 2.0.8. Hidden matches on 1.8.42 from saves of 2000: 56 stories in 36 months (before big products had to be bigger to be news) and 27 in 18 months. The windows and the paper were opened and read out. Eight orders were delivered and listed as done. The quality of an own product and an exclusive app of the player were shown, also after saving and loading.
+- **Not tested:** how it looks on screen, and playing it on 2.0.
+
 ## Built and installed: the shop cut of subscriptions, and no more message about losing money (29 December 2026)
 
 - **Noticed (the player):** with a subscription, the store cut is many times over 100%, and the message about losing on every sale always comes.

@@ -20,6 +20,7 @@ using UnityEngine.SceneManagement;
 // Or: auto:type, for example auto:Game. Three leaders each design a product of that type for the player, with the parts rule Free choice, Prefer ours and Only ours,
 // the first one on paper and the others with the best project management software. The mod's windows are opened and clicked too. auto:Game:show also stops at each window for a picture, which needs a window (run.py --window).
 // Or: store. The player opens the design window of a distribution platform, and builds one from the best tools on sale (their own first). store:show also stops for a picture.
+// Or: news. After the days the newspaper and "Supply chain" of some companies and products are opened, see NewsLook.
 public class MatchRunner : ModBehaviour
 {
     private string[] _jobs = new string[0];
@@ -94,6 +95,7 @@ public class MatchRunner : ModBehaviour
                 else if (_state >= 33 && _state <= 38) { DealWindow(); }
                 else if (_state >= 40 && _state <= 42) { PriceStep(); }
                 else if (_state >= 50 && _state <= 52) { DesignStep(); }
+                else if (_state == 60) { LookAtNews(); }
             }
             catch (Exception e)
             {
@@ -759,6 +761,22 @@ public class MatchRunner : ModBehaviour
         _state = 3;
     }
 
+    private NewsLook _news = null;
+
+    // See NewsLook. The match is saved afterwards.
+    private void LookAtNews()
+    {
+        float wait = _news.Step();
+        _wait = Time.realtimeSinceStartup + wait;
+        if (wait > 0f) { return; }
+        string name = _jobs[_next].Split('|')[3];
+        SaveGameManager.Instance.SaveMyGame(name, null, false, true, null);
+        Debug.Log("RUNNER saved " + name);
+        _next++;
+        _state = 3;
+        _wait = Time.realtimeSinceStartup + 3f;
+    }
+
     // Opens "Price for companies" for the product in --own the way a player does, and measures whether each text fits. price:show waits 40 seconds for a picture.
     private void PriceStep()
     {
@@ -1054,6 +1072,20 @@ public class MatchRunner : ModBehaviour
         {
             if (_moved) { Play(); }
             else { Move(int.Parse(job[1])); }
+            return;
+        }
+        if (job[5].StartsWith("news"))
+        {
+            _news = new NewsLook(job[5].EndsWith(":show"));
+            if (job[2] != "0")
+            {
+                GameSettings.Instance.simulation.Random = new System.Random(int.Parse(job[2]));
+                UnityEngine.Random.InitState(int.Parse(job[2]));
+            }
+            if (job[4] != "") { GiveToPlayer(job[4].Split(':'), "gave"); }
+            Example.SkipDay(int.Parse(job[1]));
+            _state = 60;
+            _wait = Time.realtimeSinceStartup + 2f;
             return;
         }
         if (job[5].StartsWith("court"))

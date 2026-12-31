@@ -30,6 +30,9 @@ public class SupplyLedger : ModBehaviour
     // What customers and buyers of the player's products ask of its servers
     public NetworkLoad Network = new NetworkLoad();
 
+    // What gets into the newspaper
+    public Press News = new Press();
+
     // Which products of the expansions need each other
     public ProductLinks Needs = new ProductLinks();
 
@@ -247,6 +250,7 @@ public class SupplyLedger : ModBehaviour
         Copies.Clear();
         Agreements.Clear();
         Community.Clear();
+        News.Clear();
         Choice.Names.Goodwill.Clear();
         Choice.Names.Doubts.Clear();
         Choice.UsualGap = PartChoice.StartGap;
@@ -772,6 +776,7 @@ public class SupplyLedger : ModBehaviour
             Court.OnMonth(_sim, SDateTime.Now(), Links, Choice);
             Community.OnMonth(_sim, SDateTime.Now(), Choice);
             if (Leaders.Instance != null) { Leaders.Instance.OnMonth(SDateTime.Now()); }
+            News.OnMonth(SDateTime.Now());
         }
     }
 
@@ -812,8 +817,9 @@ public class SupplyLedger : ModBehaviour
             StringBuilder done = new StringBuilder();
             foreach (uint id in OwnProjects.Instance.Done) { done.Append(id).Append('|'); }
             data["OwnDone"] = "SC1|" + done;
+            data["OwnParts"] = OwnProjects.Instance.SaveQuality();
         }
-        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Apps.Summary() + ", " + Network.Summary()); }
+        if (Running) { Debug.Log("Supply Chain Contracts: " + Choice.Summary() + ", " + Orders.Summary() + ", " + Copies.Summary() + ", " + Community.Summary() + ", " + Court.Summary() + ", " + Businesses.Summary() + ", " + Stores.Summary() + ", " + Publishing.Summary() + ", " + Costs.Summary(Links) + ", " + Apps.Summary() + ", " + Network.Summary() + ", " + News.Summary()); }
         // After the summary, which shows the figures of the running game
         Network.Pause();
     }
@@ -847,6 +853,7 @@ public class SupplyLedger : ModBehaviour
             for (int i = 1; i < ids.Length; i++) { if (uint.TryParse(ids[i], out id)) { OwnProjects.Instance.Done.Add(id); } }
             OwnProjects.Instance.Loaded = true;
         }
+        if (OwnProjects.Instance != null) { OwnProjects.Instance.LoadQuality(data.Get<string>("OwnParts", "")); }
         string text = data.Get<string>("Links", "");
         if (string.IsNullOrEmpty(text)) { return; }
         CultureInfo c = CultureInfo.InvariantCulture;
