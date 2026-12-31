@@ -18,9 +18,9 @@ Competitors don't pick you out of kindness, though. They look at quality, price 
 [h2]Owning the market[/h2]
 The fewer rivals you have, the more you can ask. When nobody else makes a decent 2D editor, companies have to come to you, and you can charge them whatever you like. The highest price in the game is literally called Extortion. Try it while there are good rivals around, though, and most of your customers will leave.
 
-Being a monopoly is allowed. Abusing the market is not. If most of the industry depends on your tool and you keep overcharging, companies start to complain. Lower your price and it blows over. Carry on and a customer can take you to court for more than you overcharged them.
+Being a monopoly is allowed. Abusing the market is not. If most of the industry depends on your tool and you keep overcharging, companies start to complain. Lower your price and it blows over. Carry on and a customer can take you to court for more than you overcharged them. Your rivals play by the same rules, so you can get money back from them too.
 
-High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one. Your rivals play by the same rules, so you can get money back from them too.
+High prices attract competitors. A rich company may start building its own version of your successful software, or volunteers may release a free one. 
 
 [h2]Only on your system[/h2]
 You make the editor every artist wants. Now imagine it only runs on your own operating system. Some people will buy your system just to get it. Everybody else shrugs and buys a rival's editor.
