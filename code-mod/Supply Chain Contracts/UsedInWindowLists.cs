@@ -303,6 +303,34 @@ public partial class UsedInWindow
         }
     }
 
+    // The most important thing to know about this product's chances
+    private static string MarketText(SoftwareProduct product, Forecast f, int mode)
+    {
+        string type = Localization.LocTry(product.Type.Name);
+        if (f.Business != null && f.Projects == 0) { return BusinessText(product, f, mode); }
+        if (f.Projects == 0) { return "In the past year no other company started something that needs this type of product (" + type + ")."; }
+        string rivals = f.Rivals == 0 ? "No rival has a usable alternative." : "Rivals ask " + PriceWindow.Amount(f.RivalLow, f.RivalHigh, f.PerUnit) + ".";
+        if (f.FreeRival != null) { rivals += " " + f.FreeRival.Name + " is free."; }
+        if (!product.FairPrice(SDateTime.Now())) { return rivals + " Its shop price is too high, so companies skip it. Use Change price to lower it."; }
+        if (f.TooOld == f.Projects) { return rivals + " This product is too old for new projects, so a lower price will not help."; }
+        if (f.Trust[mode] < 0.75) { return rivals + " Your business reputation is low, so some companies will not deal with you."; }
+        // The game's own fee comes on top of what is chosen here
+        if (f.Rivals > 0 && f.Fee > 1000.0 && f.Fee > 2.0 * f.RivalFeeLow) { return rivals + " Its licence during development is dear: " + Utilities.Currency(f.Fee,
+            true, false) + " a month each, the cheapest rival " + Utilities.Currency(f.RivalFeeLow, true, false) + "."; }
+        if (f.TooOld > 0) { return rivals + " It is too old for " + f.TooOld + " of the " + f.Projects + " newest projects."; }
+        return rivals;
+    }
+
+    private static string BusinessText(SoftwareProduct product, Forecast f, int mode)
+    {
+        if (f.Business.Yearly <= 0.0) { return "Nobody sells this to businesses yet, so nobody knows what they will spend."; }
+        string text = "Businesses spend about " + BusinessCustomers.Money(f.Business.Yearly) + " a year on this. " + (f.Business.Rivals == 0 ? "You have no rivals."
+            : f.Business.Rivals + (f.Business.Rivals == 1 ? " rival product is on sale." : " rival products are on sale."));
+        if ((SDateTime.Now() - PartChoice.OutSince(product)).Year >= 5) { return text + " This product is too old for new customers."; }
+        if (f.Trust[mode] < 0.75) { return text + " Your business reputation is low, so some companies will not deal with you."; }
+        return text;
+    }
+
     private string Why(SoftwareProduct part)
     {
         if (!CompanyPrices.CanSet(part)) { return ""; }
@@ -316,7 +344,7 @@ public partial class UsedInWindow
         _whyDay = day;
         _whyMode = mode;
         Forecast f = SupplyLedger.Instance.Choice.Ask(part);
-        _why = PriceWindow.MarketText(part, f);
+        _why = MarketText(part, f, mode);
         if (f.Business != null && f.Projects == 0)
         {
             if (f.Business.Yearly > 0.0) { _why += " At today's price " + Math.Round(f.Business.Share[mode] * 100.0)
@@ -324,8 +352,8 @@ public partial class UsedInWindow
             return _why;
         }
         if (f.Projects == 0) { return _why; }
-        int cheap = (int)Math.Round(f.Picks[CompanyPrices.Cheap]);
-        int today = (int)Math.Round(f.Picks[mode]);
+        int cheap = (int)Math.Round(f.Deals[CompanyPrices.Cheap]);
+        int today = (int)Math.Round(f.Deals[mode]);
         _why += " At today's price " + today + " of " + f.Projects + " projects would pick it" + (mode != CompanyPrices.Cheap && cheap > today ? ", when Cheap "
             + cheap : "") + ". Companies choose when they start a project";
         return _why;

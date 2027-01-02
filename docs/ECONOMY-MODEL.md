@@ -132,7 +132,7 @@ Watch in every step:
 - The first contract for a new product lasts 1 to 12 months, later ones 3 years. This replaces "first contracts already last 1 to 36 months", which was only true for businesses that had nothing before.
 - A disappointed customer usually leaves. All customers of a product together cost its maker up to 75% of its name; new fans from sales make up for part of that.
 - Quality counts for more than before, and a satisfied customer no longer doubts whether to deal with its maker at all.
-- *Price for companies* says when a name promises more than the product delivers.
+- Since 2 January 2027 no window says beforehand when a name promises more than the product delivers.
 
 Results (`research/headless/results/2026-12-28-famous-but-weak.txt`), famous maker, player's own match, compared with quality 0.86: 0.38 earns 6%, 0.51 13%, 0.68 54%. The name fell from 80% to about 50% after the worst product.
 

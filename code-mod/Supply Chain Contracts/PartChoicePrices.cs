@@ -138,6 +138,7 @@ public partial class PartChoice
         string type = part.Type.Name;
         Forecast f = new Forecast();
         f.Picks = new double[CompanyPrices.Count];
+        f.Deals = new double[CompanyPrices.Count];
         f.Income = new double[CompanyPrices.Count];
         f.Low = new double[] { double.MaxValue, double.MaxValue, double.MaxValue, 0.0, double.MaxValue };
         f.High = new double[CompanyPrices.Count];
@@ -229,7 +230,7 @@ public partial class PartChoice
                     double pay = component ? ours.Price * standard : ours.Share;
                     f.Low[mode] = Math.Min(f.Low[mode], pay);
                     f.High[mode] = Math.Max(f.High[mode], pay);
-                    PartTerms full = Terms(part, market, ai, standard, parts, mode, 1.0);
+                    PartTerms full = Terms(part, market, ai, standard, parts, mode, 1.0, null);
                     double asked = component ? full.Price * standard : full.Share;
                     f.AskLow[mode] = Math.Min(f.AskLow[mode], asked);
                     f.AskHigh[mode] = Math.Max(f.AskHigh[mode], asked);
@@ -245,6 +246,7 @@ public partial class PartChoice
                     f.Picks[mode] += chance;
                     // Without another option they deal with anyone
                     if (offers.Count > 0) { chance *= f.Trust[mode]; }
+                    f.Deals[mode] += chance;
                     // Computer parts have to be made
                     double left = component && part.DevCompany == GameSettings.Instance.MyCompany ? PartOrders.Keeps(part, pay, PartOrders.MakingCost(part)) : (component
                         ? pay - PartTerms.MakingCost * standard : pay);

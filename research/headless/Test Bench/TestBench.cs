@@ -16,7 +16,9 @@ using UnityEngine.UI;
 //   days:NUMBER         plays until so many game days have passed, at the speed set before
 //   click:LABEL         presses the button with this text or tooltip, also without the mouse being there. click:LABEL~2 takes the second one
 //   row:TEXT            selects the first line that has this text in a cell. row:2:TEXT looks in the second list only
+//   pick:TEXT           chooses this line in the first dropdown on screen that has it, also in a product's Action list
 //   texts:TITLE         writes down every text in the window with this title. Without a title: the messages and everything else on screen
+//   tips:TITLE          writes down the texts that appear when the mouse is over a table of names and values or over a list's header
 //   rows:TITLE          writes down every list in that window, with all cells
 //   buttons:TITLE       writes down the buttons, and if they can be pressed
 //   books               the company's money by month, in thousands
@@ -140,6 +142,8 @@ public class TestBench : ModBehaviour
         if (what == "speed") { GameSettings.GameSpeed = Speed(int.Parse(with)); }
         else if (what == "click") { Click(with); }
         else if (what == "row") { Row(with); }
+        else if (what == "pick") { Pick(with); }
+        else if (what == "tips") { Tips(with); }
         else if (what == "texts") { Texts(with); }
         else if (what == "rows") { Rows(with); }
         else if (what == "buttons") { Buttons(with); }
@@ -259,7 +263,8 @@ public class TestBench : ModBehaviour
 
     private static string Cell(GUIColumn column, object item)
     {
-        object value = column.Label == null ? null : column.Label(item);
+        // Your releases also has hidden columns for add-ons and frameworks, which do not understand a product
+        object value = column.Label == null || !column.gameObject.activeInHierarchy ? null : column.Label(item);
         return value == null ? "" : value.ToString();
     }
 
@@ -288,6 +293,41 @@ public class TestBench : ModBehaviour
     private static string Flat(string text)
     {
         return text.Replace("\r", "").Replace("\n", " / ");
+    }
+
+    private static void Pick(string with)
+    {
+        for (int round = 0; round < 2; round++)
+        {
+            foreach (GUICombobox box in UnityEngine.Object.FindObjectsOfType<GUICombobox>())
+            {
+                if (!box.gameObject.activeInHierarchy || box.Items == null) { continue; }
+                for (int i = 0; i < box.Items.Count; i++)
+                {
+                    string item = box.Items[i] == null ? "" : box.Items[i].ToString();
+                    if (round == 0 ? item != with : !item.StartsWith(with)) { continue; }
+                    Say("picked " + item);
+                    box.Selected = i;
+                    return;
+                }
+            }
+        }
+        throw new Exception("no dropdown with this text");
+    }
+
+    private static void Tips(string title)
+    {
+        foreach (VarValueSheet sheet in In<VarValueSheet>(title))
+        {
+            if (!sheet.gameObject.activeInHierarchy || sheet.ToolTips == null) { continue; }
+            Say("  table, tips: " + sheet.ToolTips.Length);
+            foreach (string tip in sheet.ToolTips) { Say("    " + (tip == null ? "-" : Flat(tip))); }
+        }
+        foreach (GUIColumn column in In<GUIColumn>(title))
+        {
+            if (!column.gameObject.activeInHierarchy || column.TipPanel == null || string.IsNullOrEmpty(column.TipPanel.TooltipDescription)) { continue; }
+            Say("  header " + column.HeaderValue + ": " + Flat(column.TipPanel.TooltipDescription));
+        }
     }
 
     private static void Texts(string title)

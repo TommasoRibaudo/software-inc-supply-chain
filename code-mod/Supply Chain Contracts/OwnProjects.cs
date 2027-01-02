@@ -38,6 +38,7 @@ public class OwnProjects : ModBehaviour
     private int _parts = 1;
     private ProductWindow _picker = null;
     private DesignCosts _costs = new DesignCosts();
+    private DesignMarket _market = new DesignMarket();
 
     public override void OnActivate()
     {
@@ -336,6 +337,8 @@ public class OwnProjects : ModBehaviour
             else { parts[need.Value.Key] = part; }
             now.Append(need.Value.Key).Append(part.ID).Append(' ');
         }
+        // New rows first: the other one remembers which row is which
+        _market.Show(window, category);
         _costs.Show(window, category, ofSales);
         Text heading = window.NeedsLabel == null ? null : window.NeedsLabel.GetComponentInChildren<Text>();
         // The game writes the heading when the page opens, so wait for that

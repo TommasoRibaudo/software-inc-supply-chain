@@ -14,6 +14,8 @@ public static class Tuning
         l.Choice.PriceRise = l.Number("PriceRise", l.Choice.PriceRise);
         l.Choice.Prices.CheapUnit = l.Number("CheapUnit", l.Choice.Prices.CheapUnit);
         l.Choice.Prices.ExpensiveUnit = l.Number("ExpensiveUnit", l.Choice.Prices.ExpensiveUnit);
+        l.Choice.MatchRivals = l.Number("MatchRivals", 1.0) > 0.0;
+        l.Choice.CheapMargin = l.Number("CheapMargin", l.Choice.CheapMargin);
         l.Choice.LookBack = (int)l.Number("LookBack", l.Choice.LookBack);
         l.Choice.YearBehind = l.Number("YearBehind", l.Choice.YearBehind);
         l.Choice.Survey = l.Number("Survey", 0.0) > 0.0;

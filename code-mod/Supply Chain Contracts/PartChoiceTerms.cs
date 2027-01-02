@@ -56,19 +56,60 @@ public partial class PartChoice
     // What the maker asks of a buyer that has to pay. Many parts share the work, so each tool asks its part of the total.
     public PartTerms Terms(SoftwareProduct part, string type, Company buyer, SDateTime when, double standard, int parts)
     {
-        return Terms(part, OnSale(part, type, buyer, when), buyer, standard, parts, Prices.ModeOn(part, when), Prices.NameOn(part, when));
+        return Terms(part, OnSale(part, type, buyer, when), buyer, standard, parts, Prices.ModeOn(part, when), Prices.NameOn(part, when), when);
     }
 
     // For a product that is already out: the market and the price of the day it was started, but no more than the maker's name allows today
     public PartTerms LateTerms(SoftwareProduct part, Company buyer, SDateTime when, double standard, int parts)
     {
-        return Terms(part, OnSale(part, part.Type.Name, buyer, when), buyer, standard, parts, Prices.ModeOn(part, when));
+        return Terms(part, OnSale(part, part.Type.Name, buyer, when), buyer, standard, parts, Prices.ModeOn(part, when), Names.ForPrice(part, Prices.ModeOn(part, when)), when);
     }
 
     // At today's name
     private PartTerms Terms(SoftwareProduct part, List<SoftwareProduct> market, Company buyer, double standard, int parts, int mode)
     {
-        return Terms(part, market, buyer, standard, parts, mode, Names.ForPrice(part, mode));
+        return Terms(part, market, buyer, standard, parts, mode, Names.ForPrice(part, mode), null);
+    }
+
+    // The lowest price another company asks for a computer part that could be used in place of this one. Free parts and much older ones do not count.
+    // average: quality of everything on sale. when: null for today's prices. MaxValue when there is no such part.
+    private double CheapestRival(SoftwareProduct part, List<SoftwareProduct> market, double average, int parts, SDateTime? when)
+    {
+        double lowest = double.MaxValue;
+        for (int i = 0; i < market.Count; i++)
+        {
+            SoftwareProduct rival = market[i];
+            if (rival == part || rival.DevCompany == null || InGroup(rival.DevCompany) || SupplyLedger.IsFree(rival) || MuchOlder(rival, part)) { continue; }
+            int mode = when.HasValue ? Prices.ModeOn(rival, when.Value) : Prices.Mode(rival);
+            PartTerms theirs = new PartTerms();
+            theirs.Price = ByQuality(QualityOf(rival), average);
+            Prices.Apply(theirs, mode, true, parts, when.HasValue ? Prices.NameOn(rival, when.Value) : Names.ForPrice(rival, mode), Names);
+            lowest = Math.Min(lowest, theirs.Price);
+        }
+        return lowest;
+    }
+
+    // Further behind in technology than companies accept
+    private bool MuchOlder(SoftwareProduct rival, SoftwareProduct part)
+    {
+        foreach (KeyValuePair<string, TechLevel> ours in part.TechLevels)
+        {
+            TechLevel theirs;
+            if (ours.Value != null && rival.TechLevels.TryGetValue(ours.Key, out theirs) && theirs != null && theirs.Year < ours.Value.Year - LookBack) { return true; }
+        }
+        return false;
+    }
+
+    private static double Place(double quality, double average)
+    {
+        return Clamp(0.5 + (quality - average) / (2.0 * Reach));
+    }
+
+    // Normal price of a computer part, times the standard component
+    private double ByQuality(double quality, double average)
+    {
+        double place = Place(quality, average);
+        return PartTerms.LowPrice + PriceRise * place * place;
     }
 
     // Nobody else sells this type of product. Older versions of the same maker are no competition.
@@ -78,18 +119,19 @@ public partial class PartChoice
         return true;
     }
 
-    private PartTerms Terms(SoftwareProduct part, List<SoftwareProduct> market, Company buyer, double standard, int parts, int mode, double name)
+    private PartTerms Terms(SoftwareProduct part, List<SoftwareProduct> market, Company buyer, double standard, int parts, int mode, double name, SDateTime? when)
     {
         bool component = standard > 0.0;
         double sum = 0.0;
         for (int i = 0; i < market.Count; i++) { sum += QualityOf(market[i]); }
-        double place = market.Count == 0 ? 0.5 : Clamp(0.5 + (QualityOf(part) - sum / market.Count) / (2.0 * Reach));
+        double average = market.Count == 0 ? QualityOf(part) : sum / market.Count;
+        double place = Place(QualityOf(part), average);
         // There is nothing to compare a tool without a rival with, so only its own quality counts
         if (!component && OnlySeller(part, market)) { place = Clamp(0.5 + QualityOf(part) / 2.0); }
         PartTerms terms = new PartTerms();
         if (component)
         {
-            terms.Price = PartTerms.LowPrice + PriceRise * place * place;
+            terms.Price = ByQuality(QualityOf(part), average);
             // The player really has to make these, so the normal price covers the components and a little more
             if (part.DevCompany == GameSettings.Instance.MyCompany) { terms.Price = Math.Max(terms.Price, PartOrders.MakingCost(part) * MinMargin / standard); }
         }
@@ -97,6 +139,11 @@ public partial class PartChoice
         double usual = terms.Price;
         double usualShare = terms.Share;
         Prices.Apply(terms, mode, component, parts, name, Names);
+        // Cheap for your own computer parts means no more than the cheapest rival asks, but always a little above the components
+        if (MatchRivals && component && mode == CompanyPrices.Cheap && part.DevCompany == GameSettings.Instance.MyCompany)
+        {
+            terms.Price = Math.Max(PartOrders.MakingCost(part) * CheapMargin / standard, Math.Min(terms.Price, CheapestRival(part, market, average, parts, when)));
+        }
         terms.Mode = mode;
         terms.Extra = component ? terms.Price - usual : 0.0;
         double paid = component ? terms.Price : terms.Share;

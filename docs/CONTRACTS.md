@@ -106,13 +106,14 @@ For every product of yours that others build on, you choose what they pay. It op
 
 | Choice | Computer parts | Tools and engines |
 |---|---|---|
-| Cheap | 0.15 x standard price less than normal | half the usual share of sales |
+| Cheap | 0.15 x standard price less than normal. For parts you make yourself: no more than the cheapest rival, but at least 1.1 x what the components cost | half the usual share of sales |
 | Normal | the price that follows quality, above | the same |
 | Expensive | 0.3 x standard price more | 1.5 x the usual share, plus 1% divided by the number of tools |
 | Extortion | 0.6 x standard price more | 2 x the usual share, plus 2% divided by the number of tools |
 | Not for sale | only you and your subsidiaries can start new products with it | the same |
 
-- The window shows, for each choice, what they pay, how many of the projects started in the past year would pick your product, and what you could earn. It also shows what rivals ask, and the main reason if few want it: business reputation, age, or a shop price that is too high.
+- The window is only a table: what they pay, what you keep of each computer part you make (red for a loss), how many of the projects started in the past year would take your product, and what you could earn. The last row is what rivals ask. "Would choose it" already leaves out companies that will not deal with you because of your business reputation.
+- The rest is where you need it: what businesses spend is a row in the design document, what a copy costs and what companies pay for it are rows in the game's window for ordering copies, and the reason nobody picks a product is in *Supply chain*.
 - Budget companies (a third) hardly mind the age of a Cheap part.
 - The forecast asks each project started in the past year with the same rule the companies really use. It is an estimate: the companies' own misjudgements are drawn anew.
 - **Companies mind the price of your computer parts more than the rule for AI prices says**: 0.2 (on the scale of the quality term) per standard part price above or below Normal. Added when part orders came, because you now pay for the components: without it Expensive usually won.
@@ -153,10 +154,10 @@ Computer parts made by the player are supplied in batches, not paid per computer
 - **Declined:** the buyer is lost for that computer. Before the release, if nothing was delivered yet, it takes the best other part that fits, or one up to 2 years older, or else a standard part, and the quality effect changes with it. After the release it uses standard parts.
 - **Unanswered or late:** the buyer uses standard parts and asks again after 3 months. After two in a row it is lost in the same way.
 - **Only computers that got parts** count as customers for your name.
-- **Profit** is shown for an offer you have not answered yet, and for every price in "Price for companies": after components and the publisher's share of what is left after them, for parts you make and for copies you order.
+- **Profit** is shown for an offer you have not answered yet, after components and the publisher's share of what is left after them, for parts you make and for copies you order. "Price for companies" shows it for parts you make, the window for ordering copies warns in red when a copy costs more than it brings in.
 - **What to produce** is only shown when something still has to be made and no running production covers it, or when it will be late.
 - **Your publisher** gets its share of what is left after the components, not of the whole price. For tools, which have no components, it still shares in the whole payment.
-- **Price floor:** your Normal price is at least 1.2 x what the components of the part cost you. Without it many orders would have lost money. Cheap can still go to about cost. Finished copies ordered from outside cost 2 x the components, so orders usually need your own factory.
+- **Price floor:** your Normal price is at least 1.2 x what the components of the part cost you. Without it many orders would have lost money. Cheap goes down to 1.1 x. Finished copies ordered from outside cost 2 x the components, so orders usually need your own factory.
 - If you sell the product to another company, buyers first use up the parts you delivered. After that they pay the new owner per computer.
 - Computers whose project began before this version keep the old payment per computer sold.
 - The game's own `PrintDeal` was not used: it allows one job per product, so two companies could not order the same part.

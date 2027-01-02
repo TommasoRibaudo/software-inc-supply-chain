@@ -63,6 +63,9 @@ public partial class PartChoice
 
     // The game plans a project around the newest part, so companies also look at parts this many years behind it. Otherwise the newest maker has no rivals.
     public int LookBack = 2;
+    public bool MatchRivals = true;
+    // Cheap for your own computer parts never goes below this many times their components
+    public double CheapMargin = 1.1;
     // What a year of older technology costs them, on the same scale
     public double YearBehind = 0.1;
     // How much companies mind a computer part priced above the usual, or like one below it. Per standard part price, on the same scale as Worth.

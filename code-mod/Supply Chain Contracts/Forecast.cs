@@ -11,6 +11,8 @@ public class Forecast
     public double Name;
     // How many projects would like it best at this price, whether they deal with you or not
     public double[] Picks;
+    // The same, without the projects whose maker does not deal with you because of your business reputation
+    public double[] Deals;
     // Expected from the projects that do deal with you, after the components of computer parts
     public double[] Income;
     // Lowest and highest price they would pay

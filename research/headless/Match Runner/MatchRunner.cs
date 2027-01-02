@@ -813,7 +813,7 @@ public class MatchRunner : ModBehaviour
             UnityEngine.UI.Text[] texts = windows[i].GetComponentsInChildren<UnityEngine.UI.Text>();
             for (int j = 0; j < texts.Length; j++)
             {
-                if (texts[j].text.Length < 25) { continue; }
+                if (texts[j].text.Length < 10) { continue; }
                 float room = texts[j].rectTransform.rect.height;
                 Debug.Log("RUNNER price " + (texts[j].preferredHeight > room + 1f ? "TOO LONG" : "fits") + ", needs " + N(texts[j].preferredHeight) + " of " + N(room) + ": " + texts[j].text.Replace("\n", " // "));
             }

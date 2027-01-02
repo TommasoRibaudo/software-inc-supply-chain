@@ -34,7 +34,7 @@ def text(log): return open(log, encoding='utf8', errors='replace').read() if os.
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('work'); p.add_argument('steps', nargs='*'); p.add_argument('--accept', action='store_true'); p.add_argument('--set', nargs='+', default=[]); p.add_argument('--limit', type=int, default=300)
-    a = p.parse_intermixed_args(); d = os.path.join(a.work, 'i0'); log = os.path.join(d, 'bench-log.txt'); shots = os.path.join(a.work, 'shots'); os.makedirs(shots, exist_ok=True)
+    a = p.parse_intermixed_args(); d = os.path.join(a.work, 'i0'); log = os.path.join(d, 'bench-log.txt'); sys.stdout.reconfigure(encoding='utf8'); shots = os.path.join(a.work, 'shots'); os.makedirs(shots, exist_ok=True)
     new = [n for n in MODS if not approved(d, n)]
     if new and not a.accept: sys.exit('New or changed: %s. Run --accept once and answer Yes.' % ', '.join(new))
     job = run.together()                                    # the game copy closes when this program ends
@@ -64,6 +64,8 @@ def main():
                     else: print('  NO PICTURE', flush=True)
             shown = len(lines)
             if any('all done' in l for l in lines): break
+            # The game catches mistakes of a mod itself and shows a window, so a failed step would otherwise wait for the time limit
+            if not a.accept and re.search(r'^\s*at TestBench\.', text(log), re.M): problem = 'the step "%s" failed' % (lines[-1][6:].strip() if lines else '?'); break
             if g.poll() is not None: problem = 'the game stopped by itself'; break
             if time.time() - t0 > a.limit: problem = 'time ran out after %d s' % a.limit; break
     finally:

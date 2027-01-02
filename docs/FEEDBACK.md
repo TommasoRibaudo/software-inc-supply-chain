@@ -254,6 +254,17 @@ The player is testing a company that makes computer parts (start 1980, save `Aut
 - **Money went from $5.6M to $2.0M**, mostly because of 209,315 memory modules in stock ($2.5M of components) and the building.
 - **So:** the profit line must take off the publisher's share. And a part at Cheap with a publisher earns next to nothing, or loses money. Then decide if 1.2 x the components is enough for Normal.
 
+## Built and seen in the test copy: the price window is a table, not a text (2 January 2027)
+
+- **Seen (the player):** half of *Price for companies* was text. Explanations such as "this is an estimate" do not belong in a game, and information should be where it is needed, shown the way the game shows it.
+- **Changed:** only the table is left, with a "You keep" column and a row for rivals. "You ask" is gone, it was always the same as "They pay". What businesses spend is a new row in the design document, and the window for ordering copies says what companies pay. What rivals ask is only in the price window, because the player did not want it in the design document. Percentages for how well known you are, contract length and the court warning are no longer shown there.
+- **Fixed on the way:** in the design window the components of a part counted as $0, so the profit was too high and the Normal price could be too low.
+- **Cheap matches the cheapest rival, for computer parts you make (the player):** Cheap only meant 0.15 below your own Normal, so a good part at Cheap still cost more than every rival. Now it asks no more than the cheapest rival that is not much older, and never less than 1.1 x the components (first 1.0 x, see below). Software is unchanged. `MatchRivals=0` switches it off for tests.
+- **Seen:** LightFast at Cheap went from $17 to $14 (rivals $14 to $15), you keep $1.25 instead of $3.39, and 1 of 4 projects would pick it instead of 0. The rows in the design document and in the window for ordering copies, and the window for parts, tools and business software.
+- **Tested, 24 matches of five years for each price (`cheap.py`):** not too easy. Good processors: no difference, their components cost almost what rivals ask. Good memory: 2.0 computers per match instead of 1.3, but $3.5M less cash at the end (95%: $0.2M to $7.1M less), because 42 of 65 deals were at exactly the component cost and 9 below it (6 of 43 with the old Cheap). Those 9 had agreed a price with the company that made the part before the test handed it to the player. Power and wages are not in these matches, so a real factory would lose more.
+- **Decided (the player):** Cheap keeps at least 10% above the components (`CheapMargin`). The same matches again: no deal without a margin. Memory: $2.6M margin on deliveries per match instead of -$0.5M at cost and $1.2M with the old Cheap, 1.4 computers per match, cash $118.0M (old $115.9M, 95%: $1.0M less to $5.3M more). Processors: no clear difference in anything. So the new Cheap is as good as the old one on average, and only wins clearly more customers where the components leave room below the rivals.
+- **Not tested:** the windows in 2.0.
+
 ## One test for everything, and what is still open (31 December 2026)
 
 `research/headless/everything.py` plays 21 scripted scenarios with the current code, one after another on one game copy without a window, in about 12 minutes. On 31 December 2026 all 21 passed with the code as it is now (after the clean-up and the speed-up): no error of the mod in any log, every payment and cost figure right (1,610 deals checked in the ten-year match, 0 wrong).

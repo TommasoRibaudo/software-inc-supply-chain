@@ -260,6 +260,13 @@ public partial class BusinessCustomers
     }
 
     // null when businesses do not buy this kind of product
+    // What all businesses together spend on this kind of software in a year. 0 when nobody sells it yet.
+    public double Spending(SoftwareCategory category)
+    {
+        BusinessMarket market = IsKind(category) ? MarketOf(category) : null;
+        return market == null ? 0.0 : market.Yearly() * UsualPrice;
+    }
+
     public BusinessForecast Ask(SoftwareProduct product, List<SoftwareProduct> all, SDateTime now)
     {
         if (!Buys(product) || product.DevCompany == null) { return null; }
