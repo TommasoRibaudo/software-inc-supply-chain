@@ -118,11 +118,11 @@ public class PartAgreements
             string[] f = lines[i].Split('|');
             if (f.Length != 5) { continue; }
             PartAgreement a = new PartAgreement();
-            a.BuyerID = uint.Parse(f[0], c);
-            a.PartID = uint.Parse(f[1], c);
-            a.BasePrice = float.Parse(f[2], c);
-            a.UnitPrice = float.Parse(f[3], c);
-            a.Share = double.Parse(f[4], c);
+            a.BuyerID = Num.U(f[0]);
+            a.PartID = Num.U(f[1]);
+            a.BasePrice = Num.F(f[2]);
+            a.UnitPrice = Num.F(f[3]);
+            a.Share = Num.D(f[4]);
             _all[Key(a.BuyerID, a.PartID)] = a;
         }
     }

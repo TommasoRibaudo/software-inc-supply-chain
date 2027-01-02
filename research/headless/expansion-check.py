@@ -1,7 +1,7 @@
 """Do the links still work after an update of PapaGordon's expansions?  python expansion-check.py WORK OUT
 
 Meant to run every day. Without an update it only asks Steam for the dates and stops. After an update it plays new games
-with the new versions, hidden, and looks whether all links are there and are used. The last line is always one of:
+with the new versions, without a window, and looks whether all links are there and are used. The last line is always one of:
   RESULT OK ...     nothing new, or the new versions work
   RESULT WAIT ...   cannot test yet (Steam is off or still downloading). Becomes FAIL after two days
   RESULT FAIL ...   needs a person. RESULT FAIL-KNOWN is the same problem again, already reported

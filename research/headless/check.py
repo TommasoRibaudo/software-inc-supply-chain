@@ -1,4 +1,4 @@
-"""Do hidden matches (OUT) behave like the matches played on screen? python check.py OUT
+"""Do test matches (OUT) behave like the matches played on screen? python check.py OUT
 Same six starting worlds, ten years. Compares the average per world; t beyond about 2.6 would be suspicious."""
 import json, os, statistics as st, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'code-mod-step1')
@@ -25,7 +25,7 @@ if __name__ == '__main__':
         for x in 'ABCDEF':
             s = L(os.path.join(R, 'off%s00.json' % x.lower())); h = [f for f in os.listdir(out) if f.startswith('SCTEST-S%s-2000_' % x) and f.endswith('_%s.json' % m)]
             if h: P.append((stats(L(os.path.join(R, 'p%s%s.json' % (x, m))), s), [stats(L(os.path.join(out, f)), s) for f in h]))
-        print('\nmod %s, %d worlds, %d hidden matches\n%-14s %10s %10s %8s %6s' % (m, len(P), sum(len(h) for _, h in P), '', 'on screen', 'hidden', 'diff', 't'))
+        print('\nmod %s, %d worlds, %d test matches\n%-14s %10s %10s %8s %6s' % (m, len(P), sum(len(h) for _, h in P), '', 'on screen', 'no window', 'diff', 't'))
         for k in P[0][0]:
             a = [p[k] for p, _ in P]; b = [st.mean(q[k] for q in h) for _, h in P]; d = [y - x for x, y in zip(a, b)]
             e = st.stdev(d) / len(d) ** .5 if len(d) > 1 else 0

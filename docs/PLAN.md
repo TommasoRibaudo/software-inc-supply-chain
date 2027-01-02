@@ -2,7 +2,7 @@
 
 Ties the products added by **Hardware Expansion**, **Software Expansion** and **Gaming Expansion** (all by PapaGordon) to each other, so that building one product means choosing another company's product to build it on.
 
-Status: **M0 to M7 done (2026-12-23).** Results are in [RESULTS.md](RESULTS.md), how to play in [README.md](README.md). Where testing changed the plan, the text below has been corrected.
+Status: **M0 to M7 done (2026-12-23).** Results are in [RESULTS.md](RESULTS.md), how to play in [README.md](../README.md). Where testing changed the plan, the text below has been corrected.
 
 **Gaming Expansion 1.0.0 (2026-12-23)** removed eight of the products the first version linked and renamed two. The gaming links were redesigned for it (pack version 0.2.0). Section 4 describes the new links; the matches in RESULTS.md up to that date used the old ones.
 

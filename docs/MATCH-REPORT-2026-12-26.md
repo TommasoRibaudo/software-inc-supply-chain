@@ -41,7 +41,7 @@ Save `Autosave 44.sav`, 26 December 2026, 01:07. A new match, packs 0.4.0 (Stric
 - **The monopoly case is close.** TechNuews has a 21-month file for overcharging $11.0M on 2D editors; it can be settled from month 24. The player would get back only about $125.
 - **Open source did nothing here.** The free game engine scored 0.48, nobody used it, and it ended.
 
-This is one match, so the balance points need hidden matches before anything changes.
+This is one match, so the balance points need test matches before anything changes.
 
 ## Business Operations: why one maker has everything
 

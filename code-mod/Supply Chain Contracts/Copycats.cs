@@ -39,7 +39,7 @@ public class FormerLead
 // The game's companies start products where the fewest are planned and never look at who earns what.
 // Here the richest ones look at which parts and tools bring in a lot, and now and then one of them makes its own.
 // The game then does the rest: normal costs, quality, technology and development time.
-public class Copycats
+public partial class Copycats
 {
     public bool On = true;
     // Only this many of the richest companies have the means
@@ -125,7 +125,8 @@ public class Copycats
 
     public string Summary()
     {
-        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers + ", rushed " + _rushed + ", apps for an own system " + _own + ", leads defended " + _defended + ", comebacks started " + _returned
+        return "copies planned " + _planned + ", started " + _started + ", dropped " + _dropped + ", waiting " + _plans.Count + ", answers " + _answers
+            + ", rushed " + _rushed + ", apps for an own system " + _own + ", leads defended " + _defended + ", comebacks started " + _returned
             + ", months of ageing leaders " + _ageing + " (making one " + _making + ", other plan " + _busy + ", poor " + _poor + ", no room " + _full + ")";
     }
 
@@ -198,19 +199,25 @@ public class Copycats
         if (normal <= 0.0) { return; }
         int month = MonthOf(now);
         WatchBusinesses(sim, now, month);
+        // Made the first time a type is looked at, for all makers at once
+        Dictionary<string, SoftwareProduct> newestOf = null;
         foreach (KeyValuePair<string, List<string>> type in earners)
         {
             int last;
             if (_looked.TryGetValue(type.Key, out last) && month - last < LookEvery && !(Quick && month - last >= LookAgain && Surprise(type.Value, normal))) { continue; }
             List<SoftwareProduct> examples = new List<SoftwareProduct>();
             List<double> money = new List<double>();
+            int coming = -1;
             for (int i = 0; i < type.Value.Count; i++)
             {
-                SoftwareProduct newest = Newest(sim, type.Value[i]);
+                if (newestOf == null) { newestOf = AllNewest(sim); }
+                SoftwareProduct newest;
+                newestOf.TryGetValue(type.Value[i], out newest);
                 if (newest == null) { continue; }
                 examples.Add(newest);
                 // They share the customers with everybody who is already working on one
-                money.Add(Pace(type.Value[i]) * Years * 2.0 / (2.0 + Coming(sim, type.Key)));
+                if (coming < 0) { coming = Coming(sim, type.Key); }
+                money.Add(Pace(type.Value[i]) * Years * 2.0 / (2.0 + coming));
             }
             bool asked;
             SoftwareProduct example;
@@ -255,149 +262,12 @@ public class Copycats
         return false;
     }
 
-    // A copy that comes out when nobody buys the original any more is late. Some companies then cut the time, and the product is worse for it.
-    private void Hurry(MarketSimulation sim, SDateTime now, SimulatedCompany ai, CopyPlan plan, SimulatedCompany.ProductPrototype project)
-    {
-        if (Rush <= 0.0 || project.IsInDeal()) { return; }
-        SoftwareProduct original = Newest(sim, Key(plan.LeaderID, plan.Type));
-        if (original == null) { return; }
-        int months = (int)SDateTime.GetMonths(now, project.ReleaseDate);
-        int cut = months - (int)Math.Ceiling(months * RushedTime);
-        if (cut < 3) { return; }
-        double left = SellsFor - (SDateTime.GetMonths(original.Release, now) + months) / 12.0;
-        double gained = Math.Max(0.0, left + cut / 12.0) - Math.Max(0.0, left);
-        // With more than two years left there is no reason to
-        if (left > 2.0 || gained <= 0.0 || sim.Random.NextDouble() > Rush * Math.Min(1.0, gained * 2.0)) { return; }
-        int end = MonthOf(project.ReleaseDate) - cut;
-        SDateTime date = project.ReleaseDate;
-        project.ReleaseDate = new SDateTime(date.Minute, date.Hour, date.Day, end % 12, end / 12);
-        project.DevTimeLeft = Math.Max(0f, project.DevTimeLeft - cut);
-        project.SetQuality(project.CodeProgress, project.ArtProgress, project.CodeQuality * RushedQuality, project.ArtQuality * RushedQuality, false);
-        _rushed++;
-        Debug.Log("Supply Chain Contracts: rushed " + plan.Type + " by " + ai.ID + ", " + cut + " months of " + months);
-    }
-
     // How much of a maker's customers a newcomer expects to win. Half when both are equally known. Few leave a famous maker, many leave one they hardly know.
     private static double Winnable(Company newcomer, Company maker, SoftwareType type)
     {
         CompanyNames names = SupplyLedger.Instance.Choice.Names;
         double ours = 0.25 + names.Of(newcomer, type);
         return ours / (ours + 0.25 + names.Of(maker, type));
-    }
-
-    // A copy that is still after customers
-    public bool IsNewCopy(SoftwareProduct part, SDateTime now)
-    {
-        int started;
-        if (!On || part.DevCompany == null || !_copied.TryGetValue(Key(part.DevCompany.ID, part.Type.Name), out started)) { return false; }
-        return MonthOf(part.Release) >= started && MonthOf(now) - MonthOf(part.Release) < NewFor;
-    }
-
-    // A company that sees somebody copy it makes a new version, when it has the money and the room. Its next project is then not something else.
-    private void Defend(MarketSimulation sim, SDateTime now, CopyPlan copy)
-    {
-        SimulatedCompany ai = Get(sim, copy.LeaderID);
-        if (!Answers || ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true) || ai.IsSubsidiary()) { return; }
-        if (_normal <= 0.0 || ai.Money < Capital * _normal || Busy(ai) || Working(ai, copy.Type) != null || !HasRoom(ai, now)) { return; }
-        SoftwareProduct own = Newest(sim, Key(ai.ID, copy.Type));
-        if (own == null || SDateTime.GetMonths(own.Release, now) < 12f || sim.Random.NextDouble() > GameVersions.BusinessSense(ai)) { return; }
-        CopyPlan plan = new CopyPlan();
-        plan.CompanyID = plan.LeaderID = ai.ID;
-        plan.Type = copy.Type;
-        plan.Category = own.Category.Name;
-        plan.Decided = MonthOf(now);
-        plan.Answer = true;
-        _plans.Add(plan);
-    }
-
-    // Share of a business market by maker
-    private static Dictionary<uint, double> Shares(BusinessMarket market)
-    {
-        Dictionary<uint, double> shares = new Dictionary<uint, double>();
-        for (int i = 0; i < market.Customers.Count; i++)
-        {
-            BusinessCustomer customer = market.Customers[i];
-            if (customer.Product == 0u) { continue; }
-            double sum;
-            shares.TryGetValue(customer.Maker, out sum);
-            shares[customer.Maker] = sum + SupplyLedger.Instance.Businesses.Weight(market, customer);
-        }
-        return shares;
-    }
-
-    // Leaders bring out a new version before the old one is outdated, and who lost a market may try to win it back. Both only with the money, the room and the sense for it.
-    private void WatchBusinesses(MarketSimulation sim, SDateTime now, int month)
-    {
-        BusinessCustomers businesses = SupplyLedger.Instance.Businesses;
-        if (!businesses.On) { return; }
-        for (int i = 0; i < businesses.Markets.Count; i++)
-        {
-            BusinessMarket market = businesses.Markets[i];
-            Dictionary<uint, double> shares = Shares(market);
-            foreach (KeyValuePair<uint, double> s in shares)
-            {
-                string key = s.Key + "|" + market.Type + "|" + market.Category;
-                FormerLead lead;
-                if (!_led.TryGetValue(key, out lead))
-                {
-                    if (s.Value < Led) { continue; }
-                    _led[key] = lead = new FormerLead();
-                }
-                lead.Most = Math.Max(lead.Most, s.Value);
-                // Back on top: the next fall counts anew
-                if (s.Value >= Led) { lead.Times = 0; }
-                if (s.Value >= Leads && Defence > 0.0) { Start(sim, now, market, s.Key, DefendAfter, Defence, false); }
-            }
-            if (Comeback <= 0.0) { continue; }
-            foreach (KeyValuePair<string, FormerLead> l in _led)
-            {
-                string[] f = l.Key.Split('|');
-                if (f[1] != market.Type || f[2] != market.Category || l.Value.Times >= MostReturns) { continue; }
-                uint maker = uint.Parse(f[0], CultureInfo.InvariantCulture);
-                double share;
-                shares.TryGetValue(maker, out share);
-                if (share >= Lost || (l.Value.Times > 0 && month - l.Value.Tried < TryAgain)) { continue; }
-                if (!Start(sim, now, market, maker, 12.0, Comeback, true)) { continue; }
-                l.Value.Times++;
-                l.Value.Tried = month;
-            }
-        }
-    }
-
-    // months: how old its newest product must be
-    private bool Start(MarketSimulation sim, SDateTime now, BusinessMarket market, uint maker, double months, double chance, bool back)
-    {
-        SimulatedCompany ai = Get(sim, maker);
-        if (ai == null || ai.Bankrupt || !ai.Autonomous || ai.IsPlayerOwned(true) || ai.IsSubsidiary()) { return false; }
-        for (int i = 0; i < ai.Products.Count; i++)
-        {
-            SoftwareProduct own = ai.Products[i];
-            if (own.Type.Name == market.Type && own.Category.Name == market.Category && SDateTime.GetMonths(own.Release, now) < months) { return false; }
-        }
-        bool making = Working(ai, market.Type) != null;
-        bool busy = Busy(ai);
-        bool poor = ai.Money < Capital * _normal;
-        bool full = (back || !DefendFirst) && !HasRoom(ai, now);
-        if (!back)
-        {
-            _ageing++;
-            if (making) { _making++; }
-            else if (busy) { _busy++; }
-            else if (poor) { _poor++; }
-            else if (full) { _full++; }
-        }
-        if (making || busy || poor || full) { return false; }
-        if (sim.Random.NextDouble() > chance * GameVersions.BusinessSense(ai)) { return false; }
-        CopyPlan plan = new CopyPlan();
-        plan.CompanyID = plan.LeaderID = ai.ID;
-        plan.Type = market.Type;
-        plan.Category = market.Category;
-        plan.Decided = MonthOf(now);
-        plan.Answer = true;
-        plan.Keep = !back;
-        plan.Back = back;
-        _plans.Add(plan);
-        return true;
     }
 
     private static void Tell(SimulatedCompany ai, CopyPlan plan, int year)
@@ -427,6 +297,20 @@ public class Copycats
         plan.Own = true;
         _plans.Add(plan);
         return true;
+    }
+
+    // The same as Newest, for every maker and type in one pass over the products
+    private static Dictionary<string, SoftwareProduct> AllNewest(MarketSimulation sim)
+    {
+        Dictionary<string, SoftwareProduct> found = new Dictionary<string, SoftwareProduct>();
+        foreach (SoftwareProduct product in sim.GetAllProducts(false))
+        {
+            if (product.IsMock || product.InHouse || product.Type == null || product.Category == null || product.DevCompany == null) { continue; }
+            string key = Key(Maker(product).ID, product.Type.Name);
+            SoftwareProduct newest;
+            if (!found.TryGetValue(key, out newest) || product.Release > newest.Release) { found[key] = product; }
+        }
+        return found;
     }
 
     // The newest product behind a maker's income, to see what kind it is
@@ -486,7 +370,8 @@ public class Copycats
     }
 
     // From rich to less rich, each decides for itself. The first one that goes for it is the only one this time.
-    private SimulatedCompany Who(MarketSimulation sim, SDateTime now, List<SoftwareProduct> examples, List<double> money, double normal, out bool asked, out SoftwareProduct example)
+    private SimulatedCompany Who(MarketSimulation sim, SDateTime now, List<SoftwareProduct> examples, List<double> money, double normal, out bool asked,
+        out SoftwareProduct example)
     {
         asked = false;
         example = null;
@@ -622,168 +507,13 @@ public class Copycats
         string type = Press.Type(plan.Type);
         if (player != null && plan.LeaderID == player.ID)
         {
-            NotificationManager.AddNotification(copier.Name + " saw how much you earn with your " + type + " and is making its own. It should be out in " + year + ".", Icons.Name, NotificationManager.NotificationType.Warning);
+            NotificationManager.AddNotification(copier.Name + " saw how much you earn with your " + type + " and is making its own. It should be out in " + year
+                + ".", Icons.Name, NotificationManager.NotificationType.Warning);
             return;
         }
         Company leader = sim.GetCompany(plan.LeaderID);
         if (leader == null) { return; }
         SupplyLedger.Instance.News.Hear("copy", Newspaper.Section.Industry, 0.5 + 0.5 * Press.Size(leader.Money), copier, leader, copier.Name + " goes after " + leader.Name,
             leader.Name + " earns well with its " + type + ", and " + copier.Name + " has noticed. It is making one of its own, due in " + year + ".");
-    }
-
-    private static SimulatedCompany Get(MarketSimulation sim, uint id)
-    {
-        foreach (Company company in sim.GetAllCompanies())
-        {
-            if (company.ID == id) { return company as SimulatedCompany; }
-        }
-        return null;
-    }
-
-    // Since 2.0 a company that gets a new CEO also gets a new list, and then ours is out of date
-    private static bool IsNarrow(SimulatedCompany ai, CopyPlan plan)
-    {
-        return ai.Categories.Count == 1 && ai.Categories[0].Key == plan.Type && ai.Categories[0].Value == plan.Category;
-    }
-
-    // With one entry in its list, that is what the company makes next. The usual list is kept in our save until it is put back.
-    private static void Narrow(SimulatedCompany ai, CopyPlan plan)
-    {
-        StringBuilder usual = new StringBuilder();
-        for (int i = 0; i < ai.Categories.Count; i++)
-        {
-            if (i > 0) { usual.Append(';'); }
-            usual.Append(ai.Categories[i].Key);
-            if (ai.Categories[i].Value != null) { usual.Append('=').Append(ai.Categories[i].Value); }
-        }
-        plan.Usual = usual.ToString();
-        ai.Categories.Clear();
-        ai.Categories.Add(new KeyValuePair<string, string>(plan.Type, plan.Category));
-    }
-
-    private static void Restore(SimulatedCompany ai, CopyPlan plan)
-    {
-        if (plan.Usual == null) { return; }
-        if (!IsNarrow(ai, plan))
-        {
-            plan.Usual = null;
-            return;
-        }
-        ai.Categories.Clear();
-        string[] usual = plan.Usual.Split(';');
-        for (int i = 0; i < usual.Length; i++)
-        {
-            if (usual[i].Length == 0) { continue; }
-            string[] parts = usual[i].Split('=');
-            ai.Categories.Add(new KeyValuePair<string, string>(parts[0], parts.Length > 1 ? parts[1] : null));
-        }
-        plan.Usual = null;
-    }
-
-    // Right before the game saves, so that nobody is stuck with one kind of product when this mod is gone. Our save still knows who was waiting.
-    public void Pause(MarketSimulation sim)
-    {
-        if (sim == null) { return; }
-        for (int i = 0; i < _plans.Count; i++)
-        {
-            CopyPlan plan = _plans[i];
-            SimulatedCompany ai = plan.Usual == null ? null : Get(sim, plan.CompanyID);
-            if (ai == null || !IsNarrow(ai, plan)) { continue; }
-            string usual = plan.Usual;
-            Restore(ai, plan);
-            plan.Usual = usual;
-            _paused = true;
-        }
-    }
-
-    // After saving and after loading
-    public void OnFrame(MarketSimulation sim)
-    {
-        if (!_paused) { return; }
-        _paused = false;
-        for (int i = 0; i < _plans.Count; i++)
-        {
-            SimulatedCompany ai = _plans[i].Usual == null ? null : Get(sim, _plans[i].CompanyID);
-            if (ai != null && !IsNarrow(ai, _plans[i])) { Narrow(ai, _plans[i]); }
-        }
-    }
-
-    // After a time without the mod nobody knows what was earned in the last month
-    public void StartCounting()
-    {
-        _before.Clear();
-    }
-
-    // When the mod is switched off during a game
-    public void Stop(MarketSimulation sim)
-    {
-        if (sim == null) { return; }
-        for (int i = 0; i < _plans.Count; i++)
-        {
-            SimulatedCompany ai = Get(sim, _plans[i].CompanyID);
-            if (ai != null) { Restore(ai, _plans[i]); }
-        }
-        _plans.Clear();
-    }
-
-    public string Save()
-    {
-        CultureInfo c = CultureInfo.InvariantCulture;
-        StringBuilder text = new StringBuilder("SCCOPY1");
-        foreach (KeyValuePair<string, double> y in _yearly) { text.Append("\nY|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
-        foreach (KeyValuePair<string, double> y in _lately) { text.Append("\nR|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
-        foreach (KeyValuePair<string, double> y in _known) { text.Append("\nK|").Append(y.Key).Append('|').Append(y.Value.ToString("R", c)); }
-        foreach (KeyValuePair<uint, double> b in _before) { text.Append("\nB|").Append(b.Key).Append('|').Append(b.Value.ToString("R", c)); }
-        foreach (KeyValuePair<string, int> l in _looked) { text.Append("\nL|").Append(l.Key).Append('|').Append(l.Value); }
-        for (int i = 0; i < _plans.Count; i++)
-        {
-            CopyPlan p = _plans[i];
-            text.Append("\nP|").Append(p.CompanyID).Append('|').Append(p.Type).Append('|').Append(p.Category).Append('|').Append(p.LeaderID);
-            text.Append('|').Append(p.Decided).Append('|').Append(p.Tries).Append('|').Append(p.Usual == null ? "" : "=" + p.Usual);
-            text.Append('|').Append(p.Own ? 2 : p.Keep ? 3 : p.Back ? 4 : p.Answer ? 1 : 0);
-        }
-        foreach (KeyValuePair<string, FormerLead> l in _led) { text.Append("\nF|").Append(l.Key).Append('|').Append(l.Value.Most.ToString("R", c)).Append('|').Append(l.Value.Tried).Append('|').Append(l.Value.Times); }
-        foreach (KeyValuePair<string, int> m in _copied) { text.Append("\nM|").Append(m.Key).Append('|').Append(m.Value); }
-        return text.ToString();
-    }
-
-    public void Load(string text)
-    {
-        CultureInfo c = CultureInfo.InvariantCulture;
-        string[] lines = text.Split('\n');
-        if (lines[0] != "SCCOPY1") { return; }
-        for (int i = 1; i < lines.Length; i++)
-        {
-            string[] f = lines[i].Split('|');
-            if (f[0] == "Y" && f.Length == 4) { _yearly[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
-            if (f[0] == "R" && f.Length == 4) { _lately[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
-            if (f[0] == "K" && f.Length == 4) { _known[f[1] + "|" + f[2]] = double.Parse(f[3], c); }
-            if (f[0] == "B" && f.Length == 3) { _before[uint.Parse(f[1], c)] = double.Parse(f[2], c); }
-            if (f[0] == "L" && f.Length == 3) { _looked[f[1]] = int.Parse(f[2], c); }
-            if (f[0] == "M" && f.Length == 4) { _copied[f[1] + "|" + f[2]] = int.Parse(f[3], c); }
-            if (f[0] == "F" && f.Length == 7)
-            {
-                FormerLead lead = new FormerLead();
-                lead.Most = double.Parse(f[4], c);
-                lead.Tried = int.Parse(f[5], c);
-                lead.Times = int.Parse(f[6], c);
-                _led[f[1] + "|" + f[2] + "|" + f[3]] = lead;
-            }
-            if (f[0] != "P" || f.Length < 8) { continue; }
-            CopyPlan p = new CopyPlan();
-            p.CompanyID = uint.Parse(f[1], c);
-            p.Type = f[2];
-            p.Category = f[3];
-            p.LeaderID = uint.Parse(f[4], c);
-            p.Decided = int.Parse(f[5], c);
-            p.Tries = int.Parse(f[6], c);
-            p.Usual = f[7].Length == 0 ? null : f[7].Substring(1);
-            p.Keep = f.Length > 8 && f[8] == "3";
-            p.Back = f.Length > 8 && f[8] == "4";
-            p.Answer = p.Keep || p.Back || f.Length > 8 && f[8] == "1";
-            p.Own = f.Length > 8 && f[8] == "2";
-            _plans.Add(p);
-            _paused = _paused || p.Usual != null;
-        }
     }
 }

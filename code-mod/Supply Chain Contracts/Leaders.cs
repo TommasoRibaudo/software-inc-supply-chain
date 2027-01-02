@@ -19,7 +19,8 @@ public class Leaders : ModBehaviour
     private const int PeopleALicence = 10;
     private const int GoodYears = 3;
 
-    private static readonly int[] Prices = new int[] { LeaderRule.SamePrice, CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive, CompanyPrices.Extortion, CompanyPrices.NotForSale };
+    private static readonly int[] Prices = new int[] { LeaderRule.SamePrice, CompanyPrices.Cheap, CompanyPrices.Normal, CompanyPrices.Expensive,
+        CompanyPrices.Extortion, CompanyPrices.NotForSale };
     private static readonly string[] Supplies = new string[] { "Free choice", "Prefer ours", "Only ours" };
 
     private Dictionary<uint, LeaderRule> _rules = new Dictionary<uint, LeaderRule>();
@@ -54,7 +55,8 @@ public class Leaders : ModBehaviour
         if (_button != null) { UnityEngine.Object.Destroy(_button.gameObject); }
         _window = null;
         _button = null;
-        if (HUD.Instance != null && HUD.Instance.AutoDevWindow != null && HUD.Instance.AutoDevWindow.LicenseToggle != null) { HUD.Instance.AutoDevWindow.LicenseToggle.gameObject.SetActive(true); }
+        if (HUD.Instance != null && HUD.Instance.AutoDevWindow != null
+            && HUD.Instance.AutoDevWindow.LicenseToggle != null) { HUD.Instance.AutoDevWindow.LicenseToggle.gameObject.SetActive(true); }
     }
 
     public void Clear()
@@ -134,7 +136,8 @@ public class Leaders : ModBehaviour
     public static void Tell(AutoDevWorkItem task, DesignDocument design, string problem)
     {
         if (problem == "") { return; }
-        NotificationManager.AddNotification(problem + ", so " + task.Name + " brings " + design.SoftwareName + " out on " + LeaderSystems.List(design), Icons.Name, NotificationManager.NotificationType.Neutral);
+        NotificationManager.AddNotification(problem + ", so " + task.Name + " brings " + design.SoftwareName + " out on " + LeaderSystems.List(design), Icons.Name,
+            NotificationManager.NotificationType.Neutral);
     }
 
     private static bool Exists()
@@ -201,7 +204,8 @@ public class Leaders : ModBehaviour
             if (player.Money < cost)
             {
                 rule.Tool = 0u;
-                NotificationManager.AddNotification("You can no longer pay for " + tool.Name + ". " + tasks[i].Name + " works on paper now, which is slower", Icons.Name, NotificationManager.NotificationType.Warning);
+                NotificationManager.AddNotification("You can no longer pay for " + tool.Name + ". " + tasks[i].Name + " works on paper now, which is slower",
+                    Icons.Name, NotificationManager.NotificationType.Warning);
                 continue;
             }
             player.MakeTransaction(-cost, Company.TransactionCategory.Licenses, true, tool.Name, false);
@@ -408,7 +412,9 @@ public class Leaders : ModBehaviour
         }
         SoftwareProduct used = rule.Tool == 0u ? null : SupplyLedger.Find(rule.Tool);
         _effect.text = "The leader keeps up at " + Math.Round(Speed(rule) * 100.0) + "% of the usual speed. Too slow means more mistakes."
-            + (used == null ? " On paper it always works, but slowly." : " You pay " + Utilities.Currency(Monthly(used, _task), true, false) + " a month, one licence for every " + PeopleALicence + " people in its teams. " + Utilities.Currency(rule.Paid, true, false) + " so far. Software older than " + GoodYears + " years helps less every year.");
+            + (used == null ? " On paper it always works, but slowly." : " You pay " + Utilities.Currency(Monthly(used, _task), true, false)
+                + " a month, one licence for every " + PeopleALicence + " people in its teams. " + Utilities.Currency(rule.Paid, true, false)
+                + " so far. Software older than " + GoodYears + " years helps less every year.");
     }
 
     // The best ones on sale, and the player's own
@@ -445,7 +451,8 @@ public class Leaders : ModBehaviour
     {
         CultureInfo c = CultureInfo.InvariantCulture;
         StringBuilder text = new StringBuilder("SCLEAD1");
-        foreach (KeyValuePair<uint, LeaderRule> r in _rules) { text.Append('|').Append(r.Key).Append(':').Append(r.Value.Price).Append(':').Append(r.Value.Supply).Append(':').Append(r.Value.Tool).Append(':').Append(r.Value.Paid.ToString("R", c)).Append(':').Append(r.Value.Systems); }
+        foreach (KeyValuePair<uint, LeaderRule> r in _rules) { text.Append('|').Append(r.Key).Append(':').Append(r.Value.Price).Append(':').Append(r.Value.Supply)
+            .Append(':').Append(r.Value.Tool).Append(':').Append(r.Value.Paid.ToString("R", c)).Append(':').Append(r.Value.Systems); }
         return text.ToString();
     }
 
@@ -460,13 +467,14 @@ public class Leaders : ModBehaviour
             string[] f = all[i].Split(':');
             if (f.Length != 5 && f.Length != 6) { continue; }
             LeaderRule rule = new LeaderRule();
-            rule.Price = int.Parse(f[1], c);
-            rule.Supply = int.Parse(f[2], c);
-            rule.Tool = uint.Parse(f[3], c);
-            rule.Paid = double.Parse(f[4], c);
+            rule.Price = Num.I(f[1]);
+            rule.Supply = Num.I(f[2]);
+            rule.Tool = Num.U(f[3]);
+            rule.Paid = Num.D(f[4]);
             // Saved before this was a choice of its own: "only ours" then also put our systems first
-            rule.Systems = f.Length == 6 ? Math.Max(LeaderSystems.Everywhere, Math.Min(LeaderSystems.OnlyOurs, int.Parse(f[5], c))) : rule.Supply == SubsidiarySupply.Only ? LeaderSystems.OursFirst : LeaderSystems.Everywhere;
-            _rules[uint.Parse(f[0], c)] = rule;
+            rule.Systems = f.Length == 6 ? Math.Max(LeaderSystems.Everywhere, Math.Min(LeaderSystems.OnlyOurs, Num.I(f[5])))
+                : rule.Supply == SubsidiarySupply.Only ? LeaderSystems.OursFirst : LeaderSystems.Everywhere;
+            _rules[Num.U(f[0])] = rule;
         }
         if (_rules.Count > 0) { Debug.Log("Supply Chain Contracts: own leaders " + text); }
     }

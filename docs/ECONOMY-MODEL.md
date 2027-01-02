@@ -1,8 +1,8 @@
 # A fun economy: our model
 
-Status: first version complete on 28 December 2026. Rule 1 is built and tested in hidden matches, not yet in the real game. The rest is not built. The rules are the same for the player and all other companies.
+Status: first version complete on 28 December 2026. Rule 1 is built and tested in test matches, not yet in the real game. The rest is not built. The rules are the same for the player and all other companies.
 
-Reason: in 108 hidden matches a poor server database that every business knew still earned $56M in under four years, and a mediocre one $96M (`research/headless/results/2026-12-28-database-too-easy.txt`, matches from the player's own save).
+Reason: in 108 test matches a poor server database that every business knew still earned $56M in under four years, and a mediocre one $96M (`research/headless/results/2026-12-28-database-too-easy.txt`, matches from the player's own save).
 
 ## Four things, four jobs (draft)
 
@@ -112,7 +112,7 @@ Proposal:
 
 ## Build order
 
-One rule at a time, each compared in hidden matches with the version before it, for the player and the other companies.
+One rule at a time, each compared in test matches with the version before it, for the player and the other companies.
 
 1. Famous but weak: new customers judge the name, customers who used it judge the real quality. The name falls or grows with it. **Built on 28 December 2026.**
 2. Bugs, updates and support count for businesses.
@@ -132,7 +132,7 @@ Watch in every step:
 - The first contract for a new product lasts 1 to 12 months, later ones 3 years. This replaces "first contracts already last 1 to 36 months", which was only true for businesses that had nothing before.
 - A disappointed customer usually leaves. All customers of a product together cost its maker up to 75% of its name; new fans from sales make up for part of that.
 - Quality counts for more than before, and a satisfied customer no longer doubts whether to deal with its maker at all.
-- *Price for companies* says when a name promises more than the product delivers.
+- Since 2 January 2027 no window says beforehand when a name promises more than the product delivers.
 
 Results (`research/headless/results/2026-12-28-famous-but-weak.txt`), famous maker, player's own match, compared with quality 0.86: 0.38 earns 6%, 0.51 13%, 0.68 54%. The name fell from 80% to about 50% after the worst product.
 

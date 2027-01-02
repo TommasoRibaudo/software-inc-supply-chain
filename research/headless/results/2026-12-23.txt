@@ -72,10 +72,10 @@ part types paid: ['Computer Case', 'Memory', 'Motherboard', 'Processor', 'Storag
 2150 links checked (78 on products older than the mod), 0 wrong, $70.3B paid in total
 1282 more links ($24.7B) could not be checked: the game has dropped the computer from its records
 
-## Hidden against on screen, six 2000 worlds, seed 0
+## Without a window against on screen, six 2000 worlds, seed 0
 
-mod off, 6 worlds, 6 hidden matches
-                on screen     hidden     diff      t
+mod off, 6 worlds, 6 test matches
+                on screen  no window     diff      t
 new products      574.333    571.000   -3.333   -0.3
 quality             0.707      0.702   -0.005   -1.8
 income $B         101.053     98.297   -2.756   -0.7
@@ -86,8 +86,8 @@ new companies      17.500     19.333   +1.833    1.2
 bankrupt            0.000      0.000   +0.000      -
 AI cash $B         14.565     15.341   +0.776    0.5
 
-mod on, 6 worlds, 6 hidden matches
-                on screen     hidden     diff      t
+mod on, 6 worlds, 6 test matches
+                on screen  no window     diff      t
 new products      585.833    572.000  -13.833   -1.6
 quality             0.707      0.704   -0.003   -1.0
 income $B         102.486    102.661   +0.175    0.1

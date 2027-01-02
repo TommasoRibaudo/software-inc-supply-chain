@@ -48,7 +48,8 @@ public class OpenSource
     {
         double level = 0.0;
         for (int i = 0; i < Projects.Count; i++) { level += Projects[i].Level; }
-        return "open source started " + _started + ", versions " + _released + ", ended " + _ended + ", running " + Projects.Count + ", level " + (level / Math.Max(1, Projects.Count)).ToString("0.00", CultureInfo.InvariantCulture);
+        return "open source started " + _started + ", versions " + _released + ", ended " + _ended + ", running " + Projects.Count + ", level "
+            + (level / Math.Max(1, Projects.Count)).ToString("0.00", CultureInfo.InvariantCulture);
     }
 
     public static double Help(double monthly)
@@ -98,7 +99,8 @@ public class OpenSource
         for (int i = 0; i < running.Count; i++)
         {
             SoftwareProduct used;
-            if (running[i].Needs.TryGetValue(project.Type, out used) && SupplyLedger.Requires(running[i].Features, project.Type) && SupplyLedger.IsFree(used) && (used.ID == project.ProductID || used.Name.StartsWith(project.Name))) { users++; }
+            if (running[i].Needs.TryGetValue(project.Type, out used) && SupplyLedger.Requires(running[i].Features, project.Type) && SupplyLedger.IsFree(used)
+                && (used.ID == project.ProductID || used.Name.StartsWith(project.Name))) { users++; }
         }
         return users;
     }
@@ -143,11 +145,13 @@ public class OpenSource
             Projects.RemoveAt(i);
             _gaps.Remove(project.Type);
             _ended++;
-            if (project.Paid > 0.0) { Tell(project, (stuck ? "They cannot get " + project.Name + " to work with what is on the market." : "Nobody uses " + project.Name + " any more.") + " The volunteers have stopped working on it.", NotificationManager.NotificationType.Neutral); }
+            if (project.Paid > 0.0) { Tell(project, (stuck ? "They cannot get " + project.Name + " to work with what is on the market." : "Nobody uses "
+                + project.Name + " any more.") + " The volunteers have stopped working on it.", NotificationManager.NotificationType.Neutral); }
             else
             {
                 SupplyLedger.Instance.News.Hear("ended", Newspaper.Section.Industry, 0.4, null, null, "Volunteers give up on " + project.Name,
-                    (stuck ? "They could not get their free " + Localization.LocTry(project.Type) + " to work with what is on the market." : "Nobody uses their free " + Localization.LocTry(project.Type) + " any more.") + " Companies that need one have to buy it again.");
+                    (stuck ? "They could not get their free " + Localization.LocTry(project.Type) + " to work with what is on the market."
+                        : "Nobody uses their free " + Localization.LocTry(project.Type) + " any more.") + " Companies that need one have to buy it again.");
             }
         }
         // Without support the thanks fade
@@ -179,14 +183,18 @@ public class OpenSource
             top = Math.Max(top, share);
             count++;
         }
-        if (choice.Survey && now.Month % 12 == 0) { Debug.Log("Supply Chain Contracts: tools " + now.RealYear + " " + type.Name + ", makers " + makers.Count + ", for sale " + count + ", ask " + (sum / Math.Max(1, count)).ToString("0.0000", CultureInfo.InvariantCulture) + ", most " + top.ToString("0.0000", CultureInfo.InvariantCulture)); }
-        if (makers.Count <= FewMakers) { return makers.Count == 0 ? "nobody sells one" : (makers.Count == 1 ? "only one company sells one" : "only " + makers.Count + " companies sell one"); }
+        if (choice.Survey && now.Month % 12 == 0) { Debug.Log("Supply Chain Contracts: tools " + now.RealYear + " " + type.Name + ", makers " + makers.Count
+            + ", for sale " + count + ", ask " + (sum / Math.Max(1, count)).ToString("0.0000", CultureInfo.InvariantCulture) + ", most " + top.ToString("0.0000",
+            CultureInfo.InvariantCulture)); }
+        if (makers.Count <= FewMakers) { return makers.Count == 0 ? "nobody sells one" : (makers.Count == 1 ? "only one company sells one" : "only " + makers.Count
+            + " companies sell one"); }
         return sum / count >= HighShare ? "they cost companies a lot" : null;
     }
 
     private static bool ForSale(SoftwareProduct product, SoftwareType type, SDateTime now)
     {
-        return product.Type == type && !product.IsMock && !product.InHouse && product.DevCompany != null && !SupplyLedger.IsFree(product) && (now - product.Release).Year < 5 && product.FairPrice(now);
+        return product.Type == type && !product.IsMock && !product.InHouse && product.DevCompany != null && !SupplyLedger.IsFree(product)
+            && (now - product.Release).Year < 5 && product.FairPrice(now);
     }
 
     private void Start(MarketSimulation sim, SoftwareType type, SDateTime now, string why)
@@ -217,11 +225,13 @@ public class OpenSource
         _started++;
         Debug.Log("Supply Chain Contracts: open source " + type.Name + " starts in " + now.RealYear + ", " + why);
         Company player = GameSettings.Instance.MyCompany;
-        if (Sells(player, type.Name)) { Tell(project, "Volunteers are starting " + project.Name + ", a free " + Localization.LocTry(type.Name) + ", because " + why + ". It competes with yours", NotificationManager.NotificationType.Warning); }
+        if (Sells(player, type.Name)) { Tell(project, "Volunteers are starting " + project.Name + ", a free " + Localization.LocTry(type.Name) + ", because " + why
+            + ". It competes with yours", NotificationManager.NotificationType.Warning); }
         else
         {
             SupplyLedger.Instance.News.Hear("volunteers", Newspaper.Section.Industry, 0.7, null, null, "Volunteers start a free " + Localization.LocTry(type.Name),
-                "A group of volunteers is building " + project.Name + ", because " + why + ". Everybody will be able to use it for nothing. Once it is out, companies can support them with money.");
+                "A group of volunteers is building " + project.Name + ", because " + why
+                    + ". Everybody will be able to use it for nothing. Once it is out, companies can support them with money.");
         }
     }
 
@@ -267,16 +277,20 @@ public class OpenSource
         project.ProductID = product.ID;
         if (project.Level < MostLevel) { project.Level = Math.Min(MostLevel, project.Level + 0.05); }
         _released++;
-        Debug.Log("Supply Chain Contracts: open source " + project.Type + " version " + project.Version + ", quality " + product.RealQuality.ToString("0.00", CultureInfo.InvariantCulture) + ", level " + project.Level.ToString("0.00", CultureInfo.InvariantCulture));
+        Debug.Log("Supply Chain Contracts: open source " + project.Type + " version " + project.Version + ", quality " + product.RealQuality.ToString("0.00",
+            CultureInfo.InvariantCulture) + ", level " + project.Level.ToString("0.00", CultureInfo.InvariantCulture));
         Company player = GameSettings.Instance.MyCompany;
         bool rival = Sells(player, project.Type);
         if (!rival)
         {
-            SupplyLedger.Instance.News.Hear("free", Newspaper.Section.Industry, project.Version > 1 ? 0.35 : 0.65, project.Monthly > 0.0 ? player : null, null, product.Name + " is out, and it is free",
-                "Volunteers have released " + product.Name + " (" + Localization.LocTry(project.Type) + "). Every company can build on it for nothing. Its quality: " + SoftwareType.GetQualityLabel(product.RealQuality) + ".");
+            SupplyLedger.Instance.News.Hear("free", Newspaper.Section.Industry, project.Version > 1 ? 0.35 : 0.65, project.Monthly > 0.0 ? player : null, null,
+                product.Name + " is out, and it is free",
+                "Volunteers have released " + product.Name + " (" + Localization.LocTry(project.Type)
+                    + "). Every company can build on it for nothing. Its quality: " + SoftwareType.GetQualityLabel(product.RealQuality) + ".");
             return;
         }
-        string text = product.Name + " is out: a free " + Localization.LocTry(project.Type) + ", quality " + SoftwareType.GetQualityLabel(product.RealQuality) + ". Companies can use it instead of yours.";
+        string text = product.Name + " is out: a free " + Localization.LocTry(project.Type) + ", quality " + SoftwareType.GetQualityLabel(product.RealQuality)
+            + ". Companies can use it instead of yours.";
         NotificationManager.AddNotification(new ProductDetailNotification(product, text, Icons.Name, NotificationManager.NotificationType.Warning, null));
     }
 
@@ -338,7 +352,8 @@ public class OpenSource
         for (int i = 0; i < all.Count; i++)
         {
             SoftwareProduct system = all[i];
-            if (system.Type == null || system.Type.Name != "Operating System" || system.IsMock || system.InHouse || (now - system.Release).Year >= 8 || !type.SupportsOS(system.Category.Name)) { continue; }
+            if (system.Type == null || system.Type.Name != "Operating System" || system.IsMock || system.InHouse || (now - system.Release).Year >= 8
+                || !type.SupportsOS(system.Category.Name)) { continue; }
             found.Add(system);
         }
         found.Sort(delegate(SoftwareProduct a, SoftwareProduct b) { return b.Userbase.CompareTo(a.Userbase); });
@@ -374,8 +389,10 @@ public class OpenSource
         for (int i = 0; i < Projects.Count; i++)
         {
             OpenProject p = Projects[i];
-            text.Append("\nP|").Append(p.Type).Append('|').Append(p.Category).Append('|').Append(p.Name.Replace('|', ' ')).Append('|').Append(p.Version).Append('|').Append(p.ProductID);
-            text.Append('|').Append(p.Progress.ToString("R", c)).Append('|').Append(p.Level.ToString("R", c)).Append('|').Append(p.Unused).Append('|').Append(p.Monthly.ToString("R", c)).Append('|').Append(p.Paid.ToString("R", c)).Append('|').Append(p.Failed);
+            text.Append("\nP|").Append(p.Type).Append('|').Append(p.Category).Append('|').Append(p.Name.Replace('|', ' ')).Append('|').Append(p.Version).Append('|')
+                .Append(p.ProductID);
+            text.Append('|').Append(p.Progress.ToString("R", c)).Append('|').Append(p.Level.ToString("R", c)).Append('|').Append(p.Unused).Append('|')
+                .Append(p.Monthly.ToString("R", c)).Append('|').Append(p.Paid.ToString("R", c)).Append('|').Append(p.Failed);
         }
         return text.ToString();
     }
@@ -389,21 +406,21 @@ public class OpenSource
         for (int i = 1; i < lines.Length; i++)
         {
             string[] f = lines[i].Split('|');
-            if (f[0] == "G" && f.Length == 3) { _gaps[f[1]] = double.Parse(f[2], c); }
-            if (f[0] == "N" && f.Length == 3) { names.Goodwill[f[1]] = double.Parse(f[2], c); }
+            if (f[0] == "G" && f.Length == 3) { _gaps[f[1]] = Num.D(f[2]); }
+            if (f[0] == "N" && f.Length == 3) { names.Goodwill[f[1]] = Num.D(f[2]); }
             if (f[0] != "P" || f.Length != 12) { continue; }
             OpenProject p = new OpenProject();
             p.Type = f[1];
             p.Category = f[2];
             p.Name = f[3];
-            p.Version = int.Parse(f[4], c);
-            p.ProductID = uint.Parse(f[5], c);
-            p.Progress = double.Parse(f[6], c);
-            p.Level = double.Parse(f[7], c);
-            p.Unused = int.Parse(f[8], c);
-            p.Monthly = double.Parse(f[9], c);
-            p.Paid = double.Parse(f[10], c);
-            p.Failed = int.Parse(f[11], c);
+            p.Version = Num.I(f[4]);
+            p.ProductID = Num.U(f[5]);
+            p.Progress = Num.D(f[6]);
+            p.Level = Num.D(f[7]);
+            p.Unused = Num.I(f[8]);
+            p.Monthly = Num.D(f[9]);
+            p.Paid = Num.D(f[10]);
+            p.Failed = Num.I(f[11]);
             Projects.Add(p);
         }
     }

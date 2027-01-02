@@ -104,16 +104,15 @@ Today a company that builds with your product keeps the price of the day its pro
 
 ### 2. The Price for companies window: same columns
 
-| Price | You ask | They pay | Would choose it | You could earn |
-|---|---|---|---|---|
-| Cheap | 0.5% of sales, $2,000 a year | 0.5% of sales, $2,000 a year | 3 of 7 projects, 12% of businesses | $4.1M |
+| Price | They pay | Would choose it | You could earn |
+|---|---|---|---|
+| Cheap | 0.5% of sales, $2,000 a year | 3 of 7 projects, 12% of businesses | $4.1M |
 
 (Example, invented numbers.)
 
 - A business product nobody builds with, such as HR, shows only the business half. A Desktop Database shows only the projects half, as today.
 - "You could earn" adds both together.
-- The note under the list says how long businesses sign, that the price is that of the day, and how many of them have heard of the product.
-- Opened from the design screen, the note says: "An estimate, if the product turns out Good."
+- No text under the list (since 2 January 2027). What businesses spend a year is a row in the design document.
 
 ### 3. Used in: customers in the same list
 
@@ -147,7 +146,7 @@ Only when a large customer signs or leaves, with the reason ("found something ne
 
 Step 1 works on its own. The shop price is only hidden in step 2, because until then shops still bring in the money.
 
-Step 2 needs many hidden matches: 13 of the 49 AI companies earn more than half of their income from the types in the table above (checked).
+Step 2 needs many test matches: 13 of the 49 AI companies earn more than half of their income from the types in the table above (checked).
 
 ## Watch out when building
 

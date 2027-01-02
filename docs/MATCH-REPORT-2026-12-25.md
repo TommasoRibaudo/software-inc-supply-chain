@@ -67,7 +67,7 @@ This is based on how the market looks now, not on a simulated outcome.
 
 ## What it says about the mod
 
-1. **A 1980 start is a dead end for database makers.** Packs 0.4.0 largely fix this: business operations software will need a database, and five of those have come out since 1980. In hidden matches from 1980, database income from companies went from $26M to $119M. 0.4.0 is built but not installed, and needs a new game.
+1. **A 1980 start is a dead end for database makers.** Packs 0.4.0 largely fix this: business operations software will need a database, and five of those have come out since 1980. In test matches from 1980, database income from companies went from $26M to $119M. 0.4.0 is built but not installed, and needs a new game.
 2. **"Nobody needs this" should be impossible to miss.** The forecast has a sentence for it, yet you set a price twice for a product with no possible buyers. The design screen could say so on the button itself.
 3. **The quality bonus is worth little to a strong player.** Near 100% the best tool is a trap. The design window could show how much of the bonus still fits.
 4. **Supporting open source pays back only if you sell that type of product.** Otherwise it is close to a donation. Either say so in the window or give supporters something they can always use.

@@ -1,5 +1,5 @@
 """Consumer hold and exclusive apps, outside the game. The same rules as ConsumerHold.cs, on a small market.
-python exclusive.py            predictions for the situations that are also played in hidden matches
+python exclusive.py            predictions for the situations that are also played in test matches
 You own one computer system and one app. Rivals own the other systems and the next best app. 48 months, one version of everything.
 From the game: monthly sales and prices in six saved worlds of 2000, how sales age, how users leave (computer system 72 months, app 24).
 Guesses: everything in RULE."""
@@ -10,7 +10,7 @@ APPS = {'strong': (7, .5), 'weak': (1.2, 4)}                           # copies 
 QUALITY = {'good': 1.0, 'poor': .35}                                   # how your system compares with the others, as the rule sees it
 
 
-def price_curve(x):                                                     # what is left of sales at x times the fair price, calculated earlier in MONOPOLY.md
+def price_curve(x):                                                     # what is left of sales at x times the fair price, calculated earlier in docs/MONOPOLY.md
     pts = [(1, 1), (1.1, .73), (1.25, .43), (1.5, .2), (1.75, .1), (2, 0)]
     for (a, u), (b, v) in zip(pts, pts[1:]):
         if x <= b: return u + (v - u) * max(0, x - a) / (b - a)

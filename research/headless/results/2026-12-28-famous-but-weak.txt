@@ -2,7 +2,7 @@ Rule 1, famous but weak. 28 December 2026
 
 New customers judge a product half by what they see and half by its maker's name; whoever used it judges the real quality. The first contract
 for a new product lasts 1 to 12 months, later ones 36. Disappointed customers leave and cost the maker fans and name, pleased ones bring some.
-Hidden matches of 46 months, Cheap price, player does nothing. q: asked quality (the real one is in the row), n0.8: name of 80% and known to
+Test matches of 46 months, Cheap price, player does nothing. q: asked quality (the real one is in the row), n0.8: name of 80% and known to
 all businesses, n0: unknown. HEY: player's own match of May 2002, NEW: new world in 2000. "old": BusPromise=0. Income in $M, 4 seeds each.
 "now"/"signed": share of the market at the end / ever signed (somebody who signs twice counts twice). Name: at the end.
 

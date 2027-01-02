@@ -1,4 +1,20 @@
-# Test results (22 and 23 December 2026)
+# Test results
+
+This page is a diary. Each section was written when its test was run, and says which version of the mod, the game and the expansions it used. Older sections describe the mod as it was then: rules have changed since, and some results were later found wrong and are marked so. Nothing was removed to make the mod look better.
+
+**For the code as it is now**, read these two first:
+
+- [Speed, and the release test (31 December 2026)](#speed-and-the-release-test-31-december-2026): 21 scripted scenarios, all passed, and 1,610 deals checked with 0 wrong payments.
+- [FEEDBACK.md, "One test for everything"](FEEDBACK.md): the table of what is covered and what is still open.
+- [Is the market more alive than without the mod?](#is-the-market-more-alive-than-without-the-mod-31-december-2026): 246 older matches with the mod against 101 without, and 30 against 30 with the code of 31 December.
+
+Not repeated with the current code: the matches on the 2.0 beta (those are from 30 December).
+
+The test matches run without a window, by script. The tables they produce are in `research/headless/results/`.
+
+**Every match that was played is listed**, the bad ones too: [all-matches.jsonl](../research/headless/results/all-matches.jsonl) has one line for each of the 11,661 matches from 23 to 31 December 2026 (10,979 with the mod, 682 without). A line gives the run, the starting world and seed, the settings, the version of the code, the note written when it was started, and the key figures at the end: products, companies alive, cash, deals and what was paid for parts and tools. The full end state of every match is kept on my computer (1.6 GB, with content of the game and the expansions in it), so it is not in this repository. Ask in an issue if you want to see one.
+
+# The first tests (22 and 23 December 2026)
 
 Software Inc. Beta 1.8.42. Idle player, one day per month, Medium difficulty, all three expansions on. Market data was read from saves at checkpoints. Raw data and full tables: `research/soak-tests/`.
 
@@ -99,9 +115,9 @@ To test it properly, six different January 2000 worlds were each played to Janua
 
 Income of all products changed by +1% on average (95% range: -4% to +7%). An 18% loss is outside the range, but six pairs cannot rule out a small effect. The game's code shows no link from part payments to operating system quality or sales. No change to the mod was needed.
 
-**Many hidden matches.** Matches can now run without the game window, using the game's own simulation in a private copy (see [research/headless](research/headless/README.md)). Twelve hidden matches from the six worlds above, six without and six with the mod, behave like the twelve played on screen: none of the measures (products, quality, income, operating systems, companies, cash) differs by more than chance explains.
+**Many test matches without a window.** Matches can now run without the game window, using the game's own simulation in a private copy (see [research/headless](../research/headless/README.md)). Twelve test matches from the six worlds above, six without and six with the mod, behave like the twelve played on screen: none of the measures (products, quality, income, operating systems, companies, cash) differs by more than chance explains.
 
-Average change with the mod, with its 95% range, over 108 hidden matches:
+Average change with the mod, with its 95% range, over 108 test matches:
 
 | | 1990-2000, 12 pairs | 2000-2010, 6 worlds x 4 | 1990-2020, 18 pairs |
 |---|---|---|---|
@@ -120,7 +136,7 @@ Payments: 6,110 links checked in the matches with the mod, 0 wrong. Another 1,36
 
 Not tested: a player who makes parts or computers, and the payments stopping in multiplayer.
 
-Raw data for this section: `research/code-mod-step1/` (`ge00` and `off*` without the mod, `pay*` with it; `pAoff` to `pFon` are the six pairs, compared by `pairs.py`). The hidden matches are in `research/headless/results/`, as tables only.
+Raw data for this section: `research/code-mod-step1/` (`ge00` and `off*` without the mod, `pay*` with it; `pAoff` to `pFon` are the six pairs, compared by `pairs.py`). The test matches are in `research/headless/results/`, as tables only.
 
 ## Code mod, step 2: part quality matters
 
@@ -471,7 +487,7 @@ Table: `research/headless/results/2026-12-24-prices-and-coin.txt`.
 
 ### New games, moving and open source
 
-24 December 2026, hidden matches with an idle player. Raw output: `research/headless/results/2026-12-24-new-games.txt`.
+24 December 2026, test matches with an idle player. Raw output: `research/headless/results/2026-12-24-new-games.txt`.
 
 - **New games start.** 24 of 24 with the final version, without errors. It takes 17 seconds on average instead of 9 (longest 25 against 11). The market then already has 900 to 1,150 deals.
 - **Moving to another building keeps every deal.** Tested from a save and in a new game: no deal had to be made again.
@@ -505,7 +521,7 @@ No clear effect, but a few percent less income in new games cannot be ruled out.
 
 ## With and without the mod
 
-24 December 2026, 468 hidden matches. All tables: `research/headless/results/2026-12-24-with-and-without.txt`. Every match with its rules is in `research/headless/archive`.
+24 December 2026, 468 test matches. All tables: `research/headless/results/2026-12-24-with-and-without.txt`. Every match with its rules is in `research/headless/archive`.
 
 **How healthy is the market? About as healthy as before.**
 
@@ -544,7 +560,7 @@ New games of 20 years: 6 with each combination from 1980 and from 2000, plus two
 
 ## Business customers
 
-24 December 2026, 843 hidden matches, compared with those of "With and without the mod". Tables: `research/headless/results/2026-12-24-business-customers.txt`. Design: [BUSINESS-CUSTOMERS.md](BUSINESS-CUSTOMERS.md).
+24 December 2026, 843 test matches, compared with those of "With and without the mod". Tables: `research/headless/results/2026-12-24-business-customers.txt`. Design: [BUSINESS-CUSTOMERS.md](BUSINESS-CUSTOMERS.md).
 
 **The market stays about as healthy, and business software earns about the same in total.**
 
@@ -596,7 +612,7 @@ Cheap is the way in, and a famous maker can choose. Matches differ a lot, so thi
 
 ## The 13 new links
 
-25 December 2026, packs 0.4.0, 248 hidden matches: new games of 20 years with an idle player. Tables: `research/headless/results/2026-12-25-links-0.4.0.txt`. The links and the reasons: [LINKS-PROPOSAL.md](LINKS-PROPOSAL.md).
+25 December 2026, packs 0.4.0, 248 test matches: new games of 20 years with an idle player. Tables: `research/headless/results/2026-12-25-links-0.4.0.txt`. The links and the reasons: [LINKS-PROPOSAL.md](LINKS-PROPOSAL.md).
 
 All 16 proposed links were played first (24 games). Two surprises came up, and games without each suspect link showed the cause:
 
@@ -628,7 +644,7 @@ The final set (Strict), against packs 0.3.1:
 
 ## Six points of feedback (26 December 2026)
 
-Hidden matches of the real game, and the windows looked at on screen.
+Test matches of the real game, and the windows looked at on screen.
 
 **Is the market still healthy?** Idle player, 10 matches with the mod and 10 without, 6 starts from 2000, 5 years. Customers spend 5% less (range -0.74 to +0.04 $B, so chance is possible), products a year -3%, companies earn +6%. More products under $1M (3.1% against 2.0%, outside chance). Not compared with the version before these points. 12,652 payments checked, 0 wrong.
 
@@ -648,7 +664,7 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 
 ## Business markets: losers keep part of their shop sales (tried, not kept)
 
-26 December 2026, 2 changes, 782 hidden matches. Tables: `research/headless/results/2026-12-26-shop-share.txt`. Why: [MATCH-REPORT-2026-12-26.md](MATCH-REPORT-2026-12-26.md). **Decision of the user, 26 December 2026: not kept.** It does not change who wins, and it adds an exception to a simple rule. The code (`ShopShare`, setting `BusShop`) was removed again; the exact source is in the match archive. `BusName` already existed and stays at 0.8.
+26 December 2026, 2 changes, 782 test matches. Tables: `research/headless/results/2026-12-26-shop-share.txt`. Why: [MATCH-REPORT-2026-12-26.md](MATCH-REPORT-2026-12-26.md). **Decision of the user, 26 December 2026: not kept.** It does not change who wins, and it adds an exception to a simple rule. The code (`ShopShare`, setting `BusShop`) was removed again; the exact source is in the match archive. `BusName` already existed and stays at 0.8.
 
 | 20 years from 1980 | Old rules (24) | Keep 20% (12) | Keep 20%, fame 55% (12) | Keep 20%, fame 30% (24) |
 |---|---|---|---|---|
@@ -664,7 +680,7 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 
 ## Distribution platforms need software
 
-26 December 2026, 156 hidden matches, rules on (`Platforms=1`) against off (`Platforms=0`). Tables: `research/headless/results/2026-12-26-platforms.txt`. `python platforms.py FOLDER ...` counts the platforms.
+26 December 2026, 156 test matches, rules on (`Platforms=1`) against off (`Platforms=0`). Tables: `research/headless/results/2026-12-26-platforms.txt`. `python platforms.py FOLDER ...` counts the platforms.
 
 | Matches | Platforms at the end, off | On | Commission that goes to tools |
 |---|---|---|---|
@@ -718,7 +734,7 @@ So it is no free lunch, and it helps where few companies buy. The first version,
 
 ## Code mod without the Supply Chain packs, and the 2.0 beta (26 December 2026)
 
-New games from 2000, two years, seeds 1 and 2, with and without the code mod. Software Inc. 1.8.42. The player owns a recent 2D Editor. Hidden matches, so windows were not tested here.
+New games from 2000, two years, seeds 1 and 2, with and without the code mod. Software Inc. 1.8.42. The player owns a recent 2D Editor. Test matches, so windows were not tested here.
 
 | | Base game only | Three expansions, no packs |
 |---|---|---|
@@ -788,7 +804,7 @@ What a player with one 2D Editor every three years was paid by companies in ten 
 
 ## The data packs with the updated expansions (27 December 2026)
 
-Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The light pack was still called Supply Chain; it is now Supply Chain Links. 133 hidden matches on 1.8.42: new games from 2000 with an idle player, ten years (runs `pk4_*`, `pk4b_*`, `pk4d_*`), and five years for the player's own products (`pk4m_*`).
+Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The light pack was still called Supply Chain; it is now Supply Chain Links. 133 test matches on 1.8.42: new games from 2000 with an idle player, ten years (runs `pk4_*`, `pk4b_*`, `pk4d_*`), and five years for the player's own products (`pk4m_*`).
 
 - **Every combination works:** expansions only, Supply Chain, Strict, and Strict with Hardware, ten games each with and ten without the code mod. No product type disappears and no company goes into debt.
 - **The links are used.** With the code mod, 71% of new 2D Editors contain a Database, 94% of Game Engines Developer Tools, and 80% of Office Software Groupware. Without the packs all three are 0%.
@@ -803,7 +819,7 @@ Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The lig
 
 ## The links built into the code mod (27 December 2026)
 
-`ProductLinks.cs` adds the links of the Supply Chain Links pack when a new game starts, without copied files. Hidden matches on 1.8.42 (runs `one_*`), new games with an idle player.
+`ProductLinks.cs` adds the links of the Supply Chain Links pack when a new game starts, without copied files. Test matches on 1.8.42 (runs `one_*`), new games with an idle player.
 
 - **Same rules as the pack:** all features, prices, categories and company types in a save are identical. Only the order of four product types and one company type differs.
 - **They stay in the save:** after ten more years the rules are unchanged, with the mod on or off.
@@ -817,7 +833,7 @@ Packs 0.4.0 rebuilt for Hardware 2.0.2, Software 1.0.1 and Gaming 1.0.2. The lig
 
 ## The Hardware pack built into the code mod (28 December 2026)
 
-`ComputerParts.cs` does what the Supply Chain Hardware pack does, when a new game starts and without copied files: it takes "Computer Part" of Hardware Expansion apart into nine product types, and computers need six of them. Hidden matches on 1.8.42 with Hardware 2.0.2 (runs `hw*`), idle player.
+`ComputerParts.cs` does what the Supply Chain Hardware pack does, when a new game starts and without copied files: it takes "Computer Part" of Hardware Expansion apart into nine product types, and computers need six of them. Test matches on 1.8.42 with Hardware 2.0.2 (runs `hw*`), idle player.
 
 - **Same rules as the pack.** Every value of every product type and company type in a save was compared. Differences: the names of the mods, the name under which the translations of the features are stored (kept, so translated names stay), and a list on "Benchmark mode" that has no effect. The first version forgot that coolers only exist from 1990; fixed.
 - **Same market as with the pack:** 20 against 20 new games from 2000, ten years. Of 128 numbers 4 were outside chance, as many as luck gives. 15 computers in ten years, the same as before. The 20 games with the code mod were played before the fix for coolers, which only matters before 1990.
@@ -873,3 +889,78 @@ The table above belongs to the first version. These are the numbers of the rule 
 **A fault the controls found:** a new system has no usual sales in its first month, and the rule multiplied its sales by four as soon as one held user wanted the next version. Any exclusive app, even a $26 utility, got 107,000 extra systems at launch. All runs with `Renew` above 0 before `fix-choice` are too high (`rivals4`, `renew`, `mild`, `mild-player`, `mild-hit`, `last`, `last-choice`, `last-weak`).
 
 **Not tested:** exclusive apps of the player on consoles and phones, several exclusive apps at once, the messages on screen, saving and loading in the middle, and play on the 2.0 beta (it compiles there).
+
+## Speed, and the release test (31 December 2026)
+
+How much time the mod takes, measured in test matches on 1.8.42 (SA 2000 start, one copy at low priority). Before: the mod as it was uploaded on 30 December. After: with the daily work cut down.
+
+| | Without the mod | Before | After |
+|---|---|---|---|
+| New game in 2000, until it can be played | 4.6 s (9 s with a window) | 17 s with a window | 6.2 s |
+| 10 years | 4.6 s | 14.9 s | 6.8 s |
+| 20 years | 10.4 s | 31.7 s | 14.0 s |
+| 40 years | 18.9 s | 65.6 s | 34.2 s |
+
+- The mod took about 90 ms per game day and now takes 15 to 25 ms, with a worst day under 0.1 s. It does not grow with the age of the save: after 40 years it watched 873 deals.
+- Where the time went: a loop over every product for names that had nothing to remember (30 ms a day), price thinking that asked the expensive questions first (17 ms), and the copycat month that searched all products once per earner (22 ms a month).
+- The mod now logs its own time when the game is saved: `work per day ... ms, at most ... ms`.
+- The payments are unchanged: 1,610 deals checked after ten years, 0 wrong (`payments.py`), cost figures 0 wrong (`costs.py`), part orders 0 wrong (`orders.py`).
+- `research/headless/everything.py` played 21 scenarios with this code and all passed. See `FEEDBACK.md`, "One test for everything".
+- Not done: a comparison of market health over many matches with the new code. The changes only reorder work and should not change who buys what, but that was checked on single matches, not on hundreds.
+
+## Is the market more alive than without the mod? (31 December 2026)
+
+No new matches: `research/headless/alive.py` reads matches that were already in the archive. New games with an idle player and the three expansions, every match counted once. All tables: `research/headless/results/2026-12-31-alive.txt`.
+
+| | Ten years from 2000: no mod (31) | Code mod (166) | Twenty years from 2000: no mod (35) | Mod of 24 December (30) |
+|---|---|---|---|---|
+| Better quality earns more (-1 to 1) | 0.36 | **0.48** | 0.36 | **0.49** |
+| The worst quarter of products earns, against the middle one | 80% | **58%** | 70% | **54%** |
+| The best quarter earns, against the middle one | 230% | **313%** | 180% | **239%** |
+| The chosen tool or part is better than this share of its rivals | 50% | **58%** | 49% | **58%** |
+| Best seller comes from another maker than two years before | 54% | **67%** | 52% | **56%** |
+| Makers per market | 5.1 | **6.6** | 6.4 | 6.4 |
+| Biggest maker's share of a market | 57% | **52%** | 48% | **51%** |
+| Companies that earn from other companies | 0 | **27** | 0 | **28** |
+| Companies with a tenth or more of their income from other companies | 0 | **6** | 0 | **9** |
+| New products a year | 52.1 | **54.6** | 49.4 | **52.9** |
+| Companies alive | 71.0 | **73.7** | 68.8 | **72.3** |
+| Cash held by the five richest | 27% | **32%** | 34% | **37%** |
+| Customers spend a year | $7.7B | **$7.2B** | $8.6B | $8.3B |
+
+Bold: more than chance. Twenty years from 1980 (35 against 30) gives the same picture, except that the best seller changes as often as without the mod and there are slightly fewer makers per market (6.1 against 6.6).
+
+- **Quality decides more.** Without the mod a poor product still earns most of what a middling one does, and companies pick their tools as if by coin. With the mod the poor product earns about half, the good one clearly more, and the better tool wins more customers. This is the same in all three comparisons.
+- **There is a second way to earn.** About 27 of 72 companies are paid by other companies, and 6 to 9 live on it for a tenth or more.
+- **The top changes at least as often,** and nothing dries up: products and companies are the same or slightly more.
+- **Against the mod:** money piles up more at the top (the five richest hold 3 to 5 points more). Whether the biggest maker's share of a market goes down or up depends on the comparison. In the ten-year matches customers spent 7% less; in the twenty-year ones the difference is inside chance, and with computer parts (20 matches) it was $7.5B. Not explained.
+
+**Limits.** The mod matches in this table are from 24 to 28 December; the code of 31 December is compared below. The player was idle in all of them, so they show the market around a player, not whether playing in it is fun. The table has 13 rows of 21 measured, so one or two differences can be luck; the ones named above came back in every comparison.
+
+### The same with the code of 31 December, 30 matches against 30
+
+New matches this time: ten years from 2000, the same 30 seeds with and without the mod, all three expansions, computer parts on, idle player. The vanilla half is close to the vanilla of 27 December (52.6 products a year, 71.8 companies, $8.0B), so the newer expansions did not move it.
+
+| | No mod (30) | Code of 31 December (30) |
+|---|---|---|
+| Better quality earns more (-1 to 1) | 0.37 | **0.45** |
+| The worst quarter of products earns, against the middle one | 80% | **61%** |
+| The best quarter earns, against the middle one | 214% | **273%** |
+| The chosen tool or part is better than this share of its rivals | 50% | **58%** |
+| Best seller comes from another maker than two years before | 54% | **64%** |
+| Tool makers that share a type (effective) | 2.2 | **3.0** |
+| Companies that earn from other companies | 0 | **35** |
+| Companies with a tenth or more of their income from other companies | 0 | **10** |
+| Paid between companies, share of sales | 0% | **4.0%** |
+| Biggest maker's share of a market | 57% | 56% |
+| New products a year | 52.6 | 51.7 |
+| Companies alive | 71.8 | 70.6 |
+| Cash held by the five richest | 28% | **32%** |
+| Customers spend a year | $8.0B | **$7.2B** |
+
+- **Held:** quality decides more, the better tool wins, the top changes more often, and more companies live on other companies than in the older code (35 against 27).
+- **Gone:** the small gain in products and companies. With today's code they are the same as without the mod. The biggest maker's share is also the same.
+- **Confirmed against the mod:** customers spend 10% less, now in two separate sets of matches. It comes from three places: games ($1.70B to $1.28B a year), operating systems ($1.91B to $1.46B) and computers ($1.43B to $1.22B). Tools and business software earn more (accounting, databases, groupware, CRM, editors: up 15% to 40%). The cause is not looked into yet. Cash also still piles up more at the top.
+- The mod has eight more product types (the computer parts), so the rows per market are not like for like and are left out here; they are in the results file.
+
+One fault of the test runner showed up: with today's code the game stops writing its log at about 1 MB, which is the 13th match in a row, and the runner then threw away matches that had been played. The mod half was played again in rows of five.

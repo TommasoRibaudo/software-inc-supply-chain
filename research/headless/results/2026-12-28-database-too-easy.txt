@@ -1,6 +1,6 @@
 Is money too easy with a server database? 28 December 2026
 
-108 hidden matches, 46 months each, Cheap price for businesses. A player who does nothing (no staff, marketing or publisher)
+108 test matches, 46 months each, Cheap price for businesses. A player who does nothing (no staff, marketing or publisher)
 is given one server database for free. 9 groups of 12: target quality 0.6 / 0.75 / 0.9 (grouped below by the real quality), and
   unknown  no marketing, normal rules
   known    BusFound=1: every business has heard of it. Best case, as if marketing were perfect and free. Businesses only, not shops

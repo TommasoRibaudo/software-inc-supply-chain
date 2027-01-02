@@ -26,6 +26,8 @@ public class Publishers
     private Dictionary<uint, double> _seen = new Dictionary<uint, double>();
     // What businesses paid today. The publisher's part of the shop sales they replace is given back before.
     public Dictionary<uint, double> FromBusinesses = new Dictionary<uint, double>();
+    // What the components of parts cost that went to other companies since the last share-out. Saved, because a delivery can come right before a save.
+    private Dictionary<uint, double> _components = new Dictionary<uint, double>();
     private double _paid = 0.0;
     private double _givenBack = 0.0;
     private Toggle _toggle = null;
@@ -56,6 +58,7 @@ public class Publishers
         _old.Clear();
         _seen.Clear();
         FromBusinesses.Clear();
+        _components.Clear();
         _paid = _givenBack = 0.0;
         _toggle = null;
         _shown = null;
@@ -128,6 +131,14 @@ public class Publishers
         return part.HasToPay(user) && !Free(part, user);
     }
 
+    // Components are paid before anybody earns something, so the publisher only shares in what is left of a computer part
+    public void Used(SoftwareProduct part, double components)
+    {
+        double before;
+        _components.TryGetValue(part.ID, out before);
+        _components[part.ID] = before + components;
+    }
+
     // After everybody paid for the day
     public void OnDay(SDateTime now)
     {
@@ -145,6 +156,8 @@ public class Publishers
             double earned = product.LicenseSum - before;
             double more;
             if (FromBusinesses.TryGetValue(product.ID, out more)) { earned += more; }
+            double components;
+            if (earned > 0.0 && _components.TryGetValue(product.ID, out components)) { earned = Math.Max(0.0, earned - components); }
             if (earned == 0.0) { continue; }
             double cut = earned * deal.GetApplicableRoyalty();
             player.MakeTransaction(-cut, Company.TransactionCategory.Royalties, true, product.Name, false);
@@ -156,6 +169,7 @@ public class Publishers
             _paid += cut;
         }
         FromBusinesses.Clear();
+        _components.Clear();
     }
 
     // The game takes the monthly licence fee from everybody outside the group. Who has free use gets it back.
@@ -300,6 +314,7 @@ public class Publishers
         StringBuilder text = new StringBuilder("SCPUB1");
         text.Append("\nT|").Append(_paid.ToString("R", c)).Append('|').Append(_givenBack.ToString("R", c));
         foreach (KeyValuePair<uint, double> s in _seen) { text.Append("\nS|").Append(s.Key).Append('|').Append(s.Value.ToString("R", c)); }
+        foreach (KeyValuePair<uint, double> s in _components) { text.Append("\nC|").Append(s.Key).Append('|').Append(s.Value.ToString("R", c)); }
         return text.ToString();
     }
 
@@ -314,10 +329,11 @@ public class Publishers
             string[] f = lines[i].Split('|');
             if (f[0] == "T" && f.Length == 3)
             {
-                _paid = double.Parse(f[1], c);
-                _givenBack = double.Parse(f[2], c);
+                _paid = Num.D(f[1]);
+                _givenBack = Num.D(f[2]);
             }
-            if (f[0] == "S" && f.Length == 3) { _seen[uint.Parse(f[1])] = double.Parse(f[2], c); }
+            if (f[0] == "S" && f.Length == 3) { _seen[Num.U(f[1])] = Num.D(f[2]); }
+            if (f[0] == "C" && f.Length == 3) { _components[Num.U(f[1])] = Num.D(f[2]); }
         }
     }
 }

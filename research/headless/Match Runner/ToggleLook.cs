@@ -77,6 +77,40 @@ public class ToggleLook
         Debug.Log("RUNNER toggle lists " + when + all);
     }
 
+    // The job "broken": the save data of the contracts mod comes back damaged in three places. The game must go on, and the other parts must be read.
+    public static void Broken(int days)
+    {
+        ModController.DLLMod mod = Mod();
+        Example.SkipDay(days);
+        WriteDictionary all = new WriteDictionary("ModData");
+        mod.Serialize(all, GameReader.LoadMode.Full);
+        WriteDictionary data = all.Get<WriteDictionary>("Supply Chain Contracts", null);
+        int links = data.Get<string>("Links", "").Split('\n').Length - 1;
+        int customers = Lines(data.Get<string>("Business", "").Split('\n'), "C");
+        // A number that is not one, in the first record of each
+        foreach (string name in new string[] { "Agreements", "Orders", "Copies" })
+        {
+            string[] lines = data.Get<string>(name, "").Split('\n');
+            if (lines.Length > 1) { lines[1] = "x" + lines[1].Replace("|", "|x"); }
+            else { lines = new string[] { lines[0], "x|x|x|x|x|x|x|x" }; }
+            data[name] = string.Join("\n", lines);
+        }
+        // And a list of links that stops in the middle of a line
+        string text = data.Get<string>("Links", "");
+        data["Links"] = text.Substring(0, text.Length - Math.Min(text.Length, 25)) + "|oops";
+        // The same way as when the game loads a save: the mod reads it, and starts when the game is ready
+        mod.Deserialize(all, GameReader.LoadMode.Full);
+        mod.Activate(false);
+        if (GameSettings.Instance.ModData == null) { GameSettings.Instance.ModData = all; }
+        else { GameSettings.Instance.ModData["Supply Chain Contracts"] = data; }
+        mod.Activate(true);
+        if (!mod.Active) { throw new Exception("the game switched the contracts mod off"); }
+        string[] after = Part("Links");
+        Debug.Log("RUNNER broken: links " + links + " before, " + (after.Length - 1) + " read back, business customers " + customers + " before, " + Lines(Part("Business"), "C") + " read back");
+        Example.SkipDay(days);
+        Report("after a damaged save");
+    }
+
     public static void Run(int days)
     {
         ModController.DLLMod mod = Mod();

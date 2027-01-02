@@ -200,7 +200,8 @@ public class NetworkLoad
         double business = Of(_business, product.ID);
         if (inside + business < 1.0) { return ""; }
         float factor = PerUser(product);
-        string text = "Your servers carry " + Utilities.Bandwidth((float)(factor * (product.Userbase + inside + business))) + " for it: " + Utilities.Bandwidth(factor * product.Userbase) + " for its own users";
+        string text = "Your servers carry " + Utilities.Bandwidth((float)(factor * (product.Userbase + inside + business))) + " for it: "
+            + Utilities.Bandwidth(factor * product.Userbase) + " for its own users";
         if (business >= 1.0) { text += ", " + Utilities.Bandwidth((float)(factor * business)) + " for large businesses"; }
         if (inside >= 1.0) { text += ", " + Utilities.Bandwidth((float)(factor * inside)) + " for products built on it"; }
         return text;
@@ -214,14 +215,17 @@ public class NetworkLoad
         {
             SoftwareProduct product = SupplyLedger.Find(usual.Key);
             if (product == null) { continue; }
-            text.Append(" [").Append(product.ID).Append(' ').Append(product.Type.Name).Append(": users ").Append(product.Userbase).Append(", inside ").Append(Of(_inside, usual.Key).ToString("0", c));
-            text.Append(", businesses ").Append(Of(_business, usual.Key).ToString("0", c)).Append(", need ").Append(usual.Value.ToString("R", c)).Append(" now ").Append(product.ServerReq.ToString("R", c)).Append(Hosted(product) ? "" : ", not hosted").Append(']');
+            text.Append(" [").Append(product.ID).Append(' ').Append(product.Type.Name).Append(": users ").Append(product.Userbase).Append(", inside ")
+                .Append(Of(_inside, usual.Key).ToString("0", c));
+            text.Append(", businesses ").Append(Of(_business, usual.Key).ToString("0", c)).Append(", need ").Append(usual.Value.ToString("R", c)).Append(" now ")
+                .Append(product.ServerReq.ToString("R", c)).Append(Hosted(product) ? "" : ", not hosted").Append(']');
         }
         if (GameSettings.Instance == null) { return text.ToString(); }
         foreach (SoftwareProduct own in GameSettings.Instance.simulation.GetAllProducts(true))
         {
             if (!IsOwn(own) || own.ServerReq <= 0f || _usual.ContainsKey(own.ID)) { continue; }
-            text.Append(" [").Append(own.ID).Append(' ').Append(own.Type.Name).Append(": unchanged, users ").Append(own.Userbase).Append(", need ").Append(own.ServerReq.ToString("R", c)).Append(']');
+            text.Append(" [").Append(own.ID).Append(' ').Append(own.Type.Name).Append(": unchanged, users ").Append(own.Userbase).Append(", need ")
+                .Append(own.ServerReq.ToString("R", c)).Append(']');
         }
         return text.ToString();
     }

@@ -160,7 +160,8 @@ public class SubsidiarySupply : ModBehaviour
             string[] m = all[i].Split(':');
             uint id;
             int mode;
-            if (m.Length == 2 && uint.TryParse(m[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out id) && int.TryParse(m[1], out mode)) { _modes[id] = Math.Max(Free, Math.Min(Only, mode)); }
+            if (m.Length == 2 && uint.TryParse(m[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out id) && int.TryParse(m[1],
+                out mode)) { _modes[id] = Math.Max(Free, Math.Min(Only, mode)); }
         }
     }
 }

@@ -14,4 +14,5 @@ If you don't like a feature, close the game and open "3866963830Setting.txt" in 
 [*]Network: customers and products built on yours using your servers
 [*]Links: the new features that need other products (new games only)
 [*]Hardware: computers built from parts (new games only)
+[*]Presim: the mod working in the years the game simulates before a new game. With a 0 a new game starts faster, and the first deals are made when it begins
 [/list]

@@ -2,6 +2,12 @@
 
 You are right to ask. Software Inc. runs code mods with the same rights as the game itself, so only switch on the ones you trust. This page says what Supply Chain Contracts does and how to check it.
 
+## What runs on your computer
+
+Only the `.cs` files in [code-mod/Supply Chain Contracts](code-mod/Supply%20Chain%20Contracts). That folder is the whole mod, and it is what the Workshop gives you.
+
+The rest of this repository is not part of the mod. The folders `research` and `tools` hold the scripts I used to build and test it. Those do start programs and touch files: they copy the game to a private folder, start that copy without a window, play test matches and delete the test saves afterwards. The mod never starts them, they are not on the Workshop, and you do not need them to play. Everything below is about the mod itself.
+
 ## What it does
 
 - It changes the running game: the market, companies, products and a few windows.

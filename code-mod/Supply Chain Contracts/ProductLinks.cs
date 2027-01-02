@@ -29,7 +29,9 @@ public class ProductLinks
     // Product, group, description, tools, submarkets
     private static string[][] NewGroups = new string[][]
     {
-        new string[] { "Video Game Engine", "Team Projects", "Lets a whole studio build one game together. Needs developer tools, testing tools and project management.", "Developer Tools|Software Testing|Project Management", "2;1;2" },
+        new string[] { "Video Game Engine", "Team Projects",
+            "Lets a whole studio build one game together. Needs developer tools, testing tools and project management.",
+            "Developer Tools|Software Testing|Project Management", "2;1;2" },
         new string[] { "2D Editor", "Asset Library", "One shared home for the team's artwork. Needs a database.", "Database Software", "1;2;1" },
         new string[] { "3D Editor", "Render Pipeline", "Moves scenes and models through a studio. Needs a database.", "Database Software", "1;2;1" },
         new string[] { "Audio Tool", "Sound Library", "Share recordings across the studio. Needs a database.", "Database Software", "1;1;1" }
@@ -227,27 +229,31 @@ public class ProductLinks
         if (group.SoftwareCategories != null && group.SoftwareCategories.Count > 0)
         {
             text.Append("SoftwareCategories\n[\n");
-            foreach (KeyValuePair<string, int> one in group.SoftwareCategories) { text.Append("{ Name ").Append(Quote(one.Key)).Append("; Unlock ").Append(one.Value).Append(" }\n"); }
+            foreach (KeyValuePair<string, int> one in group.SoftwareCategories) { text.Append("{ Name ").Append(Quote(one.Key)).Append("; Unlock ").Append(one.Value)
+                .Append(" }\n"); }
             text.Append("]\n");
         }
         if (group.HardwareFactor.HasValue) { text.Append("HardwareFactor ").Append(Write(group.HardwareFactor.Value)).Append('\n'); }
         if (group.RelativeServer >= 0f) { text.Append("RelativeServer ").Append(Write(group.RelativeServer)).Append('\n'); }
         text.Append("Server ").Append(Write(group.ServerRequirement)).Append('\n');
         text.Append("DevTime ").Append(Write(group.DevTime)).Append("\nCodeArt ").Append(Write(group.CodeArtRatio)).Append('\n');
-        text.Append("Submarkets [ ").Append(Write(group.Submarkets[0])).Append("; ").Append(Write(group.Submarkets[1])).Append("; ").Append(Write(group.Submarkets[2])).Append(" ]\n}\n");
+        text.Append("Submarkets [ ").Append(Write(group.Submarkets[0])).Append("; ").Append(Write(group.Submarkets[1])).Append("; ")
+            .Append(Write(group.Submarkets[2])).Append(" ]\n}\n");
         return new SpecFeature(TydFromText.ParseOne(text.ToString()) as TydCollection, type);
     }
 
     private static void AddGroup(List<FeatureBase> features, string type, string[] row, List<string> tools)
     {
-        string text = "Feature\n{\nName " + Quote(row[1]) + "\nSpec \"Network\"\nDescription " + Quote(row[2]) + "\nOptional True\nDependencies " + ListOf(tools) + "\nDevTime 3\nCodeArt 1\nSubmarkets [ " + row[4] + " ]\n}\n";
+        string text = "Feature\n{\nName " + Quote(row[1]) + "\nSpec \"Network\"\nDescription " + Quote(row[2]) + "\nOptional True\nDependencies " + ListOf(tools)
+            + "\nDevTime 3\nCodeArt 1\nSubmarkets [ " + row[4] + " ]\n}\n";
         SpecFeature group = new SpecFeature(TydFromText.ParseOne(text) as TydCollection, type);
         features.Add(group);
         for (int i = 0; i < NewFeatures.Length; i++)
         {
             string[] f = NewFeatures[i];
             if (f[0] != row[1]) { continue; }
-            text = "Feature\n{\nName " + Quote(f[1]) + "\nDescription " + Quote(f[2]) + "\n" + (f[3] == "0" ? "" : "Unlock " + f[3] + "\n") + "Level " + f[4] + "\nDevTime " + f[5] + "\nCodeArt 1\nSubmarkets [ " + f[6] + " ]\n}\n";
+            text = "Feature\n{\nName " + Quote(f[1]) + "\nDescription " + Quote(f[2]) + "\n" + (f[3] == "0" ? "" : "Unlock " + f[3] + "\n") + "Level " + f[4]
+                + "\nDevTime " + f[5] + "\nCodeArt 1\nSubmarkets [ " + f[6] + " ]\n}\n";
             features.Add(new SubFeature(TydFromText.ParseOne(text) as TydCollection, group, type, null));
         }
     }
@@ -258,7 +264,8 @@ public class ProductLinks
         StringBuilder text = new StringBuilder();
         text.Append("CompanyType\n{\nSpecialization ").Append(Quote(Makers)).Append("\nPerYear 0.12\nMin 2\nMax 3\nFrameworks False\nTypes\n[\n");
         // Each match begins with a company that sells a database
-        for (int i = 0; i < Made.Length; i++) { text.Append("{ Software ").Append(Quote(Made[i])).Append("; Chance 1").Append(Made[i] == "Database Software" ? "; Force True" : "").Append(" }\n"); }
+        for (int i = 0; i < Made.Length; i++) { text.Append("{ Software ").Append(Quote(Made[i])).Append("; Chance 1").Append(Made[i] == "Database Software"
+            ? "; Force True" : "").Append(" }\n"); }
         text.Append("]\n}\n");
         ModPackage last = packs[packs.Count - 1];
         last.CompanyTypes[Makers] = new CompanyType(TydFromText.ParseOne(text.ToString()) as TydCollection);

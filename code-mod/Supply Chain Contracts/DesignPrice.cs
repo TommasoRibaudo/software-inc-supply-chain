@@ -73,7 +73,8 @@ public class DesignPrice : ModBehaviour
         {
             now.Add(work);
             DesignDocument design = work as DesignDocument;
-            if (first || design == null || _known.Contains(work) || design.SWID.HasValue || design.SWCategory == null || design.contract != null || design.ActiveDeal != null || design.AddOn) { continue; }
+            if (first || design == null || _known.Contains(work) || design.SWID.HasValue || design.SWCategory == null || design.contract != null
+                || design.ActiveDeal != null || design.AddOn) { continue; }
             bool ours = _for == Key(design.SWCategory) && design.SoftwareName == _name;
             bool sold = Has(design.SWCategory) && !design.InHouse;
             int mode = ours && _chosen ? _mode : Usual(choice, design.SWCategory.Parent, design.SequelTo, player);
@@ -207,7 +208,15 @@ public class DesignPrice : ModBehaviour
         SoftwareType type = window.SelectedType;
         SoftwareCategory category = type == null ? null : window.GetCategory(type);
         if (!Has(category) || PriceWindow.Instance == null) { return; }
-        // The product as it would be if the team does a good job
+        SoftwareProduct draft = DraftOf(window, type, category);
+        PartChoice.Draft = draft;
+        string name = window.ProductName.text == "" ? "the new product" : window.ProductName.text;
+        PriceWindow.Instance.Open(draft, name, _mode, Pick);
+    }
+
+    // The product as it would be if the team does a good job
+    private static SoftwareProduct DraftOf(DesignDocumentWindow window, SoftwareType type, SoftwareCategory category)
+    {
         SoftwareProduct draft = new SoftwareProduct();
         draft.Type = type;
         draft.Category = category;
@@ -216,9 +225,16 @@ public class DesignPrice : ModBehaviour
         draft.TechLevels = window.GetTechLevelDict(false);
         draft.Price = window.Price;
         draft.LicenseCost = window.Price * 10f;
-        PartChoice.Draft = draft;
-        string name = window.ProductName.text == "" ? "the new product" : window.ProductName.text;
-        PriceWindow.Instance.Open(draft, name, _mode, Pick);
+        // The same as the game's own row Manufacturing cost. The game only fills this in for a finished product.
+        if (category.Hardware)
+        {
+            float cost;
+            int mask;
+            int input;
+            category.Manufacturing.GetProcessInfo(window.GetFeatures(), null, out cost, out mask, out input);
+            draft.HardwarePrice = cost;
+        }
+        return draft;
     }
 
     private void Pick(int mode)

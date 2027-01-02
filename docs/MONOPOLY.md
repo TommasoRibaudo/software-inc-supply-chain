@@ -125,7 +125,7 @@ If your game needs a 2D Editor and one company owns that market, its price goes 
 
 ## The simple model
 
-[playground.html](research/monopoly/playground.html) has sliders. `node research/monopoly/situations.js` prints every situation. The code is in [model.js](research/monopoly/model.js); the playground holds its own copy.
+[playground.html](../research/monopoly/playground.html) has sliders. `node research/monopoly/situations.js` prints every situation. The code is in [model.js](../research/monopoly/model.js); the playground holds its own copy.
 
 You and one rival for 30 years, month by month, sometimes with a challenger. **From the game:** the price curve, the 1.75x limit, the quality curve, ageing and how users leave. **Simplified:** recognition, a new version every four years, one market, and court decided only by the number of lawyers. **Guesses:** every strength in the new rules (`G` at the top of the file). It shows which rules make an interesting choice, not real amounts of money.
 
@@ -156,7 +156,7 @@ Halving the guesses or raising them by half, one at a time, kept the best price 
 
 ## When an AI company squeezes you
 
-[squeezed.html](research/monopoly/squeezed.html) has the controls, `node research/monopoly/owner.js` prints the tables, the code is in [owner.js](research/monopoly/owner.js). An AI company owns the 2D Editor your games need, and 15 other companies use it too. Averages of 40 simulated markets over 25 years.
+[squeezed.html](../research/monopoly/squeezed.html) has the controls, `node research/monopoly/owner.js` prints the tables, the code is in [owner.js](../research/monopoly/owner.js). An AI company owns the 2D Editor your games need, and 15 other companies use it too. Averages of 40 simulated markets over 25 years.
 
 **Counted in saved matches** (2000 and 2010): a typical 2D Editor earns about what a typical game does ($92M and $68M against $73M and $77M), and 20 to 30% of games were made while only one company sold modern editors. **From the game and our mod:** an editor takes 35/40 of the work of a game, tool prices, how companies differ, the cost of older technology. **Guesses:** how fast hold grows, how fast the owner raises its price, challengers, court.
 
@@ -165,7 +165,7 @@ Halving the guesses or raising them by half, one at a time, kept the best price 
 - **The price of a sole seller was fixed on 24 December 2026.** Before, a tool without a rival counted as average, so a sole seller asked less than a leader with a worse rival (at most about 1.3% of a game's sales against 2.0%). Now its own quality counts: a good editor (quality 0.8) can ask up to about 3.6% from a game that needs three tools.
 - For a studio making one game a year, that is about 0.9 of a game in 25 years. Making your own editor early and selling it now beats paying. From about year 9, paying costs only 0.1 of a game more than the best other answer.
 - Not tested in matches: the player as the sole seller of a tool.
-- These are upper limits. The mod also caps prices by how well known the maker is, which the model leaves out. In 12 hidden matches the typical (median) sole seller asked 1.55%, against 0.79% before the fix.
+- These are upper limits. The mod also caps prices by how well known the maker is, which the model leaves out. In 12 test matches the typical (median) sole seller asked 1.55%, against 0.79% before the fix.
 - In the saved matches about 2% of tool uses would still be cheaper from the same maker without rivals, when the rivals are very poor.
 
 ### With hold, the answer depends on when you act
@@ -204,7 +204,7 @@ The 2D Editor is the right product: games, office software, antivirus, audio too
 
 ## First rule: raise for regulars
 
-In the mod since 24 December 2026 (`Hold.cs`), tested in hidden matches. The changed window has not been seen on screen.
+In the mod since 24 December 2026 (`Hold.cs`), tested in test matches. The changed window has not been seen on screen.
 
 **Replaced on 27 December 2026 by Extortion, a plain price above Expensive for everyone, see [CONTRACTS.md](CONTRACTS.md). This section and its tables describe the old rule.** It was a choice in Price for companies: Raise for regulars. New customers paid Normal. Companies that were used to your products paid more. AI owners could choose it too, also against you.
 
@@ -241,7 +241,7 @@ So in the model the ecosystem and the timing decide.
 - **The market stays healthy:** 24 matches with and 24 without the rule show no clear change in number of products, quality, sales or cash of AI companies. All 38,973 payments that could be checked were right.
 - Not tested: more than ten years, and an AI company raising its price for the player.
 
-Table: [2026-12-24-regulars.txt](research/headless/results/2026-12-24-regulars.txt).
+Table: [2026-12-24-regulars.txt](../research/headless/results/2026-12-24-regulars.txt).
 
 ### Business and consumer products
 
@@ -257,7 +257,7 @@ Already in the mod, so not built twice: **challengers** are the rich companies t
 
 ## Second rule: the monopoly lawsuit
 
-In the mod since 24 December 2026 (`MonopolyCourt.cs`), tested in hidden matches. All numbers are guesses.
+In the mod since 24 December 2026 (`MonopolyCourt.cs`), tested in test matches. All numbers are guesses.
 
 **Owning a market is allowed, and so is a high price. Doing both for long ends in court.**
 
@@ -285,7 +285,7 @@ In the mod since 24 December 2026 (`MonopolyCourt.cs`), tested in hidden matches
 - Not tested: lawyers winning a case, the warning and the price window on screen, and loading a real save in the middle of a complaint (saving and loading the data itself was tested).
 - An AI owner cannot be sued by you: they always settle by themselves.
 
-Table: [2026-12-24-lawsuit.txt](research/headless/results/2026-12-24-lawsuit.txt).
+Table: [2026-12-24-lawsuit.txt](../research/headless/results/2026-12-24-lawsuit.txt).
 
 ## Is it fun?
 
@@ -299,7 +299,7 @@ Table: [2026-12-24-lawsuit.txt](research/headless/results/2026-12-24-lawsuit.txt
 
 | Step | Result | Fun | Risk |
 |---|---|---|---|
-| 1. Hold, and recognition lost by squeezing, for companies that build on a product, AI owners included | Squeezing and being squeezed | High | Low: the mod already decides these choices, and hidden matches can test it |
+| 1. Hold, and recognition lost by squeezing, for companies that build on a product, AI owners included | Squeezing and being squeezed | High | Low: the mod already decides these choices, and test matches can test it |
 | 2. Challengers | Greed has a price | High | Medium: must not flood markets |
 | 3. The same for ordinary buyers: slope instead of cliff, price rises, subscriptions | The full Adobe run | High | Highest: changes sales for every product |
 | 4. Monopoly lawsuits, using the game's lawyers (done for companies that build on a product) | A reason to keep a legal team | Medium | Medium |
@@ -307,7 +307,7 @@ Table: [2026-12-24-lawsuit.txt](research/headless/results/2026-12-24-lawsuit.txt
 
 Start with step 1. It fits the "Price for companies" window and is worth having even if we stop there. Step 1 without step 2 would favour the leader too much, so plan them as a pair.
 
-**Done when** (hidden matches, many seeds): squeezing from day one earns less than bargain-then-squeeze; never squeezing is a good choice in some matches; no product type disappears; and the richest company does not simply keep getting richer.
+**Done when** (test matches, many seeds): squeezing from day one earns less than bargain-then-squeeze; never squeezing is a good choice in some matches; no product type disappears; and the richest company does not simply keep getting richer.
 
 ### Can a mod do it?
 
@@ -341,7 +341,7 @@ Yes. A hit on a good system earns 7 to 13% more in three years if only that syst
 
 ## Open points
 
-- The price table comes from the formulas. One hidden match with a single seller at 1x and 1.75x should confirm it before step 3.
+- The price table comes from the formulas. One test match with a single seller at 1x and 1.75x should confirm it before step 3.
 - The strength of hold, the 70% line and all speeds are guesses. The model has not been compared with a real match.
 - Lowering recognition from a mod is untested.
 - Sources were read as search extracts, not in full. Price trackers and surveys are weaker than the company filings.

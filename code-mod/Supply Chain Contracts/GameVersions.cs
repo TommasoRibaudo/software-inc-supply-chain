@@ -45,7 +45,8 @@ public static class GameVersions
     }
 
     // A finished product for the public domain, free and without bugs
-    public static SoftwareProduct FreeProduct(MarketSimulation sim, string name, SoftwareType type, SoftwareCategory category, SoftwareProduct[] systems, double work, double quality, double[] focus,
+    public static SoftwareProduct FreeProduct(MarketSimulation sim, string name, SoftwareType type, SoftwareCategory category, SoftwareProduct[] systems,
+        double work, double quality, double[] focus,
         SDateTime began, SDateTime now, SoftwareProduct before, FeatureBase[] features, Dictionary<string, TechLevel> techs)
     {
         double[] reviews = new double[] { quality, quality, quality };

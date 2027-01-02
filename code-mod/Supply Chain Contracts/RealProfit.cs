@@ -77,7 +77,8 @@ public class RealProfit : ModBehaviour
         for (int i = 0; i < pages.Count; i++)
         {
             ProductDetailWindow page = pages[i];
-            if (page == null || page.IsAddon || page.product == null || page.Window == null || !page.Window.Shown || page.RightSh == null || page.RightSh.ToolTips == null) { continue; }
+            if (page == null || page.IsAddon || page.product == null || page.Window == null || !page.Window.Shown || page.RightSh == null
+                || page.RightSh.ToolTips == null) { continue; }
             Income(page);
             if (Math.Abs(Missing(page.product)) < 0.5) { continue; }
             Costs(page);

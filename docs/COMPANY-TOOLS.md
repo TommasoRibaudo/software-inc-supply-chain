@@ -106,14 +106,14 @@ One doubt: this place is easy to miss. If players do not find it, a button in th
 
 ## How to test it
 
-Hidden matches are not enough here: they play with an idle player, and the test fills in the team's work. They cannot show whether a team feels faster.
+Test matches are not enough here: they play with an idle player, and the test fills in the team's work. They cannot show whether a team feels faster.
 
 | Test | Question | Passed when |
 |---|---|---|
 | 1. Prototype with one tool | Can a mod change work speed at all? | +10% is measured on one employee, stays after saving and loading, and disappears without the mod |
 | 2. Same save, twice | What does a boost do to a real project? | Same team and design, with and without the tool, several runs each: the difference is clear and close to the plan |
 | 3. Choices compared | Is there always one best tool? | In a calculation of 20 years for a small, middle and large company, no tool wins in all of them, and no job is never chosen |
-| 4. Hidden matches | Does the market stay the same? | No difference outside chance, as with earlier features |
+| 4. Test matches | Does the market stay the same? | No difference outside chance, as with earlier features |
 | 5. You play it | Is it fun? | You change a tool at least once because you want to, and can say why |
 
 **Stop rule:** if test 3 or 5 fails after one round of changes, drop the feature. It is not needed for anything else.

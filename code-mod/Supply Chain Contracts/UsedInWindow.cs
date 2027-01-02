@@ -9,8 +9,12 @@ public class PartRow
     public int UsedIn;
     public int Building;
     public double UnitsInside;
+    // People who use it every day in a product that it is built into
+    public double UsersInside;
     public double PaidLastMonth;
     public double PaidTotal;
+    // One of the player's computer parts: customers that wait for an answer or a delivery. -1 for everything else.
+    public int ToDo = -1;
 }
 
 public class BuyerRow
@@ -31,9 +35,10 @@ public class BuyerRow
     public double Total;
 }
 
-public class UsedInWindow : ModBehaviour
+public partial class UsedInWindow : ModBehaviour
 {
     public const string Title = "Supply chain";
+    private static UsedInWindow _instance;
 
     private GUIWindow _window;
     private GUIListView _parts;
@@ -57,6 +62,13 @@ public class UsedInWindow : ModBehaviour
 
     public override void OnActivate()
     {
+        _instance = this;
+    }
+
+    // After a button in the lower half changed something
+    public static void Again()
+    {
+        if (_instance != null && _instance._window != null && _instance._window.Shown) { _instance.Refresh(); }
     }
 
     public override void OnDeactivate()
@@ -72,6 +84,7 @@ public class UsedInWindow : ModBehaviour
         if (SupplyLedger.Instance == null || !SupplyLedger.Instance.Running || HUD.Instance == null) { return; }
         if (_button == null) { AddButton(); }
         Icons.Paint();
+        SupplyLedger.Instance.Orders.Watch();
         if (_window == null || !_window.Shown) { return; }
         _refresh -= Time.unscaledDeltaTime;
         if (_refresh > 0f) { return; }
@@ -87,7 +100,8 @@ public class UsedInWindow : ModBehaviour
             if (panel == null) { panel = p.Key; }
             if (HUD.Instance.BottomDealButton != null && HUD.Instance.BottomDealButton.transform.IsChildOf(p.Value)) { panel = p.Key; }
         }
-        _button = HUD.Instance.AddBottomButton(panel, Title, "Who uses your products, what your own products cost you in parts, licences and commission, and orders for your computer parts", Icons.Chain);
+        _button = HUD.Instance.AddBottomButton(panel, Title,
+            "Who uses your products, what your own products cost you in parts, licences and commission, and orders for your computer parts", Icons.Chain);
         GUIToolTipper tip = _button.GetComponent<GUIToolTipper>();
         // The texts are not in the game's language files
         if (tip != null) { tip.Localize = false; }
@@ -106,6 +120,25 @@ public class UsedInWindow : ModBehaviour
         }
         _window.Show();
         Refresh();
+        PickWaiting();
+    }
+
+    // From a message: the window with the product that the message is about
+    public static void Open(string message)
+    {
+        if (_instance == null) { return; }
+        if (_instance._window == null || !_instance._window.Shown) { _instance.Toggle(); }
+        if (_instance.ShowsCosts()) { _instance._view.Selected = 0; }
+        PartRow about = null;
+        for (int i = 0; i < _instance._parts.Items.Count; i++)
+        {
+            PartRow row = (PartRow)_instance._parts.Items[i];
+            // LightFast 2 and not LightFast
+            if (message.Contains(row.Part.Name) && (about == null || row.Part.Name.Length > about.Part.Name.Length)) { about = row; }
+        }
+        if (about == null) { return; }
+        _instance._parts.Select(about, false);
+        _instance.ShowBuyers();
     }
 
     private void Build()
@@ -115,13 +148,14 @@ public class UsedInWindow : ModBehaviour
         _window.StartHidden = false;
         _window.InitialTitle = Title;
         _window.NonLocTitle = Title;
-        _window.MinSize = new Vector2(1300f, 520f);
-        _window.WindowSizeID = "SupplyChainUsedIn";
+        // Wide enough for all columns, where the screen is
+        _window.MinSize = new Vector2(Mathf.Clamp(Screen.width / Options.UISize - 40f, 1300f, 1720f), 600f);
+        _window.WindowSizeID = "SupplyChainUsedIn2";
 
         _view = WindowManager.SpawnComboBox();
         // The texts are not in the game's language files
         _view.LocalizeContent = false;
-        _view.UpdateContent<string>(new string[] { "Who uses my products", "What my products cost", "Part orders" });
+        _view.UpdateContent<string>(new string[] { "Who uses my products", "What my products cost" });
         _view.Selected = 0;
         _view.OnSelectedChanged.AddListener(OnView);
         WindowManager.AddElementToWindow(_view.gameObject, _window, new Rect(8f, 4f, 220f, 24f), new Rect(0f, 0f, 0f, 0f));
@@ -135,16 +169,22 @@ public class UsedInWindow : ModBehaviour
         _parts = WindowManager.SpawnList();
         WindowManager.AddElementToWindow(_parts.gameObject, _window, new Rect(8f, 32f, -16f, -66f), new Rect(0f, 0f, 1f, 0.5f));
         _parts.MultiSelect = false;
-        Words(_parts, "Product", PartName, 150f);
-        Column(_parts, "Type", PartType, 150f);
-        Column(_parts, "Company", PartCompany, 110f);
-        Column(_parts, "Price", PartPrice, 115f);
+        Words(_parts, "Product", PartName, 140f);
+        _parts.AddFilterColumn("To do", PartToDoText, delegate(object a, object b) { return PartToDo(a).CompareTo(PartToDo(b)); }, false, GUIListView.FilterType.Number,
+            delegate(object x) { return Math.Max(0.0, PartToDo(x)); }, 75f, null);
+        PlainHeader(_parts, "To do");
+        Column(_parts, "Type", PartType, 110f);
+        Column(_parts, "Company", PartCompany, 135f);
+        Column(_parts, "Price", PartPrice, 90f);
         Number(_parts, "Used in", PartUsedIn, false, 85f);
         Number(_parts, "Being built", PartBuilding, false, 110f);
         Number(_parts, "Sold directly", PartDirect, false, 115f);
         Number(_parts, "Sold in other products", PartInside, false, 185f);
+        Number(_parts, "Daily users", PartUsers, false, 105f);
+        Number(_parts, "Users in other products", PartUsersInside, false, 190f);
+        Number(_parts, "In stock", PartStock, false, 90f);
         Number(_parts, "Paid last month", PartLastMonth, true, 135f);
-        Number(_parts, "Paid in total", PartTotal, true, 120f);
+        Number(_parts, "Paid in total", PartTotal, true, 115f);
         _parts.OnSelectChange = OnSelect;
         _parts.OnDoubleClick = OpenPart;
         BuildActions();
@@ -158,10 +198,12 @@ public class UsedInWindow : ModBehaviour
         Words(_buyers, "Product", BuyerName, 150f);
         Column(_buyers, "Type", BuyerType, 190f);
         Column(_buyers, "Company", BuyerCompany, 120f);
-        _buyers.AddFilterColumn("Units sold", BuyerUnitsText, delegate(object a, object b) { return BuyerUnits(a).CompareTo(BuyerUnits(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return Math.Max(0.0, BuyerUnits(x)); }, 110f, null);
+        _buyers.AddFilterColumn("Units sold", BuyerUnitsText, delegate(object a, object b) { return BuyerUnits(a).CompareTo(BuyerUnits(b)); }, false,
+            GUIListView.FilterType.Number, delegate(object x) { return Math.Max(0.0, BuyerUnits(x)); }, 110f, null);
         PlainHeader(_buyers, "Units sold");
         Words(_buyers, "Terms", BuyerTerms, 265f);
-        _buyers.AddFilterColumn("Network load", BuyerLoadText, delegate(object a, object b) { return BuyerLoad(a).CompareTo(BuyerLoad(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return BuyerLoad(x); }, 125f, null);
+        _buyers.AddFilterColumn("Network load", BuyerLoadText, delegate(object a, object b) { return BuyerLoad(a).CompareTo(BuyerLoad(b)); }, false,
+            GUIListView.FilterType.Number, delegate(object x) { return BuyerLoad(x); }, 125f, null);
         PlainHeader(_buyers, "Network load");
         Number(_buyers, "Paid last month", BuyerLastMonth, true, 135f);
         Number(_buyers, "Paid in total", BuyerTotal, true, 120f);
@@ -175,7 +217,9 @@ public class UsedInWindow : ModBehaviour
         _costs.MultiSelect = false;
         Words(_costs, "Product", CostName, 150f);
         Column(_costs, "Company", CostCompany, 110f);
-        _costs.AddFilterColumn("Units sold", delegate(object x) { return ((CostRow)x).Product == null ? "In development" : CostUnits(x).ToString("N0"); }, delegate(object a, object b) { return CostUnits(a).CompareTo(CostUnits(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return CostUnits(x); }, 115f, null);
+        _costs.AddFilterColumn("Units sold", delegate(object x) { return ((CostRow)x).Product == null ? "In development" : CostUnits(x).ToString("N0"); },
+            delegate(object a, object b) { return CostUnits(a).CompareTo(CostUnits(b)); }, false, GUIListView.FilterType.Number,
+            delegate(object x) { return CostUnits(x); }, 115f, null);
         PlainHeader(_costs, "Units sold");
         Number(_costs, "Price", CostPrice, true, 80f);
         Percent(_costs, "Commission", CostRate, 115f);
@@ -199,7 +243,7 @@ public class UsedInWindow : ModBehaviour
         Number(_lines, "Licence", LineLicence, true, 120f);
         Number(_lines, "Paid in total", LineTotal, true, 120f);
         _lines.OnDoubleClick = OpenLine;
-        if (PartOrdersWindow.Instance != null) { PartOrdersWindow.Instance.Build(_window); }
+        if (PartOrdersWindow.Instance != null) { PartOrdersWindow.Instance.Build(_window, NewTick()); }
         ShowView();
     }
 
@@ -233,6 +277,29 @@ public class UsedInWindow : ModBehaviour
         _archived.interactable = true;
         _archived.onValueChanged.AddListener(OnFilter);
         WindowManager.AddElementToWindow(_archived.gameObject, _window, new Rect(2f, -32f, -10f, 28f), new Rect(0.5f, 0.5f, 0.5f, 0f));
+    }
+
+    // The same tick box as Archived, for the lower half
+    private static Toggle NewTick()
+    {
+        ProductWindow model = HUD.Instance.PlayerProductWindow;
+        if (model == null || model.ArchivedToggle == null) { return WindowManager.SpawnCheckbox(); }
+        GameObject copy = UnityEngine.Object.Instantiate<GameObject>(model.ArchivedToggle.gameObject);
+        copy.SetActive(true);
+        Toggle tick = copy.GetComponent<Toggle>();
+        tick.onValueChanged = new Toggle.ToggleEvent();
+        tick.group = null;
+        tick.interactable = true;
+        GUIToolTipper tip = copy.GetComponent<GUIToolTipper>();
+        if (tip != null)
+        {
+            tip.Localize = false;
+            tip.ToolTipValue = "Show former customers";
+            tip.TooltipDescription = "Computers that are no longer sold, and companies that stopped ordering from you";
+        }
+        TextLoc[] translate = copy.GetComponentsInChildren<TextLoc>(true);
+        for (int i = 0; i < translate.Length; i++) { translate[i].enabled = false; }
+        return tick;
     }
 
     private static Button CopyPriceButton(ProductWindow model)
@@ -311,9 +378,25 @@ public class UsedInWindow : ModBehaviour
         return _view.Selected == 1;
     }
 
+    // The selected product is one of the player's computer parts
     private bool ShowsOrders()
     {
-        return _view.Selected == 2;
+        PartRow selected = ShowsCosts() ? null : _parts.GetFirstSelected<PartRow>();
+        return selected != null && PartOrdersWindow.Instance != null && SupplyLedger.Instance.Orders.IsPart(selected.Part);
+    }
+
+    // When the window opens: the part with customers that wait, if nothing is selected
+    private void PickWaiting()
+    {
+        if (ShowsCosts() || _parts.GetFirstSelected<PartRow>() != null) { return; }
+        for (int i = 0; i < _parts.Items.Count; i++)
+        {
+            PartRow row = (PartRow)_parts.Items[i];
+            if (row.ToDo <= 0) { continue; }
+            _parts.Select(row, false);
+            ShowBuyers();
+            return;
+        }
     }
 
     private void OnView()
@@ -325,82 +408,25 @@ public class UsedInWindow : ModBehaviour
     private void ShowView()
     {
         bool costs = ShowsCosts();
-        bool orders = ShowsOrders();
-        _onlyMine.gameObject.SetActive(!costs && !orders);
-        _price.gameObject.SetActive(!costs && !orders);
-        _archived.gameObject.SetActive(!orders);
+        _onlyMine.gameObject.SetActive(!costs);
+        _price.gameObject.SetActive(!costs);
         // Alone in the view of costs, so it takes the whole row there
         RectTransform place = _archived.GetComponent<RectTransform>();
         place.anchorMin = new Vector2(costs ? 0f : 0.5f, place.anchorMin.y);
         place.offsetMin = new Vector2(costs ? 8f : 2f, place.offsetMin.y);
-        _parts.gameObject.SetActive(!costs && !orders);
-        _buyers.gameObject.SetActive(!costs && !orders);
+        _parts.gameObject.SetActive(!costs);
         _sum.gameObject.SetActive(costs);
         _costs.gameObject.SetActive(costs);
         _lines.gameObject.SetActive(costs);
-        _hint.gameObject.SetActive(!orders);
+        ShowLower();
+    }
+
+    // Who builds on a product, or for a computer part who ordered it
+    private void ShowLower()
+    {
+        bool orders = ShowsOrders();
+        _buyers.gameObject.SetActive(!ShowsCosts() && !orders);
         if (PartOrdersWindow.Instance != null) { PartOrdersWindow.Instance.Show(orders); }
-    }
-
-    private void RefreshCosts()
-    {
-        CostRow old = _costs.GetFirstSelected<CostRow>();
-        List<object> items = new List<object>();
-        CostRow again = null;
-        double month = 0.0;
-        double total = 0.0;
-        List<CostRow> rows = SupplyLedger.Instance.Costs.Rows(SupplyLedger.Instance.Links);
-        // What loses money comes first, then what can still be changed, then what costs most now
-        rows.Sort(delegate(CostRow a, CostRow b) { return ProductCosts.Loses(a) != ProductCosts.Loses(b) ? (ProductCosts.Loses(a) ? -1 : 1) : (a.Product == null) != (b.Product == null) ? (a.Product == null ? -1 : 1) : a.LastMonth != b.LastMonth ? b.LastMonth.CompareTo(a.LastMonth) : b.Total.CompareTo(a.Total); });
-        for (int i = 0; i < rows.Count; i++)
-        {
-            // The sum is about all products, so archived ones count there
-            month += rows[i].LastMonth;
-            total += rows[i].Total;
-            if (rows[i].Product != null && !_archived.isOn && IsArchived(rows[i].Product)) { continue; }
-            items.Add(rows[i]);
-            if (old != null && old.Product == rows[i].Product && old.Project == rows[i].Project) { again = rows[i]; }
-        }
-        _sum.text = "All products: " + Utilities.Currency(month, true, false) + " last month, " + Utilities.Currency(total, true, false) + " in total";
-        Fill(_costs, items);
-        if (again != null) { _costs.Select(again, false); }
-        ShowLines();
-        if (items.Count == 0 && rows.Count > 0) { _hint.text = "All your products are archived. Switch on Archived to see them"; }
-    }
-
-    private void ShowLines()
-    {
-        CostRow selected = _costs.GetFirstSelected<CostRow>();
-        List<object> items = new List<object>();
-        if (selected == null) { _hint.text = _costs.Items.Count > 0 ? "Select a product to see where the money goes" : "None of your products uses parts or pays commission yet"; }
-        else
-        {
-            _hint.text = Verdict(selected);
-            for (int i = 0; i < selected.Lines.Count; i++) { items.Add(selected.Lines[i]); }
-        }
-        Fill(_lines, items);
-    }
-
-    // What is left of the price, in words
-    private static string Verdict(CostRow row)
-    {
-        string price = Utilities.Currency(row.Price, true, false);
-        string left = Utilities.Currency(Math.Abs(ProductCosts.Left(row)), true, false);
-        string rate = ProductCosts.Percent(row.Rate);
-        bool project = row.Product == null;
-        string sale = row.Subscription ? "monthly payment" : "sale";
-        string text;
-        if (row.Price <= 0.0) { text = row.Name + " has no price"; }
-        else if (row.Product != null && row.Product.Archived) { text = row.Name + " is no longer sold"; }
-        else if (ProductCosts.Loses(row)) { text = row.Name + (project ? " will lose " : " loses ") + left + " on every " + sale + " of " + price + ". Commission takes " + rate; }
-        else { text = row.Name + (project ? " will keep " : " keeps ") + left + " of every " + sale + " of " + price + ". Commission takes " + rate; }
-        text += project ? ", with the deals agreed so far. " : ". ";
-        if (row.Subscription) { text += "Shops take " + (ProductCosts.Shops(true) * 100.0).ToString("0.#") + "% of the first payment, because it is a subscription. "; }
-        if (row.ToolsTake < 1.0) { text += "The makers of its tools take less than they asked for, because you cannot pay more than " + ProductCosts.Percent(ProductCosts.Limit) + ". "; }
-        text += "Printing, assembly, marketing and staff come on top.";
-        if (row.Estimated) { text += " The game keeps no books for this product, so what it paid to stores and in royalties is worked out from all its sales."; }
-        else if (row.Publisher >= 0.5) { text += " Your publisher took " + Utilities.Currency(row.Publisher, true, false) + " so far."; }
-        return text;
     }
 
     private void OpenPrice()
@@ -418,456 +444,5 @@ public class UsedInWindow : ModBehaviour
     {
         if (ShowsCosts()) { ShowLines(); }
         else { ShowBuyers(); }
-    }
-
-    private void Refresh()
-    {
-        _refresh = 2f;
-        if (ShowsOrders())
-        {
-            if (PartOrdersWindow.Instance != null) { PartOrdersWindow.Instance.Refresh(); }
-            return;
-        }
-        if (ShowsCosts())
-        {
-            RefreshCosts();
-            return;
-        }
-        PartRow old = _parts.GetFirstSelected<PartRow>();
-        uint keep = old == null ? 0u : old.Part.ID;
-        Dictionary<uint, PartRow> rows = new Dictionary<uint, PartRow>();
-        List<object> items = new List<object>();
-        List<SupplyLink> links = SupplyLedger.Instance.Links;
-        for (int i = 0; i < links.Count; i++)
-        {
-            PartRow row;
-            if (!rows.TryGetValue(links[i].PartID, out row))
-            {
-                SoftwareProduct part = SupplyLedger.Find(links[i].PartID);
-                row = null;
-                if (part != null && Listed(part))
-                {
-                    row = new PartRow();
-                    row.Part = part;
-                    items.Add(row);
-                }
-                rows[links[i].PartID] = row;
-            }
-            if (row == null) { continue; }
-            SoftwareProduct buyer = SupplyLedger.Find(links[i].BuyerID);
-            row.UsedIn++;
-            // Computers sold with a standard part instead of yours do not count
-            if (buyer != null) { row.UnitsInside += SupplyLedger.Instance.Orders.Applies(links[i], buyer, row.Part) ? SupplyLedger.Instance.Orders.Delivered(buyer.ID, row.Part.ID) : buyer.UnitSum; }
-            row.PaidLastMonth += links[i].PaidLastMonth;
-            row.PaidTotal += links[i].PaidTotal;
-        }
-        // Distribution platforms that run on it
-        links = SupplyLedger.Instance.Stores.Links;
-        for (int i = 0; i < links.Count; i++)
-        {
-            PartRow row;
-            if (!rows.TryGetValue(links[i].PartID, out row))
-            {
-                SoftwareProduct part = SupplyLedger.Find(links[i].PartID);
-                row = null;
-                if (part != null && Listed(part))
-                {
-                    row = new PartRow();
-                    row.Part = part;
-                    items.Add(row);
-                }
-                rows[links[i].PartID] = row;
-            }
-            if (row == null) { continue; }
-            // A newer version of the platform may run on something else
-            if (links[i].Agreed && Platforms.SoftwareOf(links[i].BuyerID) != null) { row.UsedIn++; }
-            row.PaidLastMonth += links[i].PaidLastMonth;
-            row.PaidTotal += links[i].PaidTotal;
-        }
-        // Projects that have picked it already show here, long before the product is released
-        List<SimulatedCompany.ProductPrototype> running = SupplyLedger.Instance.Choice.Running();
-        for (int i = 0; i < running.Count; i++)
-        {
-            foreach (SoftwareProduct part in running[i].Needs.Values)
-            {
-                if (part == null || part.IsMock || !CompanyPrices.InGroup(part.DevCompany) || !Listed(part)) { continue; }
-                PartRow row;
-                if (!rows.TryGetValue(part.ID, out row) || row == null)
-                {
-                    row = new PartRow();
-                    row.Part = part;
-                    items.Add(row);
-                    rows[part.ID] = row;
-                }
-                row.Building++;
-            }
-        }
-        // Businesses that use it
-        List<BusinessMarket> markets = SupplyLedger.Instance.Businesses.Markets;
-        for (int i = 0; i < markets.Count; i++)
-        {
-            for (int j = 0; j < markets[i].Customers.Count; j++)
-            {
-                BusinessCustomer customer = markets[i].Customers[j];
-                if (customer.Product == 0u) { continue; }
-                PartRow row;
-                if (!rows.TryGetValue(customer.Product, out row))
-                {
-                    SoftwareProduct part = SupplyLedger.Find(customer.Product);
-                    if (part != null && Listed(part))
-                    {
-                        row = new PartRow();
-                        row.Part = part;
-                        items.Add(row);
-                    }
-                    rows[customer.Product] = row;
-                }
-                if (row == null) { continue; }
-                if (customer.Large) { row.UsedIn++; }
-                row.PaidLastMonth += customer.PaidLastMonth;
-                row.PaidTotal += customer.PaidTotal;
-            }
-        }
-        // What nobody uses yet is here too, to set its price and see why
-        foreach (SoftwareProduct own in GameSettings.Instance.simulation.GetAllProducts(_archived.isOn))
-        {
-            PartRow row;
-            if (!CompanyPrices.CanSet(own) || !Listed(own) || (rows.TryGetValue(own.ID, out row) && row != null)) { continue; }
-            row = new PartRow();
-            row.Part = own;
-            items.Add(row);
-            rows[own.ID] = row;
-        }
-        Fill(_parts, items);
-        PartRow again;
-        if (keep != 0u && rows.TryGetValue(keep, out again) && again != null) { _parts.Select(again, false); }
-        ShowBuyers();
-    }
-
-    private void ShowBuyers()
-    {
-        PartRow selected = _parts.GetFirstSelected<PartRow>();
-        _price.interactable = selected != null && CompanyPrices.CanSet(selected.Part);
-        List<object> items = new List<object>();
-        if (selected == null)
-        {
-            if (_parts.Items.Count > 0) { _hint.text = "Select a product to see what is built on it"; }
-            else if (_onlyMine.isOn && !_archived.isOn && HasArchived()) { _hint.text = "All your products are archived. Switch on Archived to see them"; }
-            else { _hint.text = _onlyMine.isOn ? "You have no products that other companies can build on. They need to be released, and of a type that others license" : "No product is built on another yet"; }
-        }
-        else
-        {
-            AddBusinesses(selected.Part, items);
-            _hint.text = (items.Count > 0 ? "Uses or builds on " : "Built on ") + selected.Part.Name;
-            int hidden = 0;
-            List<SupplyLink> links = SupplyLedger.Instance.Links;
-            for (int i = 0; i < links.Count; i++)
-            {
-                if (links[i].PartID != selected.Part.ID) { continue; }
-                SoftwareProduct buyer = SupplyLedger.Find(links[i].BuyerID);
-                if (buyer == null) { continue; }
-                if (!_archived.isOn && IsArchived(buyer))
-                {
-                    hidden++;
-                    continue;
-                }
-                BuyerRow row = new BuyerRow();
-                row.Buyer = buyer;
-                row.Part = selected.Part;
-                row.Link = links[i];
-                items.Add(row);
-            }
-            links = SupplyLedger.Instance.Stores.Links;
-            for (int i = 0; i < links.Count; i++)
-            {
-                SoftwareProduct store = links[i].Agreed && links[i].PartID == selected.Part.ID ? Platforms.SoftwareOf(links[i].BuyerID) : null;
-                if (store == null) { continue; }
-                BuyerRow row = new BuyerRow();
-                row.Buyer = store;
-                row.Part = selected.Part;
-                row.Link = links[i];
-                row.Store = true;
-                items.Add(row);
-            }
-            List<SimulatedCompany.ProductPrototype> running = SupplyLedger.Instance.Choice.Running();
-            for (int i = 0; i < running.Count; i++)
-            {
-                if (!running[i].Needs.ContainsValue(selected.Part)) { continue; }
-                BuyerRow row = new BuyerRow();
-                row.Project = running[i];
-                row.Part = selected.Part;
-                items.Add(row);
-            }
-            if (hidden > 0) { _hint.text += ". " + hidden + (hidden == 1 ? " archived product is" : " archived products are") + " hidden"; }
-            else if (items.Count == 0) { _hint.text = (BusinessCustomers.Buys(selected.Part) ? "Nobody uses " : "Nobody builds on ") + selected.Part.Name + ". " + Why(selected.Part); }
-            string network = SupplyLedger.Instance.Network.Text(selected.Part);
-            if (network != "") { _hint.text += ". " + network; }
-        }
-        Fill(_buyers, items);
-    }
-
-    private static bool HasArchived()
-    {
-        foreach (SoftwareProduct own in GameSettings.Instance.simulation.GetAllProducts(true)) { if (IsArchived(own) && own.DevCompany == GameSettings.Instance.MyCompany && CompanyPrices.CanSet(own)) { return true; } }
-        return false;
-    }
-
-    // Large customers by name, then all small ones on one line
-    private static void AddBusinesses(SoftwareProduct part, List<object> items)
-    {
-        BusinessCustomers all = SupplyLedger.Instance.Businesses;
-        BusinessMarket market = all.MarketOf(part.Category);
-        if (market == null) { return; }
-        BuyerRow small = null;
-        for (int i = 0; i < market.Customers.Count; i++)
-        {
-            BusinessCustomer customer = market.Customers[i];
-            if (customer.Product != part.ID) { continue; }
-            BuyerRow row = customer.Large ? null : small;
-            if (row == null)
-            {
-                row = new BuyerRow();
-                row.Part = part;
-                row.Market = market;
-                row.Customer = customer;
-                items.Add(row);
-                if (!customer.Large) { small = row; }
-            }
-            row.Firms += customer.Large ? 1 : all.Firms(market, part.Category);
-            row.Yearly += all.YearlyOf(market, customer);
-            row.LastMonth += customer.PaidLastMonth;
-            row.Total += customer.PaidTotal;
-        }
-    }
-
-    private string Why(SoftwareProduct part)
-    {
-        if (!CompanyPrices.CanSet(part)) { return ""; }
-        CompanyPrices prices = SupplyLedger.Instance.Choice.Prices;
-        int mode = prices.Mode(part);
-        if (mode == CompanyPrices.NotForSale) { return "It is not for sale to other companies. Change that with " + PriceWindow.Label; }
-        SDateTime now = SDateTime.Now();
-        int day = (now.Year * 12 + now.Month) * 31 + now.Day;
-        if (_whyFor == part.ID && _whyDay == day && _whyMode == mode) { return _why; }
-        _whyFor = part.ID;
-        _whyDay = day;
-        _whyMode = mode;
-        Forecast f = SupplyLedger.Instance.Choice.Ask(part);
-        _why = PriceWindow.MarketText(part, f);
-        if (f.Business != null && f.Projects == 0)
-        {
-            if (f.Business.Yearly > 0.0) { _why += " At today's price " + Math.Round(f.Business.Share[mode] * 100.0) + "% of businesses would choose it, when their contract ends"; }
-            return _why;
-        }
-        if (f.Projects == 0) { return _why; }
-        int cheap = (int)Math.Round(f.Picks[CompanyPrices.Cheap]);
-        int today = (int)Math.Round(f.Picks[mode]);
-        _why += " At today's price " + today + " of " + f.Projects + " projects would pick it" + (mode != CompanyPrices.Cheap && cheap > today ? ", when Cheap " + cheap : "") + ". Companies choose when they start a project";
-        return _why;
-    }
-
-    private static void Fill(GUIListView list, List<object> items)
-    {
-        list.Items.Clear();
-        list.Items.AddRange(items);
-    }
-
-    // Without a filter, for a list of a few choices
-    public static void Plain(GUIListView list, string name, Func<object, object> value, float width)
-    {
-        list.AddColumn(name, value, delegate(object a, object b) { return string.Compare(value(a).ToString(), value(b).ToString()); }, false, width, null);
-        PlainHeader(list, name);
-    }
-
-    // Filtered by ticking values
-    public static void Column(GUIListView list, string name, Func<object, object> value, float width)
-    {
-        Column(list, name, value, width, GUIListView.FilterType.Name);
-    }
-
-    // Filtered by typing a part of the text, because nearly every row says something else
-    public static void Words(GUIListView list, string name, Func<object, object> value, float width)
-    {
-        Column(list, name, value, width, GUIListView.FilterType.Query);
-    }
-
-    private static void Column(GUIListView list, string name, Func<object, object> value, float width, GUIListView.FilterType filter)
-    {
-        list.AddFilterColumn(name, value, delegate(object a, object b) { return string.Compare(value(a).ToString(), value(b).ToString()); }, false, filter, value, width, null);
-        PlainHeader(list, name);
-    }
-
-    public static void Number(GUIListView list, string name, Func<object, double> value, bool money, float width)
-    {
-        Func<object, object> label = delegate(object x)
-        {
-            double v = value(x);
-            return money ? Utilities.Currency(v, true, false) : v.ToString("N0");
-        };
-        list.AddFilterColumn(name, label, delegate(object a, object b) { return value(a).CompareTo(value(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return value(x); }, width, null);
-        PlainHeader(list, name);
-    }
-
-    // value: 0.5 for 50%
-    private static void Percent(GUIListView list, string name, Func<object, double> value, float width)
-    {
-        list.AddFilterColumn(name, delegate(object x) { return ProductCosts.Percent(value(x)); }, delegate(object a, object b) { return value(a).CompareTo(value(b)); }, false, GUIListView.FilterType.Number, delegate(object x) { return value(x) * 100.0; }, width, null);
-        PlainHeader(list, name);
-    }
-
-    // The game marks texts that are not in its language files
-    private static void PlainHeader(GUIListView list, string name)
-    {
-        GUIColumn[] columns = list.GetComponentsInChildren<GUIColumn>(true);
-        for (int i = 0; i < columns.Length; i++)
-        {
-            if (columns[i].HeaderValue == name) { columns[i].Header.text = name; }
-        }
-    }
-
-    private static string CompanyName(SoftwareProduct p)
-    {
-        return p.DevCompany == null ? "" : p.DevCompany.Name;
-    }
-
-    private static object PartName(object x) { return ((PartRow)x).Part.Name; }
-    private static object PartType(object x) { return Localization.LocTry(((PartRow)x).Part.Type.Name); }
-    private static object PartCompany(object x) { return CompanyName(((PartRow)x).Part); }
-    private static object PartPrice(object x)
-    {
-        SoftwareProduct part = ((PartRow)x).Part;
-        if (SupplyLedger.IsFree(part)) { return Licences.Of(part); }
-        return !part.InHouse && !part.IsMock && part.DevCompany != null && (part.Type.Licensable() || BusinessCustomers.Buys(part)) ? CompanyPrices.Name(SupplyLedger.Instance.Choice.Prices.Mode(part)) : "-";
-    }
-
-    private static double PartBuilding(object x) { return ((PartRow)x).Building; }
-    private static double PartUsedIn(object x) { return ((PartRow)x).UsedIn; }
-    private static double PartDirect(object x) { return ((PartRow)x).Part.UnitSum; }
-    private static double PartInside(object x) { return ((PartRow)x).UnitsInside; }
-    private static double PartLastMonth(object x) { return ((PartRow)x).PaidLastMonth; }
-    private static double PartTotal(object x) { return ((PartRow)x).PaidTotal; }
-
-    private static object BuyerName(object x)
-    {
-        if (((BuyerRow)x).Market != null) { return "Uses it"; }
-        return ((BuyerRow)x).Buyer == null ? ((BuyerRow)x).Project.Name : ((BuyerRow)x).Buyer.Name;
-    }
-
-    // The category only when it says something: many types have a single one, called Default
-    private static object BuyerType(object x)
-    {
-        BuyerRow row = (BuyerRow)x;
-        if (row.Market != null) { return row.Customer.Large ? BusinessCustomers.KindOf(row.Market, row.Customer) : "Small businesses"; }
-        SoftwareCategory category = row.Buyer == null ? row.Project.Category : row.Buyer.Category;
-        string type = Localization.LocTry((row.Buyer == null ? row.Project.Type : row.Buyer.Type).Name);
-        return category == null || category.Name == "Default" || category.Name == type ? type : type + " (" + Localization.LocTry(category.Name) + ")";
-    }
-
-    private static object BuyerCompany(object x)
-    {
-        BuyerRow row = (BuyerRow)x;
-        if (row.Market != null) { return row.Customer.Large ? BusinessCustomers.NameOf(row.Market, row.Customer) : row.Firms.ToString("N0") + " of them"; }
-        return ((BuyerRow)x).Buyer == null ? ((BuyerRow)x).Project.DevCompany.Name : CompanyName(((BuyerRow)x).Buyer);
-    }
-
-    private static double BuyerUnits(object x) { return ((BuyerRow)x).Market != null ? 0.0 : ((BuyerRow)x).Buyer == null ? -1.0 : ((BuyerRow)x).Buyer.UnitSum; }
-    private static object BuyerUnitsText(object x) { return ((BuyerRow)x).Market != null || ((BuyerRow)x).Store ? "-" : ((BuyerRow)x).Buyer == null ? "In development" : BuyerUnits(x).ToString("N0"); }
-    // What it asks of the servers of the product's maker, when that is the player
-    private static double BuyerLoad(object x)
-    {
-        BuyerRow row = (BuyerRow)x;
-        if (row.Market != null) { return SupplyLedger.Instance.Network.LoadOf(row.Part, row.Market, row.Customer); }
-        return row.Buyer == null ? 0.0 : SupplyLedger.Instance.Network.LoadOf(row.Part, row.Buyer);
-    }
-    private static object BuyerLoadText(object x)
-    {
-        double load = BuyerLoad(x);
-        return load > 0.0 ? Utilities.Bandwidth((float)load) : "-";
-    }
-    private static double BuyerLastMonth(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).LastMonth : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidLastMonth; }
-    private static double BuyerTotal(object x) { return ((BuyerRow)x).Market != null ? ((BuyerRow)x).Total : ((BuyerRow)x).Link == null ? 0.0 : ((BuyerRow)x).Link.PaidTotal; }
-
-    private static object CostName(object x) { return ((CostRow)x).Name; }
-    private static object CostCompany(object x) { return ((CostRow)x).Maker == null ? "" : ((CostRow)x).Maker.Name; }
-    private static double CostUnits(object x) { return ((CostRow)x).Product == null ? 0.0 : ((CostRow)x).Product.UnitSum; }
-    private static double CostPrice(object x) { return ((CostRow)x).Price; }
-    private static double CostRate(object x) { return ((CostRow)x).Rate; }
-    private static double CostPerUnit(object x) { return ((CostRow)x).PerUnit; }
-    private static double CostLeft(object x) { return ProductCosts.Left((CostRow)x); }
-    private static double CostLicence(object x) { return ((CostRow)x).Licence; }
-    private static double CostLastMonth(object x) { return ((CostRow)x).LastMonth; }
-    private static double CostTotal(object x) { return ((CostRow)x).Total; }
-    // Everything it brought in, without everything in this list
-    private static double CostKept(object x) { return ((CostRow)x).Product == null ? 0.0 : ((CostRow)x).Product.Sum - ((CostRow)x).Total; }
-
-    private static object LineName(object x)
-    {
-        CostLine line = (CostLine)x;
-        if (line.Name != null) { return line.Name; }
-        if (line.Part != null) { return line.Part.Name; }
-        return line.Link == null ? "Other standard parts" : "No longer known";
-    }
-
-    private static object LineType(object x)
-    {
-        CostLine line = (CostLine)x;
-        if (line.Name != null) { return "Commission"; }
-        if (line.Part != null) { return Localization.LocTry(line.Part.Type.Name); }
-        return line.Link == null ? "" : Localization.LocTry(line.Link.PartType);
-    }
-
-    private static object LineMaker(object x)
-    {
-        CostLine line = (CostLine)x;
-        if (line.Name != null) { return line.By; }
-        return line.Part == null ? "" : CompanyName(line.Part);
-    }
-
-    private static object LineTerms(object x)
-    {
-        CostLine line = (CostLine)x;
-        if (line.Name != null) { return line.Terms; }
-        if (line.Link == null) { return line.Part == null ? "Standard price" : "Only needed in development"; }
-        if (line.MakerGone) { return line.PerUnit > 0.0 ? "Maker gone, standard price" : "Maker gone, free"; }
-        if (SupplyLedger.IsFree(line.Part)) { return line.PerUnit > 0.0 ? "Public domain, making cost" : "Public domain, free"; }
-        if (line.Own) { return line.PerUnit > 0.0 ? (line.Link.BasePrice > 0f ? "Own group, making cost" : "Own group, standard price") : "Own group, free"; }
-        if (line.Asked > 0.0) { return ProductCosts.Percent(line.Rate) + " of sales, asked for " + ProductCosts.Percent(line.Asked); }
-        if (line.Link.Share > 0.0) { return (line.Link.Share * 100.0).ToString("0.0") + "% of sales"; }
-        return line.Link.UnitPrice > 0f ? "Per unit" : "Free after release";
-    }
-
-    private static double LineRate(object x) { return ((CostLine)x).Rate; }
-    private static double LinePerUnit(object x) { return ((CostLine)x).PerUnit; }
-    private static double LineLicence(object x) { return ((CostLine)x).Licence; }
-    private static double LineTotal(object x) { return ((CostLine)x).Total; }
-
-    private static object BuyerTerms(object x)
-    {
-        BuyerRow row = (BuyerRow)x;
-        if (row.Market != null)
-        {
-            string yearly = BusinessCustomers.Money(row.Yearly) + " a year";
-            // The end of a contract, in the year the game shows
-            return row.Customer.Large ? yearly + ", until " + (1900 + row.Customer.Until / 12) : yearly + " together";
-        }
-        if (row.Link == null)
-        {
-            SimulatedCompany.ProductPrototype p = row.Project;
-            float standard = SupplyLedger.PartPrice(p.Category, row.Part.Type.Name);
-            if (SupplyLedger.IsFree(row.Part)) { return "Public domain, " + (standard > 0f ? Utilities.Currency(standard * PartTerms.MakingCost, true, false) + " per unit" : "free"); }
-            if (Publishers.Free(row.Part, p.DevCompany)) { return "Your publisher, free"; }
-            if (!row.Part.HasToPay(p.DevCompany)) { return "Group or part owner, " + (standard > 0f ? Utilities.Currency(standard * PartTerms.MakingCost, true, false) + " per unit" : "free"); }
-            PartAgreement terms = SupplyLedger.Instance.Agreements.Agree(SupplyLedger.Instance.Choice, p.ForceID(), row.Part, p.DevCompany, p.DevStart, p.Category, p.Needs.Count);
-            if (standard <= 0f && terms.Share < 0.0005) { return "Free after release"; }
-            return standard > 0f ? Utilities.Currency(terms.UnitPrice, true, false) + (SupplyLedger.Instance.Orders.Applies(row.Part, p.DevCompany, p.DevStart, standard) ? " per unit, by order" : " per unit") : (terms.Share * 100.0).ToString("0.0") + "% of sales";
-        }
-        string free = row.Link.BasePrice > 0f ? Utilities.Currency(row.Link.BasePrice * PartTerms.MakingCost, true, false) + " per unit" : "free";
-        if (SupplyLedger.IsFree(row.Part)) { return "Public domain, " + free; }
-        if (row.Buyer.DevCompany == row.Part.DevCompany) { return "Own, " + free; }
-        if (Publishers.Free(row.Part, row.Buyer.DevCompany)) { return "Your publisher, free"; }
-        if (row.Buyer.DevCompany != null && !row.Part.HasToPay(row.Buyer.DevCompany)) { return "Group or part owner, " + free; }
-        if (row.Link.Share > 0.0) { return (row.Link.Share * 100.0).ToString("0.0") + (row.Store ? "% of commission" : "% of sales"); }
-        if (row.Link.UnitPrice <= 0f) { return "Free after release"; }
-        return Utilities.Currency(row.Link.UnitPrice, true, false) + (SupplyLedger.Instance.Orders.Applies(row.Link, row.Buyer, row.Part) ? " per unit, by order" : " per unit");
     }
 }

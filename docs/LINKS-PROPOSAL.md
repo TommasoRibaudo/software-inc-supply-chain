@@ -2,7 +2,7 @@
 
 25 December 2026. Names are the ones you see in the game.
 
-**Outcome: 13 of the 16 links are built (packs 0.4.0) and tested in hidden matches. They are not installed in the real game yet.** Three were taken out after testing:
+**Outcome: 13 of the 16 links are built (packs 0.4.0) and tested in test matches. They are not installed in the real game yet.** Three were taken out after testing:
 
 | Taken out | Why |
 |---|---|
@@ -146,5 +146,5 @@ A computer without 3D graphics or networking stays cheaper and needs neither car
 Checked with the build rules: all types and parts exist, the tools come in time, and there is no circle between required parts. Two things to change first: the build tool can't yet change a product that it also copies (Groupware, Helpdesk and others), and its own limit of three tools per part has to become four for the computer.
 
 1. Build the 5 required and 11 optional links in one go.
-2. Hidden matches: 12 new games from 1980 and 12 from 2000, against the same number without the new links.
+2. Test matches: 12 new games from 1980 and 12 from 2000, against the same number without the new links.
 3. Keep it when no type disappears, business software sells about as much, and products per year stay within a few percent. Take out single links that hurt.

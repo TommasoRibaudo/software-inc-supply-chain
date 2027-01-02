@@ -1,0 +1,103 @@
+Is the market more alive with the mod? 31 December 2026. python alive.py (the groups are picked from results/all-matches.jsonl)
+Idle player, new games, Software, Gaming and Hardware Expansion in every group. Each match counts once. * = differs from vanilla by more than chance (95%).
+Made during the match, after its first year. A market is a product type with 6 or more new products.
+
+== Ten years from 2000. vanilla: no mod, 27 December. mod: code mod alone, 27 December. mod+parts: with computer parts, 28 December
+                                                              vanilla (31)       mod (166)  mod+parts (20)
+products a year                                                     52.06           54.56*          51.84 
+quality                                                              0.70            0.71            0.72*
+companies alive                                                     71.00           73.71*          71.15 
+companies founded in the match                                      20.74           25.78*          24.60*
+gone bankrupt, of all                                                0.00            0.00            0.00 
+cash: five richest hold %                                           26.60           31.64*          29.30*
+cash: unequal (Gini)                                                 0.55            0.60*           0.58*
+customers spent $B a year                                            7.72            7.15*           7.54 
+markets (product types)                                             22.58           23.89*          30.90*
+makers per market                                                    5.12            6.57*           5.41*
+makers that share a market (effective)                               3.09            3.45*           2.91*
+biggest maker takes %                                               57.23           52.17*          55.87 
+best seller is from another maker than 2 years before %             53.85           67.08*          62.83*
+better quality earns more (-1 to 1)                                  0.36            0.48*           0.49*
+worst quarter earns, % of the middle product                        79.89           58.44*          57.58*
+best quarter earns, % of the middle product                        230.43          313.07*         275.35*
+chosen tool or part is better than % of its rivals                  49.59           57.94*          57.21*
+tool makers that share a type (effective)                            2.30            3.10*           2.91*
+paid between companies, % of sales                                   0.00            2.01*           4.11*
+companies earning from other companies                               0.00           26.78*          35.60*
+companies with 10%+ of income from other companies                   0.00            5.78*          11.60*
+
+== Twenty years from 2000. vanilla: no mod. mod24dec: code of 24 December with the Strict and Hardware packs, Business=1
+                                                              vanilla (35)   mod24dec (30)
+products a year                                                     49.39           52.94*
+quality                                                              0.69            0.69 
+companies alive                                                     68.80           72.33*
+companies founded in the match                                      43.03           43.87 
+gone bankrupt, of all                                                0.00            0.00 
+cash: five richest hold %                                           33.64           36.54*
+cash: unequal (Gini)                                                 0.59            0.62*
+customers spent $B a year                                            8.60            8.34 
+markets (product types)                                             25.00           33.00 
+makers per market                                                    6.43            6.36 
+makers that share a market (effective)                               3.47            3.16*
+biggest maker takes %                                               47.85           50.54*
+best seller is from another maker than 2 years before %             52.14           55.83*
+better quality earns more (-1 to 1)                                  0.36            0.49*
+worst quarter earns, % of the middle product                        69.95           54.09*
+best quarter earns, % of the middle product                        180.30          239.44*
+chosen tool or part is better than % of its rivals                  49.45           58.43*
+tool makers that share a type (effective)                            3.05            2.96 
+paid between companies, % of sales                                   0.00            3.12*
+companies earning from other companies                               0.00           27.77*
+companies with 10%+ of income from other companies                   0.00            9.10*
+
+== Twenty years from 1980. vanilla: no mod. mod24dec: code of 24 December with the Strict and Hardware packs, Business=1
+                                                              vanilla (35)   mod24dec (30)
+products a year                                                     45.83           47.30*
+quality                                                              0.70            0.70 
+companies alive                                                     68.77           69.77 
+companies founded in the match                                      54.97           54.97 
+gone bankrupt, of all                                                0.00            0.00 
+cash: five richest hold %                                           28.62           32.06*
+cash: unequal (Gini)                                                 0.57            0.60*
+customers spent $B a year                                            6.12            5.98 
+markets (product types)                                             21.40           29.40*
+makers per market                                                    6.59            6.07*
+makers that share a market (effective)                               3.56            3.19*
+biggest maker takes %                                               47.93           50.35*
+best seller is from another maker than 2 years before %             55.67           56.76 
+better quality earns more (-1 to 1)                                  0.40            0.49*
+worst quarter earns, % of the middle product                        62.70           52.59*
+best quarter earns, % of the middle product                        179.71          221.87*
+chosen tool or part is better than % of its rivals                  49.51           58.38*
+tool makers that share a type (effective)                            2.87            2.93 
+paid between companies, % of sales                                   0.00            3.29*
+companies earning from other companies                               0.00           24.23*
+companies with 10%+ of income from other companies                   0.00            8.47*
+
+== Ten years from 2000, both halves played on 31 December with the same 30 seeds. vanilla: no mod. mod: the code of 31 December with computer parts
+python alive.py "vanilla=today's code (31 December)|\"mod\": \"off\"" "mod=today's code (31 December)|\"mod\": \"on\""
+                                                              vanilla (30)        mod (30)
+products a year                                                     52.61           51.67 
+quality                                                              0.72            0.72 
+companies alive                                                     71.80           70.57 
+companies founded in the match                                      22.10           22.27 
+gone bankrupt, of all                                                0.00            0.00 
+cash: five richest hold %                                           27.74           31.54*
+cash: unequal (Gini)                                                 0.56            0.59*
+customers spent $B a year                                            7.97            7.16*
+markets (product types)                                             22.67           30.63*
+makers per market                                                    5.13            5.46*
+makers that share a market (effective)                               3.09            2.90*
+biggest maker takes %                                               57.18           55.92 
+best seller is from another maker than 2 years before %             53.57           64.04*
+better quality earns more (-1 to 1)                                  0.37            0.45*
+worst quarter earns, % of the middle product                        79.81           60.77*
+best quarter earns, % of the middle product                        214.11          272.56*
+chosen tool or part is better than % of its rivals                  49.67           57.68*
+tool makers that share a type (effective)                            2.24            2.96*
+paid between companies, % of sales                                   0.00            3.99*
+companies earning from other companies                               0.00           34.63*
+companies with 10%+ of income from other companies                   0.00           10.37*
+
+Where customers spend, $M a year, mean of 8 matches each (vanilla, mod): Game 1700 1284, Operating System 1907 1458, Personal Computer 1430 1222, Computer Part 685 / the nine part types 676,
+Accounting 263 327, Database 186 248, Groupware 196 234, CRM 172 208, 2D Editor 65 90, Audio Tool 61 83. The mod has eight more product types (the computer parts), so "markets" and the rows per market are not like for like.
