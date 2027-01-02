@@ -2,6 +2,42 @@
 
 Notes from playing with the mod.
 
+## Open: for the next fixing session (2 January 2027)
+
+Nothing here is built yet.
+
+### 1. A deal for parts that waits for an answer has to show, like the game's deals do
+
+- **Wanted (the player):** when a deal for parts is waiting in the *Supply chain* window, it shows a notification like deals do.
+- **Today (read in the code):** the offer sends one message when it arrives (`PartOrders.Propose` in `PartVisits.cs`, and `OnMonth` in `PartOrders.cs`). After that nothing outside the window says that a deal is waiting. The *Supply chain* button at the bottom shows nothing. After a month without an answer the offer is gone, without a message.
+- **Idea:** mark the *Supply chain* button (`UsedInWindow.AddButton`) for as long as an offer is unanswered, the same way the game marks its own *Deals* button next to it. It goes away when every offer is accepted, declined or expired.
+- **To check first:** how the game marks waiting deals, and use that.
+
+### 2. No receptionist, no deals, and a tip that says so
+
+- **The player's words:** "You do not get a notification at the top left, you do not get a deal if you do not have a receptionist (send a tip notification after your first hardware release if after a couple of months the player still does not have a receptionist)."
+- **The rule (confirmed by the player, 2 January 2027):** without a receptionist no deal for parts comes, and no message about one either, like the game's own deals. This replaces the proposal "the same offer comes as a message" from point 2 of the hardware list below.
+- **Today (read in the code):** when no visitor can be sent, or the visitor leaves without being helped, the offer still comes as a message. This was only tested with the game's deals switched off, never without a receptionist.
+- **The tip:** once, about two months after the player's first hardware release, if there is still no receptionist. Draft: "Companies that want to buy your computer parts come to your reception. Hire a receptionist, or you will not get any deals for parts."
+- **To settle when building:**
+  - What happens to a company that could not visit: it asks again later, or takes another part.
+  - Later orders of a customer who already agreed should keep coming without a visit.
+  - Whether offers still come as a message when the game's deals are switched off, or when a visitor leaves without being helped.
+  - The tip must come only once, also after saving and loading.
+- `docs/CONTRACTS.md` describes the message and has to change with it.
+
+## To do: update the Workshop pictures and description (2 January 2027)
+
+Before the next upload to the Workshop:
+
+- [ ] `workshop/screenshot-2-price-for-companies.png`: shows the old window with the text. Take the table.
+- [ ] `workshop/screenshot-1-who-uses-my-products.png` and `screenshot-4-business-contracts.png`: the upper list has new columns now (to do, daily users, users in other products, in stock).
+- [ ] `workshop/screenshot-3-what-my-products-cost.png`: check if it still looks like the game.
+- [ ] New picture: an offer for a computer part, with "They want", "Deliver by" and "You keep".
+- [ ] `workshop/description.txt`, "Computers are made of parts": a computer maker now sends someone to your office with an offer, you say yes or no once, and later orders come by themselves. They pay when you deliver, not for every computer they sell. Cheap matches your cheapest rival for parts you make.
+- [ ] The description has 7,901 characters and Steam allows 8,000, so something has to go for it.
+- [ ] `README.md`: the same changes, where it talks about prices and orders.
+
 ## Open: hardware, selling parts to computer makers (1 January 2027)
 
 **Round 1 is built and tested in the real game (2 January 2027)**, in a private copy of the player's May 1983 save: points 1, 4, 5, 6, 7 and 8.
@@ -73,7 +109,7 @@ The player is testing a company that makes computer parts (start 1980, save `Aut
 | 6. Repeat orders | While the computer sells | They come by themselves, without a new answer. A hit orders more and more, a flop stops |
 | 7. The end | The computer leaves the market | The deal closes, with what it brought in |
 
-- **No receptionist:** the game then gets no deals at all. Proposal: the same offer comes as a message, so nobody misses the feature.
+- **No receptionist:** the game then gets no deals at all. Proposal: the same offer comes as a message, so nobody misses the feature. (2 January 2027: see point 2 of the next fixing session, at the top.)
 - **How it fits the game:** visitors and their waiting time already exist. The game's own manufacturing deal cannot be used, because it allows one job per product. Our offers would stay in *Part orders* and not in the game's Deals window, so that a save still loads without the mod. Whether a guest of ours can start the offer has to be tried first.
 
 ### 3. Price by quantity: removed by the player (2 January 2027)
