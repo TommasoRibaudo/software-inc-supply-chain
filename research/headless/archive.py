@@ -1,4 +1,4 @@
-"""Keeps every hidden match for good. run.py calls this by itself: a match that cannot be stored stops the run.
+"""Keeps every test match for good. run.py calls this by itself: a match that cannot be stored stops the run.
 
   archive/runs/<run>/run.json          when, which command, start worlds, seeds, days, settings, code version
   archive/runs/<run>/<match>.json.xz   the whole market at the end of the match (what read-save.exe prints)
@@ -9,6 +9,7 @@
 python archive.py                      what is in it
 python archive.py find Price=4 own=2D  matches whose rules contain every word
 python archive.py get RUN FOLDER       unpacks a run as OUT folder for compare.py and the others
+python archive.py index                writes results/all-matches.jsonl, the list of all matches that is in the repository
 All copies of the project use the same archive, so a match played from a temporary folder is kept too."""
 import datetime, glob, hashlib, json, lzma, os, sys, threading, zipfile
 ROOT = os.environ.get('SWINC_ARCHIVE', r'C:\Users\User\Documents\coastalcode-dev\software-inc-supply-chain\research\headless\archive')
@@ -68,6 +69,11 @@ if __name__ == '__main__':
         for f in os.listdir(d):
             if f.endswith('.json.xz'): open(os.path.join(a[2], f[:-3]), 'wb').write(lzma.open(os.path.join(d, f)).read()); n += 1
         print('%d matches in %s' % (n, a[2])); sys.exit()
+    if a[:1] == ['index']:                                 # the public list: every match with its rules and key figures, without the end states
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'results', 'all-matches.jsonl')
+        with open(p, 'w', encoding='utf8', newline='\n') as o:
+            for r in R: o.write(json.dumps(r, ensure_ascii=False) + '\n')
+        print('%d matches of %d runs in %s' % (len(R), len(set(r['run'] for r in R)), p)); sys.exit()
     want = a[1:] if a[:1] == ['find'] else []; G = {}
     for r in R:
         info = '%s %s days set %s own=%s make=%s code %s %s' % (r['run'], r.get('days', '?'), ' '.join(r.get('set', [])) or '-', r.get('own', ''), r.get('make', ''), r.get('code', 'unknown'), r.get('note', ''))

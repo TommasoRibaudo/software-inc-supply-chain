@@ -73,7 +73,8 @@ public class DesignPrice : ModBehaviour
         {
             now.Add(work);
             DesignDocument design = work as DesignDocument;
-            if (first || design == null || _known.Contains(work) || design.SWID.HasValue || design.SWCategory == null || design.contract != null || design.ActiveDeal != null || design.AddOn) { continue; }
+            if (first || design == null || _known.Contains(work) || design.SWID.HasValue || design.SWCategory == null || design.contract != null
+                || design.ActiveDeal != null || design.AddOn) { continue; }
             bool ours = _for == Key(design.SWCategory) && design.SoftwareName == _name;
             bool sold = Has(design.SWCategory) && !design.InHouse;
             int mode = ours && _chosen ? _mode : Usual(choice, design.SWCategory.Parent, design.SequelTo, player);

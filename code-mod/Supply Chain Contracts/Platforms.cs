@@ -314,8 +314,10 @@ public class Platforms
                 Add(software, part, choice.LateTerms(part, ai, now, 0.0, Tools.Length).Share);
                 if (news && !SupplyLedger.NoMaker(part) && part.DevCompany != ai && !SupplyLedger.IsFree(part))
                 {
-                    SupplyLedger.Instance.News.Hear("store", Newspaper.Section.Business, 0.4 + 0.5 * Press.Size(ai.Money), ai, part.DevCompany, software.Name + " now runs on " + part.Name,
-                        ai.Name + " has picked " + part.Name + " (" + Press.Type(part.Type.Name) + ") by " + part.DevCompany.Name + " for its store " + software.Name + ". " + part.DevCompany.Name + " gets a part of what the store earns.");
+                    SupplyLedger.Instance.News.Hear("store", Newspaper.Section.Business, 0.4 + 0.5 * Press.Size(ai.Money), ai, part.DevCompany, software.Name
+                        + " now runs on " + part.Name,
+                        ai.Name + " has picked " + part.Name + " (" + Press.Type(part.Type.Name) + ") by " + part.DevCompany.Name + " for its store "
+                            + software.Name + ". " + part.DevCompany.Name + " gets a part of what the store earns.");
                 }
             }
         }
@@ -456,7 +458,8 @@ public class Platforms
         double earned = 0.0;
         foreach (double e in _earned.Values) { earned += e; }
         CultureInfo c = CultureInfo.InvariantCulture;
-        return "platforms " + (!On || _failed ? "as in the game" : "need " + (_wanted[0] ? "a" : "no") + " database and " + (_wanted[1] ? "a" : "no") + " 2D editor") + ", tools picked " + Links.Count + ", commission " + earned.ToString("0", c) + ", paid to tools " + paid.ToString("0", c);
+        return "platforms " + (!On || _failed ? "as in the game" : "need " + (_wanted[0] ? "a" : "no") + " database and " + (_wanted[1] ? "a" : "no")
+            + " 2D editor") + ", tools picked " + Links.Count + ", commission " + earned.ToString("0", c) + ", paid to tools " + paid.ToString("0", c);
     }
 
     public string Save()
@@ -467,7 +470,8 @@ public class Platforms
         {
             SupplyLink l = Links[i];
             text.Append("\nL|").Append(l.BuyerID).Append('|').Append(l.PartID).Append('|').Append(l.PartType).Append('|').Append(l.Share.ToString("R", c));
-            text.Append('|').Append(l.PaidTotal.ToString("R", c)).Append('|').Append(l.PaidThisMonth.ToString("R", c)).Append('|').Append(l.PaidLastMonth.ToString("R", c)).Append('|').Append(l.FreeUnits.ToString("R", c)).Append('|').Append(l.Agreed ? 1 : 0);
+            text.Append('|').Append(l.PaidTotal.ToString("R", c)).Append('|').Append(l.PaidThisMonth.ToString("R", c)).Append('|')
+                .Append(l.PaidLastMonth.ToString("R", c)).Append('|').Append(l.FreeUnits.ToString("R", c)).Append('|').Append(l.Agreed ? 1 : 0);
         }
         foreach (KeyValuePair<uint, int> v in _version) { text.Append("\nV|").Append(v.Key).Append('|').Append(v.Value); }
         foreach (KeyValuePair<uint, double> e in _earned) { text.Append("\nE|").Append(e.Key).Append('|').Append(e.Value.ToString("R", c)); }
@@ -483,19 +487,19 @@ public class Platforms
         for (int i = 1; i < lines.Length; i++)
         {
             string[] f = lines[i].Split('|');
-            if (f[0] == "E" && f.Length == 3) { _earned[uint.Parse(f[1], c)] = double.Parse(f[2], c); }
-            if (f[0] == "V" && f.Length == 3) { _version[uint.Parse(f[1], c)] = int.Parse(f[2], c); }
+            if (f[0] == "E" && f.Length == 3) { _earned[Num.U(f[1])] = Num.D(f[2]); }
+            if (f[0] == "V" && f.Length == 3) { _version[Num.U(f[1])] = Num.I(f[2]); }
             if (f[0] != "L" || f.Length != 10) { continue; }
             SupplyLink l = new SupplyLink();
-            l.BuyerID = uint.Parse(f[1], c);
-            l.PartID = uint.Parse(f[2], c);
+            l.BuyerID = Num.U(f[1]);
+            l.PartID = Num.U(f[2]);
             l.PartType = f[3];
-            l.Share = double.Parse(f[4], c);
-            l.PaidTotal = double.Parse(f[5], c);
+            l.Share = Num.D(f[4]);
+            l.PaidTotal = Num.D(f[5]);
             l.Spent = l.PaidTotal;
-            l.PaidThisMonth = double.Parse(f[6], c);
-            l.PaidLastMonth = double.Parse(f[7], c);
-            l.FreeUnits = double.Parse(f[8], c);
+            l.PaidThisMonth = Num.D(f[6]);
+            l.PaidLastMonth = Num.D(f[7]);
+            l.FreeUnits = Num.D(f[8]);
             l.Agreed = f[9] == "1";
             Links.Add(l);
         }

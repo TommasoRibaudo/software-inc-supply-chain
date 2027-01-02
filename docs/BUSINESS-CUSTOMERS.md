@@ -147,7 +147,7 @@ Only when a large customer signs or leaves, with the reason ("found something ne
 
 Step 1 works on its own. The shop price is only hidden in step 2, because until then shops still bring in the money.
 
-Step 2 needs many hidden matches: 13 of the 49 AI companies earn more than half of their income from the types in the table above (checked).
+Step 2 needs many test matches: 13 of the 49 AI companies earn more than half of their income from the types in the table above (checked).
 
 ## Watch out when building
 

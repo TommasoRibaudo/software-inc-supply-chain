@@ -38,7 +38,7 @@ public class MonopolyCase
 public class MonopolyCourt
 {
     public bool On = true;
-    // Only for testing: 1 settles for the player at once, because nobody can click in a hidden match
+    // Only for testing: 1 settles for the player at once, because nobody can click in a test match
     public int Auto = 0;
     // From this share of the products that companies built in the last years
     public double Share = 0.7;
@@ -81,7 +81,8 @@ public class MonopolyCourt
     public string Summary()
     {
         CultureInfo c = CultureInfo.InvariantCulture;
-        return "player sued " + _suits + " for " + _claimed.ToString("0", c) + ", others gave back " + _settled + " times " + _refunded.ToString("0", c) + ", open complaints " + _cases.Count;
+        return "player sued " + _suits + " for " + _claimed.ToString("0", c) + ", others gave back " + _settled + " times " + _refunded.ToString("0", c)
+            + ", open complaints " + _cases.Count;
     }
 
     private static int MonthOf(SDateTime time)
@@ -208,7 +209,8 @@ public class MonopolyCourt
             if (!c.Warned && c.Months * 2 >= Months && maker == GameSettings.Instance.MyCompany)
             {
                 c.Warned = true;
-                NotificationManager.AddNotification("Companies complain about you: " + Math.Round(share * 100.0) + "% of new products are built with your " + Localization.LocTry(c.Type) + ", and you ask more than normal. If this goes on, they will take you to court. Lower the price, or hire lawyers",
+                NotificationManager.AddNotification("Companies complain about you: " + Math.Round(share * 100.0) + "% of new products are built with your "
+                    + Localization.LocTry(c.Type) + ", and you ask more than normal. If this goes on, they will take you to court. Lower the price, or hire lawyers",
                     Icons.Name, NotificationManager.NotificationType.Warning);
             }
             if (c.Months < Months || c.Sum() < Least || sim.Random.NextDouble() >= Chance) { continue; }
@@ -236,7 +238,8 @@ public class MonopolyCourt
         double claim = Math.Round(c.Sum() * Claim / 1000.0) * 1000.0;
         _suits++;
         _claimed += claim;
-        Debug.Log("Supply Chain Contracts: court " + c.Type + ", player sued by " + angriest.ID + " for " + claim.ToString("0", CultureInfo.InvariantCulture) + " after " + c.Months + " months, share " + share.ToString("0.00", CultureInfo.InvariantCulture));
+        Debug.Log("Supply Chain Contracts: court " + c.Type + ", player sued by " + angriest.ID + " for " + claim.ToString("0", CultureInfo.InvariantCulture)
+            + " after " + c.Months + " months, share " + share.ToString("0.00", CultureInfo.InvariantCulture));
         if (Auto > 0)
         {
             GameSettings.Instance.MyCompany.MakeTransaction(-claim, Company.TransactionCategory.Legal, true, "Lawsuit", false);
@@ -248,7 +251,8 @@ public class MonopolyCourt
         GameSettings.Lawsuit suit = new GameSettings.Lawsuit(angriest, Subject, claim, difficulty);
         AddTexts();
         string reason = "SupplyChainMonopoly" + c.Type.Replace(" ", "");
-        Localization.CurrentTranslation.GetAllValues()[reason] = new string[] { Math.Round(share * 100.0) + "% of new products are built with your " + Localization.LocTry(c.Type) + ", and you asked more than normal for " + c.Months + " months" };
+        Localization.CurrentTranslation.GetAllValues()[reason] = new string[] { Math.Round(share * 100.0) + "% of new products are built with your "
+            + Localization.LocTry(c.Type) + ", and you asked more than normal for " + c.Months + " months" };
         suit.Reasons.Add(reason);
         GameSettings.Instance.LaunchSuit(suit, true);
         return true;
@@ -276,18 +280,21 @@ public class MonopolyCourt
         {
             if (product.Type == null || product.Type.Name != c.Type || product.DevCompany == null || product.IsMock) { continue; }
             int mode = choice.Prices.Mode(product);
-            if (product.DevCompany == maker && (mode == CompanyPrices.Extortion || mode == CompanyPrices.Expensive)) { choice.Prices.Set(product, CompanyPrices.Normal, choice.Names.ForPrice(product, CompanyPrices.Normal)); }
+            if (product.DevCompany == maker && (mode == CompanyPrices.Extortion || mode == CompanyPrices.Expensive)) { choice.Prices.Set(product,
+                CompanyPrices.Normal, choice.Names.ForPrice(product, CompanyPrices.Normal)); }
         }
         Debug.Log("Supply Chain Contracts: court " + c.Type + ", " + maker.ID + " gave back " + all.ToString("0", CultureInfo.InvariantCulture) + " after " + c.Months + " months");
         string type = Localization.LocTry(c.Type);
         if (ours > 0.0)
         {
-            NotificationManager.AddNotification(maker.Name + " asked too much for its " + type + " and had to give money back. You get " + Utilities.Currency(ours, true, false) + ". It asks normal prices for the next five years", Icons.Name, NotificationManager.NotificationType.Good);
+            NotificationManager.AddNotification(maker.Name + " asked too much for its " + type + " and had to give money back. You get " + Utilities.Currency(ours,
+                true, false) + ". It asks normal prices for the next five years", Icons.Name, NotificationManager.NotificationType.Good);
         }
         else
         {
             SupplyLedger.Instance.News.Hear("refund", Newspaper.Section.Business, 0.7 + 0.5 * Press.Size(all), maker, null, maker.Name + " has to pay its customers back",
-                maker.Name + " asked too much for its " + type + " and had to return " + BusinessCustomers.Money(all) + " to its customers. It has to ask normal prices for the next five years.");
+                maker.Name + " asked too much for its " + type + " and had to return " + BusinessCustomers.Money(all)
+                    + " to its customers. It has to ask normal prices for the next five years.");
         }
         return true;
     }
@@ -301,7 +308,7 @@ public class MonopolyCourt
         for (int i = 0; i < keys.Count; i++)
         {
             string[] ids = keys[i].Split(':');
-            if (alive.Contains(keys[i]) || SupplyLedger.Instance.Agreements.Find(uint.Parse(ids[0]), uint.Parse(ids[1])) != null) { continue; }
+            if (alive.Contains(keys[i]) || SupplyLedger.Instance.Agreements.Find(Num.U(ids[0]), Num.U(ids[1])) != null) { continue; }
             _over.Remove(keys[i]);
         }
     }
@@ -330,19 +337,19 @@ public class MonopolyCourt
         for (int i = 1; i < lines.Length; i++)
         {
             string[] f = lines[i].Split('|');
-            if (f[0] == "O" && f.Length == 3) { _over[f[1]] = double.Parse(f[2], c); }
-            else if (f[0] == "W" && f.Length == 3) { _watched[f[1]] = int.Parse(f[2], c); }
+            if (f[0] == "O" && f.Length == 3) { _over[f[1]] = Num.D(f[2]); }
+            else if (f[0] == "W" && f.Length == 3) { _watched[f[1]] = Num.I(f[2]); }
             else if (f[0] == "C" && f.Length >= 5)
             {
                 MonopolyCase x = new MonopolyCase();
-                x.Maker = uint.Parse(f[1], c);
+                x.Maker = Num.U(f[1]);
                 x.Type = f[2];
-                x.Months = int.Parse(f[3], c);
+                x.Months = Num.I(f[3]);
                 x.Warned = f[4] == "1";
                 for (int j = 5; j < f.Length; j++)
                 {
                     string[] paid = f[j].Split(':');
-                    x.Extra[uint.Parse(paid[0], c)] = double.Parse(paid[1], c);
+                    x.Extra[Num.U(paid[0])] = Num.D(paid[1]);
                 }
                 _cases.Add(x);
             }

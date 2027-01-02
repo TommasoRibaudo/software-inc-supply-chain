@@ -232,7 +232,8 @@ public class ComputerParts
                 string key = one.Key.Key + "|" + one.Key.Value;
                 if (known.Contains(key)) { continue; }
                 known.Add(key);
-                extras.Append("{ Software ").Append(ProductLinks.Quote(one.Key.Key)).Append("; Addon ").Append(ProductLinks.Quote(one.Key.Value)).Append("; Chance ").Append(ProductLinks.Write(one.Value)).Append(" }\n");
+                extras.Append("{ Software ").Append(ProductLinks.Quote(one.Key.Key)).Append("; Addon ").Append(ProductLinks.Quote(one.Key.Value)).Append("; Chance ")
+                    .Append(ProductLinks.Write(one.Value)).Append(" }\n");
             }
         }
         for (int i = 0; i < Makers.Length; i++)
@@ -242,8 +243,10 @@ public class ComputerParts
             for (int j = 4; j < row.Length; j++) { if (_parts.Contains(row[j])) { makes.Add(row[j]); } }
             if (i == Makers.Length - 1) { makes.AddRange(left); }
             StringBuilder text = new StringBuilder();
-            text.Append("CompanyType\n{\nSpecialization ").Append(ProductLinks.Quote(row[0])).Append("\nPerYear ").Append(row[1]).Append("\nMin ").Append(row[2]).Append("\nMax ").Append(row[3]).Append("\nFrameworks False\nTypes\n[\n");
-            for (int j = 0; j < makes.Count; j++) { text.Append("{ Software ").Append(ProductLinks.Quote(makes[j])).Append("; Chance 1").Append(j == 0 ? "; Force True" : "").Append(" }\n"); }
+            text.Append("CompanyType\n{\nSpecialization ").Append(ProductLinks.Quote(row[0])).Append("\nPerYear ").Append(row[1]).Append("\nMin ").Append(row[2])
+                .Append("\nMax ").Append(row[3]).Append("\nFrameworks False\nTypes\n[\n");
+            for (int j = 0; j < makes.Count; j++) { text.Append("{ Software ").Append(ProductLinks.Quote(makes[j])).Append("; Chance 1").Append(j == 0
+                ? "; Force True" : "").Append(" }\n"); }
             text.Append("]\n");
             if (extras.Length > 0) { text.Append("Addons\n[\n").Append(extras.ToString()).Append("]\n"); }
             text.Append("}\n");

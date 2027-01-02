@@ -1,4 +1,4 @@
-"""Plays Software Inc. matches hidden (no window) and turns each result into JSON.
+"""Plays Software Inc. matches without a window and turns each result into JSON.
 
 It never touches the installed game: it makes a private copy in WORK and runs that. Steam must be running.
   python run.py WORK OUT --start A.sav B.sav --seeds 0 1 2 --mod off on --days 120 [--parallel 4]
@@ -10,7 +10,7 @@ Results: OUT/<start>_s<seed>_<on|off>.json, and always also in archive/ with all
 First time, and after every change to a code mod:  python run.py WORK OUT --accept
   opens the copy with a window. Answer Yes to the question about the code mod(s), then close it.
 """
-import argparse, ctypes, glob, os, re, shutil, subprocess, sys, time
+import argparse, ctypes, glob, json, os, re, shutil, subprocess, sys, time
 import archive
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +18,7 @@ MODS = {'Match Runner': os.path.join(HERE, 'Match Runner'),
         'Supply Chain Contracts': os.path.join(HERE, '..', '..', 'code-mod', 'Supply Chain Contracts')}
 CSC = r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 EXE, DATA = 'Software Inc.exe', 'Software Inc_Data'
+ROW = 8                                                 # matches one game plays before it is started anew
 PACKS = 'Software Expansion,Gaming Expansion,Hardware Expansion,Supply Chain Strict,Supply Chain Hardware'   # for new games
 CONFIG = ['Hints.bin', 'settings.txt', 'sharedsettings.txt', 'ColumnWidths.txt', 'WindowSizes.txt', 'WorkshopCache.txt', 'ac.bin']
 FOLDERS = ['Mods', 'Localization', 'Buildings', 'Blueprints', 'Furniture', 'Materials', 'Images', 'Characters']
@@ -107,7 +108,12 @@ def settings(d, contracts, jobs, values=(), packs=PACKS):
 
 
 def play(a, i, mod, jobs):
-    """One hidden game (no window, but it does need the graphics card) plays several matches in a row. All with, or all without, the contracts mod."""
+    """A game that plays many matches in a row fills its log, and at about 1 MB the game stops writing it. So a copy starts anew every ROW matches."""
+    for k in range(0, len(jobs), ROW): play_row(a, i, mod, jobs[k:k + ROW])
+
+
+def play_row(a, i, mod, jobs):
+    """One game without a window (it has no window, but it does need the graphics card) plays several matches in a row. All with, or all without, the contracts mod."""
     d = os.path.join(a.work, 'i%d' % i); saves = os.path.join(d, 'Saves'); log = os.path.join(d, 'log.txt')
     shutil.rmtree(saves); os.makedirs(saves)
     for s, _ in jobs:
@@ -131,14 +137,15 @@ def play(a, i, mod, jobs):
     for x in re.findall(r'RUNNER played.*', text): print('  copy %d, mod %s: %s' % (i, mod, x[14:]), flush=True)
     for x in re.findall(r'RUNNER (new game .*|packs .*|moving .*)|Supply Chain Contracts: ((?:before|stopped|watching|open source|tools) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     if a.make:
-        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto|price|look|toggle).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
+        for x in re.findall(r'RUNNER ((?:part|own|order|beta|gave|later gave|no company|auto|price|look|toggle|broken).*)|Supply Chain Contracts: ((?:own|copy) .*)', text): print('  copy %d, mod %s: %s' % (i, mod, x[0] or x[1]), flush=True)
     given = re.findall(r'RUNNER gave (?:product (\d+)|nothing)', text)
     for x in re.findall(r'Supply Chain Contracts: (projects .*)', text): print('  copy %d: %s' % (i, x), flush=True)
     watching = len(re.findall('Supply Chain Contracts: watching', text))
     fresh = sum(s.startswith('NEW:') for s, _ in jobs)      # a new game can be read twice: when it is made and when the mod starts
     want = len(jobs) * (2 if a.make.startswith('make') or a.make == 'move' else 1) if mod == 'on' else 0
-    if a.make == 'toggle': want = watching                  # the match itself switches the mod off and on
-    if not want <= watching <= want + (fresh if want else 0): problem = 'mod was not %s' % mod
+    if a.make in ('toggle', 'broken'): want = watching                  # the match itself switches the mod off and on
+    counted = want <= watching <= want + (fresh if want else 0)
+    if not counted and a.make in ('toggle', 'broken'): problem = (problem + ', and ' if problem else '') + 'mod was not %s' % mod
     if 'Steamworks successfully initialized' not in text: problem = 'no connection to Steam, so no Workshop mods'
     a.run.log('=== copy %d, mod %s, matches %s\n' % (i, mod, ' '.join('%s/%d' % (clean(s), r) for s, r in jobs)) + '\n'.join(l for l in text.split('\n') if re.search(r'RUNNER|Supply Chain Contracts|Exception|PROBLEM', l)) + '\n')
     if problem: print('PROBLEM copy %d: %s, see %s' % (i, problem, log), flush=True); return
@@ -148,7 +155,11 @@ def play(a, i, mod, jobs):
         with open(out, 'wb') as o:
             bad = subprocess.run([os.path.join(a.work, 'read-save.exe'), os.path.join(a.work, 'base', DATA, 'Managed'), os.path.join(saves, 'OUT%d.sav' % k)], stdout=o).returncode
         if bad: os.remove(out); print('PROBLEM copy %d: save OUT%d could not be read, so %s is missing' % (i, k, os.path.basename(out)), flush=True); continue
+        if a.make not in ('toggle', 'broken'):                # the save itself says whether the mod took part: it keeps its books in it
+            has = json.load(open(out, encoding='utf8')).get('ledger') is not None
+            if has != (mod == 'on') and (mod == 'on' or s.startswith('NEW:')): os.remove(out); print('PROBLEM copy %d: mod was not %s in OUT%d, so %s is missing' % (i, mod, k, os.path.basename(out)), flush=True); continue
         a.run.match(out, clean(s), r, mod, {'given': given[k]} if a.own and k < len(given) else None)
+    if not counted and a.make not in ('toggle', 'broken'): print('  copy %d: the log shows %d starts of the mod where %d were expected; the saves were checked instead' % (i, watching, want), flush=True)
     print('copy %d finished %d matches in %.0f s' % (i, len(jobs), time.time() - t0), flush=True)
 
 
@@ -191,4 +202,4 @@ def main():
         for f in [ex.submit(play, a, a.first + i, m, j) for i, (m, j) in enumerate(batches)]: f.result()
 
 
-main()
+if __name__ == '__main__': main()

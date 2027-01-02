@@ -117,7 +117,8 @@ public class OwnProjects : ModBehaviour
         double after = project.GetQuality();
         double shift = before <= 0.0 ? 0.0 : after / before - 1.0;
         CultureInfo c = CultureInfo.InvariantCulture;
-        Debug.Log("Supply Chain Contracts: own project " + project.SWID.Value + " change " + change.ToString("0.0000", c) + ", quality " + before.ToString("0.0000", c) + " to " + after.ToString("0.0000", c));
+        Debug.Log("Supply Chain Contracts: own project " + project.SWID.Value + " change " + change.ToString("0.0000", c) + ", quality " + before.ToString("0.0000",
+            c) + " to " + after.ToString("0.0000", c));
         if (Math.Abs(shift) < 0.005) { return; }
         PartsQuality quality = Extremes(parts);
         quality.Shift = shift;
@@ -139,7 +140,8 @@ public class OwnProjects : ModBehaviour
     public string SaveQuality()
     {
         StringBuilder text = new StringBuilder("SC1");
-        foreach (KeyValuePair<uint, PartsQuality> q in _quality) { text.Append('|').Append(q.Key).Append(':').Append(q.Value.Shift.ToString("R", CultureInfo.InvariantCulture)).Append(':').Append(q.Value.Best).Append(':').Append(q.Value.Weakest); }
+        foreach (KeyValuePair<uint, PartsQuality> q in _quality) { text.Append('|').Append(q.Key).Append(':').Append(q.Value.Shift.ToString("R",
+            CultureInfo.InvariantCulture)).Append(':').Append(q.Value.Best).Append(':').Append(q.Value.Weakest); }
         return text.ToString();
     }
 
@@ -154,10 +156,10 @@ public class OwnProjects : ModBehaviour
             string[] f = all[i].Split(':');
             if (f.Length != 4) { continue; }
             PartsQuality quality = new PartsQuality();
-            quality.Shift = double.Parse(f[1], c);
-            quality.Best = uint.Parse(f[2], c);
-            quality.Weakest = uint.Parse(f[3], c);
-            _quality[uint.Parse(f[0], c)] = quality;
+            quality.Shift = Num.D(f[1]);
+            quality.Best = Num.U(f[2]);
+            quality.Weakest = Num.U(f[3]);
+            _quality[Num.U(f[0])] = quality;
         }
     }
 
@@ -251,7 +253,8 @@ public class OwnProjects : ModBehaviour
         string cost = Cost(Today(part, standard), standard);
         if (cost == "") { return "-"; }
         // The stars are reviews and often differ from the quality that counts here
-        return SoftwareType.GetQualityLabel(part.RealQuality) + ", " + (standard > 0f ? cost + " a unit" : (cost == "free" ? cost : cost + (Platforms.IsPlatform(HUD.Instance.docWindow.SelectedType) ? " of commission" : " of sales")));
+        return SoftwareType.GetQualityLabel(part.RealQuality) + ", " + (standard > 0f ? cost + " a unit" : (cost == "free" ? cost : cost
+            + (Platforms.IsPlatform(HUD.Instance.docWindow.SelectedType) ? " of commission" : " of sales")));
     }
 
     private int PickerOrder(object a, object b)

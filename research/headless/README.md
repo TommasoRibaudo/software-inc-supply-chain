@@ -1,4 +1,6 @@
-# Hidden matches
+# Automated test matches
+
+These are test tools for the person who builds the mod. They are not part of the mod, and players do not need them.
 
 Plays Software Inc. matches without a window, many at once, and turns each result into JSON. It runs the game's own simulation in a private copy of the game, so your saves, settings and Steam Cloud are not touched. Ten game years take about 5 seconds, or about 12 matches a minute with four copies.
 
@@ -19,9 +21,22 @@ python payments.py OUT starts\GE1S-1990.json
 
 (`D:\sctest` is any empty folder for the copy.) If the game was updated or Steam is not running, `run.py` says so.
 
+## Testing windows without the screen
+
+`bench.py` tests the mod's windows in a loaded game without using your screen, mouse or keyboard. The `Test Bench` mod inside the game copy loads the save, presses buttons, selects lines, writes down texts and lists, and takes pictures. The game copy opens behind your other windows.
+
+```powershell
+python bench.py F:\sctest-save --accept
+python bench.py F:\sctest-save "load:HW TEST" "click:Supply chain" "row:LightFast" "rows:Supply chain" "shot:window"
+```
+
+The first line is only needed after a change to a code mod: somebody has to answer Yes to the game's question. All steps are listed in `Test Bench/TestBench.cs`. New tests only need other steps and no new Yes.
+
 ## Every match is kept
 
 `run.py` stores each match in `archive/` as soon as it has been read. There is no option to skip this, and nothing is played if the archive cannot be written. Copies of this project in other folders write to the same archive.
+
+The archive is too big for this repository and holds content of the game and the expansions. What is here is its list: [results/all-matches.jsonl](results/all-matches.jsonl), one line per match with its rules, code version and key figures. `python archive.py index` writes it again; do that before a release.
 
 For each run it keeps the full command and settings, the length, the exact source of both code mods, the installed versions of the expansions, the starting worlds and seeds, every end result and the important lines of the game's log. Add `--note "what this is for"`, so that you still understand it in a month.
 
@@ -38,7 +53,9 @@ The matches played before 24 December 2026, 16:30 were imported from the tempora
 | File | What it does |
 |---|---|
 | `run.py` | Makes the copies, plays the matches, with and without the contracts mod |
+| `everything.py` | Plays every scripted scenario below once with the current code and says which went wrong. Run it before a release |
 | `expansion-check.py` | Tests the links between products when the expansions were updated. Made to run every day: it stops at once if nothing is new |
+| `bench.py`, `Test Bench/` | Tests windows and buttons in a real game without the screen. Never install the mod in the real game |
 | `Match Runner/` | Code mod that loads, plays and saves inside the copy. Never install it in the real game |
 | `archive.py` | Lists, searches and unpacks the matches that were kept |
 | `health.py` | How healthy the market is and how easy it is to earn, with the mod against without. `--player` for matches played with `--own` |
@@ -55,9 +72,9 @@ The matches played before 24 December 2026, 16:30 were imported from the tempora
 | `lost.py` | Who wins the computer parts the player sells, and whether the winner was newer |
 | `platforms.py` | Counts the distribution platforms and what they pay for software |
 | `cash.py` | Who holds the AI companies' cash |
-| `check.py` | Compares hidden matches with the ones played on screen |
+| `check.py` | Compares test matches with the ones played on screen |
 | `read-save.cs` | Reads a save into JSON |
-| `results/` | Output of the runs described in RESULTS.md |
+| `results/` | Output of the runs described in docs/RESULTS.md |
 | `starts/` | Starting worlds: one from 1990, six from 2000 (Strict + Hardware) |
 
 Two more options: `--set Effect=0.3` tries another balance number (`Worth`, `Effect`, `Fame`, `TopShare`, `PriceRise`, `Focus`, `Loyal`, `Fit`, see `PartChoice.cs`) without a new approval, and `--own "Video Game Engine:best:1"` hands the player the best recent product of a type, with that business reputation. A fourth number hands over a new one every so many days: `Processor:best:1:36` is a new generation every three years.
@@ -97,7 +114,10 @@ New games and moving:
 - `--make exclusive:small:strong:good:only:1` gives the player the smallest (or `big`: the biggest) maker of computer systems with a new `good` or `poor` system and a `strong` or `weak` 2D editor. The editor runs on the player's systems `only`, or on `all`. The number is the price of the system, 1 is fair. Another product type can follow, for example `:System Utilities`. `--set Exclusive=0` is the control without the rule, `HoldLog=1` writes down every month. `hold-cells.py` plays many such cases on several game copies, `hold-compare.py` compares `only` with `all`, world by world and seed by seed.
 - `--make court` lets the player take every monopoly lawsuit to court, `--make court:settle` settles, both with the real buttons. In all other matches where the player sells at Expensive or Raised, add `--set CourtPay=1` (pays at once) or `Court=0`: the lawsuit window stops the clock and nobody is there to click. `court.py FOLDER NAME ...` compares what the player keeps after the claims.
 - `--make toggle` switches the contracts mod off and on during a match and logs what it would still charge. Play it with `--mod on`, then use the saves in the copy as `--start` with `--mod off --make toggle`: that loads them without the mod and switches it on afterwards.
+- `--make broken` hands the contracts mod its save data back with four parts damaged, the way the game does when it loads a save. The log says what it could not read and what it read back, and the match plays on.
 - `--set Survey=1` logs every January how many makers each kind of tool has and what they ask.
+- `--set NewsLog=1` also writes every newspaper story of the mod to the log. Off by default, also for players: the stories are in the game's newspaper, and they fill the log.
+- A game copy is started anew after every 8 matches (`ROW` in `run.py`). The game stops writing its log at about 1 MB, and a longer row once reached that. Whether the mod took part is read from each save, not from the log.
 - `python linkuse.py 20 BEFORE AFTER` compares two sets of new games per product: how many are made, what they earn, what other companies pay for them, and which products are built with which. Use it after changing `rules/links.json`.
 
 `--own "Database Software/Database Server:q0.4n0.8:0.56" --make price` opens "Price for companies" for that product with the real button and logs whether each text fits. With `--window` and `price:show` it stays open for 40 seconds.

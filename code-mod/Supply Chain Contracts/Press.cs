@@ -23,6 +23,7 @@ public class Press
 
     private List<PressStory> _heard = new List<PressStory>();
     private int _printed, _dropped;
+    public bool Tell;                      // also write every story to the game's log: only for tests, it fills the log
 
     public void Clear()
     {
@@ -43,7 +44,8 @@ public class Press
         for (int i = 0; i < _heard.Count; i++)
         {
             PressStory s = _heard[i];
-            text.Append('\n').Append(s.Kind).Append('|').Append((int)s.Section).Append('|').Append(s.Weight.ToString("R", c)).Append('|').Append(Plain(s.Title)).Append('|').Append(Plain(s.Text));
+            text.Append('\n').Append(s.Kind).Append('|').Append((int)s.Section).Append('|').Append(s.Weight.ToString("R", c)).Append('|').Append(Plain(s.Title))
+                .Append('|').Append(Plain(s.Text));
         }
         return text.ToString();
     }
@@ -58,8 +60,8 @@ public class Press
             if (f.Length != 5) { continue; }
             PressStory story = new PressStory();
             story.Kind = f[0];
-            story.Section = (Newspaper.Section)int.Parse(f[1], CultureInfo.InvariantCulture);
-            story.Weight = double.Parse(f[2], CultureInfo.InvariantCulture);
+            story.Section = (Newspaper.Section)Num.I(f[1]);
+            story.Weight = Num.D(f[2]);
             story.Title = f[3];
             story.Text = f[4];
             _heard.Add(story);
@@ -137,7 +139,7 @@ public class Press
             if (!kinds.Add(story.Kind)) { continue; }
             // Without a reminder: nobody has to read this
             Newspaper.Instance.AddNewStory(now, new Newspaper.Story(story.Title, story.Text, story.Section, null, (float)story.Weight), false);
-            Debug.Log("Supply Chain Contracts: news " + story.Kind + ": " + story.Title + " / " + story.Text);
+            if (Tell) { Debug.Log("Supply Chain Contracts: news " + story.Kind + ": " + story.Title + " / " + story.Text); }
             printed++;
         }
         _printed += printed;

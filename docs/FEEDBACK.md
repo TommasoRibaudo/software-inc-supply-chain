@@ -2,6 +2,293 @@
 
 Notes from playing with the mod.
 
+## Open: hardware, selling parts to computer makers (1 January 2027)
+
+**Round 1 is built and tested in the real game (2 January 2027)**, in a private copy of the player's May 1983 save: points 1, 4, 5, 6, 7 and 8.
+
+**Round 2 is built and tested in the same copy (2 January 2027)**: point 2, the visit and the deal. Round 3, the prices, is built and tested in the same copy too.
+
+**Round 3, measured in the save of May 1983:**
+
+- Eight machines use about $4,000 of power a month, a few cents per part. So 1.2 x the components is enough for Normal.
+- Rivals ask $13.70 to $15.00 for memory. Above that, no company picks the player's memory. Higher prices are not the answer.
+- The publisher took its share of the whole price, also of the part that only pays for components. Now it only shares in what is left after the components. For LightFast at $18.43 the player keeps $4.80 instead of $1.74. Customers pay the same.
+- **Tested:** 69,000 delivered at $20, saved and loaded before the day ended. All royalties of that month were $162,000, of which about $140,000 for this delivery. Under the old rule it would have been about $350,000.
+- **Not tested:** several years with the new share.
+
+From round 2:
+
+- **Tested in round 2:** two visitors came, went to the desk and made their offer; saving and loading while they were on the way; accept, decline, stop (paid $66,344); a later order of 120,000 that came without a new answer; the offer as a message, with the game's deals switched off.
+- **Not tested in round 2:** a visitor who gives up waiting, and a deal from the first visit to the end of the computer.
+- **Asked by the player:** the profit text only for an offer that is not accepted yet. The production text only when something has to be produced or will be late.
+
+From round 1:
+
+- **Tested:** accept, deliver now (69,000 for $1,380,000), produce from the order (30,000 missing, 31,000 made, 239,315 delivered at the end of the month, 814 left), pause and go on, declining with and without other parts on the market, saving and loading.
+- **Not tested:** many years in a row with the new decline rule, and a factory that is really too slow.
+- **Changed after the player saw it:** daily users, users in other products and stock were a line of text. They are columns of the upper list now, for software too, like the game shows its numbers.
+
+The player is testing a company that makes computer parts (start 1980, save `Autosave 50.sav`, June 1982). More points will follow. Nothing here is fixed or decided yet.
+
+### 1. Ordering finished copies loses money on every part sold to a company
+
+- **Noticed (the player):** copies ordered from outside cost $38, and companies pay $22. Should I print them myself? Maybe the price is fine and the player only has to be told.
+- **Checked in the save:** this is the drive, Biego HD. Both products are on Cheap.
+
+| | Biego HD (drive) | LightFast (memory) |
+|---|---|---|
+| Goes into | Beacon Home 9 (TechPhial), planned for March 1983 | Copperfield Office 9 (Lais), planned for December 1982 |
+| Agreed price | $22.20 | $20.00 |
+| Ordered as finished copies | $38, loses $15.80 each | $24, loses $4.00 each |
+| Made in your own factory, components only | $19, leaves $3.20 each | $12, leaves $8.00 each |
+| Computers they expect to sell, in total | about 400,000 | about 470,000 |
+| First order (20%) | about 80,000: -$1.3M with copies, +$0.26M made yourself | about 94,000: -$0.4M with copies, +$0.75M made yourself |
+| In stock now | 1,365 | 42,428 |
+
+- **Calculated** from the June 1982 save. Seen since then (autosave of November 1982): 82,000 memory modules ordered and delivered for $1,640,000, and an offer for 72,000 drives at $22.20.
+- **Why:** the game sells finished copies at twice the components. The mod only makes sure that the Normal price is 1.2 x the components. Choosing another price hardly helps the drive: Normal is about $25.65, Expensive about $32.55.
+- **What goes wrong:** the price window only names the components ("after the $19 of components"). The $38 first shows in *Part orders*, when the price is already fixed.
+- **Proposal:** keep the prices, so that a factory has a point, and say it before the player commits:
+  - *Price for companies* shows both for every price: what is left when you make it, and when you order copies.
+  - A clear warning when the chosen price is below the price of finished copies.
+  - **Wanted (the player): the same verdict on every deal for parts**, as soon as it is clicked: the offer, the accepted deal and every later order. One plain line first, the figures below it. For the drive:
+    - "Not profitable if you order the copies: you lose $15.80 on each. Make them in your own factory: you keep $3.20 on each, before wages and machines."
+    - Three cases: profitable both ways, only with your own factory, or not at all.
+    - *Part orders* already has these figures, but in the middle of a long line and without saying what to do.
+- **Still open:** wages, machines, building and transport are not in the $3.20. No test has ever used a real factory. If a normal factory cannot live on it, the 1.2 has to go up.
+
+### 2. A company that wants your part should come and make a deal
+
+- **Noticed (the player):** you only see that something "is in development" and uses your part. Wanted: a visit through the receptionist, with roughly how many they need, and then orders that follow what they really sell.
+- **Today (read in the code):** a company picks the part and the price is fixed that day. The player is not asked and only reads about it in the news. The first question comes 4 months before the release, and every batch after that needs an answer again. Repeat orders already follow the sales: below 2 months of stock they order for 3 months.
+- **Proposed flow:**
+
+| Step | When | What happens |
+|---|---|---|
+| 1. They choose you | Their project starts, 16 to 18 months before the release in this save | As now: quality, price, name |
+| 2. They visit | Within days | A guest comes to the reception, as for the game's own deals. The offer: which computer, price each, release date, expected number in total, size of the first order, and what you would keep made yourself and as copies |
+| 3. You answer | Within a month | Accept or decline. After a no they take another company's part |
+| 4. You get ready | Until the release | More than a year to build a factory and stock, because the offer comes when they start developing the computer. Today you hear about it 4 months before. The deal shows how much is in stock and how much is needed by when |
+| 5. First delivery | Before the release | Ships from stock. Too late: the penalty of today |
+| 6. Repeat orders | While the computer sells | They come by themselves, without a new answer. A hit orders more and more, a flop stops |
+| 7. The end | The computer leaves the market | The deal closes, with what it brought in |
+
+- **No receptionist:** the game then gets no deals at all. Proposal: the same offer comes as a message, so nobody misses the feature.
+- **How it fits the game:** visitors and their waiting time already exist. The game's own manufacturing deal cannot be used, because it allows one job per product. Our offers would stay in *Part orders* and not in the game's Deals window, so that a save still loads without the mod. Whether a guest of ours can start the offer has to be tried first.
+
+### 3. Price by quantity: removed by the player (2 January 2027)
+
+### 4. Start making the parts from the order itself
+
+- **Wanted (the player):** a button on a part order that starts producing it.
+- **Today:** *Part orders* only has Accept and Decline. Accepted orders wait for stock, and production has to be started somewhere else.
+- **From reading the game's code (not tried):** its own manufacturing deals do this already. Accepting one creates the production job, asks which assembly lines should make it and opens the production window. The mod can use the same steps for the player's own part.
+- **Proposal:** a button **Start production** on an accepted order, and **Accept and produce** on an offer.
+  - It makes what is missing: all accepted orders for this part, minus the stock and what is already being made.
+  - The game allows one production job per product. If there is one, its number goes up instead of a second job starting.
+  - The button shows the number and the cost: "Produce 51,600, components $619,200". When enough is in stock it is grey: "Enough in stock".
+  - No assembly line that can make the part: the button says so. Ordering copies stays possible, with the loss next to it.
+  - For repeat orders: the game can also keep a fixed number in stock by itself. That suits a computer that sells month after month, as a tick box "Keep enough in stock for this customer".
+- **To try:** whether a job started this way runs to the end in a real factory and stops at the right number.
+
+### 5. A declined order changes nothing: the computer still counts as a customer
+
+- **Noticed (the player):** declined the order of Beacon Home 9 for the drive, but *Used in* still shows that computer as being developed with it.
+- **Why (read in the code):** declining only refuses that one batch. The project keeps the drive as its part, and the deal stays.
+  - *Used in* keeps showing "In development, $22.20 per unit, by order".
+  - The company is never told no for good: once the computer sells, it asks again. It only stops after two refusals in a row, and even then the product stays in the list.
+  - The computer uses standard drives, but keeps the quality effect of the drive it never got.
+  - After the release it also counts for the player's name, as a product with our part inside (`CompanyNames.Count` does not look at deliveries).
+- **The save:** in the last autosave (November 1982) the offer for 72,000 drives was still open, so the state after declining was not seen in a save.
+- **Proposal:**
+  - Declined before the release: they really switch to a part of another company, like they already do for a product that is not for sale. The row leaves *Used in*, the quality effect goes with it, and a message says what they use now.
+  - Nobody else makes one: they use a standard part. Same for us: no row, no quality effect, no name.
+  - Declined or not delivered after the release: the row stays, because those computers have the part inside, but says "Stopped ordering" with what was delivered.
+  - Before declining, say what it means: "They will use another company's part. You lose this customer for this computer."
+  - Only computers that really got parts count for the name.
+- With the single yes or no of point 2 this is the same rule: no means no.
+- **Which part they take instead (asked by the player, 2 January 2027):**
+
+| What is on the market | What they do | Today |
+|---|---|---|
+| Parts as modern as the computer needs, or newer | Choose as always: quality, price, name | works |
+| Only parts up to 2 years older | Take the best one. The computer gets older technology, so it is worse | works |
+| Only parts more than 2 years older | Use a standard part | takes the old one, however old |
+| Nobody else sells one, or none can do what the computer needs | Use a standard part | **keeps your part**, also when it is set to *Not for sale* |
+
+  - A standard part is what the game already uses when nothing is delivered: normal price, no quality effect.
+  - A no only counts for this computer. For their next one they look at your part again.
+
+### 6. The screen for hardware parts has to be rethought
+
+- **Noticed (the player):**
+  - The lower half of *Supply chain* looks like the one for software and makes little sense for a part. Wanted: everything in one panel, always visible when a hardware part is selected.
+  - *Part orders* is one big list with everything in it. It is hard to see which contract is done and which one still has to be delivered.
+- **Why (read in the code):**
+  - Every batch is a row of its own, so one customer comes back again and again, for all parts together.
+  - Finished orders stay in the same list for 12 months. Only the text in *Status* tells them apart: "82,000 delivered" is an open order, "Done 11/82" a finished one.
+  - Nothing says how many are still to be delivered.
+  - Declined and late orders disappear without a trace.
+- **Idea:** the screen answers one question: what do I have to do now? One row per customer, not per batch.
+- **The lower half follows the product selected above.** Software stays as now. A hardware part gets, from top to bottom:
+  1. **One sentence**, the first of these that is true:
+     - Late soon: "You need 18,000 more LightFast by March 1983, or you pay Lais $36,000."
+     - Can be delivered: "You have enough LightFast to deliver 30,000 to Lais now."
+     - To be made: "Make 18,000 more LightFast by March 1983 for Lais."
+     - New offer: "Lais wants 69,000 LightFast. Answer by June 1983."
+     - Nothing: "Nothing to do for LightFast now. Lais has enough for about 2 more months."
+     - No customers: why nobody picked the part.
+  2. **The customers**, one row per computer. The most urgent one is on top and selected:
+
+| Column | Example |
+|---|---|
+| Computer, Company | Copperfield Office 9, Lais |
+| What you have to do | Answer by December 1982 / Deliver 30,000 by March 1983 / Nothing now, first order around August 1983 / Nothing now, they order again when they run low |
+| Price each | $20.00 |
+| Delivered so far | 82,000 |
+| Earned so far | $1,640,000 |
+
+  3. **For the selected customer:** the profit line of point 1, and only the buttons that do something now. *Accept* and *Decline* only show on a new offer. *Deliver now* only shows on an accepted order, and is grey with "You need 18,000 more" until there is enough. Otherwise there are none.
+- **Agreed by the player, on one condition (1 January 2027):** it has to look like the rest of our windows and the game. Nothing new or strange.
+  - The same *Supply chain* window: list on top, list below, as for software. Only the columns and the text below change.
+  - Only the game's own lists, labels, buttons and tick boxes, which the window already uses. Same sizes, same places.
+  - No coloured boxes and no two lines in one row, as in the sketch. *Company* is a column of its own.
+  - *Show former customers* works and looks like *Archived*, which is already there.
+- **Colours:** only the text of *What you have to do*, in the green and red the game uses for its own production numbers: red when it will be late, green when enough is in stock, normal otherwise. The words say the same without the colour.
+- **Finished is out of the way:** a finished batch only adds to *Delivered so far*. A customer whose computer left the market, or who stopped ordering, is hidden behind the tick box *Show former customers*, with the reason.
+- **No customers yet:** the panel stays, and says why nobody picked the part.
+- **The view *Part orders* goes away.** The upper list gets a column *To do* with the number of customers waiting. The notification opens the window with that part and customer selected.
+- **Needs in the code:** what a customer bought in total is already kept per customer. The reason why one stopped is not, and has to be saved.
+- The window is at least 1300 x 520. Check at the smallest size that everything fits.
+
+- **When a customer comes back (asked by the player):** when what you delivered is nearly used up. The mod does this already: it asks when less than 2 months of sales are left, so they do not run out. In the save Lais sold 284,526 computers, got 339,000 parts, and now asks for its fifth order.
+  - New: each customer shows it, "284,526 of 339,000 used", so you can see the next order coming.
+  - An order is at least 1,000, so a computer that hardly sells does not come back.
+
+### 7. "Penalty for what is still missing" makes no sense
+
+- **Noticed (the player):** nobody understands this text. Do not write like this anywhere.
+- **What it means:** if the parts are not all delivered by the deadline, the player pays 10% of the value of the undelivered ones. For the offer of 72,000 drives that is up to $159,844.
+- **Where:** this sentence is only in *Part orders* (`PartOrdersWindow.cs`). It also shows before the order is accepted, when nothing can be late, so it looks like a fine that is already due.
+- **Rule for all texts:** a full sentence that says what happens, when, and how much. No labels with half a thought behind them.
+- **To replace:**
+
+| Where | Today | New |
+|---|---|---|
+| Order, not accepted | Penalty for what is still missing: $159,844 | If you accept and deliver nothing by March 1983, you pay TechPhial $159,844. Declining costs nothing. |
+| Order, accepted | the same | You still have to deliver 30,000 by March 1983. If you don't, you pay TechPhial $66,601. |
+| Order, all delivered | not shown | not shown |
+| Order | Components for one: $19 (you keep $3.20). Ordered as finished copies: $38 (you lose $15.80). | the profit line of point 1 |
+| Order | 1,365 in stock, 72,000 promised. Accepted orders ship from your stock by themselves | You have 1,365 in stock and have to deliver 72,000. They ship by themselves as soon as they are in stock. |
+| Message when late | You were 30,000 Biego HD short for TechPhial and paid a penalty of $66,601 | You delivered 30,000 Biego HD too few to TechPhial, so you had to pay them $66,601. |
+| What my products cost | 20% of what the others leave | 20% of sales, after the other commissions |
+| What my products cost | what it paid to stores and in royalties is worked out from all its sales | The game does not record what this product paid to stores and in royalties, so this is an estimate. |
+| Project management, own systems | The biggest others fill what is left of the three places. | The remaining places go to the biggest other systems, three in total. |
+
+- The search looked for this kind of wording, it was not a read of every text. Do that read when the texts are changed.
+
+### 8. Users of computers with your part inside are users of your part
+
+- **Wanted (the player):** for computer parts, unlike software, the daily users should include the users of every product the part is built into, next to those who bought the part itself.
+- **Today (read in the code):** the game calls them *Active users* and only counts people who bought the part itself. A memory inside a best-selling computer gets nothing for it.
+- **Proposal, to show:** *Active users* in our window for a hardware part is the total, with the split: "150,000 people use it every day: 30,000 bought it themselves, 120,000 have it in their computer."
+  - For each computer: its active users x the share of its sold units that really have our part. Half delivered, half the users. Nothing delivered, none.
+  - It falls by itself when people stop using the computer.
+  - Each customer row can show its users, so a hit is visible at once.
+- **Only shown, never counted:** the player does not want it to make a part more attractive to companies (2 January 2027).
+- **Where:** only in the lower half of *Supply chain*, for hardware parts.
+- **Do not change the game's own number.** It also decides sales and support work, so buyers of a computer would call the memory maker for help. The game's own product page therefore keeps showing only direct users, unless a second line can be added there. To try.
+- **Software** stays as now.
+
+### 9. A button that delivers now, and how many you need
+
+- **Wanted (the player):** with enough in stock, click the contract and deliver at once. It is difficult to work out how many parts are needed at each point.
+- **Today (read in the code):** accepted orders ship by themselves, but only at the end of a game day. This save has one day per month, so that is once a month. Until then shops keep selling from the same stock, and the screen does not say when it ships.
+- **Proposal, the button:** **Deliver now** on an accepted order, with the number: "Deliver 30,000 now". It ships and pays at once.
+  - Not enough in stock: the button is grey and says "You need 18,000 more".
+  - An offer with enough in stock: **Accept and deliver now**.
+  - Shipping by itself at the end of the day stays, so nobody pays for a forgotten click.
+- **Proposal, how many you need:** the mod does the sum, for the selected part, by date:
+
+| By | To deliver | You have | Still to make |
+|---|---|---|---|
+| March 1983 | 30,000 (Lais) | 12,000 | 18,000 |
+| June 1983 | 72,000 (TechPhial) | 0 left | 72,000 |
+
+  - Shown as text below the list: "You need 18,000 more by March 1983 and another 72,000 by June 1983."
+  - Shops sell from the same stock. When that would make a delivery fail, it says so: "Shops sell about 2,000 a month from this stock, so make 24,000."
+  - Finished parts that still stand in the factory are not in stock yet. Say so separately: "5,000 more are made, but not picked up yet."
+  - *Start production* (point 4) uses the same numbers.
+
+### 10. Pausing production without cancelling it
+
+- **Noticed (the player):** in the game's own manufacturing window they cancel a job and set it up again each time, because they see no way to pause. They leave the limit at -1.
+- **What the game has (read in the code, not tried in a match):**
+  - **Priority at 0** pauses a job. It stays in the list with its assembly lines. Above 0 it goes on. Nothing in the window says so.
+  - **Maximum** stops at a number in stock and starts again by itself when the stock falls below it.
+  - **Limit** makes a number once and then stops for good. The game's text says the job is cancelled; the code only shows the limit counting down to 0.
+- **Proposal:** a **Pause / Resume** button for the selected part, next to *Start production* in our panel. It sets the priority to 0 and back to what it was. One click, and no second window.
+  - *Start production* (point 4) uses *Maximum* and not *Limit*, so the job stays for the next order.
+- **Could also go** into the game's own manufacturing window, next to its buttons. First see if that is still needed.
+
+### Order of work, as proposed
+
+1. Put the orders below the selected part (point 6), because the next ones go into that panel. Show both costs and the warning in *Price for companies* and on every parts deal, add the buttons to produce, to pause and to deliver now, with how many are needed by when, and let a declined order really end the deal. Replace the texts of point 7.
+2. The visit, the single yes or no, and repeat orders by themselves.
+3. Look at the prices again with the results of the real factory (below).
+
+### Results of the player's real factory (save of May 1983)
+
+- **Memory, LightFast, from August 1982 to April 1983:** 339,000 delivered to Lais in four orders, $6,780,000. The factory made about 510,000, up to about 220,000 in one month. It has no trouble keeping up. 6 component printers, 4 assemblers.
+- **Correction to point 1:** the publisher takes 25.4% of LightFast and 23.0% of Biego HD, also of parts sold to companies. The figures in point 1 left that out.
+
+| For each one sold to a company | LightFast | Biego HD |
+|---|---|---|
+| They pay | $20.00 | $22.20 |
+| Publisher | -$5.09 | -$5.10 |
+| Components, own factory | -$12.00 | -$19.00 |
+| **Left, before power, wages and building** | **$2.91** | **-$1.90** |
+| Left with ordered copies | -$9.09 | -$20.90 |
+
+- **All 339,000 together:** about $1.0M left after components and publisher. The factory cost $1.14M to build. Other bills were up to $0.76M in the same time; power cannot be separated from parts still in the factory.
+- **Money went from $5.6M to $2.0M**, mostly because of 209,315 memory modules in stock ($2.5M of components) and the building.
+- **So:** the profit line must take off the publisher's share. And a part at Cheap with a publisher earns next to nothing, or loses money. Then decide if 1.2 x the components is enough for Normal.
+
+## One test for everything, and what is still open (31 December 2026)
+
+`research/headless/everything.py` plays 21 scripted scenarios with the current code, one after another on one game copy without a window, in about 12 minutes. On 31 December 2026 all 21 passed with the code as it is now (after the clean-up and the speed-up): no error of the mod in any log, every payment and cost figure right (1,610 deals checked in the ten-year match, 0 wrong).
+
+It also found one real weakness, now fixed. The game switches a mod off as soon as one of its methods fails, even if the mod would have dealt with it. One damaged number in a save could therefore switch the whole mod off. All 145 places that read a number from a save now count a damaged one as 0 and write a line in the log. The scenario `broken` damages a save in four places and checks that the mod stays on and keeps its other 896 deals.
+
+What the "Not tested" notes below come to after this test:
+
+| Note | Now |
+|---|---|
+| News, details windows, design window, price window: do they work | Covered: `news`, `design`, `rent`, `price` build and fill them without an error, and every text of the price window fits its room |
+| Businesses, in the game itself | Covered in test matches: `plain`, `forty-years`, `news` |
+| Distribution platforms and servers that are too small | Covered: `store`, `takeover`, `servers` |
+| Hardware | Covered: `computer`, `orders` |
+| Leader rules, subsidiaries | Covered: `leader`, `subsidiaries` |
+| Switching off and on, saves without the mod, damaged saves | Covered: `toggle`, `broken` |
+| 2.0 | Compiles for 2.0.8. The test matches on 2.0 are from 30 December and were not repeated with this code |
+| How any window or news story **looks** | Open. No test match can see the screen |
+| Design window with a publisher or a lead designer; estimate for a subscription bought from another company | Open |
+| A tool in an update only costs its licence, in the game itself | Open |
+| The 99.9% limit | Tested by the player in the real game |
+| The red sign on a tool; moving a finished product to another system | Open |
+| Total commission: framework, partners, archived product | Open |
+| The copycat message itself | Seen by the player in the real game |
+| Leader rules after the OK button | Open |
+| "Only our systems" stops automatic ports; digital shift after 2015 for your own company; the hidden box with a sequel | Open |
+
+The open ones are all things a person has to see or do in the real game. They are what the testers are for.
+
+## Open: customers spend less with the mod (31 December 2026)
+
+- **Measured:** in 30 test matches with the code of 31 December against 30 without the mod (ten years from 2000, same seeds, idle player), customers spent $7.2B a year where they spend $8.0B without the mod. The older matches of 27 December showed the same (7% less), so it is not luck.
+- **Where:** games ($1.70B to $1.28B a year), operating systems ($1.91B to $1.46B) and computers ($1.43B to $1.22B). Tools and business software earn 15% to 40% more, which does not make up for it.
+- **Not known:** why. Not looked into yet. Tables: [RESULTS.md](RESULTS.md), the last section.
+
 ## Built and installed: news instead of notifications (30 December 2026)
 
 - **Noticed (the player):** notifications about things that need no answer, for example that a system sells more because of an app that only runs on it.
@@ -12,7 +299,7 @@ Notes from playing with the mod.
   - *Part orders* keeps orders that were delivered in full for a year.
 - **Still a notification:** an order offer, a penalty, a cancelled order, a large customer who leaves you, complaints about your prices, money you get back, a company that copies you, a free rival of your product, the end of a project you paid for, and tools or support you can no longer pay.
 - **Lead designers:** a message only comes when no system of ours can run the product, with the systems it goes to instead. What a project is built on is in its details.
-- **Tested:** compiles for 1.8.42 and 2.0.8. Hidden matches on 1.8.42 from saves of 2000: 56 stories in 36 months (before big products had to be bigger to be news) and 27 in 18 months. The windows and the paper were opened and read out. Eight orders were delivered and listed as done. The quality of an own product and an exclusive app of the player were shown, also after saving and loading.
+- **Tested:** compiles for 1.8.42 and 2.0.8. Test matches on 1.8.42 from saves of 2000: 56 stories in 36 months (before big products had to be bigger to be news) and 27 in 18 months. The windows and the paper were opened and read out. Eight orders were delivered and listed as done. The quality of an own product and an exclusive app of the player were shown, also after saving and loading.
 - **Tested after merging with "Release on":** three leader projects on 1.8.42 gave two messages, for the two that our system could not run. 180 months of news without errors.
 - **Not tested:** how it looks on screen, and playing it on 2.0.
 
@@ -27,9 +314,9 @@ Notes from playing with the mod.
   - *What my products cost*: Commission and Left per unit of a subscription are for each monthly payment. The stores' line says "360% once in shops, 19.2% online". Paid in total still holds all that shops really took.
   - Design window: the row Royalties also shows the total with tools and stores, in red from 99.5%, and its tooltip says who gets what and what you keep. For a subscription, Physical store cut shows "360%, once". Left alone for in-house software, platforms, subsidiaries and software that only businesses buy.
   - The 99.9% limit uses the monthly total.
-- **Tested:** hidden matches with a rented game from 1990 and 2000. In all 16 months the stores took exactly 3.6 x the first payments for boxes plus 19% to 20% of the rest, and tools got their full 4.0% and 5.0%, also while shops took more than came in. The design window was read out for a game that is sold and one that is rented. The player's latest save loads and plays six months. `costs.py`: 0 wrong.
+- **Tested:** test matches with a rented game from 1990 and 2000. In all 16 months the stores took exactly 3.6 x the first payments for boxes plus 19% to 20% of the rest, and tools got their full 4.0% and 5.0%, also while shops took more than came in. The design window was read out for a game that is sold and one that is rented. The player's latest save loads and plays six months. `costs.py`: 0 wrong.
 - **Not tested:** how the new texts look on screen, the design window with a publisher or lead designer, and the estimate for a subscription that was bought from another company.
-- **Found on the way:** the mod did not compile for Beta 2 (2.0) any more, also because of older lines. Fixed on 30 December 2026: it compiles for 1.8.42 and 2.0.8 again. Hidden matches on 2.0.8 (base game): a rented game for eight months, the design window, and two years of play, all without errors. On 1.8.42 the same matches give the same numbers as before. Not tested on 2.0: the costs of a product with a publisher.
+- **Found on the way:** the mod did not compile for Beta 2 (2.0) any more, also because of older lines. Fixed on 30 December 2026: it compiles for 1.8.42 and 2.0.8 again. Test matches on 2.0.8 (base game): a rented game for eight months, the design window, and two years of play, all without errors. On 1.8.42 the same matches give the same numbers as before. Not tested on 2.0: the costs of a product with a publisher.
   - 2.0 counts units without a sign (`GetUnitSales`).
   - The publisher's press release at the end of the design, which 1.8 pays but does not book on the product, is not made in 2.0. So nothing is subtracted for it there (`GameVersions.LostPressRelease`).
   - Shops take the same 30% x 12 of a first payment in 2.0.
@@ -81,7 +368,7 @@ Notes from playing with the mod.
 - **Only products with an online feature** have network usage at all. In business software these are Hosted mailboxes (Groupware) and Customer portal (CRM), both from 2005. Databases have none.
 - **Old products:** one that others still use keeps at least 100 users, or the game would switch its servers off.
 - **Saves** hold the game's own figures, so nothing stays behind without the mod.
-- **Tested** in hidden matches, with a need for servers given to the product by hand: Groupware with one large customer 167.1 on the servers against 4.5 with the feature off; a 2D Editor used in three games 132.3, of which 4 for its own users. Saved and loaded: the same load with the mod, the original figure without it. Both windows on screen.
+- **Tested** in test matches, with a need for servers given to the product by hand: Groupware with one large customer 167.1 on the servers against 4.5 with the feature off; a 2D Editor used in three games 132.3, of which 4 for its own users. Saved and loaded: the same load with the mod, the original figure without it. Both windows on screen.
 - **Not tested:** a product that the player developed with such a feature, distribution platforms, servers that are too small, and the balance over many matches.
 - **Installed** together with exclusive apps (`ConsumerHold.cs`, branch `consumer-hold`), which the real game already had. Both are merged now. Backup from before: `backups/real-mod-2026-12-28-before-network`.
 - **Found on the way:** `Company.LocalPlayer` is true for every company; `IsLocalPlayer` is the right one. `BusinessCustomers.Settle` still uses the first, so for other companies the store's cut is not taken off. Not changed: the business prices were balanced with it.
@@ -99,9 +386,10 @@ Notes from playing with the mod.
 
 - **Wanted (the player):** pay at most 99.9% commission instead of losing money on every sale.
 - **Built (`ProductCosts.Lower`):** when all commission of a product of the player or a subsidiary passes 99.9%, the makers of its tools take less, each by the same proportion, until the total is 99.9%. The game takes the publisher's, stores' and other cuts itself, so those stay as they are. *What my products cost* shows the lower share next to the share asked for, and the payments use the same figure. `MostCommission` in the mod's settings changes the limit, 0 switches it off.
-- **Tested:** three hidden months of the player's save, with and without the limit. BIG Db: 99.9% and $0.10 left per copy instead of 100.2% and a loss of $0.15; profit -$40,892 instead of -$44,307.
+- **Tested:** three months of the player's save in test matches, with and without the limit. BIG Db: 99.9% and $0.10 left per copy instead of 100.2% and a loss of $0.15; profit -$40,892 instead of -$44,307.
 - **Limits:** parts paid per unit, printing and staff are not commission, so a product can still lose money through those. If the other cuts alone pass 99.9%, tools become free and the total stays above it. Stores are counted with the last month's mix of boxes and downloads, so a single day can end slightly above or below.
 - **Not tested:** a project in development or a subsidiary's product above the limit.
+- **Later:** the player tested the limit in the real game (noted 31 December 2026).
 
 ## Built and installed: say exactly why a piece of software does not fit your design (28 December 2026)
 
@@ -134,7 +422,7 @@ Notes from playing with the mod.
 - **Why My Releases showed a profit of $1,669,581:** the game adds the publisher's cut to the cost chart but not to the product's loss (`SoftwareProduct.AddLoss`). It does count $820,911 that the publisher paid: $796,911 of marketing and copies, and $24,000 of press releases, which it books as development. The product really lost about $41,900.
 - **Fixed (`RealProfit.cs`):** Profit in My Releases and Expenses on the product's page now count the publisher's cut and leave out what the publisher paid. On a copy of the save, a month later: sales $5,112,845, expenses $5,155,073, profit -$42,228. The same after saving and loading.
 - **Limits of that fix:** press releases are worked out from what the publisher invested. If a deal had already ended before this version was installed, only the publisher's cut is known, not what it paid.
-- **Tested:** on a copy of that save on screen (all figures match the save, the message appears), and in hidden matches with a publisher deal and with a computer in development: $371.34 left per unit was forecast, and it was the same after the release. `costs.py`: 0 wrong.
+- **Tested:** on a copy of that save on screen (all figures match the save, the message appears), and in test matches with a publisher deal and with a computer in development: $371.34 left per unit was forecast, and it was the same after the release. `costs.py`: 0 wrong.
 - **Limits:** for products of subsidiaries and bought ones the game keeps no books, so what they paid to stores and in royalties is worked out from all their sales. The view says so.
 - **Not tested:** a warning for a project in development, products with a framework or partners, subscriptions, and the corrected profit of an archived product. Patents were seen on a project (0.4% on Audio), not on a product that is sold.
 
@@ -158,10 +446,11 @@ Notes from playing with the mod.
 - **Only the message changes.** Companies keep copying by the same rules, so the balance stays the same.
 - **Tested:** the code check passes, also after the game's rewriting. The new rule was run outside the game on the figures in the save of this match: no message for the player, also if a normal product earned only $1M. A bit under the line gives no message, a bit over it does.
 - **Not tested:** the message itself in the game.
+- **Later:** the player has seen the message in the real game (noted 31 December 2026).
 
 ## Built on 26 December 2026: from the match of 25 December
 
-Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in hidden matches and looked at on screen (see `RESULTS.md`). **Installed in the real game on 26 December 2026.** The notes below are the analysis from before.
+Points 1, 2, 4, 5 and 6 are in the project's copy of the mod, tested in test matches and looked at on screen (see `RESULTS.md`). **Installed in the real game on 26 December 2026.** The notes below are the analysis from before.
 
 | Point | What it became |
 |---|---|
@@ -222,7 +511,7 @@ Not tested: whether rules chosen for a new project management task stay after it
   - Best for an unknown company or a losing product; a famous leader should earn more by asking money.
 - **To decide:** can AI companies do this too? (Better if they can.) Only for tools, as now, or for all software?
 - **Period:** a 1980 game is early. The free software movement dates from 1983, the words "open source" from 1998. "Free software" before 1998 would be a nice detail.
-- **To test:** hidden matches with a player that sells the same product paid, free, and free with a paid package. Free must not win always, nor never.
+- **To test:** test matches with a player that sells the same product paid, free, and free with a paid package. Free must not win always, nor never.
 
 ### 4. Bottom buttons: the icons are wrong and repeated
 
@@ -275,7 +564,7 @@ Not tested: whether rules chosen for a new project management task stay after it
 - Systems of subsidiaries count as ours. If none of ours can run the product, it goes to others and the player is told.
 - Tasks from before with "Only ours" start with *Our systems first*, which is what they did.
 - **Also fixed:** the first time the window opened after loading a game, it set the price and *Parts and tools* of that task back to the first line.
-- **Tested in hidden matches:** all three choices for a database and a game, an own console that cannot run a database, parts and systems chosen the other way around, and loading a save.
+- **Tested in test matches:** all three choices for a database and a game, an own console that cannot run a database, parts and systems chosen the other way around, and loading a save.
 - **Not tested:** that "Only our systems" stops automatic ports (the game started none in the test, reason unknown), how the window looks on screen, and version 2.0 beyond compiling.
 
 ### 6. Project management should run on project management software
@@ -303,7 +592,7 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 ## New: the distribution platform needs software (26 December 2026)
 
-**Built, tested in hidden matches and on screen, and installed in the real game on 26 December 2026.** Code: `Platforms.cs`. Numbers: RESULTS.md, "Distribution platforms need software".
+**Built, tested in test matches and on screen, and installed in the real game on 26 December 2026.** Code: `Platforms.cs`. Numbers: RESULTS.md, "Distribution platforms need software".
 
 - **Seen:** a distribution platform of your own asked for no software, so you could not use your own or somebody else's products for it.
 - **Now:** its Platform group needs a Database and its Interface group a 2D Editor. Networking needs nothing. A tool is only asked for while somebody sells one.
@@ -318,7 +607,7 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 ## New: digital sales keep growing after 2015 (26 December 2026)
 
-**Built, tested in hidden matches, and installed in the real game on 26 December 2026.** The player chose this. Not tested: what it does to your own company after 2015. Code: `DigitalShift.cs`. Numbers: RESULTS.md, "Digital sales keep growing".
+**Built, tested in test matches, and installed in the real game on 26 December 2026.** The player chose this. Not tested: what it does to your own company after 2015. Code: `DigitalShift.cs`. Numbers: RESULTS.md, "Digital sales keep growing".
 
 - **Seen:** the game has a fixed table of digital against shop sales for each year. It follows real life well until about 2014, then almost stops: 56% digital in 2015, 60% in 2020 and 61% from 2021 on, for good. In real life it was 74% in the US in 2016 and about 90% in the UK in 2022.
 - **Now:** unchanged up to 2015, then 62% in 2016, 79% in 2020, 84% in 2022 and 90% from 2026 on.
@@ -327,7 +616,7 @@ The five points that were kept, the distribution platform and the tool picker fi
 
 ## New: publishers and the companies that use your product (26 December 2026)
 
-**Built, tested in hidden matches and on screen, and installed in the real game on 26 December 2026.** Code: `Publishers.cs`. Numbers: RESULTS.md, "Publishers".
+**Built, tested in test matches and on screen, and installed in the real game on 26 December 2026.** Code: `Publishers.cs`. Numbers: RESULTS.md, "Publishers".
 
 - **Asked:** does a publisher get its cut when other companies pay to use the product? No: the game gave it nothing of licences, and the mod did not change that. A publisher that used the product paid like anyone else.
 - **Share of licences:** with a new deal the publisher also gets its percentage of what companies pay to build on the product, and of contracts with businesses. It counts for paying back what it invested. Deals from before stay as they were agreed.
@@ -351,7 +640,7 @@ Asked by the player. Installed on 26 December 2026. Tested on a copy of the save
 
 About the notes of 24 December, further down.
 
-Everything below is fixed in `code-mod/Supply Chain Contracts`. It has been tested in hidden matches of the real game (see `RESULTS.md`, "New games, moving and open source"). **The windows and texts have not been looked at yet, and it is not installed in the real game.**
+Everything below is fixed in `code-mod/Supply Chain Contracts`. It has been tested in test matches of the real game (see `RESULTS.md`, "New games, moving and open source"). **The windows and texts have not been looked at yet, and it is not installed in the real game.**
 
 | Feedback | What changes |
 |---|---|
@@ -431,7 +720,7 @@ Still to test, on screen: does the text fit in the windows, do the buttons and d
   1. Run the mod during the simulation: choice of parts, prices, names and deals. New games then start with a working market.
   2. For games already running, and products that lost their deal: agree terms when the save is loaded, paid from then on, without back pay.
 - **Label:** a poor tool can ask 0% (`TopShare * place * place`), and that also shows as "Development licence". It needs its own text, such as "Free after release".
-- **To check:** whether the game lets a mod act during the simulation, how much longer starting a game takes (the simulation took 3.2 s for a 2000 start), and the balance: 20 years of payments change which companies are rich at the start. Test with hidden matches, many seeds.
+- **To check:** whether the game lets a mod act during the simulation, how much longer starting a game takes (the simulation took 3.2 s for a 2000 start), and the balance: 20 years of payments change which companies are rich at the start. Test with test matches, many seeds.
 
 ### Idea: open source projects in the public domain (24 December 2026)
 

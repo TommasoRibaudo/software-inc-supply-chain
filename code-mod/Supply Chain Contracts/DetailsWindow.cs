@@ -121,7 +121,8 @@ public class DetailsWindow : ModBehaviour
 
     private void AddAction(ProductDetailWindow window)
     {
-        if (window == null || window.product == null || window.ActionCombo == null || window.IsAddon || window.product.IsMock || !CompanyPrices.InGroup(window.product.DevCompany)) { return; }
+        if (window == null || window.product == null || window.ActionCombo == null || window.IsAddon || window.product.IsMock
+            || !CompanyPrices.InGroup(window.product.DevCompany)) { return; }
         List<object> items = window.ActionCombo.Items;
         for (int i = 0; i < items.Count; i++) { if (items[i].ToString() == Action) { return; } }
         SoftwareProduct product = window.product;
@@ -247,7 +248,8 @@ public class DetailsWindow : ModBehaviour
         }
         List<DetailsPart> parts = new List<DetailsPart>(rows.Values);
         // What the player sells comes first
-        parts.Sort(delegate(DetailsPart a, DetailsPart b) { return IsOurs(a.Part) != IsOurs(b.Part) ? (IsOurs(a.Part) ? -1 : 1) : a.LastMonth != b.LastMonth ? b.LastMonth.CompareTo(a.LastMonth) : (b.Products + b.Building).CompareTo(a.Products + a.Building); });
+        parts.Sort(delegate(DetailsPart a, DetailsPart b) { return IsOurs(a.Part) != IsOurs(b.Part) ? (IsOurs(a.Part) ? -1 : 1) : a.LastMonth != b.LastMonth
+            ? b.LastMonth.CompareTo(a.LastMonth) : (b.Products + b.Building).CompareTo(a.Products + a.Building); });
         int ours = 0;
         double month = 0.0;
         double total = 0.0;
@@ -278,14 +280,19 @@ public class DetailsWindow : ModBehaviour
         if (_product != null)
         {
             string quality = OwnProjects.Instance == null ? "" : OwnProjects.Instance.QualityText(_product.ID);
-            _hint.text = parts.Count == 0 ? _product.Name + " is not built on other products" : _product.Name + " is built on " + (parts.Count == 1 ? "one other product" : parts.Count + " other products") + (quality == "" ? "" : ". " + quality);
-            _about.text = apps.Count == 0 ? _product.Name + " does not depend on one maker's systems" : "Only your systems run " + _product.Name + ". About " + drawn.ToString("N0") + " people a month buy one because of it";
+            _hint.text = parts.Count == 0 ? _product.Name + " is not built on other products" : _product.Name + " is built on " + (parts.Count == 1
+                ? "one other product" : parts.Count + " other products") + (quality == "" ? "" : ". " + quality);
+            _about.text = apps.Count == 0 ? _product.Name + " does not depend on one maker's systems" : "Only your systems run " + _product.Name + ". About "
+                + drawn.ToString("N0") + " people a month buy one because of it";
             return;
         }
         if (parts.Count == 0) { _hint.text = _company.Name + " does not build on products of others now"; }
         else if (ours == 0) { _hint.text = _company.Name + " uses none of your products"; }
-        else { _hint.text = _company.Name + " uses " + (ours == 1 ? "one of your products" : ours + " of your products") + (total < 1.0 ? " and has not paid you for that yet" : " and paid you " + Utilities.Currency(month, true, false) + " for that last month, " + Utilities.Currency(total, true, false) + " in total"); }
-        _about.text = apps.Count == 0 ? _company.Name + " keeps no apps to its own systems" : "People need a system of " + _company.Name + " for " + (apps.Count == 1 ? "this app" : "these apps") + ". About " + drawn.ToString("N0") + " a month buy one because of that";
+        else { _hint.text = _company.Name + " uses " + (ours == 1 ? "one of your products" : ours + " of your products") + (total < 1.0
+            ? " and has not paid you for that yet" : " and paid you " + Utilities.Currency(month, true, false) + " for that last month, "
+            + Utilities.Currency(total, true, false) + " in total"); }
+        _about.text = apps.Count == 0 ? _company.Name + " keeps no apps to its own systems" : "People need a system of " + _company.Name + " for "
+            + (apps.Count == 1 ? "this app" : "these apps") + ". About " + drawn.ToString("N0") + " a month buy one because of that";
     }
 
     private static void Fill(GUIListView list, List<object> items)

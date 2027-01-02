@@ -1,6 +1,6 @@
 # Licence contracts: design
 
-Status: steps 1 and 2 are built and tested (see [RESULTS.md](RESULTS.md)). Balance is tested without the game window (see [research/headless](research/headless/README.md)). Steps 3 and 4 are design only. "Checked" means read in the installed game's code (Beta 1.8.42) or measured in the 2020 test save (Strict + Hardware).
+Status: steps 1 and 2 are built and tested (see [RESULTS.md](RESULTS.md)). Balance is tested without the game window (see [research/headless](../research/headless/README.md)). Steps 3 and 4 are design only. "Checked" means read in the installed game's code (Beta 1.8.42) or measured in the 2020 test save (Strict + Hardware).
 
 ## The idea
 
@@ -132,7 +132,7 @@ The same rules count for you, your subsidiaries and all other companies.
 - **Other companies choose Cheap, Normal, Expensive or Extortion themselves**, when a product is new and once a year after that, with the same forecast you see. Less business sense means more mistakes. All versions of a product by one maker get the same price, so a maker does not compete with itself. How often they choose Extortion depends on the competition: almost always without another maker, about one in ten with five or more ([RESULTS.md](RESULTS.md), "Extortion and competition").
 - **Companies get used to a maker** (`Hold.cs`): 25% for each product in a row built with its products of one type, up to 75%, plus 12.5% for each other type from the same maker, up to 25%. At 100% staying is worth 0.1 on the scale of the quality term. Switching to another maker sets the first part back to 0. A product bought at Expensive or Extortion adds nothing.
 - **Extortion** is a price like the others, one step above Expensive and the same for everyone. The fewer other makers there are, the better it works. Other companies use it too, also towards you. Until 27 December 2026 this was "Raise for regulars": Normal for new customers and more for companies used to the maker. Nobody had asked for that rule and it was hard to understand, so it is gone. Old saves that used it now ask Extortion.
-- **The monopoly lawsuit** (`MonopolyCourt.cs`): whoever supplies 70% of a type to other companies' new products and asks more than normal gets a warning after a year. From two years on, the customer who paid the most extra can sue for 1.5 times everything paid above normal, in the game's own lawsuit window. Other companies give 75% back and ask normal prices for five years. Settings for tests: `Court`, `CourtPay` (1 pays at once, needed in hidden matches), `CourtShare`, `CourtMonths`, `Claim`, `Refund`. Details: [MONOPOLY.md](MONOPOLY.md), "Second rule".
+- **The monopoly lawsuit** (`MonopolyCourt.cs`): whoever supplies 70% of a type to other companies' new products and asks more than normal gets a warning after a year. From two years on, the customer who paid the most extra can sue for 1.5 times everything paid above normal, in the game's own lawsuit window. Other companies give 75% back and ask normal prices for five years. Settings for tests: `Court`, `CourtPay` (1 pays at once, needed in test matches), `CourtShare`, `CourtMonths`, `Claim`, `Refund`. Details: [MONOPOLY.md](MONOPOLY.md), "Second rule".
 - **A tool without any rival** is priced on its own quality (`place` = 0.5 + half its quality). Before, losing the last rival made a tool cheaper. Computer parts are unchanged.
 
 Signing fees, thresholds and end dates are not built.
@@ -141,12 +141,21 @@ Signing fees, thresholds and end dates are not built.
 
 Computer parts made by the player are supplied in batches, not paid per computer sold. Tools and engines stay licences, and AI companies still pay each other automatically.
 
-- **First order:** about 4 months before a computer with your part is released, for 20% of the units its maker expects to sell. Deadline: the release, or 3 months if that is later.
+- **The offer:** when a company starts a computer with your part, it sends a visitor to your reception, usually more than a year before the release. The offer says which computer, the price, how many computers they expect to sell, and the first order: 20% of that, due at the release, or within 3 months if that is later. Without a receptionist, with the game's deals switched off, or when the visitor leaves without being helped, the same offer comes as a message.
+- **One answer for the whole deal:** after a yes, all later orders come by themselves.
 - **Repeat orders:** when the delivered parts cover less than 2 months of sales, for 3 months of sales. Orders are between 1,000 and 1,000,000 units and use at most half the buyer's cash.
-- **Accept or decline** in the **Part orders** window, within a month. No haggling: the price is the one from the day the project started, so "Price for companies" decides it.
-- **Accepted orders ship from your stock** every day, nearest deadline first, and are paid on delivery.
+- **Where:** in *Supply chain*, when one of your computer parts is selected: one row per computer, what you have to do for it, and the buttons for that. The arrow on a message opens it. *To do* in the upper list counts the customers that wait.
+- **Accept or decline** there, within a month. No haggling: the price is the one from the day the project started, so "Price for companies" decides it.
+- **Stop supplying** ends a deal. What is still open costs the same as being late.
+- **Orders ship from your stock** every day, nearest deadline first, and are paid on delivery. The first order waits until 4 months before the release, so shops can sell that stock until then. *Deliver now* sends a whole order at once.
+- **Produce** starts the game's own production job for what is missing, including what shops will sell from the same stock until the deadline, in boxes of 1,000. The job's maximum goes down by what is delivered, so nothing is made that nobody ordered. *Pause production* sets the job's priority to 0.
 - **Late:** a penalty of 10% of the missing value, and lost business reputation above 1,000 missing units. These are the numbers of the game's own printing deals.
-- **Declined, unanswered or late:** the buyer uses standard parts and asks again after 3 months. After two in a row it stops asking for that computer. It keeps the quality effect of the part it designed with.
+- **Declined:** the buyer is lost for that computer. Before the release, if nothing was delivered yet, it takes the best other part that fits, or one up to 2 years older, or else a standard part, and the quality effect changes with it. After the release it uses standard parts.
+- **Unanswered or late:** the buyer uses standard parts and asks again after 3 months. After two in a row it is lost in the same way.
+- **Only computers that got parts** count as customers for your name.
+- **Profit** is shown for an offer you have not answered yet, and for every price in "Price for companies": after components and the publisher's share of what is left after them, for parts you make and for copies you order.
+- **What to produce** is only shown when something still has to be made and no running production covers it, or when it will be late.
+- **Your publisher** gets its share of what is left after the components, not of the whole price. For tools, which have no components, it still shares in the whole payment.
 - **Price floor:** your Normal price is at least 1.2 x what the components of the part cost you. Without it many orders would have lost money. Cheap can still go to about cost. Finished copies ordered from outside cost 2 x the components, so orders usually need your own factory.
 - If you sell the product to another company, buyers first use up the parts you delivered. After that they pay the new owner per computer.
 - Computers whose project began before this version keep the old payment per computer sold.
@@ -205,7 +214,7 @@ How it works: the game lets each company start projects from its own list of pro
 - **The price cap is off** (24 December 2026). Without it Expensive earns an unknown company the most on average, but sells in fewer matches. Most of that money comes from buyers who have hardly any other choice. See the third round in [RESULTS.md](RESULTS.md).
 - **Decided:** it stays like this. Whoever has the only modern part can ask a lot, even without a name. Buyers do not postpone their product because of it.
 
-## Open source (built, tested in hidden matches; the window not yet)
+## Open source (built, tested in test matches; the window not yet)
 
 Volunteers fill gaps in the market with free tools (`OpenSource.cs`). They belong to the public domain, which the game already treats as free for everyone.
 

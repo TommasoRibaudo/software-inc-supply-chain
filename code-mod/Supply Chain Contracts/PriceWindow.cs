@@ -160,8 +160,9 @@ public class PriceWindow : ModBehaviour
         _list.Select(current, false);
         _market.text = MarketText(_product, _forecast);
         _name.text = NameText();
-        _note.text = (_chosen != null ? "An estimate, if the product turns out Good. " : "") + (_forecast.Business != null ? BusinessNote(product) : "The forecast looks at projects started in the past year. Your choice only counts for new ones."
-            + (_forecast.PerUnit && product.DevCompany == GameSettings.Instance.MyCompany ? "\nThey order in batches. \"You could earn\" is after the " + Utilities.Currency(PartOrders.MakingCost(product), true, false) + " of components each one costs you." : ""));
+        _note.text = (_chosen != null ? "An estimate, if the product turns out Good. " : "") + (_forecast.Business != null ? BusinessNote(product)
+            : "The forecast looks at projects started in the past year. Your choice only counts for new ones."
+            + (_forecast.PerUnit && product.DevCompany == GameSettings.Instance.MyCompany ? "\nThey order in batches. \"You could earn\" is what you keep if you make them yourself." : ""));
         ShowMeaning();
     }
 
@@ -173,8 +174,8 @@ public class PriceWindow : ModBehaviour
         _window.ShowCentered = true;
         _window.InitialTitle = Label;
         _window.NonLocTitle = Label;
-        _window.MinSize = new Vector2(1060f, 502f);
-        _window.WindowSizeID = "SupplyChainPrice6";
+        _window.MinSize = new Vector2(1060f, 538f);
+        _window.WindowSizeID = "SupplyChainPrice7";
 
         _question = Line(6f, 24f);
         _list = WindowManager.SpawnList();
@@ -189,8 +190,8 @@ public class PriceWindow : ModBehaviour
         _list.OnDoubleClick = Accept;
         _meaning = Line(228f, 40f);
         _name = Line(272f, 40f);
-        _market = Line(316f, 40f);
-        _note = Line(360f, 78f);
+        _market = Line(316f, 76f);
+        _note = Line(396f, 78f);
 
         Button ok = WindowManager.SpawnButton();
         ok.GetComponentInChildren<Text>().text = Localization.Loc("OK");
@@ -232,12 +233,24 @@ public class PriceWindow : ModBehaviour
     {
         PriceRow row = _list.GetFirstSelected<PriceRow>();
         if (row == null) { _meaning.text = "Pick a price"; }
-        else if (row.Mode == CompanyPrices.Cheap) { _meaning.text = _forecast.Name < Names().ForNormal ? "Cheap: the way in while few companies know you. You earn less from each one." : "Cheap: you earn less from each one, but budget companies do not mind if it is a bit old."; }
-        else if (row.Mode == CompanyPrices.Expensive) { _meaning.text = _forecast.Name < Names().ForExpensive ? "Expensive: a gamble. Few companies pay this much to a name they do not know, but those that do bring in a lot." : "Expensive: you earn more from each one, but some will go to a rival and nobody gets used to you."; }
+        else if (row.Mode == CompanyPrices.Cheap) { _meaning.text = _forecast.Name < Names().ForNormal
+            ? "Cheap: the way in while few companies know you. You earn less from each one."
+            : "Cheap: you earn less from each one, but budget companies do not mind if it is a bit old."; }
+        else if (row.Mode == CompanyPrices.Expensive) { _meaning.text = _forecast.Name < Names().ForExpensive
+            ? "Expensive: a gamble. Few companies pay this much to a name they do not know, but those that do bring in a lot."
+            : "Expensive: you earn more from each one, but some will go to a rival and nobody gets used to you."; }
         else if (row.Mode == CompanyPrices.Extortion) { _meaning.text = "Extortion: the highest price. It pays off when companies have few other makers to go to. With many rivals most of them leave."; }
-        else if (row.Mode == CompanyPrices.NotForSale) { _meaning.text = _forecast.Business != null ? "Not for sale: no new customers. Contracts that are already signed run out." : "Not for sale: only you and your subsidiaries can build with it."; }
-        else { _meaning.text = _forecast.Name < Names().ForNormal ? "Normal: companies prefer a name they know, so you may lose some of them." : "Normal: the usual price for this quality."; }
-        if (row != null) { _meaning.text += CourtText(row.Mode); }
+        else if (row.Mode == CompanyPrices.NotForSale) { _meaning.text = _forecast.Business != null
+            ? "Not for sale: no new customers. Contracts that are already signed run out." : "Not for sale: only you and your subsidiaries can build with it."; }
+        else { _meaning.text = _forecast.Name < Names().ForNormal ? "Normal: companies prefer a name they know, so you may lose some of them."
+            : "Normal: the usual price for this quality."; }
+        if (row == null) { return; }
+        _meaning.text += CourtText(row.Mode);
+        // For one of the player's computer parts: what is left of this price
+        if (_forecast.PerUnit && row.Mode != CompanyPrices.NotForSale && _product.DevCompany == GameSettings.Instance.MyCompany)
+        {
+            _market.text = MarketText(_product, _forecast) + "\n" + PartOrders.Verdict(_product, (_forecast.Low[row.Mode] + _forecast.High[row.Mode]) / 2.0);
+        }
     }
 
     private string BusinessNote(SoftwareProduct product)
@@ -246,11 +259,14 @@ public class PriceWindow : ModBehaviour
         double heard = _forecast.Business == null ? 0.0 : _forecast.Business.Heard;
         BusinessCustomers all = SupplyLedger.Instance.Businesses;
         double over = all.Overrated(product);
-        string promise = over > 0.0 ? "\nYour name promises more than this product delivers: it sells well at first, but customers leave when their first contract ends, and your name suffers."
+        string promise = over > 0.0
+            ? "\nYour name promises more than this product delivers: it sells well at first, but customers leave when their first contract ends, and your name suffers."
             : (over < 0.0 ? "\nThis product is better than your name suggests: happy customers stay and make you better known." : "");
-        string first = all.Promise > 0.0 && all.Trial > 0 ? "A business first signs for up to " + all.Trial + " months, then for " + years + " years, at the price of that day." : "Businesses sign for " + years + " years at the price of that day.";
+        string first = all.Promise > 0.0 && all.Trial > 0 ? "A business first signs for up to " + all.Trial + " months, then for " + years
+            + " years, at the price of that day." : "Businesses sign for " + years + " years at the price of that day.";
         return first + " The amount is for one large customer. A known name makes a high price easier." + promise
-            + "\nAbout " + Math.Round(heard * 100.0) + "% of businesses " + (product == PartChoice.Draft ? "will hear of it by themselves" : "have heard of it") + "." + (heard < 0.95 ? " Marketing and a known name bring more." : "");
+            + "\nAbout " + Math.Round(heard * 100.0) + "% of businesses " + (product == PartChoice.Draft ? "will hear of it by themselves" : "have heard of it")
+                + "." + (heard < 0.95 ? " Marketing and a known name bring more." : "");
     }
 
     // Only what the choice on screen would lead to
@@ -261,7 +277,8 @@ public class PriceWindow : ModBehaviour
         double share = court.ShareOf(_product.DevCompany, _product.Type.Name);
         if (share < court.Share) { return ""; }
         int months = court.MonthsSoFar(_product.DevCompany, _product.Type.Name);
-        return " You own this market (" + Math.Round(share * 100.0) + "%): after about " + Math.Round(court.Months / 12.0) + " years at this price, companies take you to court" + (months > 0 ? ". That is " + months + " months so far." : ".");
+        return " You own this market (" + Math.Round(share * 100.0) + "%): after about " + Math.Round(court.Months / 12.0)
+            + " years at this price, companies take you to court" + (months > 0 ? ". That is " + months + " months so far." : ".");
     }
 
     private static CompanyNames Names()
@@ -274,11 +291,14 @@ public class PriceWindow : ModBehaviour
     {
         int customers = Names().Customers(_product.DevCompany, _product.Type);
         string text = "Your name: " + Names().Label(_forecast.Name) + " (" + Math.Round(_forecast.Name * 100.0) + "%).";
-        if (_forecast.Makers.Count == 0 && (_forecast.Projects > 0 || (_forecast.Business != null && _forecast.Business.Yearly > 0.0))) { return text + " Nobody else makes this, so companies hardly mind a high price."; }
+        if (_forecast.Makers.Count == 0 && (_forecast.Projects > 0 || (_forecast.Business != null && _forecast.Business.Yearly > 0.0))) { return text
+            + " Nobody else makes this, so companies hardly mind a high price."; }
         if (_forecast.Name >= Names().ForExtortion) { return text + " You can ask any price."; }
         if (_forecast.Name >= Names().ForExpensive) { return text + " You can ask a high price. For Extortion you want " + Math.Round(Names().ForExtortion * 100.0) + "%."; }
-        if (_forecast.Name < Names().ForNormal) { text += " Few companies know you yet, so many choose someone else unless you are cheap. For Normal you want " + Math.Round(Names().ForNormal * 100.0) + "%."; }
-        return text + " For Expensive you want " + Math.Round(Names().ForExpensive * 100.0) + "%. It grows with fans" + (_product.Type.Licensable() ? " and customers (" + customers + " so far)." : ".");
+        if (_forecast.Name < Names().ForNormal) { text += " Few companies know you yet, so many choose someone else unless you are cheap. For Normal you want "
+            + Math.Round(Names().ForNormal * 100.0) + "%."; }
+        return text + " For Expensive you want " + Math.Round(Names().ForExpensive * 100.0) + "%. It grows with fans" + (_product.Type.Licensable()
+            ? " and customers (" + customers + " so far)." : ".");
     }
 
     // The most important thing to know about this product's chances
@@ -291,9 +311,11 @@ public class PriceWindow : ModBehaviour
         if (f.FreeRival != null) { rivals += " " + f.FreeRival.Name + " is free."; }
         if (!product.FairPrice(SDateTime.Now())) { return rivals + " Its shop price is too high, so companies skip it. Use Change price to lower it."; }
         if (f.TooOld == f.Projects) { return rivals + " This product is too old for new projects, so a lower price will not help."; }
-        if (f.Trust[0] < 0.75) { return rivals + " Your business reputation is low: about " + Math.Round(f.Trust[0] * 100.0) + "% of companies will deal with you, or " + Math.Round(f.Trust[1] * 100.0) + "% if you are Cheap."; }
+        if (f.Trust[0] < 0.75) { return rivals + " Your business reputation is low: about " + Math.Round(f.Trust[0] * 100.0)
+            + "% of companies will deal with you, or " + Math.Round(f.Trust[1] * 100.0) + "% if you are Cheap."; }
         // The game's own fee comes on top of what is chosen here
-        if (f.Rivals > 0 && f.Fee > 1000.0 && f.Fee > 2.0 * f.RivalFeeLow) { return rivals + " Its licence during development is dear: " + Utilities.Currency(f.Fee, true, false) + " a month each, the cheapest rival " + Utilities.Currency(f.RivalFeeLow, true, false) + "."; }
+        if (f.Rivals > 0 && f.Fee > 1000.0 && f.Fee > 2.0 * f.RivalFeeLow) { return rivals + " Its licence during development is dear: " + Utilities.Currency(f.Fee,
+            true, false) + " a month each, the cheapest rival " + Utilities.Currency(f.RivalFeeLow, true, false) + "."; }
         if (f.TooOld > 0) { return rivals + " It is too old for " + f.TooOld + " of the " + f.Projects + " newest projects."; }
         return rivals;
     }
@@ -301,9 +323,11 @@ public class PriceWindow : ModBehaviour
     private static string BusinessText(SoftwareProduct product, Forecast f)
     {
         if (f.Business.Yearly <= 0.0) { return "Nobody sells this to businesses yet, so nobody knows what they will spend."; }
-        string text = "Businesses spend about " + BusinessCustomers.Money(f.Business.Yearly) + " a year on this. " + (f.Business.Rivals == 0 ? "You have no rivals." : f.Business.Rivals + (f.Business.Rivals == 1 ? " rival product is on sale." : " rival products are on sale."));
+        string text = "Businesses spend about " + BusinessCustomers.Money(f.Business.Yearly) + " a year on this. " + (f.Business.Rivals == 0 ? "You have no rivals."
+            : f.Business.Rivals + (f.Business.Rivals == 1 ? " rival product is on sale." : " rival products are on sale."));
         if ((SDateTime.Now() - PartChoice.OutSince(product)).Year >= 5) { return text + " This product is too old for new customers."; }
-        if (f.Trust[0] < 0.75) { return text + " Your business reputation is low: about " + Math.Round(f.Trust[0] * 100.0) + "% of companies will deal with you, or " + Math.Round(f.Trust[1] * 100.0) + "% if you are Cheap."; }
+        if (f.Trust[0] < 0.75) { return text + " Your business reputation is low: about " + Math.Round(f.Trust[0] * 100.0)
+            + "% of companies will deal with you, or " + Math.Round(f.Trust[1] * 100.0) + "% if you are Cheap."; }
         return text;
     }
 
@@ -336,7 +360,8 @@ public class PriceWindow : ModBehaviour
     {
         PriceRow row = (PriceRow)x;
         if (row.Mode == CompanyPrices.NotForSale) { return "-"; }
-        return Join(row.Forecast.Projects == 0 ? "" : Amount(row.Forecast.AskLow[row.Mode], row.Forecast.AskHigh[row.Mode], row.Forecast.PerUnit), row.Forecast.Business == null ? "" : Yearly(row, row.Forecast.Business.Large[row.Mode]));
+        return Join(row.Forecast.Projects == 0 ? "" : Amount(row.Forecast.AskLow[row.Mode], row.Forecast.AskHigh[row.Mode], row.Forecast.PerUnit),
+            row.Forecast.Business == null ? "" : Yearly(row, row.Forecast.Business.Large[row.Mode]));
     }
 
     private static object RowPay(object x)

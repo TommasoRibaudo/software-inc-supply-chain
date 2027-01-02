@@ -41,8 +41,10 @@ public class DesignCosts
         double all = others + paid;
         string total = ProductCosts.Percent(all) + " in total";
         if (all >= 0.995) { total = Utilities.FontColor(total, Color.red); }
-        string tip = "*From each " + (rent ? "monthly payment" : "sale") + ": " + ProductCosts.Percent(_royalty) + " royalties (publisher, lead designer, framework and patents), " + ProductCosts.Percent(paid) + " to the makers of your tools, "
-            + ProductCosts.Percent(stores) + (rent ? " to online stores." : " to shops and online stores.") + " You keep " + Utilities.Currency(Math.Abs(1.0 - all) * window.Price * (all > 1.0 ? -1.0 : 1.0), true, false) + " of " + Utilities.Currency(window.Price, true, false) + ".";
+        string tip = "*From each " + (rent ? "monthly payment" : "sale") + ": " + ProductCosts.Percent(_royalty)
+            + " royalties (publisher, lead designer, framework and patents), " + ProductCosts.Percent(paid) + " to the makers of your tools, "
+            + ProductCosts.Percent(stores) + (rent ? " to online stores." : " to shops and online stores.") + " You keep "
+                + Utilities.Currency(Math.Abs(1.0 - all) * window.Price * (all > 1.0 ? -1.0 : 1.0), true, false) + " of " + Utilities.Currency(window.Price, true, false) + ".";
         if (tip == _shown) { return; }
         _shown = tip;
         sheet.UpdateValue(_royaltyAt, ProductCosts.Percent(_royalty) + ", " + total, true);

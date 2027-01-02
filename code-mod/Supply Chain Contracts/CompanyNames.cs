@@ -149,6 +149,8 @@ public class CompanyNames
             SoftwareProduct part = SupplyLedger.Find(links[i].PartID);
             if (buyer == null || part == null || part.DevCompany == null || buyer.DevCompany == null) { continue; }
             if ((now - buyer.Release).Year >= Years || !part.HasToPay(buyer.DevCompany)) { continue; }
+            // Ordered from the player, but never delivered
+            if (!SupplyLedger.Instance.Orders.Inside(links[i], buyer, part)) { continue; }
             string key = part.DevCompany.ID + ":" + links[i].PartType;
             if (!seen.Add(key + ":" + links[i].BuyerID)) { continue; }
             int n;

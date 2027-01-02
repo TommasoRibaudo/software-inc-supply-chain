@@ -16,7 +16,7 @@ public static class LeaderSystems
     private static readonly string[] About = new string[]
     {
         "The biggest systems on the market, whoever makes them. Most customers, but your own system gets no help from it.",
-        "Always on your own systems. The biggest others fill what is left of the three places.",
+        "Always on your own systems. The remaining places go to the biggest other systems, three in total.",
         "Everybody else has to buy your system or goes without. That helps your system and costs customers."
     };
 

@@ -21,6 +21,7 @@ using UnityEngine.SceneManagement;
 // the first one on paper and the others with the best project management software. The mod's windows are opened and clicked too. auto:Game:show also stops at each window for a picture, which needs a window (run.py --window).
 // Or: store. The player opens the design window of a distribution platform, and builds one from the best tools on sale (their own first). store:show also stops for a picture.
 // Or: toggle. The contracts mod is switched off and on, see ToggleLook.
+// Or: broken. The contracts mod gets its save data back damaged, see ToggleLook.
 // Or: news. After the days the newspaper and "Supply chain" of some companies and products are opened, see NewsLook.
 public class MatchRunner : ModBehaviour
 {
@@ -1091,6 +1092,13 @@ public class MatchRunner : ModBehaviour
         }
         if (job[5].StartsWith("court"))
         {
+            Play();
+            return;
+        }
+        if (job[5] == "broken")
+        {
+            ToggleLook.Broken(int.Parse(job[1]));
+            _jobs[_next] = job[0] + "|0|0|" + job[3] + "||";
             Play();
             return;
         }

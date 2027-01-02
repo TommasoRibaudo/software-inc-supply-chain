@@ -54,6 +54,24 @@ public static class Icons
     private static double Ring(double u, double v) { return PartChoice.Clamp(3.5 - Line(u, v)); }
     private static double Gap(double u, double v) { return PartChoice.Clamp(Line(u, v) - 5.5); }
 
+    // The game's own arrow next to a message. It opens the window at the product in the message.
+    private static void AddArrow(UINotification n)
+    {
+        if (n.Collapsed || n.Goto == null || n.Goto.gameObject.activeSelf) { return; }
+        n.Goto.gameObject.SetActive(true);
+        n.Goto.onClick.RemoveAllListeners();
+        string text = n.Message.Message;
+        n.Goto.onClick.AddListener(delegate { UsedInWindow.Open(text); });
+        n.Goto.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+        if (ObjectDatabase.Instance != null) { n.Goto.image.sprite = ObjectDatabase.Instance.GetSprite(true, true, false, false); }
+        // Room for the arrow, so the text may need another line
+        n.Label.rectTransform.offsetMax = new Vector2(-34f, 0f);
+        float width = NotificationManager.Instance.GetNotificationWidth() - n.Label.rectTransform.offsetMin.x - 34f;
+        float high = n.Label.cachedTextGeneratorForLayout.GetPreferredHeight(text, n.Label.GetGenerationSettings(new Vector2(width, 0f))) / Options.UISize;
+        n.Self.sizeDelta = new Vector2(n.GetWidth(), Mathf.Max(n.MinHeight, high + n.Margin * 2f));
+        NotificationManager.Instance.UpdateY();
+    }
+
     // The game looks up pictures by name and does not find ours, also after loading a save
     public static void Paint()
     {
@@ -66,7 +84,9 @@ public static class Icons
             for (int j = 0; j < list.Count; j++)
             {
                 UINotification n = list[j];
-                if (n != null && n.Message != null && n.Message.Icon == Name && n.Icon != null && n.Icon.sprite != Chain) { n.Icon.sprite = Chain; }
+                if (n == null || n.Message == null || n.Message.Icon != Name) { continue; }
+                if (n.Icon != null && n.Icon.sprite != Chain) { n.Icon.sprite = Chain; }
+                AddArrow(n);
             }
         }
     }

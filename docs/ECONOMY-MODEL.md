@@ -1,8 +1,8 @@
 # A fun economy: our model
 
-Status: first version complete on 28 December 2026. Rule 1 is built and tested in hidden matches, not yet in the real game. The rest is not built. The rules are the same for the player and all other companies.
+Status: first version complete on 28 December 2026. Rule 1 is built and tested in test matches, not yet in the real game. The rest is not built. The rules are the same for the player and all other companies.
 
-Reason: in 108 hidden matches a poor server database that every business knew still earned $56M in under four years, and a mediocre one $96M (`research/headless/results/2026-12-28-database-too-easy.txt`, matches from the player's own save).
+Reason: in 108 test matches a poor server database that every business knew still earned $56M in under four years, and a mediocre one $96M (`research/headless/results/2026-12-28-database-too-easy.txt`, matches from the player's own save).
 
 ## Four things, four jobs (draft)
 
@@ -112,7 +112,7 @@ Proposal:
 
 ## Build order
 
-One rule at a time, each compared in hidden matches with the version before it, for the player and the other companies.
+One rule at a time, each compared in test matches with the version before it, for the player and the other companies.
 
 1. Famous but weak: new customers judge the name, customers who used it judge the real quality. The name falls or grows with it. **Built on 28 December 2026.**
 2. Bugs, updates and support count for businesses.

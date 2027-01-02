@@ -62,7 +62,8 @@ public class CompanyPrices
     // Something other companies build on, and yours to decide about
     public static bool CanSet(SoftwareProduct product)
     {
-        return product != null && !product.IsMock && !product.InHouse && product.Type != null && InGroup(product.DevCompany) && (product.Type.Licensable() || BusinessCustomers.Buys(product));
+        return product != null && !product.IsMock && !product.InHouse && product.Type != null && InGroup(product.DevCompany) && (product.Type.Licensable()
+            || BusinessCustomers.Buys(product));
     }
 
     public void Clear()
@@ -135,6 +136,13 @@ public class CompanyPrices
     }
 
     // Once a day, before companies choose: a project keeps the price that the name allowed on the day it started
+    // Whether any product has a price that was lowered because its maker was not known well enough
+    public bool HasNames()
+    {
+        foreach (List<PriceChange> all in _changes.Values) { if (Math.Abs(all[all.Count - 1].Name - 1.0) > 0.001) { return true; } }
+        return false;
+    }
+
     public void SetName(SoftwareProduct product, double name)
     {
         List<PriceChange> all;
@@ -206,7 +214,8 @@ public class CompanyPrices
             for (int i = 0; i < p.Value.Count; i++)
             {
                 PriceChange c = p.Value[i];
-                text.Append('|').Append(p.Key).Append(':').Append(c.Mode).Append(':').Append(c.Year).Append(':').Append(c.Month).Append(':').Append(c.Day).Append(':').Append((int)Math.Round(c.Name * 100.0));
+                text.Append('|').Append(p.Key).Append(':').Append(c.Mode).Append(':').Append(c.Year).Append(':').Append(c.Month).Append(':').Append(c.Day)
+                    .Append(':').Append((int)Math.Round(c.Name * 100.0));
             }
         }
         return text.ToString();

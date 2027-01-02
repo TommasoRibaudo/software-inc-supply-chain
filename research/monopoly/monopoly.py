@@ -1,4 +1,4 @@
-# How many markets have one seller, and what a price rise does. Run from the research folder. Numbers are in MONOPOLY.md.
+# How many markets have one seller, and what a price rise does. Run from the research folder. Numbers are in docs/MONOPOLY.md.
 import json, glob, collections
 
 def markets(path, years=5):

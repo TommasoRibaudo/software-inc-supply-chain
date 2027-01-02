@@ -180,14 +180,17 @@ public class Licences : ModBehaviour
         if (_amount.Selected != selected) { _amount.Selected = selected; }
         _showing = false;
         string type = Localization.LocTry(_project.Type);
-        _hint.text = "About " + Math.Round(_project.Level * 100.0) + "% as good as the best paid " + type + ". Free for everyone, also for your rivals. With support it gets better and new versions come sooner"
+        _hint.text = "About " + Math.Round(_project.Level * 100.0) + "% as good as the best paid " + type
+            + ". Free for everyone, also for your rivals. With support it gets better and new versions come sooner"
             + (Rival(_project) ? ". It competes with your own " + type : "");
         double thanks;
         SupplyLedger.Instance.Choice.Names.Goodwill.TryGetValue(_project.Type, out thanks);
-        _effect.text = "Your name among companies that need this type: +" + Math.Round(Math.Max(0.0, thanks) * 100.0) + "% from your support. A bigger name lets you ask more for your own products of this type";
+        _effect.text = "Your name among companies that need this type: +" + Math.Round(Math.Max(0.0, thanks) * 100.0)
+            + "% from your support. A bigger name lets you ask more for your own products of this type";
         int months = OpenSource.MonthsLeft(_project);
         int users = SupplyLedger.Instance.Community.Users(_project, SupplyLedger.Instance.Choice);
-        _next.text = "Next version in " + months + (months == 1 ? " month. " : " months. ") + users + (users == 1 ? " product is" : " products are") + " being built on it. You paid " + Utilities.Currency(_project.Paid, true, false) + " so far";
+        _next.text = "Next version in " + months + (months == 1 ? " month. " : " months. ") + users + (users == 1 ? " product is" : " products are")
+            + " being built on it. You paid " + Utilities.Currency(_project.Paid, true, false) + " so far";
     }
 
     private static bool Rival(OpenProject project)
