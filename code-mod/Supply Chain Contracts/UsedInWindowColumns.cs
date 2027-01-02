@@ -44,6 +44,11 @@ public partial class UsedInWindow
             double v = value(x);
             return money ? Utilities.Currency(v, true, false) : v.ToString("N0");
         };
+        Number(list, name, value, label, width);
+    }
+
+    public static void Number(GUIListView list, string name, Func<object, double> value, Func<object, object> label, float width)
+    {
         list.AddFilterColumn(name, label, delegate(object a, object b) { return value(a).CompareTo(value(b)); }, false, GUIListView.FilterType.Number,
             delegate(object x) { return value(x); }, width, null);
         PlainHeader(list, name);

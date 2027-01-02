@@ -254,6 +254,11 @@ The player is testing a company that makes computer parts (start 1980, save `Aut
 - **Money went from $5.6M to $2.0M**, mostly because of 209,315 memory modules in stock ($2.5M of components) and the building.
 - **So:** the profit line must take off the publisher's share. And a part at Cheap with a publisher earns next to nothing, or loses money. Then decide if 1.2 x the components is enough for Normal.
 
+## Built and seen in the test copy: an offer is a line in the list, not a text (2 January 2027)
+
+- **Seen (the player):** "How many copies do they want? I can't understand any of this UI." The amount was in the second line of a text under the list.
+- **Changed:** the text is gone. New columns "They want", "Deliver by", "You keep" and "Expected sales", and the line above the list says the amount and the date too. The penalty appears over Accept.
+
 ## Built and seen in the test copy: the price window is a table, not a text (2 January 2027)
 
 - **Seen (the player):** half of *Price for companies* was text. Explanations such as "this is an estimate" do not belong in a game, and information should be where it is needed, shown the way the game shows it.

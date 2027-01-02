@@ -195,10 +195,10 @@ public class PriceWindow : ModBehaviour
         if (_made)
         {
             UsedInWindow.Plain(_list, "You keep", RowKeep, 130f);
-            Tip("You keep", "What is left of each one you make yourself, after components and your publisher's share");
+            Tip(_list, "You keep", "What is left of each one you make yourself, after components and your publisher's share");
         }
         UsedInWindow.Plain(_list, "Would choose it", RowPicks, _made ? 200f : 270f);
-        Tip("Would choose it", "Business reputation and market recognition matter");
+        Tip(_list, "Would choose it", "Business reputation and market recognition matter");
         UsedInWindow.Plain(_list, "You could earn", RowIncome, 150f);
         _list.OnSelectChange = OnSelect;
         _list.OnDoubleClick = Accept;
@@ -213,9 +213,9 @@ public class PriceWindow : ModBehaviour
         WindowManager.AddElementToWindow(cancel.gameObject, _window, new Rect(4f, -34f, -12f, 26f), new Rect(0.5f, 1f, 0.5f, 0f));
     }
 
-    private void Tip(string column, string text)
+    public static void Tip(GUIListView list, string column, string text)
     {
-        GUIColumn found = _list[column];
+        GUIColumn found = list[column];
         if (found == null || found.TipPanel == null) { return; }
         found.TipPanel.Localize = false;
         found.TipPanel.TooltipDescription = text;

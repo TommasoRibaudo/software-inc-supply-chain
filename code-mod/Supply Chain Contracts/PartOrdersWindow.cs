@@ -14,7 +14,6 @@ public class PartOrdersWindow : ModBehaviour
 
     private GUIWindow _window;
     private GUIListView _list;
-    private Text _about;
     private Button _make;
     private Button _accept;
     private Button _decline;
@@ -40,7 +39,6 @@ public class PartOrdersWindow : ModBehaviour
         _on = on;
         if (_list == null) { return; }
         _list.gameObject.SetActive(on);
-        _about.gameObject.SetActive(on);
         if (!on)
         {
             _former.gameObject.SetActive(false);
@@ -53,21 +51,23 @@ public class PartOrdersWindow : ModBehaviour
     {
         _window = window;
         _list = WindowManager.SpawnList();
-        WindowManager.AddElementToWindow(_list.gameObject, _window, new Rect(8f, 48f, -16f, -140f), new Rect(0f, 0.5f, 1f, 0.5f));
+        WindowManager.AddElementToWindow(_list.gameObject, _window, new Rect(8f, 48f, -16f, -90f), new Rect(0f, 0.5f, 1f, 0.5f));
         _list.MultiSelect = false;
-        UsedInWindow.Words(_list, "Computer", RowName, 170f);
-        UsedInWindow.Column(_list, "Company", RowCompany, 170f);
-        UsedInWindow.Words(_list, "What you have to do", RowTodo, 405f);
-        UsedInWindow.Number(_list, "Price each", RowPrice, true, 115f);
-        UsedInWindow.Words(_list, "Used of delivered", RowUsed, 170f);
+        UsedInWindow.Words(_list, "Computer", RowName, 150f);
+        UsedInWindow.Column(_list, "Company", RowCompany, 160f);
+        UsedInWindow.Number(_list, "They want", RowWants, delegate(object x) { return Known(RowWants(x)); }, 105f);
+        UsedInWindow.Words(_list, "Deliver by", RowBy, 130f);
+        UsedInWindow.Words(_list, "What you have to do", RowTodo, 340f);
+        UsedInWindow.Number(_list, "Price each", RowPrice, true, 110f);
+        UsedInWindow.Number(_list, "You keep", RowKeeps, KeepsLabel, 105f);
+        UsedInWindow.Number(_list, "Expected sales", RowExpected, delegate(object x) { return Known(RowExpected(x)); }, 130f);
+        UsedInWindow.Words(_list, "Used of delivered", RowUsed, 150f);
         UsedInWindow.Number(_list, "Daily users", RowUsers, false, 105f);
         UsedInWindow.Number(_list, "Earned so far", RowEarned, true, 125f);
+        PriceWindow.Tip(_list, "You keep", "What you keep of each one you make yourself, after components and your publisher, before power and wages");
+        PriceWindow.Tip(_list, "Expected sales", "How many of this computer they expect to sell. They order more parts by themselves when they run low");
         _list.OnSelectChange = OnSelect;
         _list.OnDoubleClick = Open;
-
-        _about = WindowManager.SpawnLabel();
-        _about.horizontalOverflow = HorizontalWrapMode.Wrap;
-        WindowManager.AddElementToWindow(_about.gameObject, _window, new Rect(8f, -88f, -16f, 50f), new Rect(0f, 1f, 1f, 0f));
 
         _former = tick;
         _former.GetComponentInChildren<Text>().text = "Show former customers";
@@ -236,15 +236,15 @@ public class PartOrdersWindow : ModBehaviour
         {
             double missing = PartOrders.Missing(row.Order);
             row.State = PartCustomer.Deliver;
-            row.Todo = "Deliver " + missing.ToString("N0") + " by " + row.Order.Deadline.ToCompactString();
             double make = orders.ToMake(row.Order, row.Part);
-            if (make <= 0.0) { row.Todo = Paint(row.Todo + ", you have enough", Green); }
+            if (make <= 0.0) { row.Todo = Paint("Deliver, you have enough", Green); }
             else if (needs.Late && needs.Short != null && row.Order.Deadline >= needs.Short.Deadline)
             {
                 row.State = PartCustomer.Late;
-                row.Todo = Paint(row.Todo + ", " + make.ToString("N0") + " still to make", Red);
+                row.Todo = Paint("Make " + make.ToString("N0") + " more, or you will be late", Red);
             }
-            else if (!PartOrders.Covered(row.Part, needs.Make)) { row.Todo += ", " + make.ToString("N0") + " still to make"; }
+            else if (!PartOrders.Covered(row.Part, needs.Make)) { row.Todo = "Make " + make.ToString("N0") + " more"; }
+            else { row.Todo = "Nothing, your factory is making them"; }
             return;
         }
         string product = row.Product == null ? "" : row.Product.Name;
@@ -290,8 +290,8 @@ public class PartOrdersWindow : ModBehaviour
         }
         for (int i = 0; i < all.Count; i++)
         {
-            if (all[i].State == PartCustomer.Offer) { return all[i].Company.Name + " wants " + part + " for " + all[i].Name + ". Answer by "
-                + all[i].Order.AnswerBy.ToCompactString() + "."; }
+            if (all[i].State == PartCustomer.Offer) { return all[i].Company.Name + " wants " + PartOrders.Missing(all[i].Order).ToString("N0") + " " + part + " for "
+                + all[i].Name + " by " + all[i].Order.Deadline.ToCompactString() + ". Answer by " + all[i].Order.AnswerBy.ToCompactString() + "."; }
         }
         PartCustomer next = null;
         double least = double.MaxValue;
@@ -334,12 +334,17 @@ public class PartOrdersWindow : ModBehaviour
     {
         PartCustomer row = _list.GetFirstSelected<PartCustomer>();
         List<Button> shown = new List<Button>();
-        _about.text = "";
+        SayFine(_accept, null);
+        SayFine(_make, null);
         if (_part == null) { return; }
         if (row != null)
         {
             bool offer = row.Order != null && row.Order.State == PartOrder.Offered;
-            if (offer) { _about.text = OfferText(row); }
+            if (offer)
+            {
+                SayFine(_accept, row);
+                SayFine(_make, row);
+            }
             if (row.Order != null)
             {
                 double missing = PartOrders.Missing(row.Order);
@@ -378,23 +383,23 @@ public class PartOrdersWindow : ModBehaviour
         Place(shown.ToArray());
     }
 
-    // What the player says yes or no to
-    private string OfferText(PartCustomer row)
+    // When the mouse is over a button that accepts an offer: what not delivering costs. row: null for no text
+    private static void SayFine(Button button, PartCustomer row)
     {
-        PartOrder order = row.Order;
-        string when = order.Deadline.ToCompactString();
-        string text = PartOrders.Verdict(_part, row.Price) + "\n";
-        if (row.Project != null && row.Deal.Expected > 0.0) { text += "They expect to sell about " + Round(row.Deal.Expected) + " computers, from "
-            + row.Project.ReleaseDate.ToCompactString() + " on. "; }
-        return text + "First you deliver " + order.Amount.ToString("N0") + " by " + when + ". Later orders come by themselves, as many as they need.\nIf you accept and deliver nothing by "
-            + when + ", you pay " + row.Company.Name + " " + Utilities.Currency(PartOrders.Fine(order), true, false) + ". If you decline, you pay nothing and lose this customer.";
+        GUIToolTipper tip = button.GetComponent<GUIToolTipper>();
+        if (tip == null) { tip = button.gameObject.AddComponent<GUIToolTipper>(); }
+        tip.Localize = false;
+        tip.Disabled = row == null;
+        tip.ToolTipValue = "Accept";
+        tip.TooltipDescription = row == null ? "" : "If you deliver nothing by " + row.Order.Deadline.ToCompactString() + ", you pay " + row.Company.Name + " "
+            + Utilities.Currency(PartOrders.Fine(row.Order), true, false) + ".";
     }
 
     // Two digits are enough for an estimate
-    private static string Round(double units)
+    private static double Round(double units)
     {
         double step = Math.Pow(10.0, Math.Max(0.0, Math.Floor(Math.Log10(units)) - 1.0));
-        return (Math.Round(units / step) * step).ToString("N0");
+        return Math.Round(units / step) * step;
     }
 
     private static void Write(Button button, string text, bool on)
@@ -486,11 +491,42 @@ public class PartOrdersWindow : ModBehaviour
     private static object RowCompany(object x) { return ((PartCustomer)x).Company == null ? "-" : ((PartCustomer)x).Company.Name; }
     private static object RowTodo(object x) { return ((PartCustomer)x).Todo; }
     private static double RowPrice(object x) { return ((PartCustomer)x).Price; }
+    private static double RowWants(object x) { return ((PartCustomer)x).Order == null ? 0.0 : PartOrders.Missing(((PartCustomer)x).Order); }
+    private static object RowBy(object x) { return ((PartCustomer)x).Order == null ? "-" : ((PartCustomer)x).Order.Deadline.ToCompactString(); }
+    private static object Known(double amount) { return amount <= 0.0 ? "-" : amount.ToString("N0"); }
+
+    // Only an estimate until the computer is out
+    private static double RowExpected(object x)
+    {
+        PartCustomer row = (PartCustomer)x;
+        return row.Project == null || row.Deal == null || row.Deal.Expected <= 0.0 ? 0.0 : Round(row.Deal.Expected);
+    }
+
+    private static bool PaysPrice(PartCustomer row)
+    {
+        return row.Price > 0.0 && row.State != PartCustomer.Former && Publishers.Pays(row.Part, row.Company);
+    }
+
+    private static double RowKeeps(object x)
+    {
+        PartCustomer row = (PartCustomer)x;
+        return PaysPrice(row) ? PartOrders.Keeps(row.Part, row.Price, PartOrders.MakingCost(row.Part)) : 0.0;
+    }
+
+    private static object KeepsLabel(object x)
+    {
+        if (!PaysPrice((PartCustomer)x)) { return "-"; }
+        double keeps = RowKeeps(x);
+        string text = Utilities.Currency(keeps, true, false);
+        return keeps < 0.0 ? Paint(text, Red) : text;
+    }
+
     private static double RowUsers(object x) { return Math.Floor(((PartCustomer)x).Users); }
 
     private static object RowUsed(object x)
     {
         PartCustomer row = (PartCustomer)x;
+        if (row.Deal != null && row.Deal.Delivered <= 0.0) { return "-"; }
         if (row.Deal == null) { return row.Used > 0.0 ? row.Used.ToString("N0") : "-"; }
         return row.Used.ToString("N0") + " of " + row.Deal.Delivered.ToString("N0");
     }

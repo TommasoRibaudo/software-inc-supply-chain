@@ -43,24 +43,6 @@ public partial class PartOrders
         return price - cost - PublisherShare(part) * Math.Max(0.0, price - MakingCost(part));
     }
 
-    private static string Money(double amount)
-    {
-        return Utilities.Currency(Math.Abs(amount), true, false);
-    }
-
-    // Is it worth selling this part to companies at this price?
-    public static string Verdict(SoftwareProduct part, double price)
-    {
-        double make = Keeps(part, price, MakingCost(part));
-        double order = Keeps(part, price, part.GetPrintPrice(false));
-        string text;
-        if (order >= 0.0) { text = "Profitable either way: you keep " + Money(make) + " on each one you make yourself, and " + Money(order) + " on each one you order as a copy."; }
-        else if (make >= 0.0) { text = "Only profitable if you make them yourself: you keep " + Money(make) + " on each. If you order the copies, you lose " + Money(order) + " on each."; }
-        else { text = "Not profitable: you lose " + Money(make) + " on each one you make yourself, and " + Money(order) + " on each one you order as a copy."; }
-        double share = PublisherShare(part);
-        return text + " That is after components" + (share > 0.0 ? " and your publisher, who gets " + ProductCosts.Percent(share) + " of what is left after them" : "") + ", before power and wages.";
-    }
-
     public List<PartDeal> Deals(uint part)
     {
         List<PartDeal> found = new List<PartDeal>();
